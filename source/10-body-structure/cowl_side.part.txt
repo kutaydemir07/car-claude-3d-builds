@@ -1,0 +1,17 @@
+partdown 3
+part "Windscreen corner joining panel" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 0.6 kg
+  param sheet_thickness = 2.4 mm in 1.44..3.84 mm "Material thickness"
+  param thickness_2 = 2.2 mm in 1.32..3.52 mm "Second thickness"
+  sketch panel_s on xz(600.6 mm) { o = polygon([[606.4 mm, 700 mm], [699.6 mm, 700 mm], [699.6 mm, 861 mm], [606.4 mm, 861 mm]], corner: 3 mm) }
+  panel = extrude(panel_s, sheet_thickness)
+  sketch upper_flange_s on xy(858.8 mm) { o = rect(93.2 mm, 39.4 mm, center: [653 mm, -620.3 mm], corner: 4 mm) }
+  upper_flange = extrude(upper_flange_s, thickness_2)
+  sketch side_flange_s on yz(697.2 mm) { o = rect(10.4 mm, 159 mm, center: [-605.8 mm, 779.5 mm]) }
+  side_flange = extrude(side_flange_s, sheet_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

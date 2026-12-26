@@ -1,0 +1,21 @@
+partdown 3
+part "Brake hose bracket" {
+  material "1018 steel"
+  color "#2f3337"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  param part_thickness = 3 mm in 2.4..3.75 mm "Thickness"
+  param hole_diameter = 11 mm in 8.8..13.75 mm "Hole diameter"
+  // The pipe union ends here; the flexible hose starts from here.
+  sketch plate_s on xy(0) { o = polygon([[-13 mm, -13.1 mm], [13 mm, -13.1 mm], [13 mm, 13 mm], [-13 mm, 13 mm]], corner: [0, 0, 6 mm, 6 mm]) }
+  plate = extrude(plate_s, part_thickness)
+  sketch back_s on xz(10 mm) { o = polygon([[-13 mm, 1 mm], [13 mm, 1 mm], [13 mm, 28 mm], [-13 mm, 28 mm]], corner: [0, 0, 5 mm, 5 mm]) }
+  back_part = extrude(back_s, 3.1 mm)
+  r = fillet(edges(plate, back_part, concave), 1.5 mm)
+  sketch hole_s on xy(10 mm) { o = circle(d: hole_diameter, center: [0, 0]) }
+  hole_cut = cut(hole_s, depth: 15 mm)
+  sketch screw_s on xz(20 mm) { o = circle(d: 6.6 mm, center: [0, 20 mm]) }
+  screw = cut(screw_s, depth: 15 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,35 @@
+partdown 3
+part "Fuel tank upper half" {
+  material "1018 steel"
+  color "#3a3f44"
+  made by stamp then coat
+  or made by laser then bend then weld, material "1018 steel"
+  use lower = part("fuel_tank.part")
+  param pump_mouth_d = 96 mm in 90..104 mm "Pump opening"
+  param fill_d = 46 mm in 40..54 mm "Filler opening"
+  let blank = formula(e, is: rect(446 mm + 2 * e, 436 mm + 2 * e, center: [326 mm, 1925 mm], corner: 42 mm + e))
+  sketch body_s on xy(346 mm) { o = blank(0 mm) }
+  body = extrude(body_s, 86 mm)
+  upper_edge = fillet(edges(body.end, body.sides), lower.corner_part)
+  // Pressed half, open at the bottom.
+  inner_part = shell(open: body.start, wall: lower.sheet_thickness)
+  sketch seam_s on xy(346 mm) { o = blank(10 mm) - blank(-1 mm) }
+  seam = extrude(seam_s, 1.6 mm)
+  // Ring that seats the pump cover.
+  sketch ring_s on xy(431 mm) { o = circle(d: 122 mm, center: [326 mm, 1860 mm]) - circle(d: pump_mouth_d, center: [326 mm, 1860 mm]) }
+  ring_body = extrude(ring_s, 3 mm)
+  sketch pump_mouth_s on xy(436 mm) { o = circle(d: pump_mouth_d, center: [326 mm, 1860 mm]) }
+  pump_mouth = cut(pump_mouth_s, depth: 16 mm)
+  // Filler and vent openings.
+  sketch fill_s on yz(545.1 mm) { o = circle(d: fill_d, center: [1900 mm, 392 mm]) }
+  filling = extrude(fill_s, 31.9 mm)
+  sketch air_s on yz(82 mm) { o = circle(d: 10 mm, center: [1780 mm, 402 mm]) }
+  air = extrude(air_s, 22.5 mm)
+  fill_inner = cut(along: [[535 mm, 1900 mm, 392 mm], [578 mm, 1900 mm, 392 mm]], d: fill_d - 4 mm)
+  air_inner = cut(along: [[81 mm, 1780 mm, 402 mm], [108 mm, 1780 mm, 402 mm]], d: 7 mm)
+  hole_cut = hole(ring_body.top, at: [[373.198 mm, 1887.25 mm, 434 mm], [326 mm, 1914.5 mm, 434 mm], [278.802 mm, 1887.25 mm, 434 mm], [278.802 mm, 1832.75 mm, 434 mm], [326 mm, 1805.5 mm, 434 mm], [373.198 mm, 1832.75 mm, 434 mm]], thread: "M5", depth: 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // Fit and position tolerances.
+  tolerance cover_face = flatness(ring_body.top, within: 0.2 mm)
+  tolerance pump_mouth_diameter = size(pump_mouth.walls, fit: "H11")
+}

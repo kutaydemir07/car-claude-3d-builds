@@ -1,0 +1,14 @@
+partdown 3
+part "Brush holder plate" {
+  material "1018 steel"
+  color "#b7bbc0"
+  made by stamp
+  or made by laser, material "304 stainless"
+  param part_thickness = 1.6 mm in 1.41..1.79 mm "Thickness"
+  // Plate that carries four brush boxes.
+  sketch plate_s on xz(1170.7 mm) { o = move(circle(r: 33 mm) - circle(r: 16.4 mm), by: [138 mm, 374 mm]) - (circle(d: 5.4 mm, center: [168.6 mm, 374 mm]) + circle(d: 5.4 mm, center: [107.4 mm, 374 mm])) }
+  plate = extrude(plate_s, part_thickness)
+  sketch box_s on xz(1171.5 mm) { o = move(turn(spin(rect(11.6 mm, 9.6 mm, center: [23.2 mm, 0]) - rect(20 mm, 7.4 mm, center: [23.2 mm, 0]), count: 4), 45 deg), by: [138 mm, 374 mm]) }
+  boxes = extrude(box_s, 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

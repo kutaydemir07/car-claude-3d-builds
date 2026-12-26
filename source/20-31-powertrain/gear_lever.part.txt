@@ -1,0 +1,22 @@
+partdown 3
+part "Gear lever" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#2c2f33"
+  made by forge then bend then coat
+  or made by machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param diameter = 12 mm in 10..14 mm "Arm diameter"
+  param pin_d = 4.05 mm in 3..5 mm "Pin hole"
+  sketch ball_s on xz(406 mm) { o = path([0, 424 mm], arc([0, 448 mm], through: [12 mm, 436 mm])) }
+  // Ball held in the cradle by a pin.
+  ball = revolve(ball_s, axis: y)
+  sketch neck_s on xz(406 mm) { o = polygon([[0, 410 mm], [4 mm, 410 mm], [4.8 mm, 426 mm], [0, 426 mm]]) }
+  neck = revolve(neck_s, axis: y)
+  // Flat end that enters the notches of the jaws.
+  sketch end_s on yz(-3 mm) { o = round(circle(r: 4.6 mm, center: [-406 mm, 402 mm]) + rect(6.6 mm, 12 mm, center: [-406 mm, 408 mm]), 1 mm) }
+  end_piece = extrude(end_s, 6 mm)
+  // Lever that bends back towards the knob.
+  arm = tube(along: [[0, -406 mm, 440 mm], [0, -406 mm, 508 mm], [0, -246 mm, 637 mm]], d: diameter, bend: 36 mm)
+  pin_hole = cut(along: [[-14 mm, -406 mm, 436 mm], [14 mm, -406 mm, 436 mm]], d: pin_d)
+  frame pivot = place(origin: [0, -406 mm, 436 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

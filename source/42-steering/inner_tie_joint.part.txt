@@ -1,0 +1,17 @@
+partdown 3
+part "Inner tie rod joint" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param sphere_r = 13.2 mm in 12.8..13.6 mm "Bearing radius"
+  sketch seat_s on xy(215 mm) { o = polygon([[290.5 mm, -1415 mm], [290.5 mm, -1409.2 mm], [291.8 mm, -1408.05 mm], [314.05 mm, -1408.05 mm], [314.05 mm, -1399 mm], [316 mm, -1396 mm], [338 mm, -1396 mm], [341 mm, -1397.6 mm], [341 mm, -1415 mm]]) }
+  // Stud and ball socket that screw into the end of the rack.
+  seat_b = revolve(seat_s, axis: x, at: -1415 mm)
+  flat_1 = cut(above: xy(231 mm))
+  flat_2 = cut(below: xy(199 mm))
+  sketch sphere_s on xy(215 mm) { o = path([335 mm - sphere_r, -1415 mm], arc([335 mm + sphere_r, -1415 mm], through: [335 mm, -1415 mm + sphere_r])) }
+  sphere = cut(sphere_s, axis: x, at: -1415 mm)
+  frame center = place(origin: [335 mm, -1415 mm, 215 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Radiator lower mount" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#26282a"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param diameter = 46 mm in 40..50 mm "Mount diameter"
+  param length = 13 mm in 10..14 mm "Mount length"
+  sketch mount_s on xy(239 mm) { o = circle(d: diameter, center: [306 mm, -1905 mm]) - circle(d: 14 mm, center: [306 mm, -1905 mm]) }
+  mount = extrude(mount_s, length)
+  edge_part = chamfer(edges(mount.end), 1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

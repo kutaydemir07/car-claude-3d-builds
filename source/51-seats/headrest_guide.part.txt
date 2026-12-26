@@ -1,0 +1,18 @@
+partdown 3
+part "Headrest guide" {
+  // Its hole is calculated from the post's diameter.
+  use rod = part("headrest_post.part")
+  material "PA12"
+  color "#1c1c1e"
+  made by injection_mold
+  or made by machine, material "POM" (density: 1410 kg/m3)
+  sketch body_s on xy { o = circle(d: 16.1 mm) }
+  body = extrude(body_s, 58 mm, down: true)
+  sketch head_s on xy { o = rect(30 mm, 24 mm, corner: 7 mm) }
+  // Headrest visible above the backrest.
+  head = extrude(head_s, 6 mm)
+  head_edge = fillet(edges(head.end), 1.5 mm)
+  hole_cut = hole(head.end, at: [0, 0], d: rod.rod_d + 0.4 mm)
+  tolerance hole_fit = size(hole_cut.wall, fit: "D10")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

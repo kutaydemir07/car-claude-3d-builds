@@ -1,0 +1,11 @@
+partdown 3
+part "Ignition coil case" {
+  material "1018 steel"
+  color "#2c3036"
+  bought
+  designation "Ignition coil 12 V"
+  param outer_diameter = 54 mm in 47.5..60.5 mm "Outer diameter"
+  sketch box_s on yz(102 mm) { o = polygon([[-980 mm, 670 mm], [-980 mm, 694 mm], [-977 mm, 670 mm + outer_diameter / 2], [-892 mm, 670 mm + outer_diameter / 2], [-892 mm, 696 mm], [-976.4 mm, 696 mm], [-979 mm, 693.4 mm], [-979 mm, 670 mm]], corner: [0.3 mm, 3 mm, 3 mm, 0.3 mm, 0.3 mm, 2.2 mm, 2.2 mm, 0.3 mm]) }
+  box = revolve(box_s, axis: x, at: 670 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

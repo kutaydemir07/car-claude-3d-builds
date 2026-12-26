@@ -1,0 +1,21 @@
+partdown 3
+part "Throttle pedal bracket" {
+  material "1018 steel"
+  color "#2f3337"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  param part_thickness = 3 mm in 2.4..3.75 mm "Thickness"
+  param round_diameter = 30 mm in 24..37.5 mm "Diameter"
+  sketch base_s on xz(609 mm) { o = rect(52 mm, 74 mm, center: [254 mm, 603 mm], corner: 6 mm) }
+  base = extrude(base_s, part_thickness)
+  sketch cheek_inner_s on yz(238 mm) { o = rect(24 mm, 30 mm, center: [-600 mm, 600 mm]) + circle(d: round_diameter, center: [-588 mm, 600 mm]) }
+  cheek_inner = extrude(cheek_inner_s, 3 mm)
+  sketch cheek_outer_s on yz(267 mm) { o = rect(24 mm, 30 mm, center: [-600 mm, 600 mm]) + circle(d: round_diameter, center: [-588 mm, 600 mm]) }
+  cheek_outer = extrude(cheek_outer_s, 3 mm)
+  k = fillet(edges(cheek_inner + cheek_outer, base, concave), 2 mm)
+  shaft_hole = cut(along: [[230 mm, -588 mm, 600 mm], [280 mm, -588 mm, 600 mm]], d: 8.1 mm)
+  sketch screw_s on xz(620 mm) { o = circle(d: 6.6 mm, center: [254 mm, 575 mm]) + circle(d: 6.6 mm, center: [254 mm, 631 mm]) }
+  screw = cut(screw_s, depth: 20 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame shaft = place(origin: [254 mm, -588 mm, 600 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

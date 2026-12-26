@@ -1,0 +1,32 @@
+partdown 3
+part "Clutch pedal" {
+  material "1018 steel"
+  color "#2f3337"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 0.8 kg
+  param tube_diameter = 26 mm in 20.8..32.5 mm "Pedal tube diameter"
+  param bush_seat_diameter = 18 mm in 14.4..22.5 mm "Bush bore diameter"
+  param pin_diameter = 8.2 mm in 6.6..10.3 mm "Fork pin hole"
+  body = tube(along: [[402 mm, -560 mm, 775 mm], [446 mm, -560 mm, 775 mm]], d: tube_diameter)
+  sketch arm0_s on xy(775 mm) { o = rect(7 mm, 24 mm, center: [420 mm, -560 mm], corner: 3 mm) }
+  sketch arm1_s on xy(690 mm) { o = rect(7 mm, 24 mm, center: [420 mm, -556 mm], corner: 3 mm) }
+  sketch arm2_s on xy(612 mm) { o = rect(7 mm, 24 mm, center: [420 mm, -552 mm], corner: 3 mm) }
+  sketch arm3_s on xy(565 mm) { o = rect(8 mm, 24 mm, center: [423 mm, -543 mm], corner: 3 mm) }
+  sketch arm4_s on xy(465 mm) { o = rect(9 mm, 22 mm, center: [434 mm, -513 mm], corner: 3 mm) }
+  sketch arm5_s on xy(405 mm) { o = rect(10 mm, 17 mm, center: [438 mm, -498 mm], corner: 3 mm) }
+  sketch arm6_s on xy(376 mm) { o = rect(10 mm, 15 mm, center: [438 mm, -489 mm], corner: 3 mm) }
+  arm = loft([arm0_s, arm1_s, arm2_s, arm3_s, arm4_s, arm5_s, arm6_s])
+  frame foot = place(origin: [438 mm, -480 mm, 384 mm], z: [0, 0.94, 0.342], x: [1, 0, 0])
+  sketch shoe_s on foot { o = rect(62 mm, 52 mm, corner: 9 mm) }
+  shoe = extrude(shoe_s, 5 mm)
+  sketch gusset_s on foot { o = rect(18 mm, 34 mm, corner: 4 mm) }
+  // Reinforcement to which the arm is welded.
+  gusset = extrude(gusset_s, 9 mm, down: true)
+  bush_seat = cut(along: [[390 mm, -560 mm, 775 mm], [460 mm, -560 mm, 775 mm]], d: bush_seat_diameter)
+  pin_hole = cut(along: [[405 mm, -552 mm, 612 mm], [435 mm, -552 mm, 612 mm]], d: pin_diameter)
+  tolerance bush_seat_fit = size(bush_seat.walls.near([430 mm, -560 mm, 784 mm]), fit: "H8")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame shaft = place(origin: [360 mm, -560 mm, 775 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame pin = place(origin: [420 mm, -552 mm, 612 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Belt anchor reinforcement" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 0.1 kg
+  param sheet_thickness = 3 mm in 1.8..4.8 mm "Material thickness"
+  sketch panel_s on xy(244.4 mm) { o = rect(51 mm, 50 mm, center: [670.5 mm, 725 mm], corner: 6 mm) - circle(d: 10.5 mm, center: [670 mm, 728 mm]) }
+  panel = extrude(panel_s, sheet_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

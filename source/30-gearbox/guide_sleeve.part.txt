@@ -1,0 +1,20 @@
+partdown 3
+part "Release bearing guide" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#9b9ea3"
+  made by turn then heat_treat
+  or made by forge then machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param tube_d = 38 mm in 34..42 mm "Guide diameter"
+  param length = 66 mm in 50..75 mm "Guide length"
+  sketch lug_s on xz(866 mm) { o = round(circle(r: 24 mm) + slot(from: [0, 0], to: [36 mm, 18 mm], width: 16 mm) + slot(from: [0, 0], to: [-36 mm, 18 mm], width: 16 mm) + slot(from: [0, 0], to: [0, 41 mm], width: 16 mm), 3 mm) - circle(r: 15.4 mm) }
+  lug = extrude(lug_s, 6 mm)
+  // Tube on which the bearing slides.
+  sketch tube_s on xz(866 mm) { o = circle(d: tube_d) - circle(r: 15.4 mm) }
+  tube_body = extrude(tube_s, length)
+  hole_cut = hole(lug.front, at: [[36 mm, -872 mm, 18 mm], [-36 mm, -872 mm, 18 mm], [0, -872 mm, 41 mm]], d: 6.4 mm)
+  frame bolt = axis(hole_cut, at: lug.front)
+  frame o = place(origin: [0, 0, -350 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame axis_b = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  // Fit and position tolerances.
+  tolerance guide_piece = size(tube_body.near([tube_d / 2, -900 mm, 0]), fit: "f8")
+}

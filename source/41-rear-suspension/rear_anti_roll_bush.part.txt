@@ -1,0 +1,12 @@
+partdown 3
+part "Rear anti-roll bar bush" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  param depth = 23.6 mm in 18.88..29.5 mm "Depth"
+  param round_diameter = 28.8 mm in 23.04..36 mm "Diameter"
+  sketch rubber_s on yz(250.2 mm) { o = (circle(d: round_diameter, center: [1506 mm, 346 mm]) + rect(28.6 mm, 25.9 mm, center: [1506 mm, 358.95 mm])) - circle(d: 18.3 mm, center: [1506 mm, 346 mm]) }
+  rubber = extrude(rubber_s, depth)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

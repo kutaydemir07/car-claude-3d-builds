@@ -1,0 +1,11 @@
+partdown 3
+part "Regulator clamping ring" {
+  material "1018 steel"
+  color "#b7bbc0"
+  made by stamp
+  or made by laser, material "304 stainless"
+  param outer_diameter = 36 mm in 31.7..40.3 mm "Outer diameter"
+  sketch ring_s on xz(1050 mm) { o = polygon([[157.8 mm, 684.2 mm], [157.8 mm, 670 mm + outer_diameter / 2], [163.8 mm, 670 mm + outer_diameter / 2], [163.8 mm, 685 mm], [163.1 mm, 685 mm], [163.1 mm, 686.9 mm], [158.5 mm, 686.9 mm], [158.5 mm, 684.2 mm]]) }
+  ring_body = revolve(ring_s, axis: x, at: 670 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Speedometer gear" {
+  material "PA12"
+  color "#d9d6cc"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param shaft_d = 6 mm in 5..7 mm "Shaft diameter"
+  let outer_part = formula(t, is: turn(polygon([[6.9931 mm, -1.2273 mm], [7.9804 mm, -1.387 mm], [9.0264 mm, -1.1548 mm], [10.083 mm, -0.586 mm], [10.083 mm, 0.586 mm], [9.0264 mm, 1.1548 mm], [7.9804 mm, 1.387 mm], [6.9931 mm, 1.2273 mm], [6.3789 mm, 3.1175 mm], [7.2715 mm, 3.5687 mm], [7.9813 mm, 4.3713 mm], [8.5018 mm, 5.4525 mm], [7.8128 mm, 6.4007 mm], [6.6237 mm, 6.2399 mm], [5.641 mm, 5.8128 mm], [4.9362 mm, 5.1034 mm], [3.3282 mm, 6.2716 mm], [3.7851 mm, 7.1612 mm], [3.8876 mm, 8.2278 mm], [3.6732 mm, 9.4084 mm], [2.5585 mm, 9.7706 mm], [1.691 mm, 8.9415 mm], [1.147 mm, 8.0184 mm], [0.9938 mm, 7.0301 mm], [-0.9938 mm, 7.0301 mm], [-1.147 mm, 8.0184 mm], [-1.691 mm, 8.9415 mm], [-2.5585 mm, 9.7706 mm], [-3.6732 mm, 9.4084 mm], [-3.8876 mm, 8.2278 mm], [-3.7851 mm, 7.1612 mm], [-3.3282 mm, 6.2716 mm], [-4.9362 mm, 5.1034 mm], [-5.641 mm, 5.8128 mm], [-6.6237 mm, 6.2399 mm], [-7.8128 mm, 6.4007 mm], [-8.5018 mm, 5.4525 mm], [-7.9813 mm, 4.3713 mm], [-7.2715 mm, 3.5687 mm], [-6.3789 mm, 3.1175 mm], [-6.9931 mm, 1.2273 mm], [-7.9804 mm, 1.387 mm], [-9.0264 mm, 1.1548 mm], [-10.083 mm, 0.586 mm], [-10.083 mm, -0.586 mm], [-9.0264 mm, -1.1548 mm], [-7.9804 mm, -1.387 mm], [-6.9931 mm, -1.2273 mm], [-6.3789 mm, -3.1175 mm], [-7.2715 mm, -3.5687 mm], [-7.9813 mm, -4.3713 mm], [-8.5018 mm, -5.4525 mm], [-7.8128 mm, -6.4007 mm], [-6.6237 mm, -6.2399 mm], [-5.641 mm, -5.8128 mm], [-4.9362 mm, -5.1034 mm], [-3.3282 mm, -6.2716 mm], [-3.7851 mm, -7.1612 mm], [-3.8876 mm, -8.2278 mm], [-3.6732 mm, -9.4084 mm], [-2.5585 mm, -9.7706 mm], [-1.691 mm, -8.9415 mm], [-1.147 mm, -8.0184 mm], [-0.9938 mm, -7.0301 mm], [0.9938 mm, -7.0301 mm], [1.147 mm, -8.0184 mm], [1.691 mm, -8.9415 mm], [2.5585 mm, -9.7706 mm], [3.6732 mm, -9.4084 mm], [3.8876 mm, -8.2278 mm], [3.7851 mm, -7.1612 mm], [3.3282 mm, -6.2716 mm], [4.9362 mm, -5.1034 mm], [5.641 mm, -5.8128 mm], [6.6237 mm, -6.2399 mm], [7.8128 mm, -6.4007 mm], [8.5018 mm, -5.4525 mm], [7.9813 mm, -4.3713 mm], [7.2715 mm, -3.5687 mm], [6.3789 mm, -3.1175 mm]]), t))
+  sketch d_0 on xy(-69 mm) { o = outer_part(26.7388 deg) }
+  sketch d_1 on xy(-65.5 mm) { o = outer_part(13.3694 deg) }
+  sketch d_2 on xy(-62 mm) { o = outer_part(0 deg) }
+  sketch d_3 on xy(-58.5 mm) { o = outer_part(-13.3694 deg) }
+  sketch d_4 on xy(-55 mm) { o = outer_part(-26.7388 deg) }
+  // Helical gear turned by the worm on the output shaft.
+  gear_body = loft([d_0, d_1, d_2, d_3, d_4])
+  sketch shaft_s on xy(-56 mm) { o = circle(d: shaft_d) }
+  shaft = extrude(shaft_s, 66 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Retractor spring" {
+  material "1095 spring steel" (density: 7850 kg/m3)
+  color "#8f959b"
+  made by "strip rolling" then heat_treat
+  or made by laser, material "304 stainless"
+  // Flat strip spring; its inner end holds the hub, its outer end the cover.
+  sketch strip_s on xy { o = stroke([5.4 mm, 0], arc([-6 mm, 0], center: [-0.3 mm, 0], way: ccw), arc([6.6 mm, 0], center: [0.3 mm, 0], way: ccw), arc([-7.2 mm, 0], center: [-0.3 mm, 0], way: ccw), arc([7.8 mm, 0], center: [0.3 mm, 0], way: ccw), arc([-8.4 mm, 0], center: [-0.3 mm, 0], way: ccw), arc([9 mm, 0], center: [0.3 mm, 0], way: ccw), arc([-9.6 mm, 0], center: [-0.3 mm, 0], way: ccw), arc([10.2 mm, 0], center: [0.3 mm, 0], way: ccw), arc([-10.8 mm, 0], center: [-0.3 mm, 0], way: ccw), arc([11.4 mm, 0], center: [0.3 mm, 0], way: ccw), arc([-12 mm, 0], center: [-0.3 mm, 0], way: ccw), arc([12.6 mm, 0], center: [0.3 mm, 0], way: ccw), arc([-13.2 mm, 0], center: [-0.3 mm, 0], way: ccw), arc([13.8 mm, 0], center: [0.3 mm, 0], way: ccw), arc([-14.4 mm, 0], center: [-0.3 mm, 0], way: ccw), arc([15 mm, 0], center: [0.3 mm, 0], way: ccw), arc([-15.6 mm, 0], center: [-0.3 mm, 0], way: ccw), arc([16.2 mm, 0], center: [0.3 mm, 0], way: ccw), width: 0.25 mm) }
+  strip = extrude(strip_s, 6.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

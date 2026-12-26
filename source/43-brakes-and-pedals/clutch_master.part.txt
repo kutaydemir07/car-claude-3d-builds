@@ -1,0 +1,32 @@
+partdown 3
+part "Clutch master cylinder" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  mass 0.5 kg
+  param cylinder_diameter = 19.4 mm in 15.5..24.3 mm "Cylinder diameter"
+  param body_diameter = 28 mm in 22.4..35 mm "Body diameter"
+  sketch flange_s on xz(665 mm) { o = round(circle(d: body_diameter, center: [420 mm, 612 mm]) + slot(from: [420 mm, 590 mm], to: [420 mm, 634 mm], width: 18 mm), 2 mm) }
+  flange_plate = extrude(flange_s, 6 mm)
+  sketch body_s on xy(612 mm) { o = polygon([[420 mm + cylinder_diameter / 2, -641 mm], [432 mm, -641 mm], [432 mm, -668 mm], [420 mm + body_diameter / 2, -670 mm], [420 mm + body_diameter / 2, -770 mm], [431 mm, -774 mm], [431 mm, -786 mm], [420 mm, -786 mm], [420 mm, -730 mm], [420 mm + cylinder_diameter / 2, -730 mm]], corner: [0.5 mm, 1 mm, 0.5 mm, 1 mm, 2 mm, 1 mm, 1 mm, 0, 0, 0.5 mm]) }
+  body = revolve(body_s, axis: y, at: 420 mm)
+  sketch feed_mouth_s on xy(612 mm) { o = circle(d: 16 mm, center: [420 mm, -712 mm]) }
+  feed_mouth = extrude(feed_mouth_s, 20 mm)
+  sketch feed_end_s on xy(630 mm) { o = circle(d: 9 mm, center: [420 mm, -712 mm]) }
+  feed_end = extrude(feed_end_s, 16 mm)
+  sketch feed_route_s on xy(650 mm) { o = circle(d: 5 mm, center: [420 mm, -712 mm]) }
+  feed_route = cut(feed_route_s, depth: 36 mm)
+  sketch outlet_route_s on xz(780 mm) { o = circle(d: 4 mm, center: [420 mm, 612 mm]) }
+  outlet_route = cut(outlet_route_s, depth: 55 mm)
+  sketch screw_s on xz(680 mm) { o = circle(d: 6.6 mm, center: [420 mm, 590 mm]) + circle(d: 6.6 mm, center: [420 mm, 634 mm]) }
+  screw = cut(screw_s, depth: 20 mm)
+  sketch cylinder_s on xz(730 mm) { o = circle(d: cylinder_diameter, center: [420 mm, 612 mm]) }
+  cylinder = cut(cylinder_s, depth: 90 mm)
+  sketch circlip_channel_s on xy(612 mm) { o = polygon([[429 mm, -641.4 mm], [431 mm, -641.4 mm], [431 mm, -643 mm], [429 mm, -643 mm]]) }
+  circlip_channel = cut(circlip_channel_s, axis: y, at: 420 mm)
+  sketch outlet_s on xz(790 mm) { o = circle(d: 10.2 mm, center: [420 mm, 612 mm]) }
+  outlet = cut(outlet_s, depth: 14 mm)
+  tolerance cylinder_fit = size(cylinder.walls.near([420 mm, -700 mm, 621.7 mm]), fit: "H8")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

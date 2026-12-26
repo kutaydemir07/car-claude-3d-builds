@@ -1,0 +1,47 @@
+partdown 3
+part "Front seat backrest" {
+  // Hinge place and backrest angle come from the backrest frame.
+  use frame_tube = part("seat_back_frame.part")
+  material "Leather over foam" (density: 90 kg/m3)
+  color "#a8794f"
+  made by mold then sew
+  or made by cut then sew then glue
+  param filler = 30 mm in 10..40 mm "Side bolster height"
+  // Point measured along the backrest (s) and forward (t); the origin is the hinge axis, the angle 18 degrees.
+  let p = formula(dx, s, t, is: [385 mm + dx * (1 - 0.16 * s / 600 mm), frame_tube.pivot_y + sin(frame_tube.slope) * s - cos(frame_tube.slope) * t, frame_tube.pivot_z + cos(frame_tube.slope) * s + sin(frame_tube.slope) * t])
+  let profile = formula(dx, d, b, is: [
+    p(dx, 34 mm + d, -24 mm + d), p(dx, 120 mm, -30 mm + d), p(dx, 260 mm, -33 mm + d), p(dx, 400 mm, -32 mm + d), p(dx, 520 mm, -28 mm + d),
+    p(dx, 582 mm - d, -16 mm + d / 2), p(dx, 600 mm - d, 8 mm), p(dx, 584 mm - d, 34 mm - d / 2),
+    p(dx, 520 mm, 50 mm + b * 0.5 - d), p(dx, 440 mm, 58 mm + b * 0.9 - d), p(dx, 360 mm, 64 mm + b - d), p(dx, 280 mm, 68 mm + b - d),
+    p(dx, 200 mm, 70 mm + b - d), p(dx, 130 mm, 66 mm + b * 0.9 - d), p(dx, 80 mm, 54 mm + b * 0.5 - d), p(dx, 42 mm + d, 30 mm - d / 2),
+    p(dx, 28 mm + d, 2 mm), p(dx, 34 mm + d, -24 mm + d)
+  ])
+  // Backrest with lumbar and shoulder support.
+  back_part = sew([[
+    profile(-226 mm, 22 mm, 0.4 * filler), profile(-223 mm, 13 mm, 0.6 * filler), profile(-213 mm, 5 mm, 0.9 * filler), profile(-196 mm, 0 mm, filler),
+    profile(-170 mm, 0 mm, 0.9 * filler), profile(-146 mm, 0 mm, 0.35 * filler), profile(-126 mm, 0 mm, 0 mm), profile(-126 mm, 0 mm, 0 mm), profile(-60 mm, 0 mm, 0 mm),
+    profile(0 mm, 0 mm, 0 mm), profile(60 mm, 0 mm, 0 mm), profile(126 mm, 0 mm, 0 mm), profile(126 mm, 0 mm, 0 mm), profile(146 mm, 0 mm, 0.35 * filler),
+    profile(170 mm, 0 mm, 0.9 * filler), profile(196 mm, 0 mm, filler), profile(213 mm, 5 mm, 0.9 * filler), profile(223 mm, 13 mm, 0.6 * filler), profile(226 mm, 22 mm, 0.4 * filler)
+  ]])
+  let q = formula(s, t, is: [frame_tube.pivot_y + sin(frame_tube.slope) * s - cos(frame_tube.slope) * t, frame_tube.pivot_z + cos(frame_tube.slope) * s + sin(frame_tube.slope) * t])
+  sketch seam_s on yz(385 mm) { o = repeat(circle(d: 7 mm), at: [q(130 mm, 68 mm), q(200 mm, 72 mm), q(280 mm, 70 mm), q(360 mm, 66 mm), q(440 mm, 60 mm)]) }
+  // Cross seams in the middle section.
+  seams = cut(seam_s, depth: 224 mm, both: true)
+  // The foam is cast round the frame tube; a gap of 1 is left for the tube.
+  skeleton_seat = cut(along: [p(180 mm, 60 mm, -8 mm), p(180 mm, 555 mm, -8 mm), p(-180 mm, 555 mm, -8 mm), p(-180 mm, 60 mm, -8 mm)], d: 22 mm, bend: 40 mm)
+  lower_tube_seat = cut(along: [p(-245 mm, 60 mm, -8 mm), p(245 mm, 60 mm, -8 mm)], d: 22 mm)
+  let r = formula(dx, s, t, is: [385 mm + dx, frame_tube.pivot_y + sin(frame_tube.slope) * s - cos(frame_tube.slope) * t, frame_tube.pivot_z + cos(frame_tube.slope) * s + sin(frame_tube.slope) * t])
+  // Places of the headrest guides.
+  guide_l = cut(along: [r(55 mm, 460 mm, 10 mm), r(55 mm, 640 mm, 10 mm)], d: 22.4 mm)
+  guide_r = cut(along: [r(-55 mm, 460 mm, 10 mm), r(-55 mm, 640 mm, 10 mm)], d: 22.4 mm)
+  frame plane_face = place(origin: [385 mm, frame_tube.pivot_y, frame_tube.pivot_z], z: [0, -cos(frame_tube.slope), sin(frame_tube.slope)], x: [1, 0, 0])
+  sketch mesh_s on plane_face { o = rect(312 mm, 306 mm, center: [0, 280 mm], corner: 22 mm) }
+  // Pockets for the lumbar mesh and its hanger wires.
+  mesh_seat = cut(mesh_s, from: 6.6 mm, depth: 2.8 mm)
+  let hook = formula(k, s, is: [r(k * 130 mm, s, -15 mm), r(k * 130 mm, s, -3.6 mm), r(k * (166 mm - 0.048 * s), s, -3.6 mm), r(k * (171 mm - 0.048 * s), s, 5.2 mm), r(k * (186 mm - 0.048 * s), s, 5.2 mm), r(k * (195 mm - 0.048 * s), s, -8 mm)])
+  wire_1 = cut(along: hook(1, 170 mm), d: 5.8 mm, bend: 2.95 mm)
+  wire_2 = cut(along: hook(-1, 170 mm), d: 5.8 mm, bend: 2.95 mm)
+  wire_3 = cut(along: hook(1, 394 mm), d: 5.8 mm, bend: 2.95 mm)
+  wire_4 = cut(along: hook(-1, 394 mm), d: 5.8 mm, bend: 2.95 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

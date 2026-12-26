@@ -1,0 +1,12 @@
+partdown 3
+part "Piston ring" {
+  material "51CrV4 spring steel" (density: 7850 kg/m3)
+  color "#5d6268"
+  bought
+  designation "DIN 471 {d:mm} x {t:mm}"
+  param d = 34 mm in 8..80 mm "Shaft diameter"
+  param t = 1.5 mm in 0.8..3 mm "Thickness"
+  sketch ring_s on xy { o = round(circle(r: d / 2 + 1.9 mm) + rect(12 mm, 5.4 mm, center: [0, d / 2 + 2.2 mm]), 0.7 mm) - circle(r: d / 2 - 0.95 mm) - rect(3 mm, 12 mm, center: [0, d / 2 + 3 mm]) - circle(d: 1.8 mm, center: [3.8 mm, d / 2 + 2.6 mm]) - circle(d: 1.8 mm, center: [-3.8 mm, d / 2 + 2.6 mm]) }
+  ring_body = extrude(ring_s, t)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

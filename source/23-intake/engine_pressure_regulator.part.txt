@@ -1,0 +1,32 @@
+partdown 3
+part "Regulator fuel body" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  bought
+  designation "Fuel pressure regulator 3 bar"
+  param part_thickness = 12 mm in 10.6..13.4 mm "Thickness"
+  param outer_diameter = 11.9 mm in 10.5..13.3 mm "Outer diameter"
+  // Body that fits on the end of the rail. Fuel fills the space in front of the diaphragm, the surplus returns through the seat in the middle.
+  sketch press_fit_s on xz(1060 mm) { o = circle(d: outer_diameter, center: [190 mm, 670 mm]) }
+  press_fit = extrude(press_fit_s, part_thickness)
+  sketch block_s on yz(190 mm) { o = polygon([[-1061.8 mm, 670 mm], [-1061.8 mm, 679 mm], [-1045.5 mm, 679 mm], [-1045.5 mm, 670 mm]], corner: [0.3 mm, 1 mm, 1.5 mm, 0.3 mm]) }
+  block = revolve(block_s, axis: x, at: 670 mm)
+  sketch spin_mouth_s on xz(1030 mm) { o = circle(d: 8 mm, center: [190 mm, 670 mm]) }
+  spin_mouth = extrude(spin_mouth_s, 16.5 mm)
+  sketch neck_s on yz(176 mm) { o = slot(from: [-1050 mm, 670 mm], to: [-1056 mm, 670 mm], width: 8.8 mm, end_width: 10.8 mm) }
+  neck = extrude(neck_s, 11 mm)
+  sketch bowl_s on xz(1050 mm) { o = polygon([[161 mm, 670 mm], [161 mm, 686.8 mm], [163 mm, 686.8 mm], [163 mm, 684.5 mm], [176 mm, 684.5 mm], [179 mm, 681 mm], [179 mm, 670 mm]], corner: [0.3 mm, 0.3 mm, 0.3 mm, 0.5 mm, 2 mm, 2 mm, 0.3 mm]) }
+  bowl = revolve(bowl_s, axis: x, at: 670 mm)
+  sketch chamber_s on xz(1050 mm) { o = polygon([[160 mm, 674 mm], [160 mm, 682 mm], [172 mm, 682 mm], [172 mm, 674 mm], [165 mm, 674 mm], [165 mm, 670 mm], [160 mm, 670 mm]]) }
+  chamber = cut(chamber_s, axis: x, at: 670 mm)
+  // Fuel coming from inside the rail and the return way.
+  sketch inlet_s on xz(1073 mm) { o = circle(d: 5 mm, center: [190 mm, 670 mm]) }
+  inlet = cut(inlet_s, depth: 18.5 mm)
+  sketch inlet_2_s on yz(192 mm) { o = circle(d: 4 mm, center: [-1057 mm, 670 mm]) }
+  inlet_2 = cut(inlet_2_s, depth: 22 mm)
+  sketch spin_s on yz(191 mm) { o = circle(d: 4 mm, center: [-1050 mm, 670 mm]) }
+  rotation = cut(spin_s, depth: 28 mm)
+  sketch spin_2_s on xz(1050.5 mm) { o = circle(d: 4 mm, center: [190 mm, 670 mm]) }
+  spin_2 = cut(spin_2_s, depth: 21.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

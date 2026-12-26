@@ -1,0 +1,10 @@
+partdown 3
+part "Lever return spring" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "Torsion spring, 1 mm wire"
+  // Pulls the lever to the locked position.
+  spring = tube(along: helix(d: 14 mm, pitch: 1.2 mm, turns: 2.5, about: place(origin: [0, 0, 17.2 mm], z: [0, 0, 1], x: [1, 0, 0])), d: 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

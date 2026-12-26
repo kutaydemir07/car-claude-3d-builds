@@ -1,0 +1,15 @@
+partdown 3
+part "Starter motor bearing bush" {
+  material "Bearing bronze" (density: 8800 kg/m3)
+  color "#b08a4f"
+  made by turn
+  or made by machine, material "360 brass"
+  param length = 6 mm in 3..12 mm "Length"
+  param inner_diameter = 10 mm in 8..14 mm "Inner diameter"
+  param outer_diameter = 13 mm in 11..18 mm "Outer diameter"
+  sketch s on xy { o = circle(d: outer_diameter) - circle(d: inner_diameter) }
+  bush = extrude(s, length)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  tolerance inner_t = size(bush.near([inner_diameter / 2, 0, length / 2]), fit: "F8")
+  tolerance outer_t = size(bush.near([outer_diameter / 2, 0, length / 2]), fit: "s6")
+}

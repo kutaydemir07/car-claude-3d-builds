@@ -1,0 +1,12 @@
+partdown 3
+part "Clock spring ribbon" {
+  material "PET" (density: 1380 kg/m3)
+  color "#c8641e"
+  made by laser
+  or made by cut, material "PET" (density: 1380 kg/m3)
+  param part_thickness = 0.6 mm in 0.4..0.8 mm "Strip thickness"
+  sketch s_s on xy(-90.5 mm) { o = stroke([26 mm, 0], spline([[23.359 mm, 11.902 mm], [15.537 mm, 21.385 mm], [4.169 mm, 26.322 mm], [-8.302 mm, 25.552 mm], [-19.151 mm, 19.151 mm], [-25.964 mm, 8.436 mm], [-27.178 mm, -4.305 mm], [-22.437 mm, -16.301 mm], [-12.689 mm, -24.904 mm], [0, -28.167 mm], [12.886 mm, -25.29 mm], [23.138 mm, -16.811 mm], [28.462 mm, -4.508 mm], [27.612 mm, 8.972 mm], [20.683 mm, 20.683 mm], [9.106 mm, 28.024 mm], [-4.643 mm, 29.318 mm], [-17.575 mm, 24.19 mm], [-26.834 mm, 13.673 mm], [-30.333 mm, 0], [-27.22 mm, -13.869 mm], [-18.084 mm, -24.891 mm], [-4.847 mm, -30.602 mm], [9.641 mm, -29.673 mm], [22.215 mm, -22.215 mm], [30.085 mm, -9.775 mm], [31.458 mm, 4.982 mm], [25.942 mm, 18.848 mm], [14.656 mm, 28.765 mm], [0, 32.5 mm], [-14.853 mm, 29.151 mm], [-26.644 mm, 19.358 mm], [-32.742 mm, 5.186 mm], [-31.734 mm, -10.311 mm], [-23.747 mm, -23.747 mm], [-10.445 mm, -32.146 mm], [5.321 mm, -33.598 mm], [20.122 mm, -27.695 mm], [30.695 mm, -15.64 mm], [34.667 mm, 0], [31.081 mm, 15.837 mm], [20.631 mm, 28.396 mm], [5.525 mm, 34.882 mm], [-10.98 mm, 33.794 mm], [-25.279 mm, 25.279 mm], [-34.206 mm, 11.114 mm], [-35.738 mm, -5.66 mm], [-29.448 mm, -21.395 mm], [-16.624 mm, -32.626 mm], [0, -36.833 mm], [16.82 mm, -33.012 mm], [30.149 mm, -21.905 mm], [37.022 mm, -5.864 mm], [35.855 mm, 11.65 mm], [26.811 mm, 26.811 mm], [11.784 mm, 36.267 mm], [-5.999 mm, 37.878 mm], [-22.669 mm, 31.201 mm], [-34.556 mm, 17.607 mm], [-39 mm, 0]]), width: part_thickness) }
+  // Flat ribbon cable that winds and unwinds with the steering wheel.
+  strip = extrude(s_s, 10 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

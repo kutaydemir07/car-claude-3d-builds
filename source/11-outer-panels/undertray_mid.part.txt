@@ -1,0 +1,23 @@
+partdown 3
+part "Middle undertray" {
+  material "ABS"
+  color "#2a2c2f"
+  made by injection_mold
+  or made by print, material "ABS"
+  mass 1.9 kg
+  param length_panel = 3 mm in 2.55..3.45 mm "Sheet plate length"
+  param length_foot = 57 mm in 48.45..65.55 mm "Foot length"
+  sketch panel_s on xy(147 mm) { o = rect(360 mm, 1570 mm, center: [510 mm, 95 mm], corner: 24 mm) - rect(72 mm, 370 mm, center: [336 mm, -25 mm], corner: 10 mm) - rect(40 mm, 416 mm, center: [320 mm, -492 mm], corner: 6 mm) }
+  panel = extrude(panel_s, length_panel)
+  sketch foot_s on xy(149 mm) { o = circle(d: 20 mm, center: [400 mm, -560 mm]) + circle(d: 20 mm, center: [400 mm, -100 mm]) + circle(d: 20 mm, center: [400 mm, 400 mm]) + circle(d: 20 mm, center: [640 mm, -560 mm]) + circle(d: 20 mm, center: [640 mm, 400 mm]) }
+  foot = extrude(foot_s, length_foot)
+  sketch rib0_s on xy(149.8 mm) { o = rect(330 mm, 8 mm, center: [510 mm, -400 mm], corner: 2 mm) }
+  rib0 = extrude(rib0_s, 6.2 mm)
+  sketch rib1_s on xy(149.8 mm) { o = rect(330 mm, 8 mm, center: [510 mm, 0], corner: 2 mm) }
+  rib1 = extrude(rib1_s, 6.2 mm)
+  sketch rib2_s on xy(149.8 mm) { o = rect(330 mm, 8 mm, center: [510 mm, 300 mm], corner: 2 mm) }
+  rib2 = extrude(rib2_s, 6.2 mm)
+  sketch rib3_s on xy(149.8 mm) { o = rect(330 mm, 8 mm, center: [510 mm, 620 mm], corner: 2 mm) }
+  rib3 = extrude(rib3_s, 6.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

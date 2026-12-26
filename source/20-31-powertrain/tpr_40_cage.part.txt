@@ -1,0 +1,16 @@
+partdown 3
+part "Taper bearing cage" {
+  material "1018 steel"
+  color "#8d7440"
+  bought
+  designation ""
+  param item_count: count = 18 in 15..18 "Number of rollers"
+  sketch profile_s on xz { o = polygon([[25.341 mm, 0.9 mm], [26.241 mm, 0.9 mm], [29.57 mm, 14.25 mm], [28.67 mm, 14.25 mm]]) }
+  cage = revolve(profile_s, axis: y)
+  sketch pocket_s on place(origin: [27 mm, 0, 7.5 mm], z: [0, 1, 0], x: [0.970296, 0, -0.241922]) { o = polygon([[3.693 mm, 4.75 mm], [0, 4.75 mm], [0, -4.75 mm], [3.987 mm, -4.75 mm]]) }
+  // Pockets of the rollers.
+  pocket = cut(pocket_s, axis: y)
+  pockets = spin(pocket, count: item_count, about: z)
+  frame seat_b = spin(place(origin: [27 mm, 0, 7.5 mm], z: [0.241922, 0, 0.970296], x: [0.970296, 0, -0.241922]), count: item_count, about: z)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

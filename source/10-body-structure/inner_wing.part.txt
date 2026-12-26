@@ -1,0 +1,30 @@
+partdown 3
+part "Inner wing panel" {
+  material "1018 steel"
+  color "#8b9096"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 6.4 kg
+  // The sheet thickness is one value for the whole body, read from the floor panel.
+  use base_sheet = part("floor_front.part")
+  let sheet_thickness = base_sheet.sheet_thickness
+  param hole_1 = 6.6 mm in 5.94..7.59 mm "Hole diameter"
+  param hole_2 = 8.8 mm in 7.92..10.12 mm "Hole diameter 2"
+  sketch sheet_s on yz(437.5 mm) { o = polygon([[-1953.4 mm, 206 mm], [-1500 mm, 206 mm], [-1500 mm, 304 mm], [-1168 mm, 304 mm], [-1168 mm, 206 mm], [-616 mm, 206 mm], [-616 mm, 860 mm], [-1953.4 mm, 860 mm]], corner: [4 mm, 24 mm, 24 mm, 24 mm, 24 mm, 4 mm, 2 mm, 2 mm]) }
+  sheet = extrude(sheet_s, sheet_thickness)
+  sketch rear_flange_s on xz(614.7 mm) { o = rect(20.5 mm, 544 mm, center: [447.75 mm, 534 mm], corner: 2 mm) }
+  rear_flange = extrude(rear_flange_s, sheet_thickness)
+  sketch bead_s on yz(439.8 mm) { o = slot(from: [-1900 mm, 668 mm], to: [-1470 mm, 668 mm], width: 26 mm) + slot(from: [-1130 mm, 690 mm], to: [-690 mm, 690 mm], width: 26 mm) + slot(from: [-1130 mm, 452 mm], to: [-690 mm, 452 mm], width: 26 mm) }
+  bead = extrude(bead_s, 6.2 mm)
+  sketch bead_inside_s on yz(443.5 mm) { o = offset(slot(from: [-1900 mm, 668 mm], to: [-1470 mm, 668 mm], width: 26 mm) + slot(from: [-1130 mm, 690 mm], to: [-690 mm, 690 mm], width: 26 mm) + slot(from: [-1130 mm, 452 mm], to: [-690 mm, 452 mm], width: 26 mm), -2.5 mm) }
+  bead_inside = cut(bead_inside_s, depth: 6.5 mm)
+  sketch spot_weld_rear_s on xz(617.1 mm) { o = circle(d: 6 mm, center: [449 mm, 290 mm]) + circle(d: 6 mm, center: [449 mm, 351.25 mm]) + circle(d: 6 mm, center: [449 mm, 412.5 mm]) + circle(d: 6 mm, center: [449 mm, 473.75 mm]) + circle(d: 6 mm, center: [449 mm, 535 mm]) + circle(d: 6 mm, center: [449 mm, 596.25 mm]) + circle(d: 6 mm, center: [449 mm, 657.5 mm]) + circle(d: 6 mm, center: [449 mm, 718.75 mm]) + circle(d: 6 mm, center: [449 mm, 780 mm]) }
+  spot_weld_rear = extrude(spot_weld_rear_s, 0.5 mm)
+  sketch spot_weld_arm_s on yz(437.1 mm) { o = circle(d: 6 mm, center: [-1930 mm, 384 mm]) + circle(d: 6 mm, center: [-1870 mm, 384 mm]) + circle(d: 6 mm, center: [-1810 mm, 384 mm]) + circle(d: 6 mm, center: [-1750 mm, 384 mm]) + circle(d: 6 mm, center: [-1690 mm, 384 mm]) + circle(d: 6 mm, center: [-1630 mm, 384 mm]) + circle(d: 6 mm, center: [-1570 mm, 384 mm]) + circle(d: 6 mm, center: [-1090 mm, 384 mm]) + circle(d: 6 mm, center: [-1030 mm, 384 mm]) + circle(d: 6 mm, center: [-970 mm, 384 mm]) + circle(d: 6 mm, center: [-910 mm, 384 mm]) + circle(d: 6 mm, center: [-850 mm, 384 mm]) + circle(d: 6 mm, center: [-790 mm, 384 mm]) + circle(d: 6 mm, center: [-730 mm, 384 mm]) }
+  spot_weld_arm = extrude(spot_weld_arm_s, 0.5 mm)
+  let upper = [[[400 mm, -2000 mm, 675.851 mm], [440 mm, -2000 mm, 675.851 mm], [480 mm, -2000 mm, 675.851 mm], [520 mm, -2000 mm, 675.851 mm]], [[400 mm, -1883.333 mm, 696.553 mm], [440 mm, -1883.333 mm, 696.553 mm], [480 mm, -1883.333 mm, 696.553 mm], [520 mm, -1883.333 mm, 696.553 mm]], [[400 mm, -1766.667 mm, 714.998 mm], [440 mm, -1766.667 mm, 714.998 mm], [480 mm, -1766.667 mm, 714.998 mm], [520 mm, -1766.667 mm, 714.998 mm]], [[400 mm, -1650 mm, 730.948 mm], [440 mm, -1650 mm, 730.948 mm], [480 mm, -1650 mm, 730.948 mm], [520 mm, -1650 mm, 730.948 mm]], [[400 mm, -1533.333 mm, 744.883 mm], [440 mm, -1533.333 mm, 744.883 mm], [480 mm, -1533.333 mm, 744.883 mm], [520 mm, -1533.333 mm, 744.883 mm]], [[400 mm, -1416.667 mm, 757.399 mm], [440 mm, -1416.667 mm, 757.399 mm], [480 mm, -1416.667 mm, 757.399 mm], [520 mm, -1416.667 mm, 757.399 mm]], [[400 mm, -1300 mm, 769.088 mm], [440 mm, -1300 mm, 769.088 mm], [480 mm, -1300 mm, 769.088 mm], [520 mm, -1300 mm, 769.088 mm]], [[400 mm, -1183.333 mm, 780.378 mm], [440 mm, -1183.333 mm, 780.378 mm], [480 mm, -1183.333 mm, 780.378 mm], [520 mm, -1183.333 mm, 780.378 mm]], [[400 mm, -1066.667 mm, 791.185 mm], [440 mm, -1066.667 mm, 791.185 mm], [480 mm, -1066.667 mm, 791.185 mm], [520 mm, -1066.667 mm, 791.185 mm]], [[400 mm, -950 mm, 801.259 mm], [440 mm, -950 mm, 801.259 mm], [480 mm, -950 mm, 801.259 mm], [520 mm, -950 mm, 801.259 mm]], [[400 mm, -833.333 mm, 810.348 mm], [440 mm, -833.333 mm, 810.348 mm], [480 mm, -833.333 mm, 810.348 mm], [520 mm, -833.333 mm, 810.348 mm]], [[400 mm, -716.667 mm, 818.199 mm], [440 mm, -716.667 mm, 818.199 mm], [480 mm, -716.667 mm, 818.199 mm], [520 mm, -716.667 mm, 818.199 mm]], [[400 mm, -600 mm, 824.578 mm], [440 mm, -600 mm, 824.578 mm], [480 mm, -600 mm, 824.578 mm], [520 mm, -600 mm, 824.578 mm]]]
+  upper_trim_cut = cut(surface: upper, toward: [0, 0, 1])
+  sketch connection_holes_s on yz(445 mm) { o = circle(d: hole_1, center: [-1840 mm, 556 mm]) + circle(d: hole_1, center: [-1736 mm, 556 mm]) + circle(d: hole_2, center: [-970 mm, 552 mm]) + circle(d: hole_2, center: [-920 mm, 552 mm]) }
+  connection_holes = cut(connection_holes_s, depth: 15 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

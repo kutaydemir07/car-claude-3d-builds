@@ -1,0 +1,11 @@
+partdown 3
+part "Adjuster spacer" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#b9bdc2"
+  made by turn then heat_treat
+  or made by forge then machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param length = 20.2 mm in 18..20.3 mm "Length"
+  sketch b_s on xy(-length / 2) { o = circle(d: 13 mm) - circle(d: 8.3 mm) }
+  bush = extrude(b_s, length)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

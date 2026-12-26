@@ -1,0 +1,23 @@
+partdown 3
+part "Sun visor" {
+  material "Fabric over foam" (density: 90 kg/m3)
+  color "#cfc7b8"
+  made by mold then sew
+  or made by cut then sew then glue
+  param length = 326 mm in 280..360 mm "Length"
+  param sleeve_d = 12 mm in 10..14 mm "Sleeve diameter"
+  sketch profile on xy(-length / 2) { o = path([-9 mm, 0], arc([0, 9 mm], through: [-6.4 mm, 6.4 mm]), spline([[40 mm, 8 mm], [90 mm, 6.5 mm], [138 mm, 5 mm]]), arc([138 mm, -5 mm], through: [143 mm, 0]), spline([[90 mm, -6.5 mm], [40 mm, -8 mm], [0, -9 mm]]), arc([-9 mm, 0], through: [-6.4 mm, -6.4 mm])) }
+  // Board with soft padding.
+  panel = extrude(profile, length)
+  edge_part = fillet(edges(panel.start) + edges(panel.end), 3 mm)
+  sketch seat_s on xy(200 mm) { o = circle(d: 8.8 mm) }
+  seat_b = cut(seat_s, depth: 400 mm)
+  sketch sleeve_s on xy(200 mm) { o = circle(d: sleeve_d) }
+  // Place of the friction sleeve.
+  sleeve = cut(sleeve_s, depth: 140 mm)
+  sketch mirror_s on xz(-3.5 mm) { o = rect(100 mm, 156 mm, center: [70 mm, 0], corner: 6 mm) }
+  // Pocket for the vanity mirror.
+  ring_plate = cut(mirror_s, depth: 10 mm)
+  tolerance sleeve_seat = size(sleeve.walls, fit: "H9")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

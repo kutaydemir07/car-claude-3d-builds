@@ -1,0 +1,12 @@
+partdown 3
+part "Tank fuel pipe" {
+  material "1018 steel"
+  color "#9a9da1"
+  made by saw then bend
+  or made by saw then bend, material "304 stainless"
+  use feed = part("fuel_line_feed.part")
+  param bend_radius = 16 mm in 12..20 mm "Bend radius"
+  // Steel pipe that runs under the floor and through the body.
+  tube_body = tube(along: [[314 mm, 1778 mm, 447 mm], [314 mm, 1662 mm, 447 mm], [314 mm, 1662 mm, 192 mm], [300 mm, 1560 mm, 192 mm], [300 mm, 768 mm, 192 mm]], d: feed.tube_d, bend: bend_radius, wall: feed.sheet_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

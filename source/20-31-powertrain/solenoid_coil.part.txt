@@ -1,0 +1,12 @@
+partdown 3
+part "Solenoid coil" {
+  material "Copper" (density: 8940 kg/m3)
+  color "#b5652b"
+  made by form
+  or made by form
+  param outer_diameter = 39.6 mm in 34.8..44.4 mm "Outer diameter"
+  // Pull-in and hold-in winding with its bobbin.
+  sketch coil_s on yz(146 mm) { o = polygon([[-1132 mm, 443.6 mm], [-1132 mm, 434 mm + outer_diameter / 2], [-1130 mm, 434 mm + outer_diameter / 2], [-1130 mm, 452.4 mm], [-1062 mm, 452.4 mm], [-1062 mm, 434 mm + outer_diameter / 2], [-1060 mm, 434 mm + outer_diameter / 2], [-1060 mm, 443.6 mm]]) }
+  coil = revolve(coil_s, axis: x, at: 434 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

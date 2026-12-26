@@ -1,0 +1,25 @@
+partdown 3
+part "Brake pipe tee" {
+  material "360 brass"
+  color "#b8923f"
+  made by turn
+  param depth = 36 mm in 28.8..45 mm "Depth"
+  param hole_diameter = 10.2 mm in 8.16..12.75 mm "Hole diameter"
+  sketch body_s on yz(327 mm) { o = circle(d: 16 mm, center: [784 mm, 385 mm]) }
+  body = extrude(body_s, depth)
+  sketch branch_s on xy(367 mm) { o = circle(d: 16 mm, center: [345 mm, 784 mm]) }
+  branch = extrude(branch_s, 18 mm)
+  sketch foot_s on xz(-784 mm) { o = rect(14 mm, 12 mm, center: [345 mm, 386 mm], corner: 2 mm) }
+  foot = extrude(foot_s, 24 mm)
+  sketch passage_s on yz(355 mm) { o = circle(d: 4 mm, center: [784 mm, 385 mm]) }
+  passage = cut(passage_s, depth: 20 mm)
+  sketch passage_lower_s on xy(385 mm) { o = circle(d: 4 mm, center: [345 mm, 784 mm]) }
+  passage_lower = cut(passage_lower_s, depth: 10 mm)
+  sketch end_inner_s on yz(338 mm) { o = circle(d: hole_diameter, center: [784 mm, 385 mm]) }
+  end_inner = cut(end_inner_s, depth: 18 mm)
+  sketch end_outer_s on yz(370 mm) { o = circle(d: hole_diameter, center: [784 mm, 385 mm]) }
+  end_outer = cut(end_outer_s, depth: 18 mm)
+  sketch end_lower_s on xy(378 mm) { o = circle(d: hole_diameter, center: [345 mm, 784 mm]) }
+  end_lower = cut(end_lower_s, depth: 18 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

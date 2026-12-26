@@ -1,0 +1,16 @@
+partdown 3
+part "Lumbar support mesh" {
+  // Hinge place and backrest angle come from the backrest frame.
+  use frame_tube = part("seat_back_frame.part")
+  material "Polypropylene" (density: 910 kg/m3)
+  color "#26282b"
+  made by injection_mold
+  or made by laser, material "PA12"
+  frame plane_face = place(origin: [385 mm, frame_tube.pivot_y, frame_tube.pivot_z], z: [0, -cos(frame_tube.slope), sin(frame_tube.slope)], x: [1, 0, 0])
+  sketch mesh_s on plane_face {
+    o = rect(276 mm, 290 mm, center: [0, 280 mm], corner: 20 mm) - repeat(slot(from: [-46 mm, 0], to: [46 mm, 0], width: 9 mm), at: [[-62 mm, 170 mm], [62 mm, 170 mm], [-62 mm, 198 mm], [62 mm, 198 mm], [-62 mm, 226 mm], [62 mm, 226 mm], [-62 mm, 254 mm], [62 mm, 254 mm], [-62 mm, 282 mm], [62 mm, 282 mm], [-62 mm, 310 mm], [62 mm, 310 mm], [-62 mm, 338 mm], [62 mm, 338 mm], [-62 mm, 366 mm], [62 mm, 366 mm], [-62 mm, 394 mm], [62 mm, 394 mm]]) - repeat(circle(d: 4 mm), at: [[130 mm, 170 mm], [-130 mm, 170 mm], [130 mm, 394 mm], [-130 mm, 394 mm]])
+  }
+  // Mesh with flexible strips; it hangs on wires from the tubes at both sides.
+  mesh = extrude(mesh_s, 1.6 mm, from: -8.8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

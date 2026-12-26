@@ -1,0 +1,11 @@
+partdown 3
+part "Belt guide" {
+  material "POM" (density: 1410 kg/m3)
+  color "#26282b"
+  made by injection_mold
+  or made by machine, material "PA12"
+  // Mouth that feeds the belt straight to the reel; it fits between the cheeks.
+  sketch mouth_s on xy(357 mm) { o = rect(15 mm, 47.8 mm, center: [660.5 mm, 728 mm], corner: 1.5 mm) - rect(3 mm, 46.6 mm, center: [656 mm, 728 mm], corner: 1 mm) }
+  mouth = extrude(mouth_s, 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Thermostat valve and wax element" {
+  material "CuZn39 brass" (density: 8470 kg/m3)
+  color "#b9994c"
+  made by turn
+  param outer_diameter = 20.4 mm in 18..22.8 mm "Outer diameter"
+  // When the wax melts the valve moves down. Drawn cold and closed.
+  sketch valve_s on xz(1456 mm) { o = polygon([[134 mm, 622 mm], [134 mm + outer_diameter / 2, 622 mm], [134 mm + outer_diameter / 2, 623.95 mm], [142.5 mm, 623.95 mm], [142.2 mm, 625.2 mm], [139 mm, 625.6 mm], [138.2 mm, 634 mm], [136 mm, 635.5 mm], [134 mm, 635.5 mm]], corner: [0.3 mm, 0.3 mm, 0.3 mm, 0.1 mm, 0.4 mm, 1 mm, 1 mm, 0.5 mm, 0.3 mm]) }
+  valve = revolve(valve_s, axis: y, at: 134 mm)
+  sketch tank_s on xz(1456 mm) { o = polygon([[134 mm, 607 mm], [136.4 mm, 607 mm], [136.4 mm, 611 mm], [138.6 mm, 612.5 mm], [138.6 mm, 622.5 mm], [134 mm, 622.5 mm]]) }
+  tank = revolve(tank_s, axis: y, at: 134 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

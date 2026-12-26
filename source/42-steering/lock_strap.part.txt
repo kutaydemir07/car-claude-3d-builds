@@ -1,0 +1,15 @@
+partdown 3
+part "Ignition lock clamp" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param sheet_thickness = 3 mm in 2.5..4 mm "Material thickness"
+  sketch k_s on xy(-181 mm) { o = round(((circle(r: 20.05 mm + sheet_thickness) - circle(r: 20.05 mm)) & rect(40 mm, 60 mm, center: [14.05 mm, 0])) + rect(4 mm, 15.5 mm, center: [-3.95 mm, 28.7 mm]) + rect(4 mm, 15.5 mm, center: [-3.95 mm, -28.7 mm]) - circle(r: 20.05 mm), 0.8 mm) }
+  clamp = extrude(k_s, 32 mm)
+  hole_cut = cut(along: [[-10 mm, 30 mm, -165 mm], [4 mm, 30 mm, -165 mm]], d: 6.4 mm)
+  hole_2 = cut(along: [[-10 mm, -30 mm, -165 mm], [4 mm, -30 mm, -165 mm]], d: 6.4 mm)
+  frame bolt = place(origin: [-1.95 mm, 30 mm, -165 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame bolt_2 = place(origin: [-1.95 mm, -30 mm, -165 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

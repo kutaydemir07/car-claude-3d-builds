@@ -1,0 +1,16 @@
+partdown 3
+part "Number plate lamp" {
+  material "ABS"
+  color "#2a2c2f"
+  made by injection_mold
+  or made by print, material "ABS"
+  mass 0.01 kg
+  param depth = 13 mm in 10.4..16.25 mm "Depth"
+  frame spot = place(origin: [0, 2286.191 mm, 710.391 mm], z: [0, 0.9671, 0.2544], x: [-1, 0, 0])
+  sketch g_s on spot { o = rect(44 mm, 4.1 mm, center: [-72 mm, 56.45 mm], corner: 1.2 mm) }
+  body = extrude(g_s, depth, both: true)
+  sketch c_s on spot { o = rect(40 mm, 1.4 mm, center: [-72 mm, 53.9 mm], corner: 0.5 mm) }
+  glass = extrude(c_s, 10 mm, both: true)
+  color glass "#eef3f6"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

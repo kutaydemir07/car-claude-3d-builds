@@ -1,0 +1,19 @@
+partdown 3
+part "Rear inner side panel" {
+  material "1018 steel"
+  color "#8b9096"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 5 kg
+  param length_panel = 680.8 mm in 578.68..782.92 mm "Panel length"
+  param hole_1 = 8 mm in 7.2..9.2 mm "Hole diameter"
+  sketch panel_s on xz(-1441 mm) { o = round(polygon([[479 mm, 447 mm], [482 mm, 447 mm], [482 mm, 739 mm], [692 mm, 739 mm], [692 mm, 742 mm], [479 mm, 742 mm]]), 2 mm) }
+  panel = extrude(panel_s, length_panel)
+  sketch damper_access_s on xy(745 mm) { o = circle(d: 84 mm, center: [570 mm, 1210 mm]) + circle(d: hole_1, center: [500 mm, 820 mm]) + circle(d: hole_1, center: [500 mm, 1360 mm]) + circle(d: hole_1, center: [630 mm, 1090 mm]) }
+  damper_access = cut(damper_access_s, depth: 10 mm)
+  sketch bead_s on yz(473 mm) { o = slot(from: [800 mm, 640 mm], to: [1400 mm, 640 mm], width: 28 mm) + slot(from: [800 mm, 540 mm], to: [1400 mm, 540 mm], width: 28 mm) }
+  bead = extrude(bead_s, 6.2 mm)
+  sketch bead_inside_s on yz(482.5 mm) { o = offset(slot(from: [800 mm, 640 mm], to: [1400 mm, 640 mm], width: 28 mm) + slot(from: [800 mm, 540 mm], to: [1400 mm, 540 mm], width: 28 mm), -3 mm) }
+  bead_inside = cut(bead_inside_s, depth: 6.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Floor heat shield" {
+  material "1050 aluminium" (density: 2710 kg/m3)
+  color "#c7cacd"
+  made by stamp
+  or made by laser then bend, material "304 stainless"
+  param y0 = -590 mm in -700..1500 mm "Front edge"
+  param length = 230 mm in 100..400 mm "Length"
+  sketch profile_s on xz(-y0) { o = round(stroke([[-180 mm, 205.4 mm], [-344 mm, 205.4 mm], [-344 mm, 246.9 mm], [-372 mm, 246.9 mm]], width: 1.2 mm), 0.55 mm) }
+  // Bent sheet that shields the floor from the exhaust heat.
+  profile = extrude(profile_s, length, down: true)
+  sketch hole_s on xy(210 mm) { o = repeat(circle(d: 6.6 mm), at: [[-194 mm, y0 + 24 mm], [-194 mm, y0 + length - 24 mm]]) }
+  hole_cut = cut(hole_s, depth: 10 mm)
+  sketch hole2_s on xy(250 mm) { o = repeat(circle(d: 6.6 mm), at: [[-360 mm, y0 + 24 mm], [-360 mm, y0 + length - 24 mm]]) }
+  hole2 = cut(hole2_s, depth: 6 mm)
+  frame bolt_a = place(origin: [-194 mm, y0 + 24 mm, 204.8 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bolt_b = place(origin: [-194 mm, y0 + length - 24 mm, 204.8 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bolt_c = place(origin: [-360 mm, y0 + 24 mm, 246.3 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bolt_d = place(origin: [-360 mm, y0 + length - 24 mm, 246.3 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

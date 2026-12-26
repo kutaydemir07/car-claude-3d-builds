@@ -1,0 +1,13 @@
+partdown 3
+part "Boot lower seal" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  mass 0.15 kg
+  param diameter_bulb = 8.8 mm in 7.48..10.12 mm "Bulb seal diameter"
+  param hole_1 = 5 mm in 4.5..5.75 mm "Hole diameter"
+  bulb = tube(along: [[-486 mm, 2199 mm, 850.6 mm], [486 mm, 2199 mm, 850.6 mm]], d: diameter_bulb)
+  inner_part = cut(along: [[-490 mm, 2199 mm, 850.6 mm], [490 mm, 2199 mm, 850.6 mm]], d: hole_1)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

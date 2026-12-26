@@ -1,0 +1,15 @@
+partdown 3
+part "Front impact foam" {
+  material "Leather over foam" (density: 90 kg/m3)
+  color "#e4e0d6"
+  made by "foam molding"
+  mass 0.35 kg
+  param length_foam = 46 mm in 39.1..52.9 mm "Foam length"
+  param hole_1 = 24 mm in 21.6..27.6 mm "Hole diameter"
+  param hole_2 = 54 mm in 48.6..62.1 mm "Hole diameter 2"
+  sketch foam_s on xy(420 mm) { o = polygon([[-430 mm, -2062 mm], [430 mm, -2062 mm], [410 mm, -2092 mm], [210 mm, -2120 mm], [-210 mm, -2120 mm], [-410 mm, -2092 mm]], corner: 10 mm) }
+  foam = extrude(foam_s, length_foam)
+  sketch drain_s on xz(2130 mm) { o = circle(d: hole_1, center: [-100 mm, 443 mm]) + circle(d: hole_1, center: [100 mm, 443 mm]) + circle(d: hole_2, center: [-300 mm, 458 mm]) }
+  drain = cut(drain_s, depth: 80 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

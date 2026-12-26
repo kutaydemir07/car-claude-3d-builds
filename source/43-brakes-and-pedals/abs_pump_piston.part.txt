@@ -1,0 +1,16 @@
+partdown 3
+part "ABS pump piston" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  param piston_diameter = 6.8 mm in 5.4..8.5 mm "Piston diameter"
+  sketch piston_s on xz(0) { o = polygon([[0, 0], [2.4 mm, 0], [piston_diameter / 2, 2 mm], [piston_diameter / 2, 9 mm], [2.4 mm, 9 mm], [2.4 mm, 10.4 mm], [piston_diameter / 2, 10.4 mm], [piston_diameter / 2, 13 mm], [0, 13 mm]], corner: [0, 0.2 mm, 0.2 mm, 0.2 mm, 0.2 mm, 0.2 mm, 0.2 mm, 0.2 mm, 0]) }
+  piston = revolve(piston_s, axis: y, at: 0)
+  sketch ring_s on xz(0) { o = polygon([[2.3 mm, 9.1 mm], [3.48 mm, 9.1 mm], [3.48 mm, 10.3 mm], [2.3 mm, 10.3 mm]]) }
+  ring_body = revolve(ring_s, axis: y, at: 0)
+  color ring_body "#1c1c1e"
+  tolerance piston_fit = size(piston.sides.near([3.4 mm, 0, 6 mm]), fit: "g6")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

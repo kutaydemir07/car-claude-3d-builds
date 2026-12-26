@@ -1,0 +1,16 @@
+partdown 3
+part "Thermostat plate and cage" {
+  material "CuZn39 brass" (density: 8470 kg/m3)
+  color "#b9994c"
+  bought
+  designation "Thermostat 82 degC, 30 mm"
+  param outer_diameter = 29.8 mm in 26.2..33.4 mm "Outer diameter"
+  // Ring seated in the housing and the bridge that carries the spring.
+  sketch plate_s on xz(1456 mm) { o = polygon([[142.8 mm, 624 mm], [134 mm + outer_diameter / 2, 624 mm], [134 mm + outer_diameter / 2, 625.4 mm], [142.8 mm, 625.4 mm]]) }
+  plate = revolve(plate_s, axis: y, at: 134 mm)
+  sketch cage_s on xz(1453 mm) { o = rect(1.4 mm, 15.5 mm, center: [122.3 mm, 616.75 mm]) + rect(1.4 mm, 15.5 mm, center: [145.7 mm, 616.75 mm]) + rect(24.8 mm, 1.4 mm, center: [134 mm, 609.3 mm]) }
+  cage = extrude(cage_s, 6 mm)
+  sketch guide_s on xy(611 mm) { o = circle(d: 5.2 mm, center: [134 mm, -1456 mm]) }
+  guide_piece = cut(guide_s, depth: 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

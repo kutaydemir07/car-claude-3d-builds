@@ -1,0 +1,11 @@
+partdown 3
+part "Primary circuit spring upper coil" {
+  material "1018 steel"
+  color "#c9ccd1"
+  made by "cold coiling" then heat_treat
+  param wire_diameter = 1.6 mm in 1.28..2 mm "Wire diameter"
+  param spring_diameter = 12.6 mm in 10.08..15.75 mm "Mean coil diameter"
+  spring = tube(along: helix(d: spring_diameter, pitch: [6.484 mm, 1.68 mm, 1.68 mm], turns: [0.35, 0.75], about: place(origin: [0, 0, 35.932 mm], z: [0, 0, 1], x: [0.797196, 0.603720, 0])), d: wire_diameter)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

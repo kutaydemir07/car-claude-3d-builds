@@ -1,0 +1,15 @@
+partdown 3
+part "Battery positive cable" {
+  material "Copper cable" (density: 3500 kg/m3)
+  color "#24262a"
+  bought
+  designation "Battery cable 35 mm², red terminal"
+  mass 1.9 kg
+  param cable_diameter = 10 mm in 8..12.5 mm "Cable outer diameter"
+  // Runs from the boot past the right side of the transmission tunnel close to its roof, and comes up below the floor to the fuse box.
+  sketch pole_head_s on xy(643.5 mm) { o = (circle(d: 27 mm, center: [-600 mm, 1830 mm]) + slot(from: [-600 mm, 1830 mm], to: [-572 mm, 1818 mm], width: 16 mm, end_width: 14 mm)) - circle(d: 17.7 mm, center: [-600 mm, 1830 mm]) }
+  pole_head = extrude(pole_head_s, 11.5 mm)
+  cable = tube(along: [[-574 mm, 1818 mm, 649 mm], [-556 mm, 1786 mm, 649 mm], [-520 mm, 1784 mm, 560 mm], [-430 mm, 1740 mm, 470 mm], [-418 mm, 1520 mm, 470 mm], [-418 mm, 1520 mm, 418 mm], [-418 mm, 1380 mm, 417 mm], [-418 mm, 1330 mm, 434 mm], [-418 mm, 925 mm, 434 mm], [-418 mm, 905 mm, 411 mm], [-412 mm, 850 mm, 411 mm], [-402 mm, 812 mm, 411 mm], [-402 mm, 772 mm, 397 mm], [-402 mm, 772 mm, 254 mm], [-402 mm, 757 mm, 240 mm], [-418 mm, 690 mm, 240 mm], [-418 mm, 290 mm, 240 mm], [-418 mm, 254 mm, 199 mm], [-418 mm, 142 mm, 199 mm], [-418 mm, 106 mm, 240 mm], [-418 mm, -560 mm, 240 mm], [-418 mm, -600 mm, 199 mm], [-400 mm, -672 mm, 199 mm], [-385 mm, -692 mm, 240 mm], [-385 mm, -692 mm, 692 mm]], d: cable_diameter, bend: 11 mm)
+  color pole_head "#c0262d"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

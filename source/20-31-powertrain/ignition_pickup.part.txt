@@ -1,0 +1,17 @@
+partdown 3
+part "Ignition pickup coil and plate" {
+  material "1018 steel"
+  color "#b7bbc0"
+  made by stamp
+  or made by laser, material "304 stainless"
+  param part_thickness = 1.4 mm in 1.23..1.57 mm "Thickness"
+  param outer_diameter = 58.4 mm in 51.4..65.4 mm "Outer diameter"
+  // Plate seated in the body and the coil that senses the trigger wheel passing.
+  sketch plate_s on xz(962 mm) { o = circle(d: outer_diameter, center: [0, 656 mm]) - circle(d: 16 mm, center: [0, 656 mm]) }
+  plate = extrude(plate_s, part_thickness)
+  sketch coil_s on xz(950.5 mm) { o = round(rect(9 mm, 12 mm, center: [21.5 mm, 656 mm]), 1 mm) }
+  coil = extrude(coil_s, 11.7 mm)
+  sketch pole_s on xz(954 mm) { o = rect(3.4 mm, 4 mm, center: [16.3 mm, 656 mm]) }
+  pole = extrude(pole_s, 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

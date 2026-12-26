@@ -1,0 +1,22 @@
+partdown 3
+part "Headrest" {
+  // Hinge place and backrest angle come from the backrest frame.
+  use frame_tube = part("seat_back_frame.part")
+  material "Leather over foam" (density: 110 kg/m3)
+  color "#a8794f"
+  made by mold then sew
+  or made by cut then sew then glue
+  let r = formula(dx, s, t, is: [385 mm + dx, frame_tube.pivot_y + sin(frame_tube.slope) * s - cos(frame_tube.slope) * t, frame_tube.pivot_z + cos(frame_tube.slope) * s + sin(frame_tube.slope) * t])
+  let profile = formula(dx, d, c, is: [
+    r(dx, 632 mm + d, -20 mm + d / 2), r(dx, 688 mm, -30 mm + d), r(dx, 734 mm - d, -16 mm + d / 2), r(dx, 744 mm - d, 10 mm),
+    r(dx, 728 mm - d, 38 mm - d / 2 - c), r(dx, 682 mm, 52 mm - d - c), r(dx, 638 mm + d, 42 mm - d / 2 - c), r(dx, 622 mm + d, 10 mm), r(dx, 632 mm + d, -20 mm + d / 2)
+  ])
+  // Headrest, slightly hollow at the front, with soft corners.
+  headrest = sew([[
+    profile(-128 mm, 20 mm, 0 mm), profile(-125 mm, 11 mm, 0 mm), profile(-114 mm, 4 mm, 0 mm), profile(-95 mm, 0 mm, 0 mm), profile(-50 mm, 0 mm, 4 mm),
+    profile(0 mm, 0 mm, 6 mm), profile(50 mm, 0 mm, 4 mm), profile(95 mm, 0 mm, 0 mm), profile(114 mm, 4 mm, 0 mm), profile(125 mm, 11 mm, 0 mm), profile(128 mm, 20 mm, 0 mm)
+  ]])
+  // Pocket for the post.
+  seat_b = cut(along: [r(-55 mm, 560 mm, 10 mm), r(-55 mm, 700 mm, 10 mm), r(55 mm, 700 mm, 10 mm), r(55 mm, 560 mm, 10 mm)], d: 12.2 mm, bend: 18 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

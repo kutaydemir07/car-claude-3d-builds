@@ -1,0 +1,12 @@
+partdown 3
+part "Hinge bush for bonnet and boot" {
+  material "360 brass"
+  color "#b8923f"
+  made by turn
+  param length_bush = 6.4 mm in 5.44..7.36 mm "Bush length"
+  sketch b_s on yz(-3.2 mm) { o = circle(d: 10.9 mm) - circle(d: 9.1 mm) }
+  bush = extrude(b_s, length_bush)
+  tolerance outer_press_fit = size(bush.sides.near([0, 5.45 mm, 0]), plus: 0.028 mm, minus: 0)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

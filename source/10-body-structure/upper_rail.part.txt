@@ -1,0 +1,53 @@
+partdown 3
+part "Upper cowl box beam" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 4.6 kg
+  sketch outer0 on xz(1860 mm) { o = rect(48 mm, 50 mm, center: [632 mm, 681.342 mm], corner: 7 mm) }
+  sketch outer1 on xz(1797.6 mm) { o = rect(48 mm, 50 mm, center: [632 mm, 691.258 mm], corner: 7 mm) }
+  sketch outer2 on xz(1735.2 mm) { o = rect(48 mm, 50 mm, center: [632 mm, 700.432 mm], corner: 7 mm) }
+  sketch outer3 on xz(1672.8 mm) { o = rect(48 mm, 50 mm, center: [632 mm, 708.908 mm], corner: 7 mm) }
+  sketch outer4 on xz(1610.4 mm) { o = rect(48 mm, 50 mm, center: [632 mm, 716.774 mm], corner: 7 mm) }
+  sketch outer5 on xz(1548 mm) { o = rect(48 mm, 50 mm, center: [632 mm, 724.122 mm], corner: 7 mm) }
+  sketch outer6 on xz(1485.6 mm) { o = rect(48 mm, 50 mm, center: [632 mm, 731.042 mm], corner: 7 mm) }
+  sketch outer7 on xz(1423.2 mm) { o = rect(48 mm, 50 mm, center: [632 mm, 737.626 mm], corner: 7 mm) }
+  sketch outer8 on xz(1360.8 mm) { o = rect(48 mm, 50 mm, center: [632 mm, 743.964 mm], corner: 7 mm) }
+  sketch outer9 on xz(1298.4 mm) { o = rect(48 mm, 50 mm, center: [632 mm, 750.145 mm], corner: 7 mm) }
+  sketch outer10 on xz(1236 mm) { o = rect(48 mm, 50 mm, center: [632 mm, 756.227 mm], corner: 7 mm) }
+  sketch outer11 on xz(1173.6 mm) { o = rect(48 mm, 50 mm, center: [632 mm, 762.201 mm], corner: 7 mm) }
+  sketch outer12 on xz(1111.2 mm) { o = rect(48 mm, 50 mm, center: [632 mm, 768.032 mm], corner: 7 mm) }
+  sketch outer13 on xz(1048.8 mm) { o = rect(48 mm, 50 mm, center: [632 mm, 773.681 mm], corner: 7 mm) }
+  sketch outer14 on xz(986.4 mm) { o = rect(48 mm, 50 mm, center: [632 mm, 779.109 mm], corner: 7 mm) }
+  sketch outer15 on xz(924 mm) { o = rect(48 mm, 50 mm, center: [632 mm, 784.278 mm], corner: 7 mm) }
+  sketch outer16 on xz(861.6 mm) { o = rect(48.839 mm, 50.373 mm, center: [636.892 mm, 788.963 mm], corner: 7 mm) }
+  sketch outer17 on xz(799.2 mm) { o = rect(54 mm, 52.667 mm, center: [667 mm, 792.351 mm], corner: 7 mm) }
+  sketch outer18 on xz(736.8 mm) { o = rect(61.568 mm, 56.03 mm, center: [711.146 mm, 794.828 mm], corner: 7 mm) }
+  sketch outer19 on xz(674.4 mm) { o = rect(65.619 mm, 57.831 mm, center: [734.779 mm, 797.674 mm], corner: 7 mm) }
+  sketch outer20 on xz(612 mm) { o = rect(66 mm, 58 mm, center: [737 mm, 800.893 mm], corner: 7 mm) }
+  box = loft([outer0, outer1, outer2, outer3, outer4, outer5, outer6, outer7, outer8, outer9, outer10, outer11, outer12, outer13, outer14, outer15, outer16, outer17, outer18, outer19, outer20])
+  sketch inner0 on xz(1861 mm) { o = rect(44 mm, 46 mm, center: [632 mm, 681.342 mm], corner: 5 mm) }
+  sketch inner1 on xz(1797.6 mm) { o = rect(44 mm, 46 mm, center: [632 mm, 691.258 mm], corner: 5 mm) }
+  sketch inner2 on xz(1735.2 mm) { o = rect(44 mm, 46 mm, center: [632 mm, 700.432 mm], corner: 5 mm) }
+  sketch inner3 on xz(1672.8 mm) { o = rect(44 mm, 46 mm, center: [632 mm, 708.908 mm], corner: 5 mm) }
+  sketch inner4 on xz(1610.4 mm) { o = rect(44 mm, 46 mm, center: [632 mm, 716.774 mm], corner: 5 mm) }
+  sketch inner5 on xz(1548 mm) { o = rect(44 mm, 46 mm, center: [632 mm, 724.122 mm], corner: 5 mm) }
+  sketch inner6 on xz(1485.6 mm) { o = rect(44 mm, 46 mm, center: [632 mm, 731.042 mm], corner: 5 mm) }
+  sketch inner7 on xz(1423.2 mm) { o = rect(44 mm, 46 mm, center: [632 mm, 737.626 mm], corner: 5 mm) }
+  sketch inner8 on xz(1360.8 mm) { o = rect(44 mm, 46 mm, center: [632 mm, 743.964 mm], corner: 5 mm) }
+  sketch inner9 on xz(1298.4 mm) { o = rect(44 mm, 46 mm, center: [632 mm, 750.145 mm], corner: 5 mm) }
+  sketch inner10 on xz(1236 mm) { o = rect(44 mm, 46 mm, center: [632 mm, 756.227 mm], corner: 5 mm) }
+  sketch inner11 on xz(1173.6 mm) { o = rect(44 mm, 46 mm, center: [632 mm, 762.201 mm], corner: 5 mm) }
+  sketch inner12 on xz(1111.2 mm) { o = rect(44 mm, 46 mm, center: [632 mm, 768.032 mm], corner: 5 mm) }
+  sketch inner13 on xz(1048.8 mm) { o = rect(44 mm, 46 mm, center: [632 mm, 773.681 mm], corner: 5 mm) }
+  sketch inner14 on xz(986.4 mm) { o = rect(44 mm, 46 mm, center: [632 mm, 779.109 mm], corner: 5 mm) }
+  sketch inner15 on xz(924 mm) { o = rect(44 mm, 46 mm, center: [632 mm, 784.278 mm], corner: 5 mm) }
+  sketch inner16 on xz(861.6 mm) { o = rect(44.839 mm, 46.373 mm, center: [636.892 mm, 788.963 mm], corner: 5 mm) }
+  sketch inner17 on xz(799.2 mm) { o = rect(50 mm, 48.667 mm, center: [667 mm, 792.351 mm], corner: 5 mm) }
+  sketch inner18 on xz(736.8 mm) { o = rect(57.568 mm, 52.03 mm, center: [711.146 mm, 794.828 mm], corner: 5 mm) }
+  sketch inner19 on xz(674.4 mm) { o = rect(61.619 mm, 53.831 mm, center: [734.779 mm, 797.674 mm], corner: 5 mm) }
+  sketch inner20 on xz(611 mm) { o = rect(62 mm, 54 mm, center: [737 mm, 800.893 mm], corner: 5 mm) }
+  clear_gap = cut(loft: [inner0, inner1, inner2, inner3, inner4, inner5, inner6, inner7, inner8, inner9, inner10, inner11, inner12, inner13, inner14, inner15, inner16, inner17, inner18, inner19, inner20])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

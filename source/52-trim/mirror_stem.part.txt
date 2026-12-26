@@ -1,0 +1,19 @@
+partdown 3
+part "Mirror foot" {
+  material "Zinc alloy" (density: 6600 kg/m3)
+  color "#26282b"
+  made by cast then coat
+  or made by injection_mold, material "PA12"
+  param ball_d = 18 mm in 14..22 mm "Ball size"
+  frame glass = place(origin: [0 mm, -185 mm, 1187.9 mm], z: [0, -0.42819, 0.90369], x: [1, 0, 0])
+  sketch base_s on glass { o = slot(from: [0, -9 mm], to: [0, 9 mm], width: 30 mm) }
+  // Base bonded to the windscreen.
+  base = extrude(base_s, 6 mm, down: true)
+  arm = tube(along: [[0 mm, -183.72 mm, 1185.19 mm], [0 mm, -166.16 mm, 1148.14 mm], [0, -140 mm, 1142 mm], [0 mm, -116 mm, 1142 mm]], d: 10 mm, bend: 12 mm)
+  passage = fillet(edges(base.end, arm, concave), 3 mm)
+  sketch ball_s on xz(116 mm) { o = path([0, 1142 mm - ball_d / 2], arc([0, 1142 mm + ball_d / 2], through: [ball_d / 2, 1142 mm])) }
+  // Ball on which the mirror turns.
+  ball = revolve(ball_s, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame ball_vertical = place(origin: [0 mm, -116 mm, 1142 mm], z: [0, 0, 1], x: [-1, 0, 0])
+}

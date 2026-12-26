@@ -1,0 +1,27 @@
+partdown 3
+assembly "60 Lamps" {
+  use boot_lamp = part("boot_lamp.part")
+  use boot_lamp_lens = part("boot_lamp_lens.part")
+  use motor_lamp = part("engine_bay_lamp.part")
+  use motor_lamp_lens = part("engine_bay_lamp_lens.part")
+  use headlamp_l = assembly("headlamp.asm")
+  use headlamp_r = assembly("headlamp.asm", mirror: yz)
+  use stop = assembly("tail_lamp.asm")
+  use lower_lamp_l = assembly("rear_low_lamp.asm")
+  use lower_lamp_r = assembly("rear_low_lamp.asm", mirror: yz)
+  use side_indicator_l = part("side_repeater.part")
+  use side_indicator_r = part("side_repeater.part", mirror: yz)
+
+  joint hold_boot_lamp_lens = fixed(boot_lamp.o, boot_lamp_lens.o, same_way: true)
+  joint hold_motor_lamp = fixed(boot_lamp.o, motor_lamp.o, same_way: true)
+  joint hold_motor_lamp_lens = fixed(boot_lamp.o, motor_lamp_lens.o, same_way: true)
+  joint hold_headlamp_l = fixed(boot_lamp.o, headlamp_l.body.o, same_way: true)
+  joint hold_headlamp_r = fixed(boot_lamp.o, headlamp_r.body.o, same_way: true)
+  joint hold_stop = fixed(boot_lamp.o, stop.body.o, same_way: true)
+  joint hold_lower_lamp_l = fixed(boot_lamp.o, lower_lamp_l.body.o, same_way: true)
+  joint hold_lower_lamp_r = fixed(boot_lamp.o, lower_lamp_r.body.o, same_way: true)
+  joint hold_side_indicator_l = fixed(boot_lamp.o, side_indicator_l.o, same_way: true)
+  joint hold_side_indicator_r = fixed(boot_lamp.o, side_indicator_r.o, same_way: true)
+  // Checks.
+  check no_collisions()
+}

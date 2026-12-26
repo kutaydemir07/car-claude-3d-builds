@@ -1,0 +1,13 @@
+partdown 3
+part "Caliper guide pin" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "Caliper guide pin 10 × 45"
+  sketch head_s on yz(658 mm) { o = move(ngon(6, across: 14 mm), by: [-1151 mm, 388 mm]) }
+  head = extrude(head_s, 10 mm)
+  sketch pin_s on yz(667 mm) { o = circle(d: 9.9 mm, center: [-1151 mm, 388 mm]) }
+  pin = extrude(pin_s, 45 mm)
+  chamfer_edge = chamfer(edges(pin.end), 1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

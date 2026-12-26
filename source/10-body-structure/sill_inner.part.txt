@@ -1,0 +1,18 @@
+partdown 3
+part "Sill inner beam" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 9 kg
+  param length_beam = 1367 mm in 1161.95..1572.05 mm "Beam length"
+  param length_step = 1367 mm in 1161.95..1572.05 mm "Step length"
+  param length_base_flange = 1367 mm in 1161.95..1572.05 mm "Base flange length"
+  sketch beam_s on xz(-756 mm) { o = polygon([[700 mm, 209 mm], [774 mm, 209 mm], [792 mm, 262 mm], [792 mm, 283.4 mm], [700 mm, 283.4 mm]], corner: [6 mm, 10 mm, 10 mm, 6 mm, 6 mm]) - offset(polygon([[700 mm, 209 mm], [774 mm, 209 mm], [792 mm, 262 mm], [792 mm, 283.4 mm], [700 mm, 283.4 mm]], corner: [6 mm, 10 mm, 10 mm, 6 mm, 6 mm]), -2.8 mm) }
+  beam = extrude(beam_s, length_beam)
+  sketch s_s on xz(-756 mm) { o = rect(90 mm, 2.8 mm, center: [745 mm, 284.6 mm]) }
+  step_face = extrude(s_s, length_step)
+  sketch base_flange_s on xz(-756 mm) { o = rect(3 mm, 43 mm, center: [698.7 mm, 230.5 mm]) }
+  base_flange = extrude(base_flange_s, length_base_flange)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

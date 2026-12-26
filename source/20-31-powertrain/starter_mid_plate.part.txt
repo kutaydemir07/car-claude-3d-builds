@@ -1,0 +1,15 @@
+partdown 3
+part "Starter motor middle bearing" {
+  material "1018 steel"
+  color "#b7bbc0"
+  made by stamp
+  or made by laser, material "304 stainless"
+  param part_thickness = 3 mm in 2.64..3.36 mm "Thickness"
+  param outer_diameter = 66.9 mm in 58.9..74.9 mm "Outer diameter"
+  sketch sheet_s on xz(1058.5 mm) { o = circle(d: outer_diameter, center: [138 mm, 374 mm]) - circle(d: 13 mm, center: [138 mm, 374 mm]) - (circle(d: 5.4 mm, center: [168.6 mm, 374 mm]) + circle(d: 5.4 mm, center: [107.4 mm, 374 mm])) }
+  sheet = extrude(sheet_s, part_thickness)
+  sketch hub_s on xz(1058.5 mm) { o = circle(d: 19 mm, center: [138 mm, 374 mm]) - circle(d: 13 mm, center: [138 mm, 374 mm]) }
+  hub = extrude(hub_s, 6.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  tolerance hole_t = size(hub.near([144.5 mm, -1060 mm, 374 mm]), fit: "H7")
+}

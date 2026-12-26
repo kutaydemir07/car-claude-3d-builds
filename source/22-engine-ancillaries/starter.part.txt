@@ -1,0 +1,35 @@
+partdown 3
+part "Starter motor front housing" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param length = 13 mm in 11.4..14.6 mm "Length"
+  param outer_diameter = 62 mm in 54.6..69.4 mm "Outer diameter"
+  // Cast housing bolted to the block. Clutch, fork and solenoid rod work inside it.
+  sketch headrest_s on xz(1014 mm) { o = round(circle(d: outer_diameter, center: [138 mm, 374 mm]) + slot(from: [138 mm, 374 mm], to: [109.3 mm, 415 mm], width: 40 mm, end_width: 22 mm) + slot(from: [138 mm, 374 mm], to: [120.9 mm, 327 mm], width: 40 mm, end_width: 22 mm), 4 mm) }
+  headrest = extrude(headrest_s, length)
+  sketch shoulder_s on yz(138 mm) { o = polygon([[-1052 mm, 374 mm], [-1052 mm, 411 mm], [-1040 mm, 410.5 mm], [-1026 mm, 404 mm], [-1026 mm, 374 mm]], corner: [0.5 mm, 1 mm, 8 mm, 1 mm, 0.5 mm]) }
+  shoulder_face = revolve(shoulder_s, axis: x, at: 374 mm)
+  sketch solenoid_bridge_s on xz(1019 mm) { o = round(slot(from: [138 mm, 374 mm], to: [146 mm, 434 mm], width: 48 mm, end_width: 45 mm), 1 mm) }
+  solenoid_bridge = extrude(solenoid_bridge_s, 33 mm)
+  // Inner space for clutch, fork and rod.
+  sketch inner_s on yz(138 mm) { o = polygon([[-1053 mm, 374 mm], [-1053 mm, 407.2 mm], [-1041 mm, 406.6 mm], [-1030 mm, 398.5 mm], [-1030 mm, 374 mm]]) }
+  inner_part = cut(inner_s, axis: x, at: 374 mm)
+  sketch fork_gap_s on xz(1053 mm) { o = slot(from: [138 mm, 374 mm], to: [146 mm, 434 mm], width: 31 mm, end_width: 24 mm) }
+  fork_gap = cut(fork_gap_s, depth: 23.4 mm)
+  sketch idler_seat_s on xz(1031 mm) { o = circle(d: 36.6 mm, center: [138 mm, 374 mm]) }
+  idler_seat = cut(idler_seat_s, depth: 18 mm)
+  sketch screws_s on xz(1028 mm) { o = circle(d: 10.4 mm, center: [109.3 mm, 415 mm]) + circle(d: 10.4 mm, center: [120.9 mm, 327 mm]) }
+  screws = cut(screws_s, depth: 15 mm)
+  // Threaded bosses for the long bolts.
+  sketch tie_bolt_hub_s on xz(1036 mm) { o = circle(d: 11 mm, center: [168.6 mm, 374 mm]) + circle(d: 11 mm, center: [107.4 mm, 374 mm]) }
+  tie_bolt_hub = extrude(tie_bolt_hub_s, 15.4 mm)
+  frame tie_bolt_thread_k = place(origin: [0, -1051.4 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  tie_bolt_thread = hole(tie_bolt_thread_k, at: [[168.6 mm, 374 mm], [107.4 mm, 374 mm]], thread: "M5", depth: 12.4 mm)
+  // Fork pin.
+  pin_seat = cut(along: [[115.237 mm, -1042 mm, 407.568 mm], [168.763 mm, -1042 mm, 400.432 mm]], d: 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  tolerance face_t = flatness(headrest.near([113 mm, -1014 mm, 374 mm]), within: 0.05 mm)
+  tolerance pin_t = size(pin_seat.walls.near([162.816 mm, -1039 mm, 401.225 mm]), fit: "H7")
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Air duct clamp" {
+  material "1018 steel"
+  color "#b7bbc0"
+  made by stamp
+  or made by laser, material "304 stainless"
+  param part_thickness = 10 mm in 8.8..11.2 mm "Thickness"
+  param outer_diameter = 84 mm in 73.9..94.1 mm "Outer diameter"
+  sketch band_s on xz(1505.3 mm) { o = circle(d: outer_diameter, center: [262 mm, 692 mm]) - circle(d: 82.1 mm, center: [262 mm, 692 mm]) }
+  band = extrude(band_s, part_thickness)
+  sketch lock_s on xz(1506.3 mm) { o = rect(14 mm, 5.4 mm, center: [262 mm, 736.3 mm], corner: 1 mm) }
+  lock = extrude(lock_s, 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

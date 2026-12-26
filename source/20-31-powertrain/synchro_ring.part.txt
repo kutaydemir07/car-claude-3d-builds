@@ -1,0 +1,12 @@
+partdown 3
+part "Synchro ring" {
+  material "Synchro bronze" (density: 8100 kg/m3)
+  color "#c9a35a"
+  made by forge then machine
+  or made by machine, material "360 brass"
+  param part_thickness = 1.7 mm in 1.4..1.9 mm "Ring thickness"
+  sketch ring_s on xz { o = polygon([[24 mm, 0], [31.8 mm, 0], [31.8 mm, part_thickness], [27 mm, part_thickness], [25.5 mm, part_thickness]]) }
+  // Friction ring between hub and gear.
+  ring_body = revolve(ring_s, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

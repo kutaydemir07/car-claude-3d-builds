@@ -1,0 +1,21 @@
+partdown 3
+part "Jack head" {
+  material "1018 steel"
+  color "#2d3034"
+  made by stamp then coat
+  or made by laser then bend then weld, material "1018 steel"
+  param width = 46 mm in 40..50 mm "Head width"
+  // The origin is midway between the left and right pins.
+  sketch t_s on xy(15 mm) { o = rect(64 mm, width, corner: 4 mm) }
+  plate = extrude(t_s, 4 mm)
+  sketch cheek_s on xz(-20 mm) { o = polygon([[-25 mm, -8 mm], [25 mm, -8 mm], [30 mm, 18 mm], [-30 mm, 18 mm]], corner: [7 mm, 7 mm, 1 mm, 1 mm]) }
+  cheek = extrude(cheek_s, 2.9 mm, down: true)
+  sketch cheek_2_s on xz(22.9 mm) { o = polygon([[-25 mm, -8 mm], [25 mm, -8 mm], [30 mm, 18 mm], [-30 mm, 18 mm]], corner: [7 mm, 7 mm, 1 mm, 1 mm]) }
+  cheek_2 = extrude(cheek_2_s, 2.9 mm, down: true)
+  pin_1_b = cut(along: [[-12 mm, -30 mm, 0], [-12 mm, 30 mm, 0]], d: 8.1 mm)
+  pin_2_b = cut(along: [[12 mm, -30 mm, 0], [12 mm, 30 mm, 0]], d: 8.1 mm)
+  frame left_b = place(origin: [-12 mm, 0, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  frame pin_left = place(origin: [-12 mm, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame pin_right = place(origin: [12 mm, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

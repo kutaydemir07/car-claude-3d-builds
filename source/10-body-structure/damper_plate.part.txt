@@ -1,0 +1,14 @@
+partdown 3
+part "Rear damper tower reinforcement" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 0.5 kg
+  param sheet_thickness = 2.7 mm in 1.62..4.32 mm "Material thickness"
+  sketch ring_s on xy(736.2 mm) { o = circle(d: 168 mm, center: [570 mm, 1210 mm]) - circle(d: 126 mm, center: [570 mm, 1210 mm]) }
+  ring_body = extrude(ring_s, sheet_thickness)
+  sketch spot_weld_s on xy(735.8 mm) { o = circle(d: 6 mm, center: [644 mm, 1210 mm]) + circle(d: 6 mm, center: [629.867 mm, 1253.496 mm]) + circle(d: 6 mm, center: [592.867 mm, 1280.378 mm]) + circle(d: 6 mm, center: [547.133 mm, 1280.378 mm]) + circle(d: 6 mm, center: [510.133 mm, 1253.496 mm]) + circle(d: 6 mm, center: [496 mm, 1210 mm]) + circle(d: 6 mm, center: [510.133 mm, 1166.504 mm]) + circle(d: 6 mm, center: [547.133 mm, 1139.622 mm]) + circle(d: 6 mm, center: [592.867 mm, 1139.622 mm]) + circle(d: 6 mm, center: [629.867 mm, 1166.504 mm]) }
+  spot_weld = extrude(spot_weld_s, 0.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

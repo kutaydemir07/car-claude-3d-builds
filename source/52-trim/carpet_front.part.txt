@@ -1,0 +1,48 @@
+partdown 3
+part "Front carpet" {
+  material "Tufted carpet" (density: 240 kg/m3)
+  color "#4b3f36"
+  made by thermoform then cut
+  or made by cut then sew
+  param inner_layer = 4.5 mm in 0.5..12 mm "From sheet to inner face"
+  param outer_layer = 7 mm in 2..16 mm "From sheet to outer face"
+  let z0 = 249.6 mm + inner_layer
+  let thick = outer_layer - inner_layer
+  let profile = formula(y, e, is: polygon([
+  [-151.83 mm + (y + 612 mm) * 0.0211 - e, 230 mm], [-139.83 mm + (y + 612 mm) * 0.0211 - e, 499.66 mm - (y + 612 mm) * 0.0422 + e],
+  [139.83 mm - (y + 612 mm) * 0.0211 + e, 499.66 mm - (y + 612 mm) * 0.0422 + e], [151.83 mm - (y + 612 mm) * 0.0211 + e, 230 mm]
+  ], corner: [0.5 mm, 48 mm + e, 48 mm + e, 0.5 mm]))
+  // Ridge above the handbrake cables.
+  let back_part = formula(y, e, is: rect(68.34 mm + 1.666 * e, 60 mm, center: [0, 484.83 mm - (y + 612 mm) * 0.0422 + 0.8333 * e], corner: 6 mm))
+  sketch base_s on xy(z0) { o = polygon([[-674 mm, -606 mm], [672 mm, -606 mm], [672 mm, 556 mm], [627 mm, 630 mm], [-674 mm, 630 mm]], corner: [20 mm, 20 mm, 20 mm, 2 mm, 2 mm]) }
+  // Its left edge makes way for the rear cable loom.
+  base = extrude(base_s, thick)
+  sketch outer_1 on xz(606 mm) { o = profile(-606 mm, outer_layer) }
+  sketch outer_2 on xz(-630 mm) { o = profile(630 mm, outer_layer) }
+  // Section that wraps over the tunnel.
+  tunnel = loft([outer_1, outer_2])
+  corner_part = fillet(edges(base.top, tunnel.sides, concave), 9 mm)
+  sketch back_outer_1 on xz(-263 mm) { o = back_part(263 mm, outer_layer) }
+  sketch back_outer_2 on xz(-630 mm) { o = back_part(630 mm, outer_layer) }
+  back_upper = loft([back_outer_1, back_outer_2])
+  sketch inner_1 on xz(607 mm) { o = profile(-607 mm, inner_layer) }
+  sketch inner_2 on xz(-631 mm) { o = profile(631 mm, inner_layer) }
+  inner_part = cut(loft: [inner_1, inner_2])
+  sketch back_inner_1 on xz(-262 mm) { o = back_part(262 mm, inner_layer) }
+  sketch back_inner_2 on xz(-631 mm) { o = back_part(631 mm, inner_layer) }
+  back_lower = cut(loft: [back_inner_1, back_inner_2])
+  lower = cut(below: xy(z0))
+  sketch upper_s on xy(520 mm) {
+  console = rect(136 mm, 746 mm, center: [0, -110 mm], corner: 3 mm)
+  leg = repeat(rect(28 mm, 48 mm), at: [[143 mm, -430 mm], [-143 mm, -430 mm]])
+  }
+  // Open below the centre console and the dashboard legs.
+  upper = cut(upper_s, depth: 112 mm)
+  sketch foot_s on xy(262 mm) { o = repeat(rect(66 mm, 54 mm, corner: 9 mm), at: mirrored([[220 mm, 72 mm], [220 mm, 588 mm], [550 mm, 72 mm], [550 mm, 588 mm]], across: y)) }
+  // The feet of the seat rails press directly on the sheet.
+  feet = cut(foot_s, depth: 14 mm)
+  sketch pin_s on xy(262 mm) { o = repeat(circle(d: 9 mm), at: [[645 mm, -90 mm], [645 mm, 330 mm], [-645 mm, -90 mm], [-645 mm, 330 mm]]) }
+  // Holes of the carpet pins.
+  pins = cut(pin_s, depth: 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

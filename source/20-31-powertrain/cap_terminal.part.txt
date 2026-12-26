@@ -1,0 +1,13 @@
+partdown 3
+part "Distributor cap terminal" {
+  material "Bearing bronze" (density: 8800 kg/m3)
+  color "#c2a14c"
+  made by turn
+  or made by machine, material "360 brass"
+  param length = 18.8 mm in 16.5..21.1 mm "Length"
+  param outer_diameter = 5 mm in 4.4..5.6 mm "Outer diameter"
+  sketch s on xy { o = circle(d: outer_diameter) }
+  end_piece = extrude(s, length)
+  peak = chamfer(edges(end_piece.start), 0.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

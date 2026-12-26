@@ -1,0 +1,12 @@
+partdown 3
+part "Clutch cover washer" {
+  material "1018 steel"
+  color "#b7bbc0"
+  made by stamp
+  or made by laser, material "304 stainless"
+  param part_thickness = 1.5 mm in 1.32..1.68 mm "Thickness"
+  param outer_diameter = 33 mm in 29..37 mm "Outer diameter"
+  sketch s on xy(-21.2 mm) { o = circle(d: outer_diameter) - circle(r: 11.25 mm) }
+  washer = extrude(s, part_thickness)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

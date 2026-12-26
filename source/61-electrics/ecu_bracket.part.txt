@@ -1,0 +1,17 @@
+partdown 3
+part "Control unit bracket" {
+  material "1018 steel"
+  color "#2f3337"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 0.35 kg
+  param depth = 110 mm in 88..137.5 mm "Depth"
+  param hole_diameter = 6.6 mm in 5.28..8.25 mm "Hole diameter"
+  sketch sheet_s on xy(330 mm) { o = rect(2.4 mm, 59.4 mm, center: [-698.7 mm, -581.7 mm]) + rect(9.9 mm, 2.4 mm, center: [-694.95 mm, -610.2 mm]) + polygon([[-699.9 mm, -556 mm], [-697.5 mm, -556 mm], [-697.5 mm, -552.8 mm], [-688 mm, -540.8 mm], [-688 mm, -469.5 mm], [-690.4 mm, -469.5 mm], [-690.4 mm, -540 mm], [-699.9 mm, -552 mm]]) }
+  sheet = extrude(sheet_s, depth)
+  sketch springs_s on xy(362 mm) { o = rect(36.6 mm, 2.4 mm, center: [-673.7 mm, -610.2 mm]) + rect(2.4 mm, 6.8 mm, center: [-656.6 mm, -608 mm]) + rect(35 mm, 2.4 mm, center: [-672.9 mm, -470.7 mm]) + rect(2.4 mm, 6.9 mm, center: [-656.6 mm, -472.95 mm]) }
+  springs = extrude(springs_s, 46 mm)
+  sketch screw_s on yz(-696 mm) { o = circle(d: hole_diameter, center: [-590 mm, 345 mm]) + circle(d: hole_diameter, center: [-590 mm, 425 mm]) + circle(d: hole_diameter, center: [-566 mm, 385 mm]) }
+  screw = cut(screw_s, depth: 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

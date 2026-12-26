@@ -1,0 +1,14 @@
+partdown 3
+part "Clock spring case" {
+  material "ABS"
+  color "#232528"
+  made by injection_mold
+  or made by print, material "ABS"
+  param outer_d = 88 mm in 80..92 mm "Case diameter"
+  param sheet_thickness = 2 mm in 1.6..2.5 mm "Material thickness"
+  sketch k_s on xy(-93 mm) { o = circle(d: outer_d) - circle(r: 21 mm) }
+  box = extrude(k_s, 15 mm)
+  sketch inner_s on xy(-77 mm) { o = circle(d: outer_d - 2 * sheet_thickness) - circle(r: 21 mm + sheet_thickness) }
+  inner_part = cut(inner_s, depth: 14 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

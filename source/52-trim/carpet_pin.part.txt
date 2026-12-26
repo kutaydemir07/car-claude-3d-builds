@@ -1,0 +1,12 @@
+partdown 3
+part "Carpet pin" {
+  material "PA12"
+  color "#3a3632"
+  made by injection_mold
+  or made by print, material "PETG"
+  param thick = 6.6 mm in 4..20 mm "Total carpet thickness"
+  // Z axis down; the origin is the top face of the carpet.
+  sketch profile on xz { o = polygon([[0, -1.6 mm], [9 mm, -1.6 mm], [11 mm, -0.1 mm], [4 mm, -0.1 mm], [3.4 mm, thick + 0.1 mm], [3.4 mm, thick + 4.4 mm], [4.3 mm, thick + 5 mm], [3 mm, thick + 7.2 mm], [1 mm, thick + 9.6 mm], [0, thick + 9.6 mm]]) }
+  pin = revolve(profile, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

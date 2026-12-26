@@ -1,0 +1,23 @@
+partdown 3
+part "Centre console panel" {
+  material "ABS"
+  color "#2b2d31"
+  made by injection_mold
+  or made by print, material "ABS"
+  sketch panel_s on xz(314 mm) { o = rect(224 mm, 125 mm, center: [0, 717.5 mm], corner: 7 mm) }
+  // Panel that carries the vents and the climate control.
+  param wall_body = 3 mm in 2..4 mm "Shell wall thickness"
+  param slope = 0.7 deg in 0.3..2 deg "Draft angle"
+  panel = extrude(panel_s, 38 mm, draft: slope)
+  front_edge = fillet(edges(panel.start, panel.sides), 4 mm)
+  inner_part = shell(open: panel.end, wall: wall_body)
+  sketch eye_s on xz(322 mm) {
+    vent = repeat(rect(97 mm, 37 mm, corner: 4 mm), at: [[-54 mm, 752 mm], [54 mm, 752 mm]])
+    heater = rect(189 mm, 41 mm, center: [0, 698 mm], corner: 4 mm)
+  }
+  eyes = cut(eye_s, depth: 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame vent_l = place(origin: [54 mm, -313.8 mm, 752 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  frame vent_r = place(origin: [-54 mm, -313.8 mm, 752 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  frame heater = place(origin: [0, -313.8 mm, 698 mm], z: [0, 1, 0], x: [-1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Drop link stud arm side" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "M10 screw-in ball stud"
+  param depth = 32 mm in 25.6..40 mm "Depth"
+  param round_diameter = 10 mm in 8..12.5 mm "Diameter"
+  sketch top_s on xy { o = path([-7.8 mm, 0], arc([7.8 mm, 0], through: [0, 7.8 mm])) }
+  top = revolve(top_s, axis: x)
+  sketch pin_s on yz(6 mm) { o = circle(d: round_diameter, center: [0, 0]) }
+  pin = extrude(pin_s, depth)
+  sketch collar_s on yz(11 mm) { o = move(ngon(6, across: 17 mm), by: [0, 0]) }
+  collar = extrude(collar_s, 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

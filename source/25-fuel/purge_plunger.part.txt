@@ -1,0 +1,18 @@
+partdown 3
+part "Vapour valve plunger" {
+  material "Pure iron" (density: 7870 kg/m3)
+  color "#b9bdc2"
+  made by turn then heat_treat
+  or made by forge then machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param diameter = 11.6 mm in 10..11.8 mm "Piston diameter"
+  param stroke_length = 2 mm in 1..2.2 mm "Valve stroke"
+  sketch p_s on xy(723 mm) { o = circle(d: diameter, center: [240 mm, -968 mm]) }
+  piston = extrude(p_s, 742 mm - stroke_length - 0.1 mm - 723 mm)
+  sketch spring_place_s on xy(741 mm) { o = circle(r: 2.6 mm, center: [240 mm, -968 mm]) }
+  spring_place = cut(spring_place_s, depth: 7 mm)
+  sketch d_s on xy(720.05 mm) { o = circle(r: 4.6 mm, center: [240 mm, -968 mm]) }
+  // Rubber face that presses on the seat.
+  rubber = extrude(d_s, 3 mm)
+  color rubber.start "#1c1c1e"
+  frame axis_b = place(origin: [240 mm, -968 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

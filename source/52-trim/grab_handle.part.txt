@@ -1,0 +1,21 @@
+partdown 3
+part "Roof grab handle" {
+  material "ABS"
+  color "#cfc7b8"
+  made by injection_mold
+  or made by print, material "PETG"
+  param clear_gap = 164 mm in 140..190 mm "Foot spacing"
+  param pin_d = 4 mm in 3..5 mm "Pin diameter"
+  let u = clear_gap / 2
+  arm = tube(along: [[-u - 3.8 mm, 0, 10 mm], [-u - 3.8 mm, -44 mm, 13 mm], [u - 3.8 mm, -44 mm, 13 mm], [u - 3.8 mm, 0, 10 mm]], d: 12 mm, bend: 22 mm)
+  sketch eye_s on yz(-u - 3.8 mm) { o = circle(d: 13 mm, center: [0, 10 mm]) }
+  // Eyes for the pins.
+  eye_1 = extrude(eye_s, 11.4 mm, both: true)
+  sketch eye2_s on yz(u - 3.8 mm) { o = circle(d: 13 mm, center: [0, 10 mm]) }
+  eye_2 = extrude(eye2_s, 11.4 mm, both: true)
+  sketch pin_s on yz { o = circle(d: pin_d + 0.1 mm, center: [0, 10 mm]) }
+  pin = cut(pin_s)
+  tolerance pin_bearing = size(pin.walls, fit: "D10")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame axis_b = place(origin: [0, 0, 10 mm], z: [1, 0, 0], x: [0, -1, 0])
+}

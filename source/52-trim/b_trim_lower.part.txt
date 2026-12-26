@@ -1,0 +1,25 @@
+partdown 3
+part "B-pillar lower trim" {
+  material "ABS"
+  color "#a8794f"
+  made by injection_mold
+  or made by print, material "ABS"
+  sketch box_s on xy(257.5 mm) { o = rect(140 mm, 140 mm, center: [703.5 mm, 769 mm], corner: 5 mm) }
+  // Box that hides the belt reel and the lower anchor; its back rests on the sheet.
+  box = extrude(box_s, 180 mm)
+  upper_edge = fillet(edges(box.top, box.sides), 3.5 mm)
+  sketch inner_s on xy(435.5 mm) { o = rect(140 mm, 140 mm, center: [705.3 mm, 770.5 mm], corner: 3.2 mm) }
+  inner_part = cut(inner_s, depth: 185 mm)
+  outer_face = cut(above: yz(699.5 mm))
+  rear_face = cut(below: xz(-755.5 mm))
+  sketch mouth_s on xy(440 mm) { o = rect(56 mm, 57 mm, center: [662 mm, 730.5 mm], corner: 6 mm) }
+  // Opening for the belt.
+  mouth = cut(mouth_s, depth: 10 mm)
+  sketch foot_s on xy(318 mm) { o = rect(62 mm, 20 mm, center: [668 mm, 702 mm]) }
+  // Room for the plate of the lower belt anchor.
+  foot = cut(foot_s, depth: 64 mm)
+  sketch dashboard_s on yz(696.8 mm) { o = rect(45.5 mm, 442 mm, center: [732.25 mm, 650.5 mm], corner: 2 mm) }
+  // Side panel above the box; it starts 1.5 mm behind the door seal.
+  dashboard = extrude(dashboard_s, 2.7 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,43 @@
+partdown 3
+part "Oil sump" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param part_thickness = 8.5 mm in 7.48..9.52 mm "Thickness"
+  // Upper flange, shallow front bay and deep rear bay.
+  sketch flange_s on xy(262 mm) { o = round(rect(208 mm, 479 mm, center: [0, -1239.5 mm], corner: 4 mm) + rect(180 mm, 40 mm, center: [0, -1490 mm], corner: 4 mm), 3 mm) }
+  flange_plate = extrude(flange_s, part_thickness)
+  sketch shallow_s on xy(252.6 mm) { o = round(rect(174 mm, 458 mm, center: [0, -1241 mm]) + rect(140 mm, 48 mm, center: [0, -1484 mm]), 6 mm) }
+  shallow = extrude(shallow_s, 11.4 mm)
+  sketch deep_s on xy(264 mm) { o = rect(174 mm, 324 mm, center: [0, -1174 mm], corner: 14 mm) }
+  deep = extrude(deep_s, 50 mm, down: true, draft: 3 deg)
+  r_bottom = fillet(edges(deep.end, deep.sides), 5 mm)
+  // Rear flange that bolts to the gearbox.
+  sketch rear_flange_s on xz(1000 mm) { o = round(circle(r: 156 mm, center: [0, 350 mm]) & rect(340 mm, 90.5 mm, center: [0, 225.25 mm]), 2 mm) }
+  rear_flange = extrude(rear_flange_s, 14 mm)
+  // Webs that join the rear flange to the body.
+  sketch support_left_s on yz(92 mm) { o = polygon([[-1008 mm, 224 mm], [-1008 mm, 266 mm], [-1062 mm, 266 mm]]) }
+  support_left = extrude(support_left_s, 6 mm)
+  sketch support_right_s on yz(-98 mm) { o = polygon([[-1008 mm, 224 mm], [-1008 mm, 266 mm], [-1062 mm, 266 mm]]) }
+  support_right = extrude(support_right_s, 6 mm)
+  // Seats for dipstick and drain plug.
+  rod_neck = tube(along: [[76 mm, -1264 mm, 229.6 mm], [104 mm, -1264 mm, 251 mm]], d: 20 mm)
+  sketch plug_seat_s on xz(1326 mm) { o = circle(d: 28 mm, center: [0, 231 mm]) }
+  plug_seat = extrude(plug_seat_s, 14 mm)
+  // Inner volume.
+  sketch inner_shallow_s on xy(271 mm) { o = rect(162 mm, 454 mm, center: [0, -1245 mm], corner: 6 mm) + rect(126 mm, 36 mm, center: [0, -1483 mm], corner: 5 mm) }
+  inner_shallow = cut(inner_shallow_s, depth: 14 mm)
+  sketch inner_deep_s on xy(271 mm) { o = rect(160 mm, 309 mm, center: [0, -1173.5 mm], corner: 12 mm) }
+  inner_deep = cut(inner_deep_s, depth: 52 mm)
+  rod_hole = cut(along: [[70 mm, -1264 mm, 225 mm], [106 mm, -1264 mm, 252.5 mm]], d: 10 mm)
+  frame plug_hole_k = place(origin: [0, -1340 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  plug_hole = hole(plug_hole_k, at: [[0, 231 mm]], thread: "M14x1.5", depth: 18 mm)
+  // Screw holes.
+  sketch screws_s on xy(271 mm) { o = circle(d: 8.4 mm, center: [-97 mm, -1462 mm]) + circle(d: 8.4 mm, center: [97 mm, -1462 mm]) + circle(d: 8.4 mm, center: [-97 mm, -1402 mm]) + circle(d: 8.4 mm, center: [97 mm, -1402 mm]) + circle(d: 8.4 mm, center: [-97 mm, -1346 mm]) + circle(d: 8.4 mm, center: [97 mm, -1346 mm]) + circle(d: 8.4 mm, center: [-97 mm, -1290 mm]) + circle(d: 8.4 mm, center: [97 mm, -1290 mm]) + circle(d: 8.4 mm, center: [-97 mm, -1236 mm]) + circle(d: 8.4 mm, center: [97 mm, -1236 mm]) + circle(d: 8.4 mm, center: [-97 mm, -1180 mm]) + circle(d: 8.4 mm, center: [97 mm, -1180 mm]) + circle(d: 8.4 mm, center: [-97 mm, -1126 mm]) + circle(d: 8.4 mm, center: [97 mm, -1126 mm]) + circle(d: 8.4 mm, center: [-97 mm, -1075 mm]) + circle(d: 8.4 mm, center: [97 mm, -1075 mm]) + circle(d: 8.4 mm, center: [-81 mm, -1491 mm]) + circle(d: 8.4 mm, center: [81 mm, -1491 mm]) }
+  screws = cut(screws_s, depth: 11 mm)
+  sketch gearbox_screws_s on xz(1015 mm) { o = circle(d: 10 mm, center: [-55.872 mm, 215.114 mm]) + circle(d: 10 mm, center: [55.872 mm, 215.114 mm]) }
+  gearbox_screws = cut(gearbox_screws_s, depth: 16 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  tolerance face_t = flatness(flange_plate.end, within: 0.2 mm)
+}

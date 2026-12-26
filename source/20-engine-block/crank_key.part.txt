@@ -1,0 +1,11 @@
+partdown 3
+part "Crank key" {
+  material "1018 steel"
+  color "#a3a8ad"
+  made by machine
+  or made by turn, material "304 stainless"
+  param length = 14.6 mm in 8..60 mm "Length"
+  sketch key_s on xy { o = rect(5 mm, 4.7 mm, center: [0, -14.85 mm], corner: 0.2 mm) }
+  key = extrude(key_s, length)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

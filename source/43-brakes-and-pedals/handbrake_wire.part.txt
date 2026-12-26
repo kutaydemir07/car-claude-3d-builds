@@ -1,0 +1,14 @@
+partdown 3
+part "Handbrake wire" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  param part_thickness = 4.4 mm in 3.52..5.5 mm "Thickness"
+  param round_diameter = 8 mm in 6.4..10 mm "Diameter"
+  wire = tube(along: [[0, 60 mm, 12 mm], [0, 130 mm, 12 mm]], d: 2.6 mm)
+  sketch end_s on xz(-62.9 mm) { o = circle(d: round_diameter, center: [0, 12 mm]) }
+  end_piece = extrude(end_s, part_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Front brake hose section 8" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  bought
+  designation "Brake hose 3.2 × 10.4"
+  param outer_diameter = 10.4 mm in 8.32..13 mm "Outer diameter"
+  param wall_thickness = 3.5 mm in 2.8..4.38 mm "Material thickness"
+  hose = tube(along: spline([[505.769 mm, -1219.504 mm, 290.605 mm], [506.388 mm, -1219.861 mm, 290.91 mm], [507.005 mm, -1220.217 mm, 291.221 mm], [507.62 mm, -1220.572 mm, 291.537 mm], [508.233 mm, -1220.927 mm, 291.857 mm], [508.845 mm, -1221.28 mm, 292.182 mm], [509.454 mm, -1221.633 mm, 292.511 mm]]), d: outer_diameter, wall: wall_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame pillar = place(origin: [540 mm, -1300 mm, 757 mm], z: [-0.2326, 0, 0.9726], x: [0, 1, 0])
+}

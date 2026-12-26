@@ -1,0 +1,11 @@
+partdown 3
+part "Non-return valve seat" {
+  material "360 brass"
+  color "#c9a35a"
+  made by forge then machine
+  or made by machine, material "360 brass"
+  param hole_d = 4 mm in 3.4..4.6 mm "Seat hole"
+  sketch s_s on xy(373.8 mm) { o = circle(r: 3.55 mm, center: [326 mm, 1860 mm]) - circle(d: hole_d, center: [326 mm, 1860 mm]) }
+  seat = extrude(s_s, 1.6 mm)
+  frame axis_b = place(origin: [326 mm, 1860 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

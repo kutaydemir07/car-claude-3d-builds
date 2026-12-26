@@ -1,0 +1,11 @@
+partdown 3
+part "Servo diaphragm hub" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  param outer_diameter = 133 mm in 106.4..166.25 mm "Outer diameter"
+  sketch hub_s on xy(735 mm) { o = polygon([[345.2 mm, -702.2 mm], [388.9 mm, -702.2 mm], [391.6 mm, -704.2 mm], [392.6 mm, -702.6 mm], [330 mm + outer_diameter / 2, -702.1 mm], [330 mm + outer_diameter / 2, -700.3 mm], [390 mm, -700.4 mm], [345.2 mm, -700.4 mm]], corner: [0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm]) }
+  hub = revolve(hub_s, axis: y, at: 330 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

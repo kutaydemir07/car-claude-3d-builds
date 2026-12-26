@@ -1,0 +1,15 @@
+partdown 3
+part "Chain tensioner shoe" {
+  material "PA66-GF30" (density: 1370 kg/m3)
+  color "#c9b489"
+  made by injection_mold
+  or made by print, material "PA12"
+  param part_thickness = 10 mm in 8.8..11.2 mm "Thickness"
+  sketch shoe_s on xz(1484 mm) { o = polygon([[-34.655 mm, 398 mm], [-48.981 mm, 568 mm], [-55.381 mm, 568 mm], [-41.055 mm, 398 mm]], corner: 1.5 mm) }
+  shoe = extrude(shoe_s, part_thickness)
+  sketch pivot_s on xz(1479 mm) { o = slot(from: [-54.5 mm, 548 mm], to: [-60.5 mm, 556 mm], width: 8 mm, end_width: 13.4 mm) }
+  pivot_b = extrude(pivot_s, 15 mm)
+  sketch pin_s on xz(1495 mm) { o = circle(d: 8.1 mm, center: [-60.5 mm, 556 mm]) }
+  pin = cut(pin_s, depth: 17 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

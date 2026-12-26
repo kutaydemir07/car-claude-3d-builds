@@ -1,0 +1,13 @@
+partdown 3
+part "Lock claw" {
+  material "1018 steel"
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine
+  param length_fork = 11 mm in 9.35..12.65 mm "Claw length"
+  sketch fork_s on xz(-695.5 mm) { o = circle(r: 25.4 mm, center: [752 mm, 621 mm]) - slot(from: [744.283 mm, 640.1 mm], to: [734.019 mm, 665.505 mm], width: 10 mm) - polygon([[771.734 mm, 628.182 mm], [785.829 mm, 633.313 mm], [771.077 mm, 651.53 mm], [765.354 mm, 642.371 mm]]) - circle(d: 10.2 mm, center: [752 mm, 621 mm]) }
+  fork = extrude(fork_s, length_fork)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [752 mm, 690 mm, 621 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame slit = place(origin: [752 mm, 690 mm, 621 mm], z: [0, -1, 0], x: [-0.388057, 0, 0.921635])
+}

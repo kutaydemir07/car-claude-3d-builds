@@ -1,0 +1,12 @@
+partdown 3
+part "Top joint socket upper half" {
+  material "ABS"
+  color "#d8d4c2"
+  made by injection_mold
+  or made by print, material "ABS"
+  param outer_diameter = 46.8 mm in 42.12..51.48 mm "Outer diameter"
+  sketch y_s on xz { o = path([18.05 mm, 0.05 mm], arc([13.912 mm, 11.5 mm], through: [17.101 mm, 5.775 mm]), line([outer_diameter / 2, 11.5 mm]), line([outer_diameter / 2, 0.05 mm]), line([18.05 mm, 0.05 mm])) }
+  bearing = revolve(y_s, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

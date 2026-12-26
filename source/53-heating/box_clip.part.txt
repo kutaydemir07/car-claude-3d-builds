@@ -1,0 +1,11 @@
+partdown 3
+part "Box clip" {
+  material "1095 spring steel" (density: 7850 kg/m3)
+  color "#b9bdc2"
+  made by stamp then bend then heat_treat
+  or made by bend, material "304 stainless"
+  // C spring that presses the two flanges together; X faces out.
+  sketch profile on xy(-7 mm) { o = stroke([[-3.4 mm, 5 mm], [-2.6 mm, 3.4 mm], [1.4 mm, 3.4 mm], [1.4 mm, -3.4 mm], [-2.6 mm, -3.4 mm], [-3.4 mm, -5 mm]], width: 0.8 mm) }
+  clip = extrude(profile, 14 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

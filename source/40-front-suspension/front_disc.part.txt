@@ -1,0 +1,21 @@
+partdown 3
+part "Vented front brake disc" {
+  material "Grey cast iron" (density: 7200 kg/m3)
+  color "#7c8084"
+  made by cast then machine
+  or made by machine
+  mass 5.6 kg
+  param depth = 10 mm in 8..12.5 mm "Depth"
+  param outer_diameter = 260 mm in 240..262 mm "Outer diameter"
+  param centre_hole = 64.4 mm in 64.1..66 mm "Centre hole diameter"
+  param wheel_bolt_hole = 13.5 mm in 13..15 mm "Wheel bolt hole diameter"
+  sketch disc_s on xy(316 mm) { o = polygon([[742 mm, -1300 mm + centre_hole / 2], [742 mm, -1233 mm], [706 mm, -1233 mm], [700 mm, -1227 mm], [700 mm, -1300 mm + outer_diameter / 2], [707 mm, -1300 mm + outer_diameter / 2], [707 mm, -1218 mm], [715 mm, -1218 mm], [715 mm, -1300 mm + outer_diameter / 2], [722 mm, -1300 mm + outer_diameter / 2], [722 mm, -1222 mm], [726 mm, -1225 mm], [747 mm, -1225 mm], [750 mm, -1228 mm], [750 mm, -1300 mm + centre_hole / 2]], corner: 0.8 mm) }
+  disc = revolve(disc_s, axis: x, at: -1300 mm)
+  sketch blade_s on yz(706 mm) { o = move(spin(rect(4.5 mm, 44 mm, center: [0, 105 mm]), count: 30), by: [-1300 mm, 316 mm]) }
+  // Cooling fins.
+  blade = extrude(blade_s, depth)
+  sketch wheel_bolt_holes_s on yz(760 mm) { o = move(spin(circle(d: wheel_bolt_hole, center: [0, 55 mm]), count: 5), by: [-1300 mm, 316 mm]) }
+  wheel_bolt_holes = cut(wheel_bolt_holes_s, depth: 25 mm)
+  tolerance centre = size(disc.sides.near([746 mm, -1267.8 mm, 316 mm]), fit: "H9")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

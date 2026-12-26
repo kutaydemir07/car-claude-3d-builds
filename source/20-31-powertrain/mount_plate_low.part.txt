@@ -1,0 +1,14 @@
+partdown 3
+part "Mount lower plate and stud" {
+  material "1018 steel"
+  color "#a3a8ad"
+  made by machine
+  or made by turn, material "304 stainless"
+  param part_thickness = 4 mm in 3.52..4.48 mm "Thickness"
+  param outer_diameter = 64 mm in 56.3..71.7 mm "Outer diameter"
+  sketch plate_s on xy(200 mm) { o = round(circle(d: outer_diameter, center: [250 mm, -1180 mm]) + circle(d: 14 mm, center: [250 mm, -1206 mm]), 1 mm) }
+  plate = extrude(plate_s, part_thickness)
+  sketch stud_s on xy(176 mm) { o = circle(d: 10 mm, center: [250 mm, -1180 mm]) }
+  stud = extrude(stud_s, 25 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

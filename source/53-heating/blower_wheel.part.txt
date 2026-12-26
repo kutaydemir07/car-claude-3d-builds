@@ -1,0 +1,19 @@
+partdown 3
+part "Blower wheel" {
+  material "Polypropylene" (density: 1040 kg/m3)
+  color "#e7e4da"
+  made by injection_mold
+  or made by print, material "ABS"
+  sketch base_s on xy { o = circle(d: 112 mm) }
+  base = extrude(base_s, 2 mm)
+  sketch blade_s on xy { o = spin(slot(from: [46 mm, -3 mm], to: [54.4 mm, 3 mm], width: 1.6 mm), count: 32) }
+  // Blades curved forwards.
+  blades = extrude(blade_s, 52 mm)
+  sketch ring_s on xy(49 mm) { o = circle(d: 112 mm) - circle(d: 90 mm) }
+  ring_body = extrude(ring_s, 3 mm)
+  sketch hub_s on xy { o = circle(d: 18 mm) }
+  hub = extrude(hub_s, 24 mm)
+  sketch hole_s on xy { o = circle(d: 6.1 mm) }
+  hole_cut = cut(hole_s)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

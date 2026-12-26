@@ -1,0 +1,14 @@
+partdown 3
+part "Valve cable bracket" {
+  material "1018 steel"
+  color "#8f959b"
+  made by laser then bend then coat
+  or made by stamp then coat
+  sketch profile on xz(742 mm) { o = stroke([[48 mm, 584 mm], [122 mm, 584 mm], [122 mm, 634 mm]], width: 2 mm) }
+  // Holds the end of the cable sheath fixed to the valve.
+  sheet = extrude(profile, 34 mm, down: true)
+  bend_radius = fillet(edges(near: [123 mm, -725 mm, 583 mm]), 3 mm)
+  sketch hole_s on yz(130 mm) { o = circle(d: 5.2 mm, center: [-725 mm, 622 mm]) }
+  hole_cut = cut(hole_s, depth: 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

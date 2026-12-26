@@ -1,0 +1,10 @@
+partdown 3
+part "Tie rod end liner upper half" {
+  material "ABS"
+  color "#d8d4c2"
+  made by injection_mold
+  or made by print, material "ABS"
+  sketch bearing_s on xz(1415 mm) { o = path([679.036 mm, 223.521 mm], line([679.08 mm, 223.721 mm]), line([680.674 mm, 223.721 mm]), arc([684.3 mm, 215.05 mm], through: [683.348 mm, 219.745 mm]), line([683.05 mm, 215.05 mm]), arc([679.036 mm, 223.521 mm], through: [681.985 mm, 219.732 mm])) }
+  bearing = revolve(bearing_s, axis: y, at: 672 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

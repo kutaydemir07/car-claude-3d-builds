@@ -1,0 +1,15 @@
+partdown 3
+part "Rear bumper beam" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 4.4 kg
+  param length_crossmember = 70 mm in 59.5..80.5 mm "Crossmember length"
+  param length_flange = 5.8 mm in 4.93..6.67 mm "Flange length"
+  sketch crossmember_s on xy(425 mm) { o = polygon([[-655 mm, 2210 mm], [655 mm, 2210 mm], [640 mm, 2226 mm], [300 mm, 2252 mm], [-300 mm, 2252 mm], [-640 mm, 2226 mm]], corner: 6 mm) - polygon([[-646 mm, 2213 mm], [646 mm, 2213 mm], [636 mm, 2223.4 mm], [298 mm, 2249 mm], [-298 mm, 2249 mm], [-636 mm, 2223.4 mm]], corner: 3 mm) }
+  crossmember = extrude(crossmember_s, length_crossmember)
+  sketch flange_s on xz(-2211 mm) { o = rect(68 mm, 64 mm, center: [620 mm, 460 mm], corner: 6 mm) + rect(68 mm, 64 mm, center: [-620 mm, 460 mm], corner: 6 mm) }
+  flange_plate = extrude(flange_s, length_flange)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

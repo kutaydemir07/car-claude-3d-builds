@@ -1,0 +1,15 @@
+partdown 3
+part "Sill rear extension" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 1.6 kg
+  param length_box = 164.8 mm in 140.08..189.52 mm "Box length"
+  param sheet_thickness = 1.4 mm in 0.84..2.24 mm "Material thickness"
+  sketch box_s on xz(-922 mm) { o = polygon([[700 mm, 209 mm], [774 mm, 209 mm], [792 mm, 262 mm], [792 mm, 283.4 mm], [700 mm, 283.4 mm]], corner: [6 mm, 10 mm, 10 mm, 6 mm, 6 mm]) - offset(polygon([[700 mm, 209 mm], [774 mm, 209 mm], [792 mm, 262 mm], [792 mm, 283.4 mm], [700 mm, 283.4 mm]], corner: [6 mm, 10 mm, 10 mm, 6 mm, 6 mm]), -2.8 mm) }
+  box = extrude(box_s, length_box)
+  sketch middle_panel_s on xz(-757.4 mm) { o = rect(88 mm, 69 mm, center: [746 mm, 246.5 mm], corner: 5 mm) }
+  middle_panel = extrude(middle_panel_s, sheet_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Secondary piston seals" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  param outer_diameter = 20.56 mm in 16.45..25.7 mm "Outer diameter"
+  sketch pressure_s on xy(735 mm) { o = polygon([[337.1 mm, -884.5 mm], [339.6 mm, -884.5 mm], [330 mm + outer_diameter / 2, -885.7 mm], [330 mm + outer_diameter / 2, -888.1 mm], [339.1 mm, -886.7 mm], [338 mm, -886.7 mm], [337.1 mm, -887.9 mm]], corner: [0.15 mm, 0.15 mm, 0.15 mm, 0.15 mm, 0.15 mm, 0.15 mm, 0.15 mm]) }
+  pressure = revolve(pressure_s, axis: y, at: 330 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

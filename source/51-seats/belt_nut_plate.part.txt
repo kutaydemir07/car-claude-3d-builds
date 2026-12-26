@@ -1,0 +1,16 @@
+partdown 3
+part "Upper belt weld plate" {
+  material "1018 steel"
+  color "#6f757b"
+  made by turn then drill then weld
+  or made by laser then drill then weld
+  param diameter = 37.4 mm in 30..37.8 mm "Diameter; fits the 38 mm hole in the pillar"
+  param thick = 8.8 mm in 7..9.5 mm "Thickness"
+  // Welded round its edge into the socket of the B-pillar; the upper belt bolt screws into it.
+  sketch plate_s on xy { o = circle(d: diameter) }
+  plate = extrude(plate_s, thick)
+  outer_part = hole(plate.end, at: [0, 0], thread: "M10")
+  edge_part = chamfer(edges(plate.end, plate.sides) + edges(plate.start, plate.sides), 1 mm)
+  tolerance seat_fit = size(plate.sides, fit: "d9")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

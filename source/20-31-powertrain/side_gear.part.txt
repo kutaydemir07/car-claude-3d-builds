@@ -1,0 +1,20 @@
+partdown 3
+part "Differential side gear" {
+  material "20MnCr5 steel" (density: 7850 kg/m3)
+  color "#a3a6aa"
+  made by forge then machine then heat_treat
+  or made by machine, material "20MnCr5 steel" (density: 7850 kg/m3)
+  param hub_d = 40 mm in 36..41 mm "Hub diameter"
+  param spline_d = 25 mm in 22..27 mm "Spline hole"
+  sketch outer_a on yz(8 mm) { o = gear(16, module: 1.6 mm, cone: 57.9946 deg, pressure_angle: 28 deg, backlash: 0.2 mm) }
+  sketch outer_b on yz(17 mm) { o = gear(16, module: 3.4 mm, cone: 57.9946 deg, pressure_angle: 28 deg, backlash: 0.3 mm) }
+  outer_part = loft([outer_a, outer_b])
+  sketch limit_s on yz { o = circle(r: 23.4 mm) }
+  limit_stop = cut(limit_s, outside: true)
+  sketch hub_s on yz(16.9 mm) { o = circle(d: hub_d) }
+  hub = extrude(hub_s, 13 mm)
+  sketch hole_s on yz(32 mm) { o = circle(d: spline_d) + spin(rect(2.8 mm, 2.8 mm, center: [12.6 mm, 0]), count: 16) }
+  hole_cut = cut(hole_s, depth: 27 mm)
+  frame axis_b = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, -1300 mm, -316 mm], z: [0, 0, 1], x: [0, 1, 0])
+}

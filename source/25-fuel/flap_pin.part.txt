@@ -1,0 +1,14 @@
+partdown 3
+part "Fuel flap pin" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#9b9ea3"
+  bought
+  designation "3.2 x 27 mm"
+  param diameter = 3.2 mm in 3..4 mm "Pin diameter"
+  param length = 27 mm in 26..28 mm "Pin length"
+  sketch pin_s on xy(704.5 mm) { o = circle(d: diameter, center: [828 mm, 1850 mm]) }
+  pin = extrude(pin_s, length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // Fit and position tolerances.
+  tolerance pin_diameter = size(pin.sides, fit: "h9")
+}

@@ -1,0 +1,26 @@
+partdown 3
+part "Rear wheel hub" {
+  material "1018 steel"
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine
+  mass 2.1 kg
+  param bearing_diameter = 40 mm in 32..50 mm "Bearing seat diameter"
+  param flange_diameter = 132 mm in 105.6..165 mm "Flange diameter"
+  param centring_diameter = 64 mm in 51.2..80 mm "Wheel locating diameter"
+  param wheel_bolt_thread = 12 mm in 9.6..15 mm "Wheel bolt thread"
+  param splined_hole = 26 mm in 20.8..32.5 mm "Splined hole diameter"
+  param ring_bearing = 56 mm in 44.8..70 mm "Tone ring seat diameter"
+  sketch hub_s on xy(316 mm) { o = polygon([[672.05 mm, 1300 mm + splined_hole / 2], [672.05 mm, 1300 mm + bearing_diameter / 2], [710 mm, 1300 mm + bearing_diameter / 2], [710 mm, 1300 mm + ring_bearing / 2], [719 mm, 1300 mm + ring_bearing / 2], [719.5 mm, 1331 mm], [728 mm, 1334 mm], [732 mm, 1340 mm], [732 mm, 1300 mm + flange_diameter / 2], [742 mm, 1300 mm + flange_diameter / 2], [742 mm, 1300 mm + centring_diameter / 2], [752 mm, 1300 mm + centring_diameter / 2], [754 mm, 1330 mm], [754 mm, 1319.5 mm], [738 mm, 1319.5 mm], [738 mm, 1300 mm + splined_hole / 2]], corner: [1 mm, 0.6 mm, 0.5 mm, 0.5 mm, 0.4 mm, 0.5 mm, 1 mm, 4 mm, 1 mm, 1 mm, 0.5 mm, 1 mm, 1 mm, 1 mm, 1 mm, 0.5 mm]) }
+  hub = revolve(hub_s, axis: x, at: 1300 mm)
+  sketch wheel_bolt_threads_s on yz(760 mm) { o = repeat(circle(d: wheel_bolt_thread), at: [[1300 mm, 371 mm], [1247.692 mm, 332.996 mm], [1267.672 mm, 271.504 mm], [1332.328 mm, 271.504 mm], [1352.308 mm, 332.996 mm]]) }
+  wheel_bolt_threads = cut(wheel_bolt_threads_s, depth: 40 mm)
+  sketch spline_s on yz(740 mm) { o = move(spin(rect(1.8 mm, 4 mm, center: [0, 12.2 mm]), count: 24), by: [1300 mm, 316 mm]) }
+  // Spline teeth of the half shaft.
+  spline_teeth = cut(spline_s, depth: 70 mm)
+  tolerance bearing_fit = size(hub.sides.near([690 mm, 1300 mm, 336 mm]), fit: "k6")
+  tolerance rim_centring = size(hub.sides.near([746 mm, 1300 mm, 348 mm]), fit: "h8")
+  tolerance ring_fit = size(hub.sides.near([715 mm, 1300 mm, 344 mm]), fit: "p6")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [740 mm, 1300 mm, 316 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

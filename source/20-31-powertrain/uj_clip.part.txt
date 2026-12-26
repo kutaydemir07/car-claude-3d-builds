@@ -1,0 +1,11 @@
+partdown 3
+part "Cross circlip" {
+  material "51CrV4 spring steel" (density: 7850 kg/m3)
+  color "#5d6268"
+  bought
+  designation "DIN 472 24 x 1.1 mm"
+  param part_thickness = 1.1 mm in 0.8..1.15 mm "Circlip thickness"
+  sketch ring_s on xy(28.55 mm) { o = circle(r: 12.85 mm) - circle(r: 9.6 mm) - rect(9 mm, 8 mm, center: [0, 12 mm]) }
+  ring_body = extrude(ring_s, part_thickness)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

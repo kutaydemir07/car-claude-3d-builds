@@ -1,0 +1,22 @@
+partdown 3
+part "Door hinge door leaf" {
+  material "1018 steel"
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine
+  param length_base = 5 mm in 4.25..5.75 mm "Base length"
+  param length_eye = 20 mm in 17..23 mm "Eye length"
+  param length_bolt0 = 5.2 mm in 4.42..5.98 mm "Bolt 1 length"
+  param hole_1 = 11 mm in 9.9..12.65 mm "Hole diameter"
+  sketch base_s on xz(474.2 mm) { o = rect(53 mm, 84 mm, center: [772.5 mm, 440 mm], corner: 5 mm) }
+  base = extrude(base_s, length_base)
+  sketch eye_s on xy(430 mm) { o = round(circle(d: 15 mm, center: [796 mm, -486.5 mm]) + polygon([[788.5 mm, -486.5 mm], [802 mm, -482.5 mm], [800 mm, -478 mm], [770 mm, -478 mm]]), 1.5 mm) }
+  eye = extrude(eye_s, length_eye)
+  bush_hole = cut(along: [[796 mm, -486.5 mm, 420 mm], [796 mm, -486.5 mm, 460 mm]], d: hole_1)
+  sketch bolt0_s on xz(479 mm) { o = move(ngon(6, across: 13 mm), by: [758 mm, 408 mm]) }
+  bolt0 = extrude(bolt0_s, length_bolt0)
+  sketch bolt1_s on xz(479 mm) { o = move(ngon(6, across: 13 mm), by: [758 mm, 472 mm]) }
+  bolt1 = extrude(bolt1_s, 5.2 mm)
+  tolerance bush_bearing = size(bush_hole.walls, plus: 0.018 mm, minus: 0)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

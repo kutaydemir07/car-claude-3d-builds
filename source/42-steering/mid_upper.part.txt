@@ -1,0 +1,18 @@
+partdown 3
+part "Intermediate shaft splined half" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#a5a8ac"
+  made by forge then machine then heat_treat
+  or made by machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param shaft_d = 16 mm in 14..18 mm "Shaft diameter"
+  param spline_n: count = 10 in 8..14 "Number of splines"
+  sketch m_s on xz { o = polygon([[0, -400 mm], [6.3 mm, -400 mm], [7.3 mm, -399 mm], [7.3 mm, -60 mm], [8.5 mm, -58 mm], [8.5 mm, -44 mm], [shaft_d / 2 - 0.5 mm, -42 mm], [shaft_d / 2 - 0.5 mm, -19 mm], [0, -19 mm]]) }
+  shaft = revolve(m_s, axis: y)
+  sketch f_s on xy(-396 mm) { o = spin(rect(2.6 mm, 2.2 mm, center: [7.4 mm, 0]), count: spline_n) }
+  spline_teeth = extrude(f_s, 326 mm)
+  sketch t_s on xy(-41 mm) { o = spin(rect(0.9 mm, 1 mm, center: [shaft_d / 2 - 0.55 mm, 0]), count: 20) }
+  knurl = extrude(t_s, 22 mm)
+  sketch k_s on xz { o = rect(3 mm, 9.2 mm, center: [8.7 mm, -31 mm]) }
+  channel = cut(k_s, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Exhaust sealing ring" {
+  material "Graphite composite" (density: 1800 kg/m3)
+  color "#54575b"
+  made by stamp
+  or made by laser, material "304 stainless"
+  param outer_d = 66 mm in 62..70 mm "Ring outer diameter"
+  param part_thickness = 1.5 mm in 1..2 mm "Ring thickness"
+  sketch ring_s on xy { o = circle(d: outer_d) - circle(d: 50.5 mm) }
+  ring_body = extrude(ring_s, part_thickness)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,26 @@
+partdown 3
+part "Throttle cable bracket" {
+  material "1018 steel"
+  color "#b7bbc0"
+  made by stamp
+  or made by laser, material "304 stainless"
+  param part_thickness = 3 mm in 2.64..3.36 mm "Thickness"
+  // Bolted under the plenum, it holds the throttle cable's sheath in line with the pulley and carries the fixed pin of the return spring.
+  sketch body_s on yz(304.2 mm) { o = round(polygon([[-1456 mm, 682 mm], [-1420 mm, 682 mm], [-1410 mm, 692 mm], [-1410 mm, 719 mm], [-1424 mm, 719 mm], [-1424 mm, 711 mm], [-1440 mm, 700 mm], [-1456 mm, 700 mm]]), 3 mm) }
+  body = extrude(body_s, part_thickness)
+  sketch elbow_s on yz(306 mm) { o = rect(4 mm, 20 mm, center: [-1412 mm, 708.5 mm], corner: 1 mm) }
+  elbow = extrude(elbow_s, 20 mm)
+  sketch spring_pin_body_s on yz(306 mm) { o = circle(d: 4 mm, center: [-1428 mm, 688 mm]) }
+  spring_pin_body = extrude(spring_pin_body_s, 25.5 mm)
+  sketch spring_pin_head_s on yz(330 mm) { o = circle(d: 6.4 mm, center: [-1428 mm, 688 mm]) }
+  spring_pin_head = extrude(spring_pin_head_s, 1.5 mm)
+  sketch sheath_hole_s on xz(1416 mm) { o = circle(d: 8 mm, center: [315 mm, 708.5 mm]) }
+  sheath_hole = cut(sheath_hole_s, depth: 8 mm)
+  sketch screw_s on yz(309 mm) { o = circle(d: 6.4 mm, center: [-1447 mm, 692 mm]) }
+  screw = cut(screw_s, depth: 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // Way of the throttle cable: where the wire meets the pulley, z is the direction in which it is pulled.
+  frame throttle_cable_route = place(origin: [315 mm, -1488 mm, 708.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  // Fixed pin of the spring: z is the pin's axis, x faces forward.
+  frame spring_pin = place(origin: [328 mm, -1428 mm, 688 mm], z: [1, 0, 0], x: [0, -1, 0])
+}

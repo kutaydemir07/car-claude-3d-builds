@@ -1,0 +1,16 @@
+partdown 3
+part "Battery cell link" {
+  material "1018 steel"
+  color "#9aa0a6"
+  made by cast
+  param part_thickness = 4.4 mm in 3.52..5.5 mm "Thickness"
+  sketch foot1_s on xy(606.1 mm) { o = rect(14 mm, 12 mm, center: [-485 mm, 1831 mm], corner: 1.5 mm) }
+  foot1 = extrude(foot1_s, part_thickness)
+  sketch bridge_upper_s on xy(618.6 mm) { o = rect(14 mm, 31.45 mm, center: [-485 mm, 1840.725 mm], corner: 2 mm) }
+  bridge_upper = extrude(bridge_upper_s, 4.4 mm)
+  sketch post1_s on xy(606.1 mm) { o = rect(10 mm, 9 mm, center: [-485 mm, 1831.5 mm], corner: 1.5 mm) }
+  post1 = extrude(post1_s, 12.9 mm)
+  sketch post2_s on xy(606.1 mm) { o = rect(10 mm, 9 mm, center: [-485 mm, 1849.95 mm], corner: 1.5 mm) }
+  post2 = extrude(post2_s, 12.9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

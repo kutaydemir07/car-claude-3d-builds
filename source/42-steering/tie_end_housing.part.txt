@@ -1,0 +1,20 @@
+partdown 3
+part "Tie rod end housing" {
+  material "1018 steel"
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine
+  param depth = 12.8 mm in 10.24..16 mm "Depth"
+  sketch body_s on xz(1415 mm) { o = path([672 mm, 198.5 mm], line([689 mm, 198.5 mm]), line([689 mm, 215.8 mm]), line([687.179 mm, 215.8 mm]), arc([684.249 mm, 224 mm], through: [686.314 mm, 220.114 mm]), line([672 mm, 224 mm]), line([672 mm, 198.5 mm])) }
+  body = revolve(body_s, axis: y, at: 672 mm)
+  sketch stem_s on xy(215 mm) { o = polygon([[600 mm, -1407.95 mm], [600 mm, -1404 mm], [648 mm, -1404 mm], [658 mm, -1406 mm], [658 mm, -1415 mm], [642 mm, -1415 mm], [642 mm, -1407.95 mm]]) }
+  stem = revolve(stem_s, axis: x, at: -1415 mm)
+  sketch neck_s on xy(203 mm) { o = rect(24 mm, 18 mm, center: [652 mm, -1415 mm], corner: 3 mm) }
+  neck = extrude(neck_s, depth)
+  // The space in which the bellows moves stays free.
+  sketch bellows_share_s on xz(1415 mm) { o = path([687.179 mm, 215.8 mm], line([689.382 mm, 215.8 mm]), arc([683.565 mm, 228 mm], through: [687.706 mm, 222.488 mm]), line([679.877 mm, 228 mm]), arc([687.179 mm, 215.8 mm], through: [685.339 mm, 222.287 mm])) }
+  bellows_share = cut(bellows_share_s, axis: y, at: 672 mm)
+  sketch seat_s on xz(1415 mm) { o = path([672 mm, 227 mm], line([680.457 mm, 227 mm]), line([680.457 mm, 224 mm]), arc([684.35 mm, 215 mm], through: [683.335 mm, 219.903 mm]), line([684.35 mm, 202.1 mm]), line([685.6 mm, 202.1 mm]), line([685.6 mm, 197.5 mm]), line([672 mm, 197.5 mm]), line([672 mm, 227 mm])) }
+  seat_b = cut(seat_s, axis: y, at: 672 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

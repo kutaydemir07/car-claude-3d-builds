@@ -1,0 +1,56 @@
+partdown 3
+part "Dashboard main carrier" {
+  material "1018 steel"
+  color "#3a3e43"
+  made by bend then weld then coat
+  or made by cast, material "Magnesium AM60" (density: 1800 kg/m3)
+  param tube_d = 34 mm in 30..42 mm "Pipe diameter"
+  param sheet_thickness = 2 mm in 1.5..3 mm "Tube wall"
+  param end_y = -561 mm in -570..-550 mm "End connection, lengthwise"
+  param end_z = 640 mm in 630..650 mm "End connection, height"
+  param bolt_middle = 78 mm in 60..90 mm "Distance between end bolts"
+  // Tube between the hinge pillars; dashboard, column, screens and centre panel hang on it.
+  tube_body = tube(along: [[-697 mm, end_y, end_z + 6 mm], [-650 mm, end_y, end_z + 6 mm], [-556 mm, -430 mm, 793 mm], [556 mm, -430 mm, 793 mm], [650 mm, end_y, end_z + 6 mm], [697 mm, end_y, end_z + 6 mm]], d: tube_d, bend: 44 mm)
+  sketch flange_s on yz(696 mm) { o = rect(28 mm, bolt_middle + 18 mm, center: [end_y, end_z], corner: 7 mm) - circle(d: 8.6 mm, center: [end_y, end_z + bolt_middle / 2]) - circle(d: 8.6 mm, center: [end_y, end_z - bolt_middle / 2]) }
+  // Flanges bolted to the pillars.
+  flange_plate = extrude(flange_s, 4 mm)
+  flange_r = mirror(flange_plate, across: yz)
+  frame column_side = place(origin: [370 mm, -130 mm, 830 mm], z: [0.9924, -0.1229, 0], x: [0.1116, 0.9032, 0.4145])
+  sketch arm_s on column_side { o = polygon([[-316 mm, -14 mm], [-284 mm, -14 mm], [-277 mm, 60 mm], [-276 mm, 92 mm], [-304 mm, 92 mm], [-309 mm, 60 mm]], corner: [1 mm, 1 mm, 20 mm, 1 mm, 1 mm, 20 mm]) }
+  // Hanger of the steering column.
+  arm_l = extrude(arm_s, 4 mm, from: 27 mm)
+  arm_r = extrude(arm_s, 4 mm, from: -31 mm)
+  sketch foot_s on column_side { o = rect(32 mm, 4 mm, center: [-300 mm, -12 mm]) }
+  foot_l = extrude(foot_s, 23 mm, from: 28 mm)
+  foot_r = extrude(foot_s, 23 mm, from: -51 mm)
+  frame column = place(origin: [370 mm, -130 mm, 830 mm], z: [0.0509, 0.4113, -0.9101], x: [0.9924, -0.1229, 0])
+  sketch hole_s on column { o = repeat(circle(d: 9 mm), at: [[38 mm, 300 mm], [-38 mm, 300 mm]]) }
+  column_hole = cut(hole_s, both: true, depth: 60 mm)
+  sketch legs_s on xz(410 mm) {
+  l = stroke([[130 mm, 793 mm], [130 mm, 512 mm], [140 mm, 478 mm], [142.8 mm, 412 mm]], width: 4 mm)
+  r = l + mirror(l, across: y)
+  }
+  // Two legs down to the tunnel.
+  legs = extrude(legs_s, 40 mm)
+  sketch leg_hole_s on yz { o = circle(d: 8.6 mm, center: [-430 mm, 428 mm]) }
+  leg_hole = cut(leg_hole_s)
+  sketch hanger_s on yz(104.4 mm) { o = polygon([[-438 mm, 786 mm], [-416 mm, 780 mm], [-326 mm, 702 mm], [-326 mm, 672 mm], [-344 mm, 672 mm], [-438 mm, 764 mm]], corner: 3 mm) }
+  // Hangers of the centre panel and the multimedia unit.
+  drop_link_l = extrude(hanger_s, 3.8 mm)
+  drop_link_r = mirror(drop_link_l, across: yz)
+  sketch shelf_s on xy(808 mm) { o = rect(50 mm, 52 mm, center: [0, -405 mm], corner: 3 mm) + rect(50 mm, 52 mm, center: [370 mm, -405 mm], corner: 3 mm) }
+  // Shelves for the feet of the screens.
+  shelves = extrude(shelf_s, 4 mm)
+  sketch lug_s on xz(428 mm) { o = repeat(rect(20 mm, 36 mm, corner: 2 mm), at: [[188 mm, 824 mm], [-188 mm, 824 mm], [-540 mm, 824 mm], [546 mm, 824 mm]]) }
+  // Lugs that seat the dashboard from above.
+  lugs = extrude(lug_s, 4 mm)
+  datum A = face(flange_plate.end)
+  weld = fillet(edges(tube_body.sides, flange_plate, concave), 2.5 mm)
+  // The tube is hollow; its ends open through the flanges.
+  tube_inside = cut(along: [[-705 mm, end_y, end_z + 6 mm], [-650 mm, end_y, end_z + 6 mm], [-556 mm, -430 mm, 793 mm], [556 mm, -430 mm, 793 mm], [650 mm, end_y, end_z + 6 mm], [705 mm, end_y, end_z + 6 mm]], d: tube_d - 2 * sheet_thickness, bend: 44 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame bolt_1 = place(origin: [696 mm, end_y, end_z + bolt_middle / 2], z: [-1, 0, 0], x: [0, 1, 0])
+  frame bolt_2 = place(origin: [696 mm, end_y, end_z - bolt_middle / 2], z: [-1, 0, 0], x: [0, 1, 0])
+  frame bolt_3 = place(origin: [-696 mm, end_y, end_z + bolt_middle / 2], z: [1, 0, 0], x: [0, 1, 0])
+  frame bolt_4 = place(origin: [-696 mm, end_y, end_z - bolt_middle / 2], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Boot striker" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  param length_base = 4.9 mm in 4.17..5.64 mm "Base length"
+  param diameter_ring = 8.6 mm in 7.31..9.89 mm "Ring diameter"
+  ring_body = tube(along: [[-19.6 mm, 2140 mm, 853 mm], [-19.6 mm, 2140 mm, 822 mm], [19.6 mm, 2140 mm, 822 mm], [19.6 mm, 2140 mm, 853 mm]], d: diameter_ring, bend: 6 mm)
+  sketch base_s on xy(851.5 mm) { o = round(rect(64 mm, 48 mm, center: [0, 2140 mm]), 6 mm) }
+  base = extrude(base_s, length_base)
+  tolerance rod_diameter = size(ring_body.sides.near([0, 2140 mm, 822 mm - diameter_ring / 2]), plus: 0, minus: 0.09 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame rod = place(origin: [0, 2140 mm, 822 mm], z: [-1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Diaphragm spring" {
+  material "51CrV4 spring steel" (density: 7850 kg/m3)
+  color "#4d5258"
+  made by stamp then heat_treat
+  or made by laser then form then heat_treat, material "51CrV4 spring steel" (density: 7850 kg/m3)
+  param part_thickness = 2.3 mm in 1.8..2.8 mm "Spring sheet thickness"
+  param slit_width = 3 mm in 2..4 mm "Slot width"
+  sketch cone_s on xy { o = polygon([[22 mm, -940.6 mm], [102 mm, -952.05 mm], [102 mm, -952.05 mm + part_thickness], [22 mm, -940.6 mm + part_thickness]]) }
+  cone_face = revolve(cone_s, axis: y)
+  // Slots that separate the fingers.
+  sketch slit_s on xz(960 mm) { o = spin(slot(from: [10 mm, 0], to: [70 mm, 0], width: slit_width) + circle(d: 8 mm, center: [71 mm, 0]), count: 18) }
+  slit = cut(slit_s, depth: 30 mm)
+  frame axis_b = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

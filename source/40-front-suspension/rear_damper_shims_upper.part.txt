@@ -1,0 +1,12 @@
+partdown 3
+part "Piston valve shims upper" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "Damper shim stack"
+  param outer_diameter = 31 mm in 24.8..38.75 mm "Outer diameter"
+  sketch washers_s on xz(0) { o = polygon([[5.1 mm, -204.95 mm], [outer_diameter / 2, -204.95 mm], [outer_diameter / 2, -203.55 mm], [10 mm, -203.55 mm], [10 mm, -202.55 mm], [7.5 mm, -202.55 mm], [7.5 mm, -200.75 mm], [5.1 mm, -200.75 mm]]) }
+  washers = revolve(washers_s, axis: y, at: 0)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

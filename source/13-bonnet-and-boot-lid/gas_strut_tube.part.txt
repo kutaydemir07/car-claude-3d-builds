@@ -1,0 +1,26 @@
+partdown 3
+part "Gas strut cylinder" {
+  material "1018 steel"
+  color "#5a6067"
+  bought
+  designation "Gas strut 275-470 mm"
+  param length = 246 mm in 200..320 mm "Body length"
+  sketch eye_s on yz(-8 mm) { o = circle(r: 10.5 mm) }
+  eye = extrude(eye_s, 14 mm)
+  sketch g_s on xy(6 mm) { o = circle(d: 18 mm) }
+  body = extrude(g_s, length - 6 mm)
+  r_eye = fillet(edges(eye, body, concave), 1 mm)
+  end_piece = fillet(edges(body.end, body.sides), 1.2 mm)
+  sketch top_s on xy { o = path([-6.4 mm, 0], arc([6.4 mm, 0], through: [0, 6.4 mm])) }
+  top = cut(top_s, axis: x)
+  sketch mouth_s on yz(20 mm) { o = circle(r: 4.9 mm) }
+  mouth = cut(mouth_s, depth: 20 mm)
+  sketch h_s on xy(length - 14 mm) { o = circle(d: 15.4 mm) }
+  gas_tank = cut(h_s, depth: length - 32 mm)
+  sketch m_s on xy(length) { o = circle(d: 8.3 mm) }
+  shaft_seat = cut(m_s, depth: 16 mm)
+  sketch o_s on xy(length - 5 mm) { o = circle(d: 11.6 mm) }
+  seal_seat = cut(o_s, depth: 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

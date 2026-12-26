@@ -1,0 +1,20 @@
+partdown 3
+part "Vapour valve coil case" {
+  material "PA12"
+  color "#1d1f21"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param outer_d = 27 mm in 25..30 mm "Case diameter"
+  sketch box_s on xy(732.05 mm) { o = circle(d: outer_d, center: [240 mm, -968 mm]) }
+  box = extrude(box_s, 23.95 mm)
+  edge_part = fillet(edges(box.end), 2 mm)
+  sketch socket_s on xy(755 mm) { o = rect(16 mm, 11 mm, center: [240 mm, -968 mm], corner: 2 mm) }
+  socket = extrude(socket_s, 13 mm)
+  sketch socket_inner_s on xy(769 mm) { o = rect(13 mm, 8 mm, center: [240 mm, -968 mm], corner: 1 mm) }
+  socket_inner = cut(socket_inner_s, depth: 11 mm)
+  sketch inner_s on xy(753.3 mm) { o = circle(r: 11.7 mm, center: [240 mm, -968 mm]) }
+  inner_part = cut(inner_s, depth: 22.3 mm)
+  sketch end_s on xy(757 mm) { o = rect(0.8 mm, 2.4 mm, center: [237 mm, -968 mm]) + rect(0.8 mm, 2.4 mm, center: [243 mm, -968 mm]) }
+  end_piece = extrude(end_s, 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

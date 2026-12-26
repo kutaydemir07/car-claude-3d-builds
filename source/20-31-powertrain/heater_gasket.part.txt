@@ -1,0 +1,12 @@
+partdown 3
+part "Heater outlet gasket" {
+  material "Gasket fibre" (density: 1500 kg/m3)
+  color "#5b5a52"
+  made by cut
+  or made by laser
+  param part_thickness = 0.5 mm in 0.44..0.56 mm "Thickness"
+  param outer_diameter = 26 mm in 22.9..29.1 mm "Outer diameter"
+  sketch gasket_s on xz(999.5 mm) { o = round(circle(d: outer_diameter, center: [60 mm, 600 mm]) + circle(d: 14 mm, center: [49 mm, 584 mm]) + circle(d: 14 mm, center: [71 mm, 584 mm]), 3 mm) - circle(d: 14 mm, center: [60 mm, 600 mm]) - circle(d: 6.6 mm, center: [49 mm, 584 mm]) - circle(d: 6.6 mm, center: [71 mm, 584 mm]) }
+  gasket = extrude(gasket_s, part_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

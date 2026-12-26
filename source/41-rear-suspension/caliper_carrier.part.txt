@@ -1,0 +1,23 @@
+partdown 3
+part "Caliper carrier" {
+  material "Grey cast iron" (density: 7200 kg/m3)
+  color "#7c8084"
+  made by cast then machine
+  or made by machine
+  mass 1.3 kg
+  sketch plate_s on yz(690 mm) {
+    upper = slot(from: [-1200 mm, 388 mm], to: [-1166 mm, 396 mm], width: 32 mm, end_width: 30 mm)
+    lower = slot(from: [-1200 mm, 244 mm], to: [-1166 mm, 236 mm], width: 32 mm, end_width: 30 mm)
+    outer_part = polygon([[-1172 mm, 230 mm], [-1150 mm, 232 mm], [-1137 mm, 254 mm], [-1137 mm, 378 mm], [-1150 mm, 400 mm], [-1172 mm, 402 mm], [-1164 mm, 374 mm], [-1145 mm, 366 mm], [-1145 mm, 266 mm], [-1164 mm, 258 mm]], corner: 5 mm)
+    o = round(upper + lower + outer_part, 6 mm)
+  }
+  plate = extrude(plate_s, 8 mm)
+  sketch bridge_s on yz(694 mm) { o = rect(26 mm, 30 mm, center: [-1153 mm, 387 mm], corner: 5 mm) + rect(26 mm, 30 mm, center: [-1153 mm, 245 mm], corner: 5 mm) }
+  bridge = extrude(bridge_s, 42 mm)
+  r_bridge = fillet(edges(bridge, plate, concave), 3 mm)
+  sketch screw_s on yz(712 mm) { o = circle(d: 11 mm, center: [-1200 mm, 388 mm]) + circle(d: 11 mm, center: [-1200 mm, 244 mm]) }
+  screw = cut(screw_s, depth: 32 mm)
+  sketch pin_s on yz(730 mm) { o = circle(d: 10.2 mm, center: [-1151 mm, 388 mm]) + circle(d: 10.2 mm, center: [-1151 mm, 244 mm]) }
+  pin = cut(pin_s, depth: 70 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

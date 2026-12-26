@@ -1,0 +1,12 @@
+partdown 3
+part "Glovebox hinge shaft" {
+  material "1018 steel"
+  color "#8f959b"
+  made by saw then coat
+  or made by saw, material "304 stainless"
+  use eye = part("glovebox.part")
+  sketch shaft_s on yz(-521 mm) { o = circle(d: eye.shaft_d - 0.03 mm, center: [eye.hinge_y, eye.hinge_z]) }
+  shaft = extrude(shaft_s, 362 mm)
+  tolerance shaft_fit = size(shaft.sides, fit: "h9")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

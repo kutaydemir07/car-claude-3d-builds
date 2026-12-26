@@ -1,0 +1,11 @@
+partdown 3
+part "Taper bearing outer ring" {
+  material "100Cr6 bearing steel" (density: 7810 kg/m3)
+  color "#c4c8cc"
+  bought
+  designation "40 x 68 x 15 mm"
+  param outer_d = 68 mm in 64..72 mm "Bearing outer diameter"
+  sketch profile_s on xz { o = polygon([[28.756 mm, 0.3 mm], [outer_d / 2, 0.3 mm], [outer_d / 2, 12.9 mm], [32.337 mm, 12.9 mm]], corner: 0.4 mm) }
+  ring_body = revolve(profile_s, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

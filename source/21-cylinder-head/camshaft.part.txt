@@ -1,0 +1,64 @@
+partdown 3
+part "Camshaft" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#8d9399"
+  made by forge then machine
+  or made by machine, material "1018 steel"
+  param journal_diameter = 30 mm in 28..32 mm "Journal diameter"
+  // Shaft body, five journals and axial bearing shoulder.
+  sketch body_s on xz(1012.5 mm) { o = circle(d: 25 mm, center: [0, 656 mm]) }
+  body = extrude(body_s, 471.5 mm)
+  sketch journal_1_s on xz(1455 mm) { o = circle(d: journal_diameter, center: [0, 656 mm]) }
+  journal_1 = extrude(journal_1_s, 23 mm)
+  sketch journal_2_s on xz(1343 mm) { o = circle(d: journal_diameter, center: [0, 656 mm]) }
+  journal_2 = extrude(journal_2_s, 22 mm)
+  sketch journal_3_s on xz(1231 mm) { o = circle(d: journal_diameter, center: [0, 656 mm]) }
+  journal_3 = extrude(journal_3_s, 22 mm)
+  sketch journal_4_s on xz(1119 mm) { o = circle(d: journal_diameter, center: [0, 656 mm]) }
+  journal_4 = extrude(journal_4_s, 22 mm)
+  sketch journal_5_s on xz(1012 mm) { o = circle(d: journal_diameter, center: [0, 656 mm]) }
+  journal_5 = extrude(journal_5_s, 20 mm)
+  sketch shoulder_front_s on xz(1477.4 mm) { o = circle(d: 39 mm, center: [0, 656 mm]) }
+  shoulder_front = extrude(shoulder_front_s, 6.6 mm)
+  sketch shoulder_inner_s on xz(1450 mm) { o = circle(d: 39 mm, center: [0, 656 mm]) }
+  shoulder_inner = extrude(shoulder_inner_s, 4.6 mm)
+  // Rear end that drives the distributor rotor.
+  sketch rear_end_s on xz(996 mm) { o = circle(d: 14 mm, center: [0, 656 mm]) }
+  rear_end = extrude(rear_end_s, 17 mm)
+  sketch claw_slit_s on xz(999.5 mm) { o = rect(3.2 mm, 16 mm, center: [0, 656 mm]) }
+  claw_slit = cut(claw_slit_s, depth: 4.5 mm)
+  // Cam lobes. The cam profile is made of three arcs.
+  sketch lob_1e_s on xz(1413.5 mm) { o = path([-7.185 mm, 640.593 mm], arc([16.564 mm, 659.824 mm], through: [-10.698 mm, 669.211 mm]), arc([19.258 mm, 641.277 mm], through: [18.295 mm, 650.606 mm]), arc([10.398 mm, 634.101 mm], through: [16.677 mm, 635.406 mm]), arc([-7.185 mm, 640.593 mm], through: [1.472 mm, 636.984 mm])) }
+  lob_1e = extrude(lob_1e_s, 15 mm)
+  sketch lob_1g_s on xz(1391.5 mm) { o = path([-16.564 mm, 659.824 mm], arc([7.185 mm, 640.593 mm], through: [10.698 mm, 669.211 mm]), arc([-10.398 mm, 634.101 mm], through: [-1.472 mm, 636.984 mm]), arc([-19.258 mm, 641.277 mm], through: [-16.677 mm, 635.406 mm]), arc([-16.564 mm, 659.824 mm], through: [-18.295 mm, 650.606 mm])) }
+  lob_1g = extrude(lob_1g_s, 15 mm)
+  sketch lob_2e_s on xz(1301.5 mm) { o = path([-15.407 mm, 663.185 mm], arc([3.824 mm, 639.436 mm], through: [13.211 mm, 666.698 mm]), arc([-14.723 mm, 636.742 mm], through: [-5.394 mm, 637.705 mm]), arc([-21.899 mm, 645.602 mm], through: [-20.594 mm, 639.323 mm]), arc([-15.407 mm, 663.185 mm], through: [-19.016 mm, 654.528 mm])) }
+  lob_2e = extrude(lob_2e_s, 15 mm)
+  sketch lob_2g_s on xz(1279.5 mm) { o = path([3.824 mm, 672.564 mm], arc([-15.407 mm, 648.815 mm], through: [13.211 mm, 645.302 mm]), arc([-21.899 mm, 666.398 mm], through: [-19.016 mm, 657.472 mm]), arc([-14.723 mm, 675.258 mm], through: [-20.594 mm, 672.677 mm]), arc([3.824 mm, 672.564 mm], through: [-5.394 mm, 674.295 mm])) }
+  lob_2g = extrude(lob_2g_s, 15 mm)
+  sketch lob_3e_s on xz(1189.5 mm) { o = path([15.407 mm, 648.815 mm], arc([-3.824 mm, 672.564 mm], through: [-13.211 mm, 645.302 mm]), arc([14.723 mm, 675.258 mm], through: [5.394 mm, 674.295 mm]), arc([21.899 mm, 666.398 mm], through: [20.594 mm, 672.677 mm]), arc([15.407 mm, 648.815 mm], through: [19.016 mm, 657.472 mm])) }
+  lob_3e = extrude(lob_3e_s, 15 mm)
+  sketch lob_3g_s on xz(1167.5 mm) { o = path([-3.824 mm, 639.436 mm], arc([15.407 mm, 663.185 mm], through: [-13.211 mm, 666.698 mm]), arc([21.899 mm, 645.602 mm], through: [19.016 mm, 654.528 mm]), arc([14.723 mm, 636.742 mm], through: [20.594 mm, 639.323 mm]), arc([-3.824 mm, 639.436 mm], through: [5.394 mm, 637.705 mm])) }
+  lob_3g = extrude(lob_3g_s, 15 mm)
+  sketch lob_4e_s on xz(1077.5 mm) { o = path([7.185 mm, 671.407 mm], arc([-16.564 mm, 652.176 mm], through: [10.698 mm, 642.789 mm]), arc([-19.258 mm, 670.723 mm], through: [-18.295 mm, 661.394 mm]), arc([-10.398 mm, 677.899 mm], through: [-16.677 mm, 676.594 mm]), arc([7.185 mm, 671.407 mm], through: [-1.472 mm, 675.016 mm])) }
+  lob_4e = extrude(lob_4e_s, 15 mm)
+  sketch lob_4g_s on xz(1055.5 mm) { o = path([16.564 mm, 652.176 mm], arc([-7.185 mm, 671.407 mm], through: [-10.698 mm, 642.789 mm]), arc([10.398 mm, 677.899 mm], through: [1.472 mm, 675.016 mm]), arc([19.258 mm, 670.723 mm], through: [16.677 mm, 676.594 mm]), arc([16.564 mm, 652.176 mm], through: [18.295 mm, 661.394 mm])) }
+  lob_4g = extrude(lob_4g_s, 15 mm)
+  frame gear_screw_k = place(origin: [0, -1484 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  gear_screw = hole(gear_screw_k, at: [[0, 656 mm]], thread: "M10", depth: 28 mm)
+  sketch pin_hole_s on xz(1485 mm) { o = circle(d: 6 mm, center: [0, 669 mm]) }
+  pin_hole = cut(pin_hole_s, depth: 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame axis = place(origin: [0, -1489 mm, 656 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame pin = place(origin: [0, -1489 mm, 669 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame cam_1e = track(lob_1e_s)
+  frame cam_1g = track(lob_1g_s)
+  frame cam_2e = track(lob_2e_s)
+  frame cam_2g = track(lob_2g_s)
+  frame cam_3e = track(lob_3e_s)
+  frame cam_3g = track(lob_3g_s)
+  frame cam_4e = track(lob_4e_s)
+  frame cam_4g = track(lob_4g_s)
+  tolerance journal_t = size(journal_2.sides, fit: "f7")
+  tolerance pin_t = size(pin_hole.walls, fit: "H7")
+}

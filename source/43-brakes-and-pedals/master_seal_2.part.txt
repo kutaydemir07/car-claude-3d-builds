@@ -1,0 +1,11 @@
+partdown 3
+part "Secondary piston rear seal" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  param outer_diameter = 20.56 mm in 16.45..25.7 mm "Outer diameter"
+  sketch seal_s on xy(735 mm) { o = polygon([[338.05 mm, -868.8 mm], [330 mm + outer_diameter / 2, -868.8 mm], [330 mm + outer_diameter / 2, -872.8 mm], [338.05 mm, -872.8 mm]], corner: [0.6 mm, 0.6 mm, 0.6 mm, 0.6 mm]) }
+  seal = revolve(seal_s, axis: y, at: 330 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

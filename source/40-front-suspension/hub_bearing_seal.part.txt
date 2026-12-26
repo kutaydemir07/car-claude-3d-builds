@@ -1,0 +1,12 @@
+partdown 3
+part "Wheel bearing seal" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  param outer_diameter = 61.9 mm in 49.52..77.38 mm "Outer diameter"
+  sketch seal_s on xz(0) { o = polygon([[25.1 mm, -0.8 mm], [outer_diameter / 2, -0.8 mm], [outer_diameter / 2, 0.8 mm], [27 mm, 0.8 mm], [25.1 mm, 0.2 mm]], corner: [0.2 mm, 0.2 mm, 0.2 mm, 0.2 mm, 0.2 mm]) }
+  seal = revolve(seal_s, axis: y, at: 0)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

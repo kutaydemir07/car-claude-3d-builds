@@ -1,0 +1,14 @@
+partdown 3
+part "Door light switch" {
+  material "ABS"
+  color "#2a2c2f"
+  bought
+  designation "Door courtesy switch"
+  param length_body = 7.5 mm in 6.38..8.63 mm "Body length"
+  param length_pin = 4 mm in 3.4..4.6 mm "Pin length"
+  sketch body_s on xz(-720 mm) { o = circle(d: 14 mm, center: [800 mm, 520 mm]) }
+  body = extrude(body_s, length_body)
+  sketch pin_s on xz(-713 mm) { o = circle(d: 6 mm, center: [800 mm, 520 mm]) }
+  pin = extrude(pin_s, length_pin)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

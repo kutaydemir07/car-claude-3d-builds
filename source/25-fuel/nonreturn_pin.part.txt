@@ -1,0 +1,17 @@
+partdown 3
+part "Flap pin" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#9b9ea3"
+  made by turn then heat_treat
+  or made by forge then machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param diameter = 2.5 mm in 2..3 mm "Pin diameter"
+  param length = 26 mm in 25..28 mm "Pin length"
+  sketch pin_s on xz(-1913 mm) { o = circle(d: diameter, center: [541.5 mm, 418 mm]) }
+  pin = extrude(pin_s, length)
+  // Lugs spot-welded to the tank sheet.
+  sketch lug_a_s on xz(-1890 mm) { o = polygon([[538.5 mm, 415 mm], [538.5 mm, 421 mm], [543.6 mm, 421 mm], [545.2 mm, 418 mm], [546.2 mm, 415 mm]]) }
+  lug_a = extrude(lug_a_s, 2 mm)
+  sketch lug_b_s on xz(-1912 mm) { o = polygon([[538.5 mm, 415 mm], [538.5 mm, 421 mm], [543.6 mm, 421 mm], [545.2 mm, 418 mm], [546.2 mm, 415 mm]]) }
+  lug_b = extrude(lug_b_s, 2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

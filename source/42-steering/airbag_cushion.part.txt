@@ -1,0 +1,14 @@
+partdown 3
+part "Airbag cushion" {
+  material "PA66 fabric" (density: 700 kg/m3)
+  color "#d8d6cd"
+  made by sew then fold
+  or made by fold, material "PET fabric" (density: 700 kg/m3)
+  param layer_sheet: count = 4 in 3..6 "Number of visible folds"
+  sketch y_s on xy(-17 mm) { o = offset(round(polygon([[-60 mm, 52 mm], [60 mm, 52 mm], [58 mm, -34 mm], [26 mm, -54 mm], [-26 mm, -54 mm], [-58 mm, -34 mm]]), 14 mm), -9.4 mm) - circle(r: 31 mm) }
+  // Cushion folded round the generator.
+  pad = extrude(y_s, 17 mm)
+  sketch k_s on xy(1 mm) { o = repeat(rect(130 mm, 0.8 mm), at: row(from: [0, 36.5 mm], to: [0, -38.5 mm], count: layer_sheet)) }
+  layers = cut(k_s, depth: 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

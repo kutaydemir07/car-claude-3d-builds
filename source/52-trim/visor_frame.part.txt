@@ -1,0 +1,13 @@
+partdown 3
+part "Vanity mirror frame" {
+  material "ABS"
+  color "#cfc7b8"
+  made by injection_mold
+  or made by print, material "ABS"
+  sketch outer_s on xz(-3.5 mm) { o = rect(99.6 mm, 155.6 mm, center: [70 mm, 0], corner: 5.8 mm) - rect(92.4 mm, 148.4 mm, center: [70 mm, 0], corner: 4.2 mm) }
+  frame_piece = extrude(outer_s, 2.2 mm, down: true)
+  sketch lip_s on xz(-5.7 mm) { o = rect(99.6 mm, 155.6 mm, center: [70 mm, 0], corner: 5.8 mm) - rect(88 mm, 144 mm, center: [70 mm, 0], corner: 3 mm) }
+  // Lip that holds the mirror.
+  lip = extrude(lip_s, 0.9 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

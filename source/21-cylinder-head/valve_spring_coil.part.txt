@@ -1,0 +1,10 @@
+partdown 3
+part "Valve spring middle coil" {
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#5c6167"
+  made by form then heat_treat
+  or made by form
+  param wire_diameter = 3.96 mm in 3.48..4.44 mm "Wire diameter"
+  coil = tube(along: helix(d: 25 mm, turns: 0.37873, pitch: 7.316 mm, about: place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])), d: wire_diameter)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

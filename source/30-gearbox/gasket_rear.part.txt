@@ -1,0 +1,13 @@
+partdown 3
+part "Gearbox rear gasket" {
+  material "Gasket fibre" (density: 1500 kg/m3)
+  color "#7d6a4a"
+  made by stamp
+  or made by laser, material "Gasket fibre" (density: 1500 kg/m3)
+  param part_thickness = 0.5 mm in 0.3..0.8 mm "Gasket thickness"
+  use data = part("layshaft.part")
+  let shell_body = formula(e, is: offset(slot(from: [0, 350 mm], to: [0, (350 mm - data.halfshaft_between)], width: 140 mm, end_width: 132 mm) + rect(84 mm, 44 mm, center: [0, 414 mm], corner: 10 mm), e))
+  sketch gasket_s on xz(543.5 mm) { o = shell_body(19 mm) - shell_body(-6 mm) - repeat(circle(d: 8.6 mm), at: [[81 mm, 352 mm], [-81 mm, 352 mm], [77 mm, 274 mm], [-77 mm, 274 mm], [47.4 mm, 214.3 mm], [-47.4 mm, 214.3 mm], [54 mm, 420 mm], [-54 mm, 420 mm]]) }
+  gasket = extrude(gasket_s, part_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

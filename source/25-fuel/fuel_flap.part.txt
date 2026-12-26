@@ -1,0 +1,21 @@
+partdown 3
+part "Fuel filler flap" {
+  material "1018 steel"
+  color "#8e1420"
+  made by stamp then coat
+  or made by laser then bend then weld, material "1018 steel"
+  use shaft = part("flap_pin.part")
+  param diameter = 124.8 mm in 120..126 mm "Flap door diameter"
+  sketch disc_s on yz(815 mm) { o = circle(d: diameter, center: [1900 mm, 740 mm]) }
+  disc = extrude(disc_s, 35 mm)
+  let outer_face = [[[834.615 mm, 1820 mm, 660 mm], [831.86 mm, 1860 mm, 660 mm], [828.859 mm, 1900 mm, 660 mm], [825.605 mm, 1940 mm, 660 mm], [822.094 mm, 1980 mm, 660 mm]], [[836.815 mm, 1820 mm, 700 mm], [834.06 mm, 1860 mm, 700 mm], [831.059 mm, 1900 mm, 700 mm], [827.805 mm, 1940 mm, 700 mm], [824.279 mm, 1980 mm, 700 mm]], [[839.015 mm, 1820 mm, 740 mm], [836.26 mm, 1860 mm, 740 mm], [833.259 mm, 1900 mm, 740 mm], [830.005 mm, 1940 mm, 740 mm], [826.441 mm, 1980 mm, 740 mm]], [[841.213 mm, 1820 mm, 780 mm], [838.459 mm, 1860 mm, 780 mm], [835.457 mm, 1900 mm, 780 mm], [832.203 mm, 1940 mm, 780 mm], [828.614 mm, 1980 mm, 780 mm]], [[842.442 mm, 1820 mm, 820 mm], [839.709 mm, 1860 mm, 820 mm], [836.72 mm, 1900 mm, 820 mm], [833.471 mm, 1940 mm, 820 mm], [829.949 mm, 1980 mm, 820 mm]]]
+  let inner_face = [[[833.115 mm, 1820 mm, 660 mm], [830.36 mm, 1860 mm, 660 mm], [827.359 mm, 1900 mm, 660 mm], [824.105 mm, 1940 mm, 660 mm], [820.594 mm, 1980 mm, 660 mm]], [[835.315 mm, 1820 mm, 700 mm], [832.56 mm, 1860 mm, 700 mm], [829.559 mm, 1900 mm, 700 mm], [826.305 mm, 1940 mm, 700 mm], [822.779 mm, 1980 mm, 700 mm]], [[837.515 mm, 1820 mm, 740 mm], [834.76 mm, 1860 mm, 740 mm], [831.759 mm, 1900 mm, 740 mm], [828.505 mm, 1940 mm, 740 mm], [824.941 mm, 1980 mm, 740 mm]], [[839.713 mm, 1820 mm, 780 mm], [836.959 mm, 1860 mm, 780 mm], [833.957 mm, 1900 mm, 780 mm], [830.703 mm, 1940 mm, 780 mm], [827.114 mm, 1980 mm, 780 mm]], [[840.942 mm, 1820 mm, 820 mm], [838.209 mm, 1860 mm, 820 mm], [835.22 mm, 1900 mm, 820 mm], [831.971 mm, 1940 mm, 820 mm], [828.449 mm, 1980 mm, 820 mm]]]
+  // Its outer face follows the measured curve of the rear quarter panel.
+  outer_part = cut(surface: outer_face, toward: [1, 0, 0])
+  inner_part = cut(surface: inner_face, toward: [-1, 0, 0])
+  // Hinge arm.
+  sketch arm_s on xy(711 mm) { o = round(circle(r: 3.4 mm, center: [828 mm, 1850 mm]) + polygon([[825.4 mm, 1851.5 mm], [828.5 mm, 1847.5 mm], [834 mm, 1857 mm], [834 mm, 1866 mm], [830 mm, 1866 mm]]), 0.6 mm) - circle(d: shaft.diameter + 0.1 mm, center: [828 mm, 1850 mm]) }
+  arm = extrude(arm_s, 14 mm)
+  frame hinge = place(origin: [828 mm, 1850 mm, 740 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Starter pinion" {
+  material "1018 steel"
+  color "#9aa0a6"
+  made by machine
+  or made by turn, material "304 stainless"
+  param length = 19 mm in 16.7..21.3 mm "Length"
+  // Involute pinion with 12 teeth. At rest it stands behind the flywheel ring gear.
+  sketch outer_s on xy(-19 mm) { o = gear(12, module: 2.4791 mm, pressure_angle: 25 deg, backlash: 0.15 mm, turn: 72.09 deg) - circle(r: 7.5 mm) }
+  outer_part = extrude(outer_s, length)
+  sketch body_s on xy(-21.1 mm) { o = circle(r: 11 mm) - circle(r: 7.5 mm) }
+  body = extrude(body_s, 3 mm)
+  // Inner ring of the clutch: the rollers lock on it.
+  sketch ring_s on xy(-31.2 mm) { o = circle(r: 10.2 mm) - circle(r: 7.5 mm) }
+  ring_body = extrude(ring_s, 10.6 mm)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  tolerance hole_t = size(outer_part.near([7.5 mm, 0, -8 mm]), fit: "H7")
+}

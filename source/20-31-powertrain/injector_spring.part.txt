@@ -1,0 +1,10 @@
+partdown 3
+part "Injector spring" {
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#5c6167"
+  made by form then heat_treat
+  or made by form
+  param wire_diameter = 0.9 mm in 0.792..1.01 mm "Wire diameter"
+  spring = tube(along: helix(d: 6 mm, turns: [1, 0.25, 2.5, 0.25, 1], pitch: [0.95 mm, 0.95 mm, 2.1 mm, 2.1 mm, 0.95 mm, 0.95 mm], about: place(origin: [0, 0, 24.6 mm], z: [0, 0, 1], x: [1, 0, 0])), d: wire_diameter)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

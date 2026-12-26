@@ -1,0 +1,14 @@
+partdown 3
+part "Middle silencer packing" {
+  material "Basalt wool" (density: 120 kg/m3)
+  color "#8c7f5c"
+  made by form
+  or made by form, material "Glass wool" (density: 90 kg/m3)
+  use body = part("ex_centre.part")
+  param y0 = -186 mm in -200..200 mm "Front face"
+  param length = 104 mm in 20..300 mm "Length"
+  sketch filler_s on xz(-y0) { o = rect(body.width - 2 * body.sheet_thickness - 0.6 mm, body.load_place - 2 * body.sheet_thickness - 0.6 mm, center: [-250 mm, 163.2 mm], corner: 32.9 mm) - circle(r: 25.4 mm, center: [-250 mm, 172 mm]) }
+  // Sound-absorbing packing round the pipe.
+  filler = extrude(filler_s, length, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

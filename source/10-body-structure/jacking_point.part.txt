@@ -1,0 +1,11 @@
+partdown 3
+part "Jacking reinforcement" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  param length_plate = 9 mm in 7.65..10.35 mm "Plate length"
+  sketch plate_s on xy(200 mm) { o = round(rect(50 mm, 80 mm, center: [740 mm, -400 mm]), 6 mm) - rect(12 mm, 36 mm, center: [740 mm, -400 mm], corner: 3 mm) }
+  plate = extrude(plate_s, length_plate)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

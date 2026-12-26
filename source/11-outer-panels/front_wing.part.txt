@@ -1,0 +1,20 @@
+partdown 3
+part "Front wing" {
+  material "1018 steel"
+  color "#6e1019"
+  made by stamp then weld then coat
+  or made by stamp then coat, material "6061-T6"
+  param hole_1 = 10 mm in 9..11.5 mm "Hole diameter"
+  param sheet = 2 mm in 1.2..3.0 mm "Material thickness"
+  // Outer face: one B-spline surface of continuous curvature, taken from the master surface shared by the whole car.
+  skin_face = import("surface_front_wing.step", thick: sheet, side: inside)
+  sketch inner_edge_s on xy(700 mm) { o = path([300 mm, -1900 mm], line([565.255 mm, -1900 mm]), spline([[570.705 mm, -1856.667 mm], [576.1 mm, -1813.333 mm], [581.427 mm, -1770 mm], [586.672 mm, -1726.667 mm], [591.82 mm, -1683.333 mm], [596.859 mm, -1640 mm], [601.776 mm, -1596.667 mm], [606.557 mm, -1553.333 mm], [611.189 mm, -1510 mm], [615.662 mm, -1466.667 mm], [619.962 mm, -1423.333 mm], [624.08 mm, -1380 mm], [628.003 mm, -1336.667 mm], [631.722 mm, -1293.333 mm], [635.227 mm, -1250 mm], [638.509 mm, -1206.667 mm], [641.559 mm, -1163.333 mm], [644.369 mm, -1120 mm], [646.933 mm, -1076.667 mm], [649.242 mm, -1033.333 mm], [651.292 mm, -990 mm], [653.076 mm, -946.667 mm], [654.59 mm, -903.333 mm], [655.83 mm, -860 mm], [656.794 mm, -816.667 mm], [657.477 mm, -773.333 mm], [657.88 mm, -730 mm], [657.999 mm, -686.667 mm], [657.836 mm, -643.333 mm], [657.398 mm, -600 mm], [719.701 mm, -556.667 mm], [747.126 mm, -513.333 mm], [751.377 mm, -470 mm]]), line([300 mm, -470 mm]), line([300 mm, -1900 mm])) }
+  // The edge is cut along the joint line shared with the next part.
+  inner_edge = cut(inner_edge_s)
+  sketch outer_edge_s on yz { o = circle(d: 716 mm, center: [-1300 mm, 322 mm]) + polygon([[-1491.5 mm, 100 mm], [-1491.5 mm, 420 mm], [-1933.1 mm, 900 mm], [-2300 mm, 900 mm], [-2300 mm, 100 mm]]) + rect(122 mm, 900 mm, center: [-461 mm, 550 mm]) + rect(1100 mm, 116 mm, center: [-950 mm, 158 mm]) }
+  // The edge is cut along the joint line shared with the next part.
+  outer_edge = cut(outer_edge_s)
+  sketch side_indicator_hole_s on yz(960 mm) { o = circle(d: hole_1, center: [-640 mm, 690 mm]) }
+  side_indicator_hole = cut(side_indicator_hole_s, depth: 320 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

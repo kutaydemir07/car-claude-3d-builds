@@ -1,0 +1,15 @@
+partdown 3
+part "Gear knob" {
+  material "PA12"
+  color "#1f2123"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  use arm = part("gear_lever.part")
+  param hole_share = 0.1 mm in 0.05..0.3 mm "Lever hole clearance"
+  frame bottom_face = place(origin: [0, -262 mm, 624.1 mm], z: [0, 0.7786, 0.6276], x: [1, 0, 0])
+  sketch profile on place(origin: [0, -262 mm, 624.1 mm], z: [1, 0, 0], x: [0, 0.6276, -0.7786]) { o = path([0, 0], line([8.5 mm, 0]), spline([[10 mm, 10 mm], [19 mm, 26 mm], [21 mm, 38 mm], [14 mm, 50 mm], [0, 53 mm]])) }
+  // Round knob that fits the palm.
+  knob = revolve(profile, axis: y)
+  arm_hole = cut(along: [[0, -266 mm, 620.87 mm], [0, -244.6 mm, 638.13 mm]], d: arm.diameter + hole_share)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

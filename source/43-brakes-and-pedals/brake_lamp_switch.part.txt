@@ -1,0 +1,23 @@
+partdown 3
+part "Brake light switch" {
+  material "ABS"
+  color "#e6e2cf"
+  bought
+  designation "Brake lamp switch M12"
+  param part_thickness = 4.95 mm in 3.96..6.19 mm "Thickness"
+  param diameter = 12 mm in 9.6..15 mm "Diameter"
+  gear_body = tube(along: [[388 mm, -536 mm, 700 mm], [388 mm, -500 mm, 700 mm]], d: diameter)
+  body = tube(along: [[388 mm, -520 mm, 700 mm], [388 mm, -492 mm, 700 mm]], d: 18 mm)
+  pin = tube(along: [[388 mm, -543.6 mm, 700 mm], [388 mm, -530 mm, 700 mm]], d: 5 mm)
+  sketch counter_s on xz(531.05 mm) { o = move(ngon(6, across: 17 mm), by: [388 mm, 700 mm]) }
+  counter = extrude(counter_s, part_thickness)
+  sketch nut_s on xz(523 mm) { o = move(ngon(6, across: 17 mm), by: [388 mm, 700 mm]) }
+  nut = extrude(nut_s, 4.95 mm)
+  sketch socket_s on xz(484 mm) { o = rect(12 mm, 12 mm, center: [388 mm, 700 mm], corner: 1.5 mm) }
+  socket = extrude(socket_s, 10 mm)
+  color gear_body "#b9bdc2"
+  color counter "#b9bdc2"
+  color nut "#b9bdc2"
+  color pin "#e6e2cf"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

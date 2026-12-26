@@ -1,0 +1,11 @@
+partdown 3
+part "Solenoid fork pin" {
+  material "1018 steel"
+  color "#a3a8ad"
+  made by turn
+  or made by machine, material "304 stainless"
+  param outer_diameter = 4 mm in 3.52..4.48 mm "Diameter"
+  pin = tube(along: [[-4.9 mm, 0, 0], [4.9 mm, 0, 0]], d: outer_diameter)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  tolerance pin_t = size(pin.sides, fit: "h9")
+}

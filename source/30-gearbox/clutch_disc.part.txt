@@ -1,0 +1,23 @@
+partdown 3
+part "Clutch disc" {
+  material "1018 steel"
+  color "#7d8187"
+  made by stamp then machine then "riveting"
+  or made by laser then bend then weld, material "1018 steel"
+  param sheet_d = 204 mm in 196..207 mm "Carrier plate diameter"
+  param sheet_thickness = 1.6 mm in 1.2..2 mm "Sheet thickness"
+  // Splined hub.
+  sketch hub_s on xy { o = polygon([[12.9 mm, -972 mm], [20 mm, -972 mm], [20 mm, -966 mm], [30 mm, -966 mm], [30 mm, -961 mm], [20 mm, -961 mm], [20 mm, -944 mm], [12.9 mm, -944 mm]], corner: [0.5 mm, 0.5 mm, 2 mm, 1 mm, 1 mm, 2 mm, 1 mm, 0.5 mm]) }
+  hub = revolve(hub_s, axis: y)
+  // Sheet disc that carries the linings.
+  sketch sheet_s on xz(971.2 mm) { o = circle(d: sheet_d) - circle(r: 19 mm) - spin(slot(from: [37 mm, 13 mm], to: [37 mm, -13 mm], width: 15 mm), count: 6) }
+  sheet = extrude(sheet_s, sheet_thickness)
+  sketch side_sheet_s on xz(964.4 mm) { o = circle(r: 56 mm) - circle(r: 19 mm) - spin(slot(from: [37 mm, 12 mm], to: [37 mm, -12 mm], width: 12 mm), count: 6) }
+  side_sheet = extrude(side_sheet_s, sheet_thickness)
+  // Rivets that join the two sheets.
+  sketch rivet_s on xz(963.4 mm) { o = spin(circle(d: 6 mm, center: [50 mm, 0]), count: 6, step: 60 deg) }
+  rivet = extrude(rivet_s, 8.1 mm)
+  sketch spline_s on xz(973 mm) { o = spin(rect(3.4 mm, 3.4 mm, center: [13.6 mm, 0]), count: 12) }
+  spline_teeth = cut(spline_s, depth: 30 mm)
+  frame axis_b = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

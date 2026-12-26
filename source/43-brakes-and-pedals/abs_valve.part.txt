@@ -1,0 +1,22 @@
+partdown 3
+part "ABS solenoid valve" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "Solenoid valve cartridge 14 mm"
+  param valve_diameter = 13.6 mm in 10.9..17 mm "Valve diameter"
+  sketch body_s on xy(0) { o = polygon([[0.2 mm, 1.7 mm], [0.2 mm, valve_diameter / 2], [2 mm, valve_diameter / 2], [2 mm, 5.4 mm], [6.5 mm, 5.4 mm], [6.5 mm, valve_diameter / 2], [12 mm, valve_diameter / 2], [12 mm, 4.2 mm], [24 mm, 4.2 mm], [25.6 mm, 3 mm], [25.6 mm, 0], [9 mm, 0], [9 mm, 1.7 mm]], corner: [0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0, 0, 0.3 mm]) }
+  body = revolve(body_s, axis: x, at: 0)
+  sketch ring_s on xy(0) { o = polygon([[2.1 mm, 5.3 mm], [2.1 mm, 6.95 mm], [3.8 mm, 6.95 mm], [3.8 mm, 5.3 mm]], corner: [0.4 mm, 0.4 mm, 0.4 mm, 0.4 mm]) }
+  ring_body = revolve(ring_s, axis: x, at: 0)
+  sketch strainer_s on xy(0) { o = polygon([[4.6 mm, 5.3 mm], [4.6 mm, 6.5 mm], [6.4 mm, 6.5 mm], [6.4 mm, 5.3 mm]]) }
+  strainer = revolve(strainer_s, axis: x, at: 0)
+  // Passage from the ring channel to the channel in the middle.
+  cross_y = cut(along: [[5.5 mm, -8 mm, 0], [5.5 mm, 8 mm, 0]], d: 1.4 mm)
+  cross_z = cut(along: [[5.5 mm, 0, -8 mm], [5.5 mm, 0, 8 mm]], d: 1.4 mm)
+  color ring_body "#1c1c1e"
+  color strainer "#b8923f"
+  tolerance valve_fit = size(body.sides.near([9 mm, 0, 6.8 mm]), fit: "f7")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

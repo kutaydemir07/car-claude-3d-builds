@@ -1,0 +1,14 @@
+partdown 3
+part "Alternator shaft" {
+  material "1018 steel"
+  color "#a3a8ad"
+  made by turn
+  or made by machine, material "304 stainless"
+  param outer_diameter = 17 mm in 15..19 mm "Outer diameter"
+  sketch shaft_s on xz { o = polygon([[0, -51 mm], [7.5 mm, -51 mm], [8 mm, -50 mm], [8 mm, 2.9 mm], [outer_diameter / 2, 3 mm], [outer_diameter / 2, 80 mm], [5 mm, 82 mm], [5 mm, 90.5 mm], [4.4 mm, 91 mm], [0, 91 mm]]) }
+  shaft = revolve(shaft_s, axis: y)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  tolerance front_bearing_t = size(shaft.near([8.5 mm, 0, 40 mm]), fit: "k6")
+  tolerance rear_bearing_t = size(shaft.near([5 mm, 0, 86 mm]), fit: "k5")
+  tolerance pulley_t = size(shaft.near([8 mm, 0, -30 mm]), fit: "j6")
+}

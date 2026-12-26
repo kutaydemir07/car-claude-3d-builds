@@ -1,0 +1,14 @@
+partdown 3
+part "Spherical bearing ring" {
+  material "1018 steel"
+  color "#d4d7da"
+  bought
+  designation "Spherical bearing ring 30 × 44 × 17"
+  param outer_diameter = 43.9 mm in 35.1..54.9 mm "Outer diameter"
+  sketch ring_s on xz(-1210 mm) { o = polygon([[580 mm, 691.5 mm], [570 mm + outer_diameter / 2, 691.5 mm], [570 mm + outer_diameter / 2, 708.5 mm], [580 mm, 708.5 mm]], corner: [0.6 mm, 0.6 mm, 0.6 mm, 0.6 mm]) }
+  ring_body = revolve(ring_s, axis: y, at: 570 mm)
+  sketch sphere_s on xz(-1210 mm) { o = path([570 mm, 684.8 mm], arc([570 mm, 715.2 mm], through: [585.2 mm, 700 mm])) }
+  sphere = cut(sphere_s, axis: y, at: 570 mm)
+  tolerance outer_press_fit = size(ring_body.sides.near([591.95 mm, 1210 mm, 700 mm]), fit: "m6")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

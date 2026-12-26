@@ -1,0 +1,27 @@
+partdown 3
+part "Steering rack" {
+  material "20MnCr5 steel" (density: 7850 kg/m3)
+  color "#a9acb0"
+  made by forge then machine then heat_treat
+  or made by machine, material "20MnCr5 steel" (density: 7850 kg/m3)
+  param diameter = 26 mm in 24..28 mm "Rack diameter"
+  param teeth_n: count = 23 in 19..25 "Number of tooth gaps"
+  sketch shaft_s on yz(-314 mm) { o = circle(d: diameter, center: [-1415 mm, 215 mm]) }
+  shaft = extrude(shaft_s, 628 mm)
+  sketch flat_s on yz(277.5 mm) { o = polygon([[-1424.387 mm, 201.89 mm], [-1419.382 mm, 190.983 mm], [-1393.934 mm, 202.662 mm], [-1398.939 mm, 213.568 mm]]) }
+  // Flat in which the teeth are cut.
+  flat_face = cut(flat_s, depth: 135 mm)
+  // Teeth with a normal pitch of 5.832 mm that match the pinion's helix.
+  sketch outer_s on place(origin: [210.04028654 mm, -1412.43750196 mm, 209.41628896 mm], z: [-0.2350158313, 0.883405633, 0.4054158934], x: [0.9719915427, 0.2135968269, 0.0980246731]) { o = repeat(polygon([[-2.892 mm, 3.856 mm], [-0.643 mm, -2.32 mm], [0.643 mm, -2.32 mm], [2.892 mm, 3.856 mm]], corner: [0, 0.35 mm, 0.35 mm, 0]), at: row(from: [-64.151 mm, 0], to: [64.151 mm, 0], count: teeth_n)) }
+  outer_part = cut(outer_s, depth: 80 mm, both: true)
+  end_piece = chamfer(edges(shaft.start + shaft.end), 1.5 mm)
+  // End holes into which the inner joints screw.
+  teeth_left = cut(along: [[288 mm, -1415 mm, 215 mm], [315 mm, -1415 mm, 215 mm]], d: 14 mm)
+  teeth_right = cut(along: [[-288 mm, -1415 mm, 215 mm], [-315 mm, -1415 mm, 215 mm]], d: 14 mm)
+  frame mid = place(origin: [0, -1415 mm, 215 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame left_end = place(origin: [335 mm, -1415 mm, 215 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame right_end = place(origin: [-335 mm, -1415 mm, 215 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // Fit and position tolerances.
+  tolerance slip_surface = size(shaft.near([-100 mm, -1415 mm, 228 mm]), fit: "h7")
+}

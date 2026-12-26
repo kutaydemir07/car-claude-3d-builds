@@ -1,0 +1,17 @@
+partdown 3
+part "Recliner guide plate" {
+  material "1018 steel"
+  color "#a9adb3"
+  made by "fine blanking" then heat_treat then weld
+  or made by machine then heat_treat
+  // Welded to the seat base; it keeps the three lock pawls in their slots.
+  sketch disc_s on xy(8.7 mm) { o = circle(d: 58 mm) - circle(d: 10.4 mm) }
+  disc = extrude(disc_s, 3.8 mm)
+  sketch guide_s on xy(2.8 mm) { o = circle(r: 22.6 mm) - circle(r: 13 mm) - rect(30 mm, 14.2 mm, center: [15 mm, 0]) - turn(rect(30 mm, 14.2 mm, center: [15 mm, 0]), 120 deg) - turn(rect(30 mm, 14.2 mm, center: [15 mm, 0]), 240 deg) }
+  // Three blocks between the pawls.
+  guide_piece = extrude(guide_s, 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pawl_1 = place(origin: [0, 0, 2.9 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame pawl_2 = place(origin: [0, 0, 2.9 mm], z: [-0.5, 0.86603, 0], x: [-0.86603, -0.5, 0])
+  frame pawl_3 = place(origin: [0, 0, 2.9 mm], z: [-0.5, -0.86603, 0], x: [0.86603, -0.5, 0])
+}

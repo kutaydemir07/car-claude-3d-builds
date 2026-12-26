@@ -1,0 +1,40 @@
+partdown 3
+part "Piston" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param cylinder_diameter = 88 mm in 80..92 mm "Cylinder diameter"
+  param compression = 34 mm in 30..40 mm "Height from pin axis to crown"
+  param pin_diameter = 22 mm in 18..25 mm "Pin diameter"
+  let outer_part = cylinder_diameter / 2 - 0.03 mm
+  let ring_groove = cylinder_diameter / 2 - 4.4 mm
+  let crown = compression
+  // Crown, ring grooves and skirt in one casting.
+  sketch body_s on xz { o = polygon([[0, crown - 8 mm], [outer_part - 9.7 mm, crown - 8 mm], [outer_part - 7.2 mm, crown - 11 mm], [outer_part - 7.2 mm, 2 mm], [outer_part - 4.2 mm, -2 mm], [outer_part - 4.2 mm, -26 mm], [outer_part, -26 mm], [outer_part, crown - 20 mm], [ring_groove, crown - 20 mm], [ring_groove, crown - 16.96 mm], [outer_part, crown - 16.96 mm], [outer_part, crown - 13 mm], [ring_groove, crown - 13 mm], [ring_groove, crown - 11.46 mm], [outer_part, crown - 11.46 mm], [outer_part, crown - 7.5 mm], [ring_groove, crown - 7.5 mm], [ring_groove, crown - 5.96 mm], [outer_part, crown - 5.96 mm], [outer_part, crown - 1 mm], [outer_part - 1 mm, crown], [30 mm, crown], [27 mm, crown - 1.5 mm], [0, crown - 1.5 mm]]) }
+  body = revolve(body_s, axis: y)
+  // Piston pin bosses.
+  sketch hub_a_s on xz(11 mm) { o = circle(d: 35 mm, center: [0, 0]) + rect(30 mm, 27 mm, center: [0, 13.5 mm]) }
+  hub_a = extrude(hub_a_s, 25 mm)
+  sketch hub_b_s on xz(-36 mm) { o = circle(d: 35 mm, center: [0, 0]) + rect(30 mm, 27 mm, center: [0, 13.5 mm]) }
+  hub_b = extrude(hub_b_s, 25 mm)
+  // Side walls in the pin direction.
+  sketch wall_a_s on xz(32.8 mm) { o = rect(48 mm, 36 mm, center: [0, -8 mm]) }
+  wall_a = extrude(wall_a_s, 3.2 mm)
+  sketch wall_b_s on xz(-36 mm) { o = rect(48 mm, 36 mm, center: [0, -8 mm]) }
+  wall_b = extrude(wall_b_s, 3.2 mm)
+  // The skirt is shortened in the pin direction.
+  sketch skirt_a_s on xy(8 mm) { o = rect(120 mm, 24 mm, center: [0, 48 mm]) + rect(120 mm, 24 mm, center: [0, -48 mm]) }
+  skirt_a = cut(skirt_a_s, depth: 35 mm)
+  pin_bearing = cut(along: [[0, -40 mm, 0], [0, 40 mm, 0]], d: pin_diameter)
+  // Grooves for the circlips.
+  sketch circlip_channel_a_s on xz(33.7 mm) { o = circle(d: 24.2 mm, center: [0, 0]) }
+  circlip_channel_a = cut(circlip_channel_a_s, depth: 1.5 mm)
+  sketch circlip_channel_b_s on xz(-32.2 mm) { o = circle(d: 24.2 mm, center: [0, 0]) }
+  circlip_channel_b = cut(circlip_channel_b_s, depth: 1.5 mm)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  tolerance pin_t = size(pin_bearing.walls, fit: "H6")
+  tolerance skirt_t = size(body.near([cylinder_diameter / 2 - 0.03 mm, 0, -10 mm]), plus: 0, minus: 0.015 mm)
+  check min_wall >= 1.4 mm
+}

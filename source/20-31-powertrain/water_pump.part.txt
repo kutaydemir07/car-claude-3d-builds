@@ -1,0 +1,44 @@
+partdown 3
+part "Water pump housing" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param bearing_diameter = 30 mm in 26..34 mm "Bearing housing diameter"
+  // Scroll housing, seated on the chain cover.
+  sketch body_s on xz(1505.6 mm) { o = round(circle(d: 80 mm, center: [-112 mm, 476 mm]) + slot(from: [-112 mm, 476 mm], to: [-74 mm, 482 mm], width: 60 mm, end_width: 34 mm) + circle(d: 24 mm, center: [-81 mm, 446 mm]) + circle(d: 24 mm, center: [-81 mm, 520 mm]) + slot(from: [-81 mm, 520 mm], to: [-100 mm, 490 mm], width: 22 mm), 4.5 mm) }
+  body = extrude(body_s, 22.4 mm)
+  // Bearing neck.
+  sketch neck_s on yz(-112 mm) { o = polygon([[-1539 mm, 476 mm], [-1539 mm, 495 mm], [-1531 mm, 496.5 mm], [-1529 mm, 503 mm], [-1526 mm, 507 mm], [-1526 mm, 476 mm]], corner: [0.5 mm, 1 mm, 3 mm, 3 mm, 0.5 mm, 0.5 mm]) }
+  neck = revolve(neck_s, axis: x, at: 476 mm)
+  // Inlet elbow for the water coming back from the radiator.
+  heater_mouth = tube(along: [[-111 mm, -1486 mm, 474 mm], [-111 mm, -1486 mm, 510 mm]], d: 23 mm)
+  elbow = tube(along: [[-112 mm, -1510 mm, 476 mm], [-112 mm, -1486 mm, 476 mm], [-110 mm, -1486 mm, 330 mm], [-110 mm, -1535 mm, 330 mm]], d: 34 mm, bend: 20 mm)
+  sketch hose_ring_s on xz(1527 mm) { o = circle(d: 36.6 mm, center: [-110 mm, 330 mm]) }
+  hose_ring = extrude(hose_ring_s, 4 mm)
+  sketch elbow_collar_s on xz(1500 mm) { o = circle(d: 41 mm, center: [-112 mm, 476 mm]) }
+  elbow_collar = extrude(elbow_collar_s, 6 mm)
+  // Impeller space and the outlet to the block.
+  sketch wheel_gap_s on xz(1524.5 mm) { o = circle(d: 62 mm, center: [-112 mm, 476 mm]) }
+  wheel_gap = cut(wheel_gap_s, depth: 16.5 mm)
+  sketch outlet_s on xz(1520 mm) { o = slot(from: [-104 mm, 478 mm], to: [-74 mm, 482 mm], width: 26 mm, end_width: 20 mm) }
+  outlet = cut(outlet_s, depth: 15 mm)
+  elbow_inside = cut(along: [[-112 mm, -1512 mm, 476 mm], [-112 mm, -1486 mm, 476 mm], [-110 mm, -1486 mm, 330 mm], [-110 mm, -1536 mm, 330 mm]], d: 28 mm, bend: 20 mm)
+  heater_seat = cut(along: [[-111 mm, -1486 mm, 494.5 mm], [-111 mm, -1486 mm, 511 mm]], d: 18.1 mm)
+  heater_passage = cut(along: [[-111 mm, -1486 mm, 476 mm], [-111 mm, -1486 mm, 500 mm]], d: 14 mm)
+  // Bores for bearing and mechanical seal.
+  sketch bearing_seat_s on xz(1541 mm) { o = circle(d: bearing_diameter, center: [-112 mm, 476 mm]) }
+  bearing_seat = cut(bearing_seat_s, depth: 11.5 mm)
+  sketch shaft_passage_s on xz(1531 mm) { o = circle(d: 20 mm, center: [-112 mm, 476 mm]) }
+  shaft_passage = cut(shaft_passage_s, depth: 8 mm)
+  sketch mechanical_seal_seat_s on xz(1530 mm) { o = circle(d: 26 mm, center: [-112 mm, 476 mm]) }
+  mechanical_seal_seat = cut(mechanical_seal_seat_s, depth: 7 mm)
+  sketch screws_s on xz(1529 mm) { o = circle(d: 8.4 mm, center: [-81 mm, 446 mm]) + circle(d: 8.4 mm, center: [-81 mm, 520 mm]) }
+  screws = cut(screws_s, depth: 25 mm)
+  sketch screw_faces_s on xz(1530 mm) { o = circle(d: 17.4 mm, center: [-81 mm, 446 mm]) + circle(d: 17.4 mm, center: [-81 mm, 520 mm]) }
+  screw_faces = cut(screw_faces_s, depth: 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  tolerance bearing_t = size(bearing_seat.walls, fit: "N7")
+  tolerance mechanical_seal_t = size(mechanical_seal_seat.walls, fit: "H8")
+  tolerance face_t = flatness(body.back, within: 0.05 mm)
+}

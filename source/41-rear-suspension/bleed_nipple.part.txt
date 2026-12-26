@@ -1,0 +1,10 @@
+partdown 3
+part "Bleed nipple" {
+  material "360 brass"
+  color "#b8923f"
+  bought
+  designation "M8 bleed nipple"
+  sketch nipple_s on xy(342 mm) { o = polygon([[655 mm, -1160 mm], [658.9 mm, -1160 mm], [658.9 mm, -1141 mm], [660.5 mm, -1141 mm], [660.5 mm, -1134 mm], [658.4 mm, -1134 mm], [658.4 mm, -1129 mm], [659.2 mm, -1128 mm], [658.2 mm, -1124 mm], [655 mm, -1124 mm]]) }
+  nipple = revolve(nipple_s, axis: y, at: 655 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

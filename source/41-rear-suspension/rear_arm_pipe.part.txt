@@ -1,0 +1,21 @@
+partdown 3
+part "Trailing arm brake pipe" {
+  material "1018 steel"
+  color "#9aa0a6"
+  made by bend then form
+  param tube_diameter = 5 mm in 4..6.3 mm "Pipe outer diameter"
+  param inner_diameter = 3 mm in 2.4..3.8 mm "Pipe inner diameter"
+  tube_body = tube(along: [[524 mm, 1039 mm, 300 mm], [524 mm, 1062 mm, 300 mm], [533 mm, 1100 mm, 322 mm], [533 mm, 1175 mm, 346 mm], [533 mm, 1215 mm, 384 mm], [533 mm, 1300 mm, 391 mm], [533 mm, 1378 mm, 366 mm], [548 mm, 1450 mm, 330 mm], [600 mm, 1477 mm, 296 mm], [655 mm, 1477 mm, 292 mm], [655 mm, 1451 mm, 292 mm]], d: tube_diameter, bend: 9 mm)
+  sketch nut_inner_s on xz(-1055 mm) { o = move(ngon(6, across: 11 mm), by: [524 mm, 300 mm]) }
+  nut_inner = extrude(nut_inner_s, 7.8 mm)
+  sketch thread_inner_s on xz(-1047.5 mm) { o = circle(d: 9.8 mm, center: [524 mm, 300 mm]) }
+  thread_inner = extrude(thread_inner_s, 8 mm)
+  sketch nut_outer_s on xz(-1464 mm) { o = move(ngon(6, across: 11 mm), by: [655 mm, 292 mm]) }
+  nut_outer = extrude(nut_outer_s, 8.5 mm)
+  sketch thread_outer_s on xz(-1456 mm) { o = circle(d: 8.3 mm, center: [655 mm, 292 mm]) }
+  thread_outer = extrude(thread_outer_s, 5 mm)
+  inner_part = cut(along: [[524 mm, 1036 mm, 300 mm], [524 mm, 1062 mm, 300 mm], [533 mm, 1100 mm, 322 mm], [533 mm, 1175 mm, 346 mm], [533 mm, 1215 mm, 384 mm], [533 mm, 1300 mm, 391 mm], [533 mm, 1378 mm, 366 mm], [548 mm, 1450 mm, 330 mm], [600 mm, 1477 mm, 296 mm], [655 mm, 1477 mm, 292 mm], [655 mm, 1448 mm, 292 mm]], d: inner_diameter, bend: 9 mm)
+  color nut_inner "#b8923f"
+  color nut_outer "#b8923f"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

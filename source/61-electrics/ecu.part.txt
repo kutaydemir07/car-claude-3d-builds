@@ -1,0 +1,19 @@
+partdown 3
+part "Engine control unit housing" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#9aa0a6"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  mass 0.35 kg
+  param depth = 25 mm in 20..31.25 mm "Depth"
+  param round_diameter = 9 mm in 7.2..11.25 mm "Diameter"
+  sketch case_s on yz(-693 mm) { o = rect(136 mm, 160 mm, center: [-544 mm, 386 mm], corner: 6 mm) }
+  case = extrude(case_s, depth)
+  sketch inner_s on yz(-660 mm) { o = rect(130 mm, 154 mm, center: [-544 mm, 386 mm], corner: 4 mm) }
+  inner_part = cut(inner_s, depth: 30.5 mm)
+  sketch feet_s on yz(-691 mm) { o = circle(d: round_diameter, center: [-603 mm, 315 mm]) + circle(d: round_diameter, center: [-485 mm, 315 mm]) + circle(d: round_diameter, center: [-603 mm, 457 mm]) + circle(d: round_diameter, center: [-485 mm, 457 mm]) }
+  feet = extrude(feet_s, 4.4 mm)
+  sketch socket_mouth_s on xy(470 mm) { o = rect(15.4 mm, 81 mm, center: [-677.7 mm, -544 mm], corner: 1.5 mm) }
+  socket_mouth = cut(socket_mouth_s, depth: 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

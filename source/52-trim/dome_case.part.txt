@@ -1,0 +1,19 @@
+partdown 3
+part "Roof lamp housing" {
+  material "ABS"
+  color "#cfc7b8"
+  made by injection_mold
+  or made by print, material "ABS"
+  param wall_body = 1.8 mm in 1.5..3 mm "Shell wall thickness"
+  sketch frame_piece_s on xy(-0.9 mm) { o = rect(104 mm, 70 mm, corner: 13 mm) }
+  // Frame below the headliner.
+  frame_piece = extrude(frame_piece_s, 2.6 mm, down: true)
+  edge_part = fillet(edges(frame_piece.end), 1.6 mm)
+  sketch body_s on xy(-1.4 mm) { o = rect(88 mm, 54 mm, corner: 7 mm) }
+  body = extrude(body_s, 18 mm)
+  sketch inner_s on xy(14.8 mm) { o = rect(88 mm - 2 * wall_body, 54 mm - 2 * wall_body, corner: 5.4 mm) }
+  inner_part = cut(inner_s, depth: 24 mm)
+  sketch socket_s on xy(20 mm) { o = rect(15 mm, 7 mm, center: [28 mm, 14 mm], corner: 1 mm) }
+  socket = cut(socket_s, depth: 8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

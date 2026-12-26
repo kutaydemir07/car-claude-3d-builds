@@ -1,0 +1,11 @@
+partdown 3
+part "Expansion tank cap seal" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#26282a"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param part_thickness = 1.4 mm in 1..1.4 mm "Gasket thickness"
+  sketch ring_s on xy(602 mm) { o = circle(d: 40 mm, center: [-382 mm, -1820 mm]) - circle(d: 34 mm, center: [-382 mm, -1820 mm]) }
+  ring_body = extrude(ring_s, part_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

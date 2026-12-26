@@ -1,0 +1,26 @@
+partdown 3
+part "Expansion tank upper half" {
+  material "PP" (density: 910 kg/m3)
+  color "#d9dcd6"
+  made by injection_mold then weld
+  or made by print(process: "SLS"), material "PA12"
+  param sheet_thickness = 2.5 mm in 1.8..3.5 mm "Material thickness"
+  sketch body_s on xy(526 mm) { o = rect(90 mm, 150 mm, center: [-382 mm, -1788 mm], corner: 20 mm) }
+  body = extrude(body_s, 64 mm)
+  edge_part = fillet(edges(body.end, body.sides), 12 mm)
+  inner_part = shell(open: body.start, wall: sheet_thickness)
+  // Weld bead of the halves.
+  sketch seam_s on xy(526 mm) { o = rect(94 mm, 154 mm, center: [-382 mm, -1788 mm], corner: 22 mm) - rect(86 mm, 146 mm, center: [-382 mm, -1788 mm], corner: 18 mm) }
+  seam = extrude(seam_s, 2 mm)
+  sketch fill_s on xy(588 mm) { o = circle(d: 40 mm, center: [-382 mm, -1820 mm]) }
+  filling = extrude(fill_s, 14 mm)
+  fill_inner = cut(along: [[-382 mm, -1820 mm, 580 mm], [-382 mm, -1820 mm, 603 mm]], d: 34 mm)
+  // Lugs fastened to the inner wing.
+  sketch lug_s on yz(-433.5 mm) { o = repeat(rect(30 mm, 26 mm, corner: 5 mm), at: [[-1840 mm, 556 mm], [-1736 mm, 556 mm]]) }
+  lug = extrude(lug_s, 8.9 mm)
+  sketch foot_s on yz(-437 mm) { o = repeat(circle(d: 20 mm), at: [[-1840 mm, 556 mm], [-1736 mm, 556 mm]]) }
+  foot = extrude(foot_s, 6 mm)
+  outer_a = cut(along: [[-438 mm, -1840 mm, 556 mm], [-424.8 mm, -1840 mm, 556 mm]], d: 5.9 mm)
+  outer_b = cut(along: [[-438 mm, -1736 mm, 556 mm], [-424.8 mm, -1736 mm, 556 mm]], d: 5.9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

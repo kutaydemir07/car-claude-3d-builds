@@ -1,0 +1,13 @@
+partdown 3
+part "Motor brush" {
+  material "Carbon graphite" (density: 1800 kg/m3)
+  color "#3b3e42"
+  made by "sintering"
+  or made by machine
+  sketch brush_s on xy(-7.4 mm) { o = rect(10.6 mm, 5 mm, center: [13.5 mm, 0]) }
+  // Brush that presses on the commutator.
+  brush = extrude(brush_s, 7 mm)
+  sketch end_s on xy(-10 mm) { o = circle(d: 18.2 mm) }
+  end_piece = cut(end_s, depth: 20 mm, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

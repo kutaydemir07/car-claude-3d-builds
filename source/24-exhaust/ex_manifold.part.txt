@@ -1,0 +1,33 @@
+partdown 3
+part "Exhaust manifold" {
+  material "Grey cast iron" (density: 7200 kg/m3)
+  color "#6b5f57"
+  made by cast then machine
+  or made by machine, material "1018 steel"
+  param arm_d = 42 mm in 38..46 mm "Port outer diameter"
+  param port_d = 34 mm in 30..36 mm "Gas port diameter"
+  // Flange that bolts to the head.
+  sketch flange_s on yz(-138.5 mm) { o = round(slot(from: [-1410 mm, 574 mm], to: [-1410 mm, 638 mm], width: 25 mm) + circle(d: 46 mm, center: [-1410 mm, 606 mm]) + slot(from: [-1298 mm, 574 mm], to: [-1298 mm, 638 mm], width: 25 mm) + circle(d: 46 mm, center: [-1298 mm, 606 mm]) + slot(from: [-1186 mm, 574 mm], to: [-1186 mm, 638 mm], width: 25 mm) + circle(d: 46 mm, center: [-1186 mm, 606 mm]) + slot(from: [-1074 mm, 574 mm], to: [-1074 mm, 638 mm], width: 25 mm) + circle(d: 46 mm, center: [-1074 mm, 606 mm]) + rect(336 mm, 20 mm, center: [-1242 mm, 606 mm]), 5 mm) }
+  flange_plate = extrude(flange_s, 11 mm)
+  // Runners that collect the four cylinders.
+  arm_0 = tube(along: spline([[-130 mm, -1410 mm, 606 mm], [-184 mm, -1402 mm, 600 mm], [-210 mm, -1270 mm, 528 mm], [-206 mm, -1040 mm, 462 mm]]), d: arm_d)
+  arm_1 = tube(along: spline([[-130 mm, -1298 mm, 606 mm], [-182 mm, -1291 mm, 601 mm], [-208 mm, -1190 mm, 538 mm], [-206 mm, -1036 mm, 464 mm]]), d: arm_d)
+  arm_2 = tube(along: spline([[-130 mm, -1186 mm, 606 mm], [-178 mm, -1180 mm, 601 mm], [-206 mm, -1112 mm, 545 mm], [-206 mm, -1030 mm, 466 mm]]), d: arm_d)
+  arm_3 = tube(along: spline([[-130 mm, -1074 mm, 606 mm], [-174 mm, -1070 mm, 599 mm], [-203 mm, -1042 mm, 540 mm], [-206 mm, -1018 mm, 462 mm]]), d: arm_d)
+  header = tube(along: [[-206 mm, -1062 mm, 474 mm], [-206 mm, -985 mm, 446 mm], [-206 mm, -985 mm, 402 mm]], d: 62 mm, bend: 34 mm)
+  // Flange that bolts to the front pipe.
+  sketch lower_flange_s on xy(400 mm) { o = round(circle(r: 38 mm, center: [-206 mm, -985 mm]) + repeat(circle(r: 11 mm), at: [[-206 mm, -941 mm], [-244.105 mm, -1007 mm], [-167.895 mm, -1007 mm]]), 5 mm) }
+  lower_flange = extrude(lower_flange_s, 10 mm)
+  inner_0 = cut(along: spline([[-120 mm, -1410 mm, 606 mm], [-184 mm, -1402 mm, 600 mm], [-210 mm, -1270 mm, 528 mm], [-206 mm, -1040 mm, 462 mm]]), d: port_d)
+  inner_1 = cut(along: spline([[-120 mm, -1298 mm, 606 mm], [-182 mm, -1291 mm, 601 mm], [-208 mm, -1190 mm, 538 mm], [-206 mm, -1036 mm, 464 mm]]), d: port_d)
+  inner_2 = cut(along: spline([[-120 mm, -1186 mm, 606 mm], [-178 mm, -1180 mm, 601 mm], [-206 mm, -1112 mm, 545 mm], [-206 mm, -1030 mm, 466 mm]]), d: port_d)
+  inner_3 = cut(along: spline([[-120 mm, -1074 mm, 606 mm], [-174 mm, -1070 mm, 599 mm], [-203 mm, -1042 mm, 540 mm], [-206 mm, -1018 mm, 462 mm]]), d: port_d)
+  inner_header = cut(along: [[-206 mm, -1050 mm, 470 mm], [-206 mm, -985 mm, 446 mm], [-206 mm, -985 mm, 399 mm]], d: 50 mm, bend: 34 mm)
+  hole_cut = hole(flange_plate.left, at: [[-138.5 mm, -1410 mm, 574 mm], [-138.5 mm, -1410 mm, 638 mm], [-138.5 mm, -1298 mm, 574 mm], [-138.5 mm, -1298 mm, 638 mm], [-138.5 mm, -1186 mm, 574 mm], [-138.5 mm, -1186 mm, 638 mm], [-138.5 mm, -1074 mm, 574 mm], [-138.5 mm, -1074 mm, 638 mm]], d: 8.6 mm)
+  lower_thread = hole(lower_flange.bottom, at: [[-206 mm, -941 mm, 400 mm], [-244.105 mm, -1007 mm, 400 mm], [-167.895 mm, -1007 mm, 400 mm]], thread: "M10")
+  frame stud = axis(hole_cut, at: flange_plate.left)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // Fit and position tolerances.
+  tolerance head_face = flatness(flange_plate.right, within: 0.1 mm)
+  tolerance lower_face = flatness(lower_flange.bottom, within: 0.1 mm)
+}

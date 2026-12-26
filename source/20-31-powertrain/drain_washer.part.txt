@@ -1,0 +1,12 @@
+partdown 3
+part "Drain plug copper washer" {
+  material "Copper" (density: 8940 kg/m3)
+  color "#b8673a"
+  bought
+  designation "DIN 7603 A14x20"
+  param part_thickness = 1.4 mm in 1.23..1.57 mm "Thickness"
+  param outer_diameter = 21 mm in 18.5..23.5 mm "Outer diameter"
+  sketch washer_s on xz(1340 mm) { o = circle(d: outer_diameter, center: [0, 231 mm]) - circle(d: 14.2 mm, center: [0, 231 mm]) }
+  washer = extrude(washer_s, part_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

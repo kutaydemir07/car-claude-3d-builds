@@ -1,0 +1,16 @@
+partdown 3
+part "Ignition coil cover" {
+  material "PA66-GF30" (density: 1370 kg/m3)
+  color "#26282b"
+  made by injection_mold
+  or made by print, material "PA12"
+  param outer_diameter = 54 mm in 47.5..60.5 mm "Outer diameter"
+  // High voltage tower and two low voltage terminals.
+  sketch cover_s on yz(102 mm) { o = polygon([[-896 mm, 670 mm], [-896 mm, 695.9 mm], [-891.9 mm, 695.9 mm], [-891.9 mm, 670 mm + outer_diameter / 2], [-889 mm, 695 mm], [-886 mm, 695 mm], [-880 mm, 684 mm], [-872 mm, 680 mm], [-872 mm, 670 mm]], corner: [0.3 mm, 0.3 mm, 0.1 mm, 0.2 mm, 0.8 mm, 3 mm, 3 mm, 1 mm, 0.3 mm]) }
+  cover = revolve(cover_s, axis: x, at: 670 mm)
+  sketch tower_hole_s on xz(884 mm) { o = circle(d: 8.2 mm, center: [102 mm, 670 mm]) }
+  tower_hole = cut(tower_hole_s, depth: 13 mm)
+  sketch ends_s on xz(878 mm) { o = circle(d: 5 mm, center: [84 mm, 670 mm]) + circle(d: 5 mm, center: [120 mm, 670 mm]) }
+  ends = extrude(ends_s, 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

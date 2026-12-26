@@ -1,0 +1,19 @@
+partdown 3
+assembly "Rear seat belt" {
+  use belt = part("belt_rear.part")
+  use foot = part("belt_foot_rear.part")
+  use tongue = part("belt_tongue.part")
+  use buckle_lever = part("buckle_strap_rear.part")
+  use buckle = assembly("buckle.asm")
+  use rivet = part("rivet6.part", length: 4.6 mm)
+  use belt_bolt = part("bolt_m10.part", length: 20 mm)
+  use buckle_bolt = part("bolt_m10.part", length: 20 mm)
+  joint hold_foot = fixed(belt.o, foot.o, same_way: true)
+  joint hold_tongue = fixed(belt.o, tongue.seat, same_way: true, offset_a: place(origin: [903 mm, -295 mm, 547.6 mm], z: [0.9836, 0, -0.1803], x: [0.1803, 0, 0.9836]))
+  joint hold_arm = fixed(belt.o, buckle_lever.o, same_way: true)
+  joint hold_buckle = fixed(buckle_lever.buckle, buckle.sheet.seat, same_way: true)
+  joint hold_rivet = fixed(buckle_lever.rivet, rivet.seat, same_way: true)
+  joint hold_kc = fixed(foot.bolt, belt_bolt.seat, same_way: true)
+  joint hold_tc = fixed(buckle_lever.bolt, buckle_bolt.seat, same_way: true)
+  check no_collisions(sweep: [])
+}

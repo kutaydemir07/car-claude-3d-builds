@@ -1,0 +1,16 @@
+partdown 3
+part "Fluid reservoir cap" {
+  material "ABS"
+  color "#1f2124"
+  made by injection_mold
+  or made by print, material "ABS"
+  param depth = 19.5 mm in 15.6..24.38 mm "Depth"
+  param round_diameter = 46 mm in 36.8..57.5 mm "Diameter"
+  sketch skirt_s on xy(806.5 mm) { o = circle(d: round_diameter, center: [330 mm, -858 mm]) - circle(d: 38.4 mm, center: [330 mm, -858 mm]) }
+  skirt = extrude(skirt_s, depth)
+  sketch peak_s on xy(814.4 mm) { o = circle(d: round_diameter, center: [330 mm, -858 mm]) }
+  peak = extrude(peak_s, 11.6 mm)
+  sketch t_s on xy(827 mm) { o = move(spin(circle(d: 3 mm, center: [23.4 mm, 0]), count: 24), by: [330 mm, -858 mm]) }
+  knurl = cut(t_s, depth: 22 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

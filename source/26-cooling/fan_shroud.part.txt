@@ -1,0 +1,29 @@
+partdown 3
+part "Fan shroud" {
+  material "PA12"
+  color "#2f3337"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param ring_d = 306 mm in 302..310 mm "Fan ring inner diameter"
+  param sheet_thickness = 2.6 mm in 2..3 mm "Material thickness"
+  let hub = [0, 426 mm]
+  sketch sheet_s on xz(1874.4 mm) { o = rect(556 mm, 318 mm, center: [0, 426 mm], corner: 14 mm) - circle(d: ring_d, center: hub) }
+  sheet = extrude(sheet_s, sheet_thickness)
+  sketch skirt_s on xz(1875 mm) { o = rect(556 mm, 318 mm, center: [0, 426 mm], corner: 14 mm) - rect(551 mm, 313 mm, center: [0, 426 mm], corner: 11.5 mm) }
+  skirt = extrude(skirt_s, 11.5 mm)
+  // Ring round the fan.
+  sketch ring_s on xz(1846 mm) { o = circle(d: ring_d + 2 * sheet_thickness, center: hub) - circle(d: ring_d, center: hub) }
+  ring_body = extrude(ring_s, 36 mm)
+  ring_bottom = fillet(edges(sheet.end + sheet.start, ring_body, concave), 0.8 mm)
+  // Arms that carry the motor.
+  sketch arm_s on xz(1846 mm) { o = (move(spin(rect(12 mm, 126 mm, center: [0, 104 mm]), count: 4, step: 90 deg), by: hub) & circle(r: 155 mm, center: hub)) + circle(r: 50 mm, center: hub) }
+  arm = extrude(arm_s, 7 mm)
+  sketch motor_s on xz(1860 mm) { o = circle(r: 41 mm, center: hub) }
+  motor_seat = cut(motor_s, depth: 30 mm)
+  sketch lug_s on xz(1873 mm) { o = repeat(rect(24 mm, 22 mm, corner: 4 mm), at: [[281 mm, 340 mm], [281 mm, 512 mm], [-281 mm, 340 mm], [-281 mm, 512 mm]]) }
+  lug = extrude(lug_s, 3 mm)
+  hole_cut = hole(lug.back.near([289 mm, -1873 mm, 340 mm]), at: [[289 mm, -1873 mm, 340 mm], [289 mm, -1873 mm, 512 mm], [-289 mm, -1873 mm, 340 mm], [-289 mm, -1873 mm, 512 mm]], d: 6.6 mm)
+  frame bolt = axis(hole_cut, at: lug.back.near([289 mm, -1873 mm, 340 mm]))
+  frame fan = place(origin: [0, -1869.5 mm, 426 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

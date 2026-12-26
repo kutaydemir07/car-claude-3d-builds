@@ -1,0 +1,35 @@
+partdown 3
+part "Front brake caliper" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#c2a14a"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  mass 2.6 kg
+  param cylinder_diameter = 54.1 mm in 43.3..67.6 mm "Cylinder diameter"
+  param pin_hole = 10.4 mm in 8.3..13 mm "Guide pin hole"
+  param hose_thread_diameter = 10.1 mm in 8.1..12.6 mm "Hose thread diameter"
+  sketch body_s on xy(269 mm) { o = polygon([[641 mm, -1194 mm], [641 mm, -1147.5 mm], [752 mm, -1147.5 mm], [752 mm, -1216 mm], [738.5 mm, -1216 mm], [738.5 mm, -1165 mm], [683 mm, -1165 mm], [683 mm, -1194 mm]], corner: [10 mm, 14 mm, 14 mm, 4 mm, 1 mm, 5 mm, 5 mm, 4 mm]) }
+  body = extrude(body_s, 94 mm)
+  sketch cylinder_s on yz(634 mm) { o = circle(d: 66 mm, center: [-1198 mm, 316 mm]) }
+  cylinder = extrude(cylinder_s, 49 mm)
+  r_cylinder = fillet(edges(cylinder, body, concave), 5 mm)
+  sketch lugs_s on yz(668 mm) { o = slot(from: [-1151 mm, 388 mm], to: [-1157 mm, 356 mm], width: 25 mm, end_width: 27 mm) + slot(from: [-1151 mm, 244 mm], to: [-1157 mm, 276 mm], width: 25 mm, end_width: 27 mm) }
+  lugs = extrude(lugs_s, 12 mm)
+  sketch piston_seat_s on yz(690 mm) { o = circle(d: cylinder_diameter, center: [-1198 mm, 316 mm]) }
+  piston_seat = cut(piston_seat_s, depth: 40 mm)
+  sketch seal_channel_s on yz(675 mm) { o = circle(d: 59.6 mm, center: [-1198 mm, 316 mm]) - circle(d: 54 mm, center: [-1198 mm, 316 mm]) }
+  seal_channel = cut(seal_channel_s, depth: 4 mm)
+  sketch bellows_seat_s on yz(684 mm) { o = circle(d: 62.4 mm, center: [-1198 mm, 316 mm]) }
+  bellows_seat = cut(bellows_seat_s, depth: 4.5 mm)
+  sketch window_s on yz(760 mm) { o = rect(44 mm, 24 mm, center: [-1208 mm, 316 mm], corner: 8 mm) }
+  window = cut(window_s, depth: 30 mm)
+  sketch pin_holes_s on yz(690 mm) { o = circle(d: pin_hole, center: [-1151 mm, 388 mm]) + circle(d: pin_hole, center: [-1151 mm, 244 mm]) }
+  pin_holes = cut(pin_holes_s, depth: 35 mm)
+  sketch bleed_thread_s on xz(1161 mm) { o = circle(d: 8 mm, center: [655 mm, 342 mm]) }
+  bleed_thread = cut(bleed_thread_s, depth: 31 mm)
+  // Fluid ways: from the hose and from the bleed nipple to the piston chamber.
+  bleed_route = cut(along: [[655 mm, -1163 mm, 342 mm], [655 mm, -1182 mm, 329 mm]], d: 3 mm)
+  hose_thread = cut(along: [[630 mm, -1198 mm, 316 mm], [652 mm, -1198 mm, 316 mm]], d: hose_thread_diameter)
+  tolerance cylinder = size(piston_seat.walls.near([665 mm, -1198 mm, 343.05 mm]), fit: "H7")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

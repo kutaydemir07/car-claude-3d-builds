@@ -1,0 +1,18 @@
+partdown 3
+part "Inner joint cage" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#a9adb2"
+  made by turn then heat_treat
+  or made by forge then machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param outer_d = 48 mm in 46..48.4 mm "Cage outer diameter"
+  use bearing = part("inner_joint.part")
+  sketch profile_s on xy { o = (circle(d: outer_d, center: [160 mm, 0]) - circle(r: 17.7 mm, center: [160 mm, 0])) & rect(21 mm, 25 mm, center: [160 mm, 12.5 mm]) }
+  // Spherical cage that keeps the balls in one plane.
+  cage = revolve(profile_s, axis: x)
+  sketch pocket_s on xz(-13.7 mm) { o = circle(r: bearing.ball_d / 2 + 0.1 mm, center: [160 mm, 0]) }
+  pocket = cut(pocket_s, depth: 14.3 mm)
+  pockets = spin(pocket, count: 6, about: x)
+  frame center = place(origin: [160 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame ball_b = spin(place(origin: [160 mm, bearing.pitch, 0], z: [1, 0, 0], x: [0, 1, 0]), count: 6, about: x)
+  frame o = place(origin: [0, -1300 mm, -316 mm], z: [0, 0, 1], x: [0, 1, 0])
+}

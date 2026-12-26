@@ -1,0 +1,21 @@
+partdown 3
+part "Damper piston with valves" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  mass 0.07 kg
+  param piston_diameter = 39.7 mm in 31.8..49.6 mm "Piston diameter"
+  param oil_hole = 4.4 mm in 3.5..5.5 mm "Oil hole diameter"
+  sketch piston_s on xz(0) { o = polygon([[5.1 mm, -222 mm], [19 mm, -222 mm], [19 mm, -218 mm], [18 mm, -218 mm], [18 mm, -209 mm], [19 mm, -209 mm], [19 mm, -205 mm], [5.1 mm, -205 mm]], corner: [0.5 mm, 0.5 mm, 0.5 mm, 0.5 mm, 0.5 mm, 0.5 mm, 0.5 mm, 0.5 mm]) }
+  piston = revolve(piston_s, axis: y, at: 0)
+  sketch y_s on xy(-199 mm) { o = spin(circle(d: oil_hole, center: [12.6 mm, 0]), count: 8) }
+  // Oil passages; thin valve shims close them from both sides.
+  oil = cut(y_s, depth: 30 mm)
+  sketch teflon_s on xz(0) { o = polygon([[17.9 mm, -218.2 mm], [piston_diameter / 2, -218.2 mm], [piston_diameter / 2, -208.8 mm], [17.9 mm, -208.8 mm]]) }
+  teflon = revolve(teflon_s, axis: y, at: 0)
+  color teflon "#d8d4c2"
+  tolerance piston = size(teflon.sides.near([19.85 mm, 0, -213 mm]), fit: "f8")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

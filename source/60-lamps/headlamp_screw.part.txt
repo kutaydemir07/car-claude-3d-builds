@@ -1,0 +1,16 @@
+partdown 3
+part "Headlamp mounting screw M6" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "M6 × 19 flange screw"
+  param part_thickness = 4 mm in 3.2..5 mm "Thickness"
+  param round_diameter = 13 mm in 10.4..16.25 mm "Diameter"
+  sketch head_s on xz(1970.4 mm) { o = move(ngon(6, across: 10 mm), by: [0, 0]) }
+  head = extrude(head_s, part_thickness)
+  sketch washer_s on xz(1969.05 mm) { o = circle(d: round_diameter, center: [0, 0]) }
+  washer = extrude(washer_s, 1.45 mm)
+  sketch body_s on xz(1950 mm) { o = circle(d: 6 mm, center: [0, 0]) }
+  body = extrude(body_s, 20 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

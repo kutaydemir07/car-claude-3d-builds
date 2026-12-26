@@ -1,0 +1,12 @@
+partdown 3
+part "ABS motor magnet" {
+  material "1018 steel"
+  color "#3a3c40"
+  bought
+  designation "Ferrite segment magnet"
+  param depth = 34 mm in 27.2..42.5 mm "Depth"
+  sketch m_s on yz(314 mm) { o = (circle(r: 26.2 mm) - circle(r: 20.6 mm)) & polygon([[0, 0], [40 mm, -24 mm], [40 mm, 24 mm]]) }
+  magnet = extrude(m_s, depth)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame axis_b = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

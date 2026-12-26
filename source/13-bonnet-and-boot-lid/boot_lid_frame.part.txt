@@ -1,0 +1,14 @@
+partdown 3
+part "Boot lid inner frame" {
+  material "1018 steel"
+  color "#8b9096"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  param sheet_thickness = 0.95 mm in 0.57..1.42 mm "Material thickness"
+  // One surface of continuous curvature, taken from the same master surface as the panels next to it.
+  skin_face = import("surface_boot_lid_frame.step", thick: sheet_thickness, side: inside)
+  sketch lightening_s on xy(1200 mm) { o = rect(310 mm, 260 mm, center: [245 mm, 1930 mm], corner: 46 mm) + rect(310 mm, 260 mm, center: [-245 mm, 1930 mm], corner: 46 mm) }
+  lightening = cut(lightening_s, depth: 300 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame hinge = place(origin: [0, 1640 mm, 1025 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

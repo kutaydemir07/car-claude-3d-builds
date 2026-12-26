@@ -1,0 +1,12 @@
+partdown 3
+part "Water pump bearing inner ring" {
+  material "100Cr6 bearing steel" (density: 7850 kg/m3)
+  color "#c9cdd1"
+  made by machine
+  or made by turn, material "304 stainless"
+  param inner_diameter = 16 mm in 15..17 mm "Hole diameter"
+  sketch profile on xz { o = rect(10.555 mm - inner_diameter / 2, 9 mm, center: [(10.555 mm + inner_diameter / 2) / 2, 0], corner: 0.3 mm) - circle(r: 2.16 mm, center: [11.5 mm, 0]) }
+  ring_body = revolve(profile, axis: y)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  tolerance inner_t = size(ring_body.near([inner_diameter / 2, 0, 0]), fit: "H6")
+}

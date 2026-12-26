@@ -1,0 +1,15 @@
+partdown 3
+part "ABS motor brushes and cover" {
+  material "ABS"
+  color "#2a2c2f"
+  made by injection_mold
+  or made by print, material "ABS"
+  param depth = 10.9 mm in 8.72..13.63 mm "Depth"
+  sketch cover_s on xy(547 mm) { o = polygon([[366.2 mm, -923 mm], [366.2 mm, -901.8 mm], [371.8 mm, -901.8 mm], [371.8 mm, -923 mm]], corner: [0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm]) }
+  cover = revolve(cover_s, axis: x, at: -928 mm)
+  sketch brushes_s on yz(355.5 mm) { o = rect(9.8 mm, 6 mm, center: [-912.9 mm, 547 mm]) + rect(9.8 mm, 6 mm, center: [-943.1 mm, 547 mm]) }
+  brushes = extrude(brushes_s, depth)
+  color brushes "#2c2c2e"
+  color cover "#c8bfa2"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

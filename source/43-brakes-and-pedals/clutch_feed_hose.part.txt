@@ -1,0 +1,10 @@
+partdown 3
+part "Clutch feed hose" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  param hose_diameter = 12 mm in 9.6..15 mm "Hose outer diameter"
+  hose = tube(along: spline([[358.5 mm, -870 mm, 774 mm], [365 mm, -870 mm, 774 mm], [372 mm, -870 mm, 774 mm], [392 mm, -867 mm, 766 mm], [400 mm, -857 mm, 724 mm], [405 mm, -830 mm, 694 mm], [415 mm, -785 mm, 676 mm], [421 mm, -742 mm, 668 mm], [421 mm, -717 mm, 660 mm], [420 mm, -712 mm, 650 mm], [420 mm, -712 mm, 641 mm], [420 mm, -712 mm, 632.5 mm]]), d: hose_diameter, wall: 1.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

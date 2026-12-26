@@ -1,0 +1,19 @@
+partdown 3
+part "Charcoal canister cover" {
+  material "PA12"
+  color "#2b2e32"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param part_thickness = 3.5 mm in 3..5 mm "Cover thickness"
+  use box = part("canister.part")
+  sketch cover_s on xz(-1705 mm) { o = circle(d: box.d + 3 mm, center: [10 mm, 380 mm]) }
+  cover = extrude(cover_s, part_thickness)
+  sketch centre_s on xz(-1710 mm) { o = circle(d: box.d - 2 * box.sheet_thickness - 0.2 mm, center: [10 mm, 380 mm]) - circle(d: box.d - 2 * box.sheet_thickness - 4 mm, center: [10 mm, 380 mm]) }
+  centre = extrude(centre_s, 6 mm)
+  // Spout to the engine and fresh air opening.
+  sketch end_front_s on xz(-1702 mm) { o = circle(d: 8 mm, center: [10 mm, 396 mm]) + circle(d: 10 mm, center: [10 mm, 366 mm]) }
+  end_front = extrude(end_front_s, 18 mm)
+  sketch end_inner_s on xz(-1683 mm) { o = circle(d: 5.5 mm, center: [10 mm, 396 mm]) + circle(d: 7 mm, center: [10 mm, 366 mm]) }
+  end_inner = cut(end_inner_s, depth: 23 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

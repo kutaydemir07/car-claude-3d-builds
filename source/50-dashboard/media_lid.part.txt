@@ -1,0 +1,13 @@
+partdown 3
+part "Multimedia unit cover" {
+  material "6061-T6"
+  color "#a9adb3"
+  made by "extrusion" then machine
+  or made by cast then machine
+  sketch cover_s on xy(701 mm) { o = rect(172 mm, 88 mm, center: [0, -414 mm], corner: 3 mm) }
+  cover = extrude(cover_s, 2.4 mm)
+  sketch blade_s on xy(703 mm) { o = repeat(rect(160 mm, 1.6 mm), at: row(from: [0, -451 mm], to: [0, -377 mm], count: 15)) }
+  // Cooling fins.
+  blades = extrude(blade_s, 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

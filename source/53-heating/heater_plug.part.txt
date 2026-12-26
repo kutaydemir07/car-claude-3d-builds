@@ -1,0 +1,22 @@
+partdown 3
+part "Valve plug" {
+  material "360 brass"
+  color "#c9b458"
+  made by turn then machine
+  or made by injection_mold, material "POM" (density: 1410 kg/m3)
+  // The X axis is the water direction when open.
+  sketch plug_s on xy(-11.8 mm) { o = circle(d: 19.96 mm) }
+  plug = extrude(plug_s, 24.6 mm)
+  tolerance plug_fit = size(plug.sides, fit: "f7")
+  sketch shaft_s on xy(12 mm) { o = circle(d: 10 mm) }
+  shaft = extrude(shaft_s, 5.4 mm)
+  sketch square_s on xy(17.3 mm) { o = rect(7 mm, 7 mm, corner: 0.6 mm) }
+  // Square end that seats the lever.
+  square = extrude(square_s, 3.4 mm)
+  sketch groove_s on xz { o = rect(1.5 mm, 2.2 mm, center: [9.4 mm, 10.8 mm]) }
+  // Seal groove.
+  groove = cut(groove_s, axis: y)
+  water_route = cut(along: [[-16 mm, 0, 0], [16 mm, 0, 0]], d: 15 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame gasket = place(origin: [0, 0, 10.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

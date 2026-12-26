@@ -1,0 +1,15 @@
+partdown 3
+part "Mirror adjuster motor" {
+  material "ABS"
+  color "#2a2c2f"
+  bought
+  designation "Mirror adjuster 12 V"
+  mass 0.12 kg
+  param length_carrier = 3 mm in 2.55..3.45 mm "Carrier length"
+  param length_motor = 20 mm in 17..23 mm "Motor length"
+  sketch t_s on xz(364.2 mm) { o = rect(84 mm, 54 mm, center: [888 mm, 948 mm], corner: 12 mm) }
+  carrier = extrude(t_s, length_carrier)
+  sketch m_s on xz(367 mm) { o = circle(d: 46 mm, center: [888 mm, 948 mm]) }
+  motor = extrude(m_s, length_motor)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

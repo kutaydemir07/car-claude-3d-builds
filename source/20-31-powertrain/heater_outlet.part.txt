@@ -1,0 +1,20 @@
+partdown 3
+part "Heater water outlet" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param part_thickness = 6.5 mm in 5.72..7.28 mm "Thickness"
+  param outer_diameter = 26 mm in 22.9..29.1 mm "Outer diameter"
+  // Flange at the back of the head and the spout for the hot water hose.
+  sketch flange_s on xz(993 mm) { o = round(circle(d: outer_diameter, center: [60 mm, 600 mm]) + circle(d: 14 mm, center: [49 mm, 584 mm]) + circle(d: 14 mm, center: [71 mm, 584 mm]), 3 mm) }
+  flange_plate = extrude(flange_s, part_thickness)
+  sketch mouth_s on xz(968 mm) { o = circle(d: 18 mm, center: [60 mm, 600 mm]) }
+  mouth = extrude(mouth_s, 26 mm)
+  r_mouth = fillet(edges(mouth, flange_plate, concave), 1 mm)
+  sketch inner_s on xz(1001 mm) { o = circle(d: 13 mm, center: [60 mm, 600 mm]) }
+  inner_part = cut(inner_s, depth: 34 mm)
+  sketch screws_s on xz(1001 mm) { o = circle(d: 6.4 mm, center: [49 mm, 584 mm]) + circle(d: 6.4 mm, center: [71 mm, 584 mm]) }
+  screws = cut(screws_s, depth: 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

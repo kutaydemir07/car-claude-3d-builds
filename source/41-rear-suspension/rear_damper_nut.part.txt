@@ -1,0 +1,15 @@
+partdown 3
+part "Damper lower nut M12" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "M12 nyloc nut"
+  param depth = 10.5 mm in 8.4..13.13 mm "Depth"
+  param hole_diameter = 12.1 mm in 9.68..15.13 mm "Hole diameter"
+  sketch nut_s on yz(32 mm) { o = move(ngon(6, across: 19 mm), by: [0, 0]) }
+  nut = extrude(nut_s, depth)
+  outer_part = cut(along: [[28 mm, 0, 0], [48 mm, 0, 0]], d: hole_diameter)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame eye_center = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame eye = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

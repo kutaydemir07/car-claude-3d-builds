@@ -1,0 +1,18 @@
+partdown 3
+part "Rear seat crossmember" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 6 kg
+  param length_crossmember = 64 mm in 54.4..73.6 mm "Crossmember length"
+  param hole_1 = 13 mm in 11.7..14.95 mm "Hole diameter"
+  param hole_2 = 15 mm in 13.5..17.25 mm "Hole diameter 2"
+  sketch crossmember_s on xz(-902 mm) { o = polygon([[-630 mm, 424 mm], [630 mm, 424 mm], [630 mm, 446.6 mm], [-630 mm, 446.6 mm]], corner: 4 mm) - offset(polygon([[-630 mm, 424 mm], [630 mm, 424 mm], [630 mm, 446.6 mm], [-630 mm, 446.6 mm]], corner: 4 mm), -3 mm) }
+  crossmember = extrude(crossmember_s, length_crossmember)
+  sketch hole_s on xy(430 mm) { o = circle(d: hole_1, center: [370 mm, 870 mm]) + circle(d: hole_1, center: [-370 mm, 870 mm]) }
+  hole_cut = cut(hole_s, depth: 10 mm)
+  sketch bolt_end_s on xy(448 mm) { o = circle(d: hole_2, center: [370 mm, 870 mm]) + circle(d: hole_2, center: [-370 mm, 870 mm]) }
+  bolt_end = cut(bolt_end_s, depth: 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,28 @@
+partdown 3
+part "Front exhaust pipe" {
+  material "304 stainless"
+  color "#b9bbbd"
+  made by saw then bend then weld
+  or made by form then weld, material "1018 steel"
+  param tube_d = 50 mm in 45..54 mm "Pipe outer diameter"
+  param sheet_thickness = 2 mm in 1.2..2.5 mm "Pipe wall thickness"
+  // Flange that bolts to the manifold.
+  sketch upper_flange_s on xy(389 mm) { o = round(circle(r: 36 mm, center: [-206 mm, -985 mm]) + repeat(circle(r: 11 mm), at: [[-206 mm, -941 mm], [-244.105 mm, -1007 mm], [-167.895 mm, -1007 mm]]), 5 mm) }
+  upper_flange = extrude(upper_flange_s, 9.5 mm)
+  tube_body = tube(along: [[-206 mm, -985 mm, 394 mm], [-206 mm, -985 mm, 296 mm], [-250 mm, -850 mm, 172 mm], [-250 mm, -634 mm, 172 mm]], d: tube_d, bend: 70 mm)
+  sketch rear_flange_s on xz(632 mm) { o = round(circle(r: 31 mm, center: [-250 mm, 172 mm]) + slot(from: [-292 mm, 172 mm], to: [-208 mm, 172 mm], width: 22 mm), 6 mm) }
+  rear_flange = extrude(rear_flange_s, 8 mm)
+  weld = fillet(edges(upper_flange.bottom, tube_body, concave), 2.5 mm)
+  weld_rear = fillet(edges(rear_flange.front, tube_body, concave), 2.5 mm)
+  // Boss of the oxygen sensor.
+  sketch hub_s on place(origin: [-250 mm, -770 mm, 172 mm], z: [-0.70711, 0, 0.70711], x: [0, 1, 0]) { o = circle(d: 26 mm) }
+  hub = extrude(hub_s, 32 mm)
+  inner_part = cut(along: [[-206 mm, -985 mm, 400 mm], [-206 mm, -985 mm, 296 mm], [-250 mm, -850 mm, 172 mm], [-250 mm, -630 mm, 172 mm]], d: tube_d - 2 * sheet_thickness, bend: 70 mm)
+  frame sensor = place(origin: [-272.628 mm, -770 mm, 194.628 mm], z: [-0.70711, 0, 0.70711], x: [0, 1, 0])
+  sensor_thread = hole(sensor, at: [0, 0], d: 18 mm, depth: 16 mm)
+  upper_hole = hole(upper_flange.bottom, at: [[-206 mm, -941 mm, 389 mm], [-244.105 mm, -1007 mm, 389 mm], [-167.895 mm, -1007 mm, 389 mm]], d: 10.6 mm)
+  rear_hole = hole(rear_flange.back, at: [[-292 mm, -632 mm, 172 mm], [-208 mm, -632 mm, 172 mm]], d: 10.6 mm)
+  frame upper_bolt = axis(upper_hole, at: upper_flange.bottom)
+  frame rear_bolt = axis(rear_hole, at: rear_flange.front)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

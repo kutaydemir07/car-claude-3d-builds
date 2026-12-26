@@ -1,0 +1,10 @@
+partdown 3
+part "Blower wheel safety clip" {
+  material "1095 spring steel" (density: 7850 kg/m3)
+  color "#8f959b"
+  bought
+  designation "6 mm push-on retainer"
+  sketch clip_s on xy { o = circle(d: 14 mm) - circle(d: 5.96 mm) - spin(rect(3 mm, 1.2 mm, center: [4 mm, 0]), count: 4) }
+  clip = extrude(clip_s, 0.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

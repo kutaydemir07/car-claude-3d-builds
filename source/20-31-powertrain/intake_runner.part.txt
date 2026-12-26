@@ -1,0 +1,30 @@
+partdown 3
+part "Intake runner" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param inner_diameter = 35.6 mm in 32..38 mm "Inner diameter"
+  param outer_diameter = 43 mm in 40..46 mm "Outer diameter"
+  // Flange on the head and the pipe that rises to the plenum. Drawn at the place of the first cylinder.
+  sketch flange_s on yz(127.2 mm) { o = round(slot(from: [-1410 mm, 574 mm], to: [-1410 mm, 638 mm], width: 22 mm) + circle(d: 46 mm, center: [-1410 mm, 606 mm]), 5 mm) }
+  flange_plate = extrude(flange_s, 8.8 mm)
+  tube_body = tube(along: [[130 mm, -1410 mm, 606 mm], [186 mm, -1410 mm, 606 mm], [246 mm, -1410 mm, 673 mm]], d: outer_diameter, bend: 42 mm)
+  // Injector pocket.
+  injector_neck = tube(along: [[153.096 mm, -1410 mm, 613.673 mm], [167.071 mm, -1410 mm, 635.003 mm]], d: 23 mm)
+  // Boss for the foot screw of the fuel rail.
+  rail_foot = tube(along: [[180 mm, -1430 mm, 603 mm], [180 mm, -1430 mm, 632 mm]], d: 14 mm)
+  // Aluminium weld bead at the plenum.
+  seam = tube(along: [[219.315 mm, -1410 mm, 643.202 mm], [221.917 mm, -1410 mm, 646.107 mm]], d: 48 mm)
+  seam_chamfer = chamfer(edges(seam.start, seam.sides), 2 mm)
+  r_flange = fillet(edges(tube_body, flange_plate, concave), 1.5 mm)
+  r_injector = fillet(edges(injector_neck, tube_body, concave), 1.5 mm)
+  inner_part = cut(along: [[120 mm, -1410 mm, 606 mm], [186 mm, -1410 mm, 606 mm], [250 mm, -1410 mm, 677.467 mm]], d: inner_diameter, bend: 42 mm)
+  injector_seat = cut(along: [[155.836 mm, -1410 mm, 617.855 mm], [167.893 mm, -1410 mm, 636.257 mm]], d: 14.4 mm)
+  sketch stud_holes_s on yz(137 mm) { o = circle(d: 8.4 mm, center: [-1410 mm, 574 mm]) + circle(d: 8.4 mm, center: [-1410 mm, 638 mm]) }
+  stud_holes = cut(stud_holes_s, depth: 11 mm)
+  frame rail_screw_k = place(origin: [0, 0, 632 mm], z: [0, 0, 1], x: [1, 0, 0])
+  rail_screw = hole(rail_screw_k, at: [[180 mm, -1430 mm]], thread: "M6", depth: 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  tolerance face_t = flatness(flange_plate.start, within: 0.1 mm)
+}

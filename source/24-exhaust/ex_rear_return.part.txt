@@ -1,0 +1,20 @@
+partdown 3
+part "Rear silencer return pipe" {
+  material "304 stainless"
+  color "#b9bbbd"
+  made by saw then bend then weld
+  or made by form then weld, material "1018 steel"
+  param tube_d = 54 mm in 50..54 mm "Pipe outer diameter"
+  param sheet_thickness = 1.5 mm in 1.2..2 mm "Pipe wall thickness"
+  param hole_d = 3.4 mm in 2.5..4.5 mm "Sound hole"
+  tube_body = tube(along: [[-340 mm, 1846 mm, 366 mm], [-340 mm, 2024 mm, 366 mm]], d: tube_d, wall: sheet_thickness)
+  sketch hole_0_s on place(origin: [-340 mm, 0, 366 mm], z: [0, 0, 1], x: [0, 1, 0]) { o = repeat(circle(d: hole_d), at: [[1880 mm, 0], [1889 mm, 0], [1898 mm, 0], [1907 mm, 0], [1916 mm, 0], [1925 mm, 0], [1934 mm, 0], [1943 mm, 0], [1952 mm, 0], [1961 mm, 0], [1970 mm, 0], [1979 mm, 0], [1988 mm, 0]]) }
+  hole_0 = cut(hole_0_s, depth: 62 mm, both: true)
+  sketch hole_1_s on place(origin: [-340 mm, 0, 366 mm], z: [0.70711, 0, 0.70711], x: [0, 1, 0]) { o = repeat(circle(d: hole_d), at: [[1884.5 mm, 0], [1893.5 mm, 0], [1902.5 mm, 0], [1911.5 mm, 0], [1920.5 mm, 0], [1929.5 mm, 0], [1938.5 mm, 0], [1947.5 mm, 0], [1956.5 mm, 0], [1965.5 mm, 0], [1974.5 mm, 0], [1983.5 mm, 0]]) }
+  hole_1 = cut(hole_1_s, depth: 62 mm, both: true)
+  sketch hole_2_s on place(origin: [-340 mm, 0, 366 mm], z: [1, 0, 0], x: [0, 1, 0]) { o = repeat(circle(d: hole_d), at: [[1880 mm, 0], [1889 mm, 0], [1898 mm, 0], [1907 mm, 0], [1916 mm, 0], [1925 mm, 0], [1934 mm, 0], [1943 mm, 0], [1952 mm, 0], [1961 mm, 0], [1970 mm, 0], [1979 mm, 0], [1988 mm, 0]]) }
+  hole_2 = cut(hole_2_s, depth: 62 mm, both: true)
+  sketch hole_3_s on place(origin: [-340 mm, 0, 366 mm], z: [0.70711, 0, -0.70711], x: [0, 1, 0]) { o = repeat(circle(d: hole_d), at: [[1884.5 mm, 0], [1893.5 mm, 0], [1902.5 mm, 0], [1911.5 mm, 0], [1920.5 mm, 0], [1929.5 mm, 0], [1938.5 mm, 0], [1947.5 mm, 0], [1956.5 mm, 0], [1965.5 mm, 0], [1974.5 mm, 0], [1983.5 mm, 0]]) }
+  hole_3 = cut(hole_3_s, depth: 62 mm, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Jack screw" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#a5a8ac"
+  made by turn then heat_treat
+  or made by forge then machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param outer_d = 13.9 mm in 13..13.95 mm "Screw diameter"
+  param length = 322 mm in 280..340 mm "Screw length"
+  // Its hexagon head fits the socket of the wheel brace.
+  sketch g_s on xy(10.4 mm) { o = circle(d: outer_d) }
+  body = extrude(g_s, length - 34 mm)
+  sketch b_s on xy(-10.6 mm) { o = circle(d: 12 mm) }
+  throat = extrude(b_s, 21.5 mm)
+  sketch h_s on xy(-24 mm) { o = ngon(6, across: 17 mm) }
+  head = extrude(h_s, 13.6 mm)
+  edge_part = chamfer(edges(head.start, head.sides), 1.2 mm)
+  end_piece = chamfer(edges(body.end), 1.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,25 @@
+partdown 3
+part "Wiper motor direct drive" {
+  material "1018 steel"
+  color "#5a6067"
+  bought
+  designation "Direct drive wiper motor 12 V"
+  mass 0.75 kg
+  param length_body = 58.5 mm in 49.73..67.27 mm "Body length"
+  param length_flange = 6 mm in 5.1..6.9 mm "Flange length"
+  param length_bearing = 7 mm in 5.95..8.05 mm "Bearing length"
+  param hole_1 = 10.4 mm in 9.36..11.96 mm "Hole diameter"
+  sketch g_s on xy(-78 mm) { o = circle(d: 48 mm) }
+  body = extrude(g_s, length_body)
+  sketch f_s on xy(-20 mm) { o = round(circle(d: 50 mm) + rect(78 mm, 20 mm), 5 mm) - circle(d: 6.6 mm, center: [31 mm, 0]) - circle(d: 6.6 mm, center: [-31 mm, 0]) }
+  flange_plate = extrude(f_s, length_flange)
+  sketch y_s on xy(-15 mm) { o = circle(d: 18 mm) }
+  bearing = extrude(y_s, length_bearing)
+  sketch s_s on xy(-70 mm) { o = rect(26 mm, 20 mm, center: [0, -28 mm], corner: 3 mm) }
+  plug = extrude(s_s, 18 mm)
+  sketch d_s on xy(0 mm) { o = circle(d: hole_1) }
+  shaft_seat = cut(d_s, depth: 40 mm)
+  r = fillet(edges(body.start, body.sides), 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

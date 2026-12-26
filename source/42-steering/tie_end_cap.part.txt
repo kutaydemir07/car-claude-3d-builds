@@ -1,0 +1,10 @@
+partdown 3
+part "Tie rod end cap" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by stamp
+  param cover_diameter = 27 mm in 24.3..29.7 mm "Cap diameter"
+  sketch cover_s on xz(1415 mm) { o = path([672 mm, 202.1 mm], line([672 mm + cover_diameter / 2, 202.1 mm]), line([672 mm + cover_diameter / 2, 199.5 mm]), line([672 mm, 199.5 mm]), line([672 mm, 202.1 mm])) }
+  cover = revolve(cover_s, axis: y, at: 672 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

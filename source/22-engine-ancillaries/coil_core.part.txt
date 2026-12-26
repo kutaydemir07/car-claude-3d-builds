@@ -1,0 +1,13 @@
+partdown 3
+part "Ignition coil core" {
+  material "Electrical steel" (density: 7650 kg/m3)
+  color "#6b7077"
+  made by stamp then glue
+  or made by laser
+  param length = 79 mm in 69.5..88.5 mm "Length"
+  param height = 11 mm in 9.68..12.3 mm "Height"
+  param width = 11 mm in 9.68..12.3 mm "Width"
+  sketch core_s on xz(897 mm) { o = rect(width, height, center: [102 mm, 670 mm], corner: 0.5 mm) }
+  core = extrude(core_s, length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

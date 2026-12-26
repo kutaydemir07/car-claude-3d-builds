@@ -1,0 +1,12 @@
+partdown 3
+part "Cross seal" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#26282a"
+  bought
+  designation ""
+  use cross = part("drive_cross.part")
+  param part_thickness = 1.9 mm in 1.4..1.9 mm "Seal thickness"
+  sketch ring_s on xy(15.6 mm) { o = circle(r: 10.8 mm) - circle(d: cross.journal_d + 0.2 mm) }
+  ring_body = extrude(ring_s, part_thickness)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

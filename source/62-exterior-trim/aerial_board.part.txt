@@ -1,0 +1,28 @@
+partdown 3
+part "Aerial board and mounting stud" {
+  material "Copper cable" (density: 3500 kg/m3)
+  color "#9aa0a6"
+  bought
+  designation "Aerial board with M14 stud"
+  mass 0.06 kg
+  param stud_diameter = 13.6 mm in 10.9..17 mm "Stud diameter"
+  param cable_route_diameter = 8 mm in 6.4..10 mm "Cable path diameter"
+  frame base_place = place(origin: [0, 812.249 mm, 1291.558 mm], z: [0, 0.15578, 0.98779], x: [1, 0, 0])
+  sketch base_s on base_place { o = slot(from: [0, -22 mm], to: [0, 40 mm], width: 17 mm, end_width: 13 mm) }
+  base = extrude(base_s, 3.4 mm)
+  frame satellite_aerial_place = place(origin: [0, 812.763 mm, 1294.817 mm], z: [0, 0.15578, 0.98779], x: [1, 0, 0])
+  sketch satellite_aerial_s on satellite_aerial_place { o = rect(12 mm, 12 mm, center: [0, -14 mm], corner: 1 mm) }
+  satellite_aerial = extrude(satellite_aerial_s, 4 mm)
+  frame stud_place = place(origin: [0, 809.352 mm, 1273.185 mm], z: [0, 0.15578, 0.98779], x: [1, 0, 0])
+  sketch stud_s on stud_place { o = circle(d: stud_diameter) }
+  stud = extrude(stud_s, 18.8 mm)
+  frame board_place = place(origin: [-0.8 mm, 812 mm, 1289.977 mm], z: [1, 0, 0], x: [0, 0.98779, -0.15578])
+  sketch board_s on board_place { o = rect(52 mm, 11.2 mm, center: [12 mm, 10.4 mm]) }
+  board = extrude(board_s, 1.6 mm)
+  cable_route = cut(along: [[0, 808.261 mm, 1266.27 mm], [0, 811.688 mm, 1288.002 mm]], d: cable_route_diameter)
+  color board "#1f5a3a"
+  color satellite_aerial "#d9d2b8"
+  color base "#9aa0a6"
+  color stud "#9aa0a6"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

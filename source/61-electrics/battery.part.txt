@@ -1,0 +1,26 @@
+partdown 3
+part "Battery case" {
+  material "ABS"
+  color "#2b2e33"
+  made by injection_mold
+  or made by print, material "ABS"
+  mass 0.9 kg
+  param depth = 151.9 mm in 121.52..189.88 mm "Depth"
+  sketch case_s on xy(466.1 mm) { o = rect(175 mm, 242 mm, center: [-537.5 mm, 1921 mm], corner: 5 mm) }
+  case = extrude(case_s, depth)
+  sketch cells_s on xy(620 mm) { o = rect(169 mm, 36.45 mm, center: [-537.5 mm, 1821.225 mm], corner: 1 mm) + rect(169 mm, 36.45 mm, center: [-537.5 mm, 1860.675 mm], corner: 1 mm) + rect(169 mm, 36.45 mm, center: [-537.5 mm, 1900.125 mm], corner: 1 mm) + rect(169 mm, 36.45 mm, center: [-537.5 mm, 1939.575 mm], corner: 1 mm) + rect(169 mm, 36.45 mm, center: [-537.5 mm, 1979.025 mm], corner: 1 mm) + rect(169 mm, 36.45 mm, center: [-537.5 mm, 2018.475 mm], corner: 1 mm) }
+  cells = cut(cells_s, depth: 150.5 mm)
+  sketch seal0_s on xz(-1797 mm) { o = rect(18 mm, 100 mm, center: [-598 mm, 550 mm], corner: 3 mm) }
+  seal0 = cut(seal0_s, depth: 4.2 mm)
+  sketch seal1_s on xz(-1797 mm) { o = rect(18 mm, 100 mm, center: [-568 mm, 550 mm], corner: 3 mm) }
+  seal1 = cut(seal1_s, depth: 4.2 mm)
+  sketch seal2_s on xz(-1797 mm) { o = rect(18 mm, 100 mm, center: [-538 mm, 550 mm], corner: 3 mm) }
+  seal2 = cut(seal2_s, depth: 4.2 mm)
+  sketch seal3_s on xz(-1797 mm) { o = rect(18 mm, 100 mm, center: [-508 mm, 550 mm], corner: 3 mm) }
+  seal3 = cut(seal3_s, depth: 4.2 mm)
+  sketch seal4_s on xz(-1797 mm) { o = rect(18 mm, 100 mm, center: [-478 mm, 550 mm], corner: 3 mm) }
+  seal4 = cut(seal4_s, depth: 4.2 mm)
+  sketch feet_s on xy(469.4 mm) { o = repeat(rect(166 mm, 2.4 mm), at: [[-537.5 mm, 1812 mm], [-537.5 mm, 1830.4 mm], [-537.5 mm, 1851.45 mm], [-537.5 mm, 1869.85 mm], [-537.5 mm, 1890.9 mm], [-537.5 mm, 1909.3 mm], [-537.5 mm, 1930.35 mm], [-537.5 mm, 1948.75 mm], [-537.5 mm, 1969.8 mm], [-537.5 mm, 1988.2 mm], [-537.5 mm, 2009.25 mm], [-537.5 mm, 2027.65 mm]]) }
+  feet = extrude(feet_s, 4.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

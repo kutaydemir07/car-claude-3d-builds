@@ -1,0 +1,18 @@
+partdown 3
+part "Pump pressure plate" {
+  material "PPS GF40" (density: 1650 kg/m3)
+  color "#4a4338"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param outer_d = 35.7 mm in 34..35.8 mm "Plate diameter"
+  sketch body_s on xy(302 mm) { o = circle(d: outer_d, center: [326 mm, 1860 mm]) }
+  body = extrude(body_s, 6 mm)
+  // The ring round the impeller is one piece.
+  sketch ring_s on xy(298.05 mm) { o = circle(d: outer_d, center: [326 mm, 1860 mm]) - circle(r: 15.6 mm, center: [326 mm, 1860 mm]) }
+  ring_body = extrude(ring_s, 4.95 mm)
+  sketch channel_s on xz(-1860 mm) { o = circle(r: 2 mm, center: [338.7 mm, 302 mm]) }
+  channel = cut(channel_s, axis: y, at: 326 mm)
+  outlet = cut(along: [[313.3 mm, 1860 mm, 302 mm], [313.3 mm, 1860 mm, 309 mm]], d: 4 mm)
+  bearing = cut(along: [[326 mm, 1860 mm, 301 mm], [326 mm, 1860 mm, 309 mm]], d: 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

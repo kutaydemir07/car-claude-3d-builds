@@ -1,0 +1,73 @@
+partdown 3
+part "Clutch housing" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bc"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param inlet_bearing_d = 62 mm in 52..72 mm "Input bearing bore"
+  param middle_bearing_d = 47 mm in 40..52 mm "Layshaft front bearing bore"
+  param flange_width = 20 mm in 16..24 mm "Gearbox flange width"
+  use data = part("layshaft.part")
+  let shell_body = formula(e, is: offset(slot(from: [0, 350 mm], to: [0, (350 mm - data.halfshaft_between)], width: 140 mm, end_width: 132 mm) + rect(84 mm, 44 mm, center: [0, 414 mm], corner: 10 mm), e))
+  sketch profile on xy(350 mm) { o = polygon([[130.5 mm, -1000 mm], [156 mm, -1000 mm], [156 mm, -988 mm], [135.5 mm, -988 mm], [135.5 mm, -957 mm], [99 mm, -876 mm], [99 mm, -850 mm], [0, -850 mm], [0, -866 mm], [92 mm, -866 mm], [92 mm, -878 mm], [130.5 mm, -955 mm]], corner: [0.8 mm, 1 mm, 1 mm, 3 mm, 10 mm, 8 mm, 0.5 mm, 0, 0, 6 mm, 8 mm, 8 mm]) }
+  // Engine flange, conical body and the rear wall that carries the front bearings.
+  body = revolve(profile, axis: y)
+  // Flange that takes the gearbox case.
+  sketch rear_flange_s on xz(850 mm) { o = shell_body(flange_width) }
+  rear_flange = extrude(rear_flange_s, 16 mm)
+  // Bulge that makes room for the starter pinion.
+  sketch starter_s on xz(948 mm) { o = circle(r: 27 mm, center: [138 mm, 374 mm]) }
+  starter = extrude(starter_s, 52 mm)
+  // Lug for the clutch slave cylinder.
+  sketch lug_s on xz(856 mm) { o = rect(96 mm, 70 mm, center: [126 mm, 350 mm], corner: 14 mm) }
+  lug = extrude(lug_s, 12 mm)
+  sketch inner_s on xy(350 mm) { o = polygon([[0, -1001 mm], [130.5 mm, -1001 mm], [130.5 mm, -955 mm], [92 mm, -878 mm], [92 mm, -866 mm], [0, -866 mm]], corner: [0, 0, 8 mm, 8 mm, 6 mm, 0]) }
+  // Inner space for flywheel and clutch.
+  inner_part = cut(inner_s, axis: y)
+  // Bearing of the starter pinion.
+  sketch starter_seat_s on xz(1001 mm) { o = circle(d: 36 mm, center: [138 mm, 374 mm]) }
+  starter_seat = cut(starter_seat_s, depth: 46 mm)
+  sketch window_s on yz(172 mm) { o = rect(38 mm, 40 mm, center: [-908 mm, 350 mm], corner: 8 mm) }
+  // Window for the release fork.
+  window = cut(window_s, depth: 110 mm)
+  // Bore of the input shaft bearing.
+  sketch inlet_seat_s on xz(867 mm) { o = circle(d: inlet_bearing_d, center: [0, 350 mm]) }
+  inlet_seat = cut(inlet_seat_s, depth: 18 mm)
+  // Front bearing bore of the layshaft.
+  sketch lay_seat_s on xz(862 mm) { o = circle(d: middle_bearing_d, center: [0, (350 mm - data.halfshaft_between)]) }
+  lay_seat = cut(lay_seat_s, depth: 13 mm)
+  // Front bearings of the three shift rails.
+sketch rod_hub_s on xz(838 mm) { o = rect(58 mm, 19 mm, center: [0, 415 mm], corner: 9 mm) }
+  rod_hub = extrude(rod_hub_s, 13 mm)
+    sketch rod_seat_s on xz(864 mm) { o = repeat(circle(d: 12.1 mm), at: [[-19 mm, 415 mm], [0, 415 mm], [19 mm, 415 mm]]) }
+  rod_seat = cut(rod_seat_s, depth: 28 mm)
+  // Hole for the slave cylinder.
+  sketch cylinder_hole_s on xz(869 mm) { o = circle(d: 30.4 mm, center: [150 mm, 350 mm]) }
+  cylinder_hole = cut(cylinder_hole_s, depth: 14 mm)
+  // Faces for the bolt heads.
+  sketch seating_s on xz(988.6 mm) { o = move(turn(spin(slot(from: [146 mm, 0], to: [172 mm, 0], width: 22.4 mm), count: 8), 22.5 deg), by: [0, 350 mm]) }
+  seating = cut(seating_s, depth: 60 mm)
+  motor_hole = hole(seating.start.near([134.886 mm, -988.6 mm, 405.872 mm]), at: [[134.886 mm, -988.6 mm, 405.872 mm], [55.872 mm, -988.6 mm, 484.886 mm], [-55.872 mm, -988.6 mm, 484.886 mm], [-134.886 mm, -988.6 mm, 405.872 mm], [-134.886 mm, -988.6 mm, 294.128 mm], [-55.872 mm, -988.6 mm, 215.114 mm], [55.872 mm, -988.6 mm, 215.114 mm], [134.886 mm, -988.6 mm, 294.128 mm]], d: 10.6 mm)
+  body_thread = hole(rear_flange.back, at: [[81 mm, -850 mm, 352 mm], [-81 mm, -850 mm, 352 mm], [77 mm, -850 mm, 274 mm], [-77 mm, -850 mm, 274 mm], [47.4 mm, -850 mm, 214.3 mm], [-47.4 mm, -850 mm, 214.3 mm], [54 mm, -850 mm, 420 mm], [-54 mm, -850 mm, 420 mm]], thread: "M8", depth: 14 mm)
+  cylinder_thread = hole(lug.back.near([150 mm, -856 mm, 375 mm]), at: [[150 mm, -856 mm, 375.5 mm], [150 mm, -856 mm, 324.5 mm]], thread: "M8", depth: 12.4 mm)
+  bush_outer = hole(body.front.near([0, -866 mm, 390 mm]), at: [[36 mm, -866 mm, 368 mm], [-36 mm, -866 mm, 368 mm], [0, -866 mm, 391 mm]], thread: "M6", depth: 11 mm)
+  pin_seat = hole(body.front.near([-62 mm, -866 mm, 350 mm]), at: [[-62 mm, -866 mm, 350 mm]], d: 10 mm, depth: 10 mm)
+  pin_hole = hole(body.front.near([150 mm, -1000 mm, 350 mm]), at: [[103.238 mm, -1000 mm, 453.238 mm], [-146 mm, -1000 mm, 350 mm]], d: 8 mm, depth: 9 mm)
+  frame motor_bolt = axis(motor_hole, at: seating.start.near([134.886 mm, -988.6 mm, 405.872 mm]))
+  frame inlet = place(origin: [0, 0, 350 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame middle = place(origin: [0, 0, (350 mm - data.halfshaft_between)], z: [0, 1, 0], x: [1, 0, 0])
+  frame inlet_bearing = place(origin: [0, -866 mm, 350 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame middle_bearing = place(origin: [0, -862 mm, (350 mm - data.halfshaft_between)], z: [0, 1, 0], x: [1, 0, 0])
+  frame cylinder_bolt = axis(cylinder_thread, at: lug.back.near([150 mm, -856 mm, 375 mm]))
+  frame bush_bolt = place(origin: [0, -872 mm, 350 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame centre_pin = axis(pin_hole, at: body.front.near([150 mm, -1000 mm, 350 mm]))
+  frame fork = place(origin: [-62 mm, -898 mm, 350 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // Fit and position tolerances.
+  datum A = face(rear_flange.back)
+  tolerance inlet_bearing_seat = size(inlet_seat.walls, fit: "K7")
+  tolerance middle_bearing_seat = size(lay_seat.walls, fit: "K7")
+  tolerance rod_bearings = size(rod_seat.walls, fit: "F8")
+  tolerance centre_pin_holes = size(pin_hole.wall, fit: "H7")
+  tolerance rear_face = flatness(rear_flange.back, within: 0.05 mm)
+}

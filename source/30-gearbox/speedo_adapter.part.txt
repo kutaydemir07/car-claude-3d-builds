@@ -1,0 +1,13 @@
+partdown 3
+part "Speedometer cable connection" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bc"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  use gear_body = part("speedo_pinion.part")
+  param flange_d = 26 mm in 22..30 mm "Flange diameter"
+  sketch profile on xz { o = polygon([[gear_body.shaft_d / 2 + 0.1 mm, -34 mm], [10.2 mm, -34 mm], [10.2 mm, 0], [flange_d / 2, 0], [flange_d / 2, 4 mm], [7 mm, 4 mm], [7 mm, 17 mm], [gear_body.shaft_d / 2 + 0.1 mm, 17 mm]], corner: [0.4 mm, 1 mm, 0.2 mm, 0.6 mm, 0.6 mm, 0.6 mm, 0.8 mm, 0.3 mm]) }
+  // Part that carries the gear and takes the speedometer cable.
+  body = revolve(profile, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,44 @@
+partdown 3
+part "Catalytic converter shell" {
+  material "304 stainless"
+  color "#b9bbbd"
+  made by saw then bend then weld
+  or made by form then weld, material "1018 steel"
+  param width = 140 mm in 130..146 mm "Shell width"
+  param load_place = 66 mm in 65..72 mm "Shell height"
+  param sheet_thickness = 1.6 mm in 1.2..2 mm "Sheet thickness"
+  use front_tube = part("ex_downpipe.part")
+  sketch front_flange_s on xz(622.5 mm) { o = round(circle(r: 31 mm, center: [-250 mm, 172 mm]) + slot(from: [-292 mm, 172 mm], to: [-208 mm, 172 mm], width: 22 mm), 6 mm) }
+  front_flange = extrude(front_flange_s, 8 mm)
+  sketch neck_s on xz(604 mm) { o = circle(r: 25 mm, center: [-250 mm, 172 mm]) }
+  neck = extrude(neck_s, 20 mm)
+  sketch g0 on xz(604.6 mm) { o = circle(r: 26.5 mm, center: [-250 mm, 172 mm]) }
+  sketch g1 on xz(573 mm) { o = rect(width - 1 mm, load_place - 1 mm, center: [-250 mm, 160 mm], corner: 31.5 mm) }
+  // Inlet and outlet cones.
+  inlet = loft([g0, g1])
+  sketch body_s on xz(375 mm) { o = rect(width, load_place, center: [-250 mm, 160 mm], corner: 32 mm) }
+  body = extrude(body_s, 200 mm)
+  sketch belt_ring_a_s on xz(564 mm) { o = rect(width + 4 mm, load_place + 4 mm, center: [-250 mm, 160 mm], corner: 34 mm) }
+  belt_ring_a = extrude(belt_ring_a_s, 8 mm)
+  sketch belt_ring_b_s on xz(378 mm) { o = rect(width + 4 mm, load_place + 4 mm, center: [-250 mm, 160 mm], corner: 34 mm) }
+  belt_ring_b = extrude(belt_ring_b_s, 8 mm)
+  sketch c0 on xz(377 mm) { o = rect(width - 1 mm, load_place - 1 mm, center: [-250 mm, 160 mm], corner: 31.5 mm) }
+  sketch c1 on xz(342.4 mm) { o = circle(r: 28.7 mm, center: [-250 mm, 172 mm]) }
+  outlet = loft([c0, c1])
+  sketch sleeve_s on xz(300 mm) { o = circle(d: 54.4 mm, center: [-250 mm, 172 mm]) }
+  sleeve = extrude(sleeve_s, 43 mm)
+  // Hollow gas way: inlet, cone, shell, cone and sleeve.
+  front_inner = cut(along: [[-250 mm, -632 mm, 172 mm], [-250 mm, -604.6 mm, 172 mm]], d: front_tube.tube_d - 2 * front_tube.sheet_thickness)
+  sleeve_inner = cut(along: [[-250 mm, -341.6 mm, 172 mm], [-250 mm, -299 mm, 172 mm]], d: front_tube.tube_d + 0.4 mm)
+  sketch i0 on xz(605 mm) { o = circle(r: 21.5 mm, center: [-250 mm, 172 mm]) }
+  sketch i1 on xz(572.5 mm) { o = rect(width - 2 * sheet_thickness - 2 mm, load_place - 2 * sheet_thickness - 2 mm, center: [-250 mm, 160 mm], corner: 29.4 mm) }
+  inner_inlet = cut(loft: [i0, i1])
+  sketch inner_body_s on xz(573.8 mm) { o = rect(width - 2 * sheet_thickness, load_place - 2 * sheet_thickness, center: [-250 mm, 160 mm], corner: 30.4 mm) }
+  inner_body = cut(inner_body_s, depth: 197.6 mm)
+  sketch i2 on xz(377.5 mm) { o = rect(width - 2 * sheet_thickness - 2 mm, load_place - 2 * sheet_thickness - 2 mm, center: [-250 mm, 160 mm], corner: 29.4 mm) }
+  sketch i3 on xz(341 mm) { o = circle(r: 23.6 mm, center: [-250 mm, 172 mm]) }
+  inner_outlet = cut(loft: [i2, i3])
+  front_hole = hole(front_flange.front, at: [[-292 mm, -630.5 mm, 172 mm], [-208 mm, -630.5 mm, 172 mm]], d: 10.6 mm)
+  frame nut = axis(front_hole, at: front_flange.back)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Valve cap" {
+  material "PA12"
+  color "#1d1f21"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param diameter = 10.4 mm in 9.6..12 mm "Cap diameter"
+  sketch outer_s on xy(33 mm) { o = circle(d: diameter) + spin(circle(d: 1 mm, center: [diameter / 2, 0]), count: 18) }
+  body = extrude(outer_s, 13 mm)
+  inner_part = cut(along: [[0, 0, 32 mm], [0, 0, 44 mm]], d: 7.9 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

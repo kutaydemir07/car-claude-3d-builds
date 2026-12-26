@@ -1,0 +1,14 @@
+partdown 3
+part "Centre cap spring" {
+  material "51CrV4 spring steel" (density: 7850 kg/m3)
+  color "#b6babe"
+  bought
+  designation "54.4 x 1.5 mm"
+  param wire_d = 1.5 mm in 1..1.8 mm "Wire diameter"
+  sketch wire_s on xy { o = circle(d: wire_d, center: [20.2 mm, 28 mm - wire_d / 2 - 0.05 mm]) }
+  ring_body = revolve(wire_s, axis: x)
+  sketch middle_b_s on yz(24 mm) { o = rect(10 mm, 3 mm, center: [28 mm, 0]) }
+  middle = cut(middle_b_s, depth: 8 mm)
+  frame o = place(origin: [-740 mm, 1300 mm, -316 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

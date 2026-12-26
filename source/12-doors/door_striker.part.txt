@@ -1,0 +1,16 @@
+partdown 3
+part "Door striker" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  param length_panel = 4 mm in 3.4..4.6 mm "Sheet plate length"
+  param diameter_ring = 8.6 mm in 7.31..9.89 mm "Ring diameter"
+  sketch panel_s on xz(-720 mm) { o = rect(46 mm, 68 mm, center: [739 mm, 640 mm], corner: 6 mm) }
+  panel = extrude(panel_s, length_panel)
+  ring_body = tube(along: [[738 mm, 718 mm, 620.4 mm], [738 mm, 662 mm, 620.4 mm], [738 mm, 662 mm, 659.6 mm], [738 mm, 718 mm, 659.6 mm]], d: diameter_ring, bend: 6 mm)
+  r_h = fillet(edges(ring_body, panel, concave), 1.2 mm)
+  tolerance rod_diameter = size(ring_body.sides.near([738 mm + diameter_ring / 2, 662 mm, 640 mm]), plus: 0, minus: 0.09 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame rod = place(origin: [738 mm, 662 mm, 640 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

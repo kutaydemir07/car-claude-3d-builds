@@ -1,0 +1,17 @@
+partdown 3
+part "Handbrake cable" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  bought
+  designation "Handbrake cable, sheathed"
+  param sheath_diameter = 7 mm in 5.6..8.8 mm "Sheath diameter"
+  param wire_hole_diameter = 3.6 mm in 2.9..4.5 mm "Wire hole diameter"
+  // Fixed section; the last section to the trailing arm is in the rear suspension.
+  sheath = tube(along: spline([[26 mm, 231 mm, 476.093 mm], [26 mm, 330 mm, 468.916 mm], [24 mm, 480 mm, 461.586 mm], [21 mm, 600 mm, 457.523 mm], [20 mm, 660 mm, 448 mm], [20 mm, 720 mm, 421 mm], [28 mm, 775 mm, 405 mm], [110 mm, 822 mm, 409 mm], [215 mm, 850 mm, 410.5 mm], [296 mm, 888 mm, 410 mm], [338 mm, 950 mm, 408 mm], [400 mm, 980 mm, 405 mm], [452 mm, 985 mm, 404 mm]]), d: sheath_diameter)
+  headrest = tube(along: [[26 mm, 228.2 mm, 476.219 mm], [26 mm, 246 mm, 475.36 mm]], d: 10 mm)
+  end_piece = tube(along: [[436 mm, 984.6 mm, 404.2 mm], [470 mm, 985 mm, 404 mm]], d: 10 mm)
+  color headrest "#b9bdc2"
+  color end_piece "#b9bdc2"
+  wire_hole = cut(along: [[26 mm, 215 mm, 476.768 mm], [26 mm, 264 mm, 474.7 mm]], d: wire_hole_diameter)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

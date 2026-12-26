@@ -1,0 +1,14 @@
+partdown 3
+part "Rear window" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#9fb8c4"
+  made by "float glass" then heat_treat
+  or made by thermoform, material "Polycarbonate" (density: 1200 kg/m3)
+  param sheet = 4.8 mm in 2.9..7.2 mm "Material thickness"
+  // Outer face: one B-spline surface of continuous curvature, taken from the master surface shared by the whole car.
+  skin_face = import("surface_rear_window.step", thick: sheet, side: inside)
+  sketch edge_s on xy(1000 mm) { o = path([-525.091 mm, 873.003 mm], spline([[-420.421 mm, 884.124 mm], [-315.52 mm, 892.804 mm], [-210.445 mm, 899.022 mm], [-105.252 mm, 902.748 mm], [0, 903.991 mm], [105.252 mm, 902.748 mm], [210.445 mm, 899.022 mm], [315.52 mm, 892.804 mm], [420.421 mm, 884.124 mm], [525.091 mm, 873.003 mm]]), arc([538.935 mm, 885.347 mm], through: [534.794 mm, 876.056 mm]), spline([[536.778 mm, 964.762 mm], [531.415 mm, 1044.027 mm], [524.389 mm, 1123.166 mm], [517.556 mm, 1202.321 mm], [511.8 mm, 1281.562 mm], [507.073 mm, 1360.87 mm], [503.25 mm, 1440.228 mm], [500.474 mm, 1519.629 mm], [499.155 mm, 1599.067 mm], [499.722 mm, 1678.512 mm]]), arc([486.091 mm, 1693.688 mm], through: [495.914 mm, 1688.801 mm]), spline([[389.035 mm, 1700.985 mm], [291.871 mm, 1706.673 mm], [194.626 mm, 1710.744 mm], [97.327 mm, 1713.181 mm], [0, 1713.994 mm], [-97.327 mm, 1713.181 mm], [-194.626 mm, 1710.744 mm], [-291.871 mm, 1706.673 mm], [-389.035 mm, 1700.985 mm], [-486.091 mm, 1693.688 mm]]), arc([-499.722 mm, 1678.512 mm], through: [-495.914 mm, 1688.801 mm]), spline([[-499.155 mm, 1599.067 mm], [-500.474 mm, 1519.629 mm], [-503.25 mm, 1440.228 mm], [-507.073 mm, 1360.87 mm], [-511.8 mm, 1281.562 mm], [-517.556 mm, 1202.321 mm], [-524.389 mm, 1123.166 mm], [-531.415 mm, 1044.027 mm], [-536.778 mm, 964.762 mm], [-538.935 mm, 885.347 mm]]), arc([-525.091 mm, 873.003 mm], through: [-534.794 mm, 876.056 mm])) }
+  // The edge is cut along the joint line shared with the next part.
+  edge_part = cut(edge_s, outside: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

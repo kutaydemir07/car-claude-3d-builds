@@ -1,0 +1,19 @@
+partdown 3
+assembly "Piston group" {
+  param cylinder_diameter = 88 mm in 80..92 mm "Cylinder diameter"
+  param compression = 34 mm in 30..40 mm "Height from pin axis to crown"
+  param pin_diameter = 22 mm in 18..25 mm "Piston pin diameter"
+  use piston = part("piston.part", cylinder_diameter: cylinder_diameter, compression: compression, pin_diameter: pin_diameter)
+  use pin = part("piston_pin.part", diameter: pin_diameter)
+  use circlip_1 = part("piston_ring.part", part_thickness: 1.5 mm, diameter: cylinder_diameter)
+  use circlip_2 = part("piston_ring.part", part_thickness: 1.5 mm, diameter: cylinder_diameter)
+  use oil_circlip = part("piston_ring.part", part_thickness: 3 mm, diameter: cylinder_diameter)
+  joint hold_pin = fixed(piston.axis, pin.axis, same_way: true)
+  use relief_cut = part("engine_circlip.part", copies: 2)
+  joint hold_relief_1 = fixed(piston.axis, relief_cut[0].axis, same_way: true, offset_a: place(origin: [0, -32.95 mm, 0], z: [0, 1, 0], x: [1, 0, 0]))
+  joint hold_relief_2 = fixed(piston.axis, relief_cut[1].axis, same_way: true, offset_a: place(origin: [0, 32.95 mm, 0], z: [0, 1, 0], x: [1, 0, 0]))
+  joint hold_circlip_1 = fixed(piston.axis, circlip_1.seat, same_way: true, offset_a: place(origin: [0, 0, compression - 7.48 mm], z: [0, 0, 1], x: [0.8660254038, 0.5, 0]))
+  joint hold_circlip_2 = fixed(piston.axis, circlip_2.seat, same_way: true, offset_a: place(origin: [0, 0, compression - 12.98 mm], z: [0, 0, 1], x: [-0.8660254038, 0.5, 0]))
+  joint hold_oil_circlip = fixed(piston.axis, oil_circlip.seat, same_way: true, offset_a: place(origin: [0, 0, compression - 19.98 mm], z: [0, 0, 1], x: [0, -1, 0]))
+  check no_collisions()
+}

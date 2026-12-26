@@ -1,0 +1,25 @@
+partdown 3
+part "Bonnet hinge body side" {
+  material "1018 steel"
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine
+  param length_panel = 4.2 mm in 3.57..4.83 mm "Sheet plate length"
+  param length_hub = 16.5 mm in 14.03..18.97 mm "Hub length"
+  param length_pin = 16 mm in 13.6..18.4 mm "Pin length"
+  sketch panel_s on yz(599 mm) { o = round(rect(70 mm, 26 mm, center: [-707 mm, 835 mm]) + polygon([[-690 mm, 822 mm], [-650 mm, 836 mm], [-636 mm, 848 mm], [-645 mm, 859 mm], [-660 mm, 858 mm], [-690 mm, 848 mm]]), 3 mm) }
+  panel = extrude(panel_s, length_panel)
+  sketch hub_s on yz(583.5 mm) { o = circle(d: 18 mm, center: [-645 mm, 848 mm]) }
+  hub = extrude(hub_s, length_hub)
+  r_g = fillet(edges(hub, panel, concave), 3 mm)
+  sketch pin_s on yz(568 mm) { o = circle(d: 9 mm, center: [-645 mm, 848 mm]) }
+  pin = extrude(pin_s, length_pin)
+  sketch pin_head_s on yz(566 mm) { o = circle(d: 13 mm, center: [-645 mm, 848 mm]) }
+  pin_head = extrude(pin_head_s, 3 mm)
+  sketch bolt0_s on yz(594 mm) { o = move(ngon(6, across: 13 mm), by: [-728 mm, 835 mm]) }
+  bolt0 = extrude(bolt0_s, 5.2 mm)
+  sketch bolt1_s on yz(594 mm) { o = move(ngon(6, across: 13 mm), by: [-694 mm, 835 mm]) }
+  bolt1 = extrude(bolt1_s, 5.2 mm)
+  tolerance pin_fit = size(pin.sides, plus: 0, minus: 0.022 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

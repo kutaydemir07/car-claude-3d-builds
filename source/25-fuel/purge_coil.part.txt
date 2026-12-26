@@ -1,0 +1,15 @@
+partdown 3
+part "Vapour valve coil" {
+  material "Copper" (density: 8960 kg/m3)
+  color "#c8b99a"
+  made by "winding"
+  or made by "winding", material "Aluminium 1350" (density: 2700 kg/m3)
+  param outer_d = 23 mm in 20..23.4 mm "Winding diameter"
+  sketch m_s on xz(968 mm) { o = polygon([[246 mm, 732.2 mm], [251.6 mm, 732.2 mm], [251.6 mm, 733.4 mm], [247 mm, 733.4 mm], [247 mm, 752 mm], [251.6 mm, 752 mm], [251.6 mm, 753.2 mm], [246 mm, 753.2 mm]]) }
+  // Bobbin and the copper winding on it.
+  roller = revolve(m_s, axis: y, at: 240 mm)
+  sketch s_s on xy(733.3 mm) { o = circle(d: outer_d, center: [240 mm, -968 mm]) - circle(r: 6.9 mm, center: [240 mm, -968 mm]) }
+  winding = extrude(s_s, 18.8 mm)
+  color winding.sides "#b5652a"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

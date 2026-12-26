@@ -1,0 +1,12 @@
+partdown 3
+part "Recliner lever" {
+  material "ABS"
+  color "#26282b"
+  made by injection_mold
+  or made by print, material "PETG"
+  // Lever on the door side, reaching forward.
+  sketch arm_s on xy(21 mm) { o = round(slot(from: [0, 0], to: [-96 mm, 8 mm], width: 30 mm, end_width: 17 mm), 2 mm) - ngon(6, across: 8.6 mm) }
+  arm = extrude(arm_s, 9 mm)
+  edge_part = fillet(edges(arm.end, arm.sides), 2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

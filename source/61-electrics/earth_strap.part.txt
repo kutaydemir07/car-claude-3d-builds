@@ -1,0 +1,18 @@
+partdown 3
+part "Battery earth cable" {
+  material "Copper cable" (density: 3500 kg/m3)
+  color "#1f2023"
+  bought
+  designation "Earth cable 35 mm² with lug"
+  param cable_diameter = 9 mm in 7.2..11.3 mm "Cable outer diameter"
+  sketch pole_head_s on xy(643.5 mm) { o = (circle(d: 27 mm, center: [-600 mm, 2012 mm]) + slot(from: [-600 mm, 2012 mm], to: [-572 mm, 2026 mm], width: 16 mm, end_width: 14 mm)) - circle(d: 17.7 mm, center: [-600 mm, 2012 mm]) }
+  pole_head = extrude(pole_head_s, 11.5 mm)
+  cable = tube(along: [[-574 mm, 2025 mm, 649 mm], [-558 mm, 2058 mm, 649 mm], [-558 mm, 2066 mm, 560 mm], [-558 mm, 2090 mm, 466 mm]], d: cable_diameter, bend: 16 mm)
+  sketch shoe_s on xy(462.1 mm) { o = slot(from: [-558 mm, 2084 mm], to: [-558 mm, 2110 mm], width: 20 mm, end_width: 20 mm) }
+  shoe = extrude(shoe_s, 3.9 mm)
+  sketch nut_s on xy(466 mm) { o = move(ngon(6, across: 13 mm), by: [-558 mm, 2110 mm]) }
+  nut = extrude(nut_s, 5 mm)
+  color nut "#b9bdc2"
+  color shoe "#b9bdc2"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

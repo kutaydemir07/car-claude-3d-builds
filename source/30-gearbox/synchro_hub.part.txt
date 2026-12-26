@@ -1,0 +1,14 @@
+partdown 3
+part "Synchro hub" {
+  material "20MnCr5 steel" (density: 7850 kg/m3)
+  color "#a3a6aa"
+  made by forge then machine then heat_treat
+  or made by machine, material "20MnCr5 steel" (density: 7850 kg/m3)
+  use shaft = part("output_shaft.part")
+  param spline_d = 64.6 mm in 62..66 mm "Locking tooth root diameter"
+  param width = 21 mm in 18..24 mm "Hub width"
+  sketch hub_s on xy(-width / 2) { o = circle(d: spline_d) + spin(rect(4 mm, 3 mm, center: [32.6 mm, 0]), count: 24) - circle(d: shaft.shaft_d + 0.1 mm) - spin(circle(r: 3.2 mm, center: [25 mm, 0]), count: 3) }
+  // Hub fixed on the output shaft, splined outside.
+  hub = extrude(hub_s, width)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

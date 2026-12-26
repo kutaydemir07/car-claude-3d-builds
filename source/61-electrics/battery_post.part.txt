@@ -1,0 +1,14 @@
+partdown 3
+part "Battery post" {
+  material "1018 steel"
+  color "#9aa0a6"
+  made by cast
+  mass 0.12 kg
+  param pole_diameter = 17.4 mm in 13.9..21.8 mm "Post diameter"
+  sketch pole_s on xy(606.1 mm) { o = circle(d: pole_diameter, center: [-600 mm, 1830 mm]) }
+  pole = extrude(pole_s, 50.9 mm)
+  sketch foot_s on xy(606.1 mm) { o = rect(17 mm, 17 mm, center: [-591.5 mm, 1830 mm], corner: 2 mm) }
+  foot = extrude(foot_s, 5.9 mm)
+  tolerance pole_size = size(pole.sides.near([-600 mm, 1838.7 mm, 640 mm]), fit: "h11")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

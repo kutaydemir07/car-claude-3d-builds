@@ -1,0 +1,10 @@
+partdown 3
+part "Lock spring" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "Compression spring 6 x 0.8 x 21 mm"
+  // Presses the lock into the teeth; the origin is its lower end.
+  spring = tube(along: helix(d: 5.4 mm, pitch: 3.3 mm, turns: 6, about: place(origin: [0, 0, 0.7 mm], z: [0, 0, 1], x: [1, 0, 0])), d: 0.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

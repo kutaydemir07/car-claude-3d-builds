@@ -1,0 +1,69 @@
+partdown 3
+part "Front knuckle" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  mass 4.4 kg
+  param bearing_seat_diameter = 72 mm in 57.6..90 mm "Bearing housing diameter"
+  param damper_seat_diameter = 50 mm in 40..62.5 mm "Damper bore diameter"
+  param caliper_screw_hole = 11 mm in 8.8..13.8 mm "Caliper bolt hole"
+  // Cast body: all arms join in one outline with large radii.
+  sketch contour on yz(664 mm) {
+    body = circle(r: 54 mm, center: [-1300 mm, 316 mm]) + slot(from: [-1300 mm, 316 mm], to: [-1300 mm, 412 mm], width: 76 mm, end_width: 58 mm) + slot(from: [-1300 mm, 316 mm], to: [-1300 mm, 246 mm], width: 60 mm, end_width: 48 mm)
+    brake_pedal = slot(from: [-1300 mm, 316 mm], to: [-1200 mm, 388 mm], width: 48 mm, end_width: 34 mm) + slot(from: [-1300 mm, 316 mm], to: [-1200 mm, 244 mm], width: 48 mm, end_width: 34 mm)
+    arm = slot(from: [-1300 mm, 316 mm], to: [-1374 mm, 259 mm], width: 56 mm, end_width: 28 mm)
+    filler = circle(r: 13 mm, center: [-1266 mm, 267 mm])
+    o = round(round(body + brake_pedal + filler, 5 mm) + arm, 4 mm)
+  }
+  body = extrude(contour, 26 mm)
+  sketch bearing_s on yz(660 mm) { o = circle(d: 98 mm, center: [-1300 mm, 316 mm]) }
+  bearing = extrude(bearing_s, 68 mm)
+  // Damper clamp, in line with the steering axis.
+  clamp = tube(along: [[629.201 mm, -1300 mm, 384 mm], [611.508 mm, -1300 mm, 458 mm]], d: 70 mm)
+  sketch bridge_s on xz(1276 mm) { o = polygon([[640 mm, 384 mm], [690 mm, 372 mm], [690 mm, 430 mm], [664 mm, 454 mm], [622 mm, 456 mm], [630 mm, 384 mm]], corner: 5 mm) }
+  bridge = extrude(bridge_s, 48 mm)
+  sketch press_fit_lugs_s on xz(1326 mm) { o = polygon([[610.767 mm, 390 mm], [644.767 mm, 390 mm], [630.421 mm, 450 mm], [596.421 mm, 450 mm]], corner: 5 mm) }
+  press_fit_lugs = extrude(press_fit_lugs_s, 34 mm)
+  pivot_b = tube(along: [[672 mm, -1300 mm, 221.5 mm], [672 mm, -1300 mm, 246 mm]], d: 44 mm)
+  sketch tie_rod_eye_s on xy(229 mm) { o = circle(d: 36 mm, center: [672 mm, -1415 mm]) }
+  tie_rod_eye = extrude(tie_rod_eye_s, 23 mm)
+  sketch tie_rod_lever_s on xy(231 mm) { o = slot(from: [672 mm, -1415 mm], to: [677 mm, -1372 mm], width: 26 mm, end_width: 28 mm) }
+  tie_rod_lever = extrude(tie_rod_lever_s, 19 mm)
+  // Casting radii.
+  r_bearing = fillet(edges(bearing, body, concave), 3.5 mm)
+  r_outline = fillet(edges(body.start, body.sides, convex), 1.2 mm)
+  // Machined bores.
+  sketch bearing_seat_s on yz(740 mm) { o = circle(d: bearing_seat_diameter, center: [-1300 mm, 316 mm]) }
+  bearing_seat = cut(bearing_seat_s, depth: 68 mm)
+  sketch sensor_hole_s on yz(670 mm) { o = circle(d: 6.1 mm, center: [-1329 mm, 345 mm]) }
+  sensor_hole = cut(sensor_hole_s, depth: 15 mm)
+  sketch hub_passage_s on yz(680 mm) { o = circle(d: 62 mm, center: [-1300 mm, 316 mm]) }
+  hub_passage = cut(hub_passage_s, depth: 40 mm)
+  damper_seat = cut(along: [[632.549 mm, -1300 mm, 370 mm], [608.639 mm, -1300 mm, 470 mm]], d: damper_seat_diameter)
+  sketch slit_s on xz(1364 mm) { o = polygon([[627.201 mm, 370 mm], [631.201 mm, 370 mm], [610.639 mm, 470 mm], [606.639 mm, 470 mm]]) }
+  slit = cut(slit_s, depth: 50 mm)
+  press_fit_hole0 = cut(along: [[595.241 mm, -1347.5 mm, 397.022 mm], [624.419 mm, -1347.5 mm, 404 mm]], d: 10.6 mm)
+  press_fit_hole1 = cut(along: [[587.59 mm, -1347.5 mm, 429.022 mm], [616.768 mm, -1347.5 mm, 436 mm]], d: 10.6 mm)
+  press_fit_thread0 = cut(along: [[624.419 mm, -1347.5 mm, 404 mm], [653.597 mm, -1347.5 mm, 410.978 mm]], d: 10.1 mm)
+  press_fit_thread1 = cut(along: [[616.768 mm, -1347.5 mm, 436 mm], [645.946 mm, -1347.5 mm, 442.978 mm]], d: 10.1 mm)
+  sketch tie_rod_s on xz(1300 mm) { o = polygon([[672 mm, 214 mm], [682.6 mm, 214 mm], [682.5 mm, 221.8 mm], [679.6 mm, 246.2 mm], [679.6 mm, 250 mm], [672 mm, 250 mm]]) }
+  // Tapered bore of the ball joint.
+  taper = cut(tie_rod_s, axis: y, at: 672 mm)
+  sketch tie_rod2_s on xz(1415 mm) { o = polygon([[672 mm, 225 mm], [679.4 mm, 225 mm], [679.3 mm, 229 mm], [678.88 mm, 252 mm], [678.8 mm, 256 mm], [672 mm, 256 mm]]) }
+  taper_tie_rod = cut(tie_rod2_s, axis: y, at: 672 mm)
+  sketch caliper_screws_s on yz(700 mm) { o = circle(d: caliper_screw_hole, center: [-1200 mm, 388 mm]) + circle(d: caliper_screw_hole, center: [-1200 mm, 244 mm]) }
+  caliper_screws = cut(caliper_screws_s, depth: 50 mm)
+  sketch nut_window_s on yz(700 mm) { o = rect(34 mm, 19 mm, center: [-1300 mm, 255.5 mm], corner: 5 mm) }
+  nut_window = cut(nut_window_s, depth: 60 mm)
+  sketch dust_shield_threads_s on yz(700 mm) { o = circle(d: 6.1 mm, center: [-1322 mm, 380 mm]) + circle(d: 6.1 mm, center: [-1278 mm, 380 mm]) + circle(d: 6.1 mm, center: [-1352 mm, 276 mm]) }
+  dust_shield_threads = cut(dust_shield_threads_s, depth: 24 mm)
+  tolerance bearing_fit = size(bearing_seat.walls.near([690 mm, -1300 mm, 352 mm]), fit: "N7")
+  tolerance damper_fit = size(damper_seat.walls, fit: "H8")
+  tolerance sensor_seat = size(sensor_hole.walls, fit: "H8")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame ball = place(origin: [672 mm, -1300 mm, 205 mm], z: [-0.2326, 0, 0.9726], x: [0, 1, 0])
+  frame strut = place(origin: [540 mm, -1300 mm, 757 mm], z: [-0.2326, 0, 0.9726], x: [0, 1, 0])
+  frame tie = place(origin: [672 mm, -1415 mm, 215 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame hub = place(origin: [740 mm, -1300 mm, 316 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

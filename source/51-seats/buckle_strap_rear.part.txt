@@ -1,0 +1,19 @@
+partdown 3
+part "Rear buckle arm" {
+  material "1018 steel"
+  color "#8f959b"
+  made by laser then bend then coat
+  or made by stamp then coat
+  sketch arm_s on yz(118 mm) { o = stroke([[1238 mm, 452.5 mm], [1209 mm, 452.5 mm], [1209 mm, 546 mm]], width: 2.6 mm) }
+  // L arm bolted to the seat panel.
+  arm = extrude(arm_s, 24 mm)
+  bend_radius = fillet(edges(near: [130 mm, 1207.7 mm, 451.2 mm]), 4 mm)
+  sketch hole_s on xy(460 mm) { o = circle(d: 10.5 mm, center: [130 mm, 1224 mm]) }
+  hole_cut = cut(hole_s, depth: 14 mm)
+  sketch rivet_s on xz(-1205 mm) { o = circle(d: 6.2 mm, center: [130 mm, 535 mm]) }
+  rivet_hole = cut(rivet_s, depth: 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame bolt = place(origin: [130 mm, 1224 mm, 453.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame buckle = place(origin: [130 mm, 1203.7 mm, 562 mm], z: [0, 0, 1], x: [0, -1, 0])
+  frame rivet = place(origin: [130 mm, 1205.7 mm, 535 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

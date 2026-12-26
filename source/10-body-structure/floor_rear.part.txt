@@ -1,0 +1,24 @@
+partdown 3
+part "Rear floor panel" {
+  material "1018 steel"
+  color "#8b9096"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 9 kg
+  param length_base = 956 mm in 812.6..1099.4 mm "Base length"
+  param sheet_thickness = 3 mm in 1.8..4.8 mm "Material thickness"
+  param hole_1 = 10.5 mm in 9.45..12.08 mm "Hole diameter"
+  sketch base_s on yz(-478 mm) { o = round(polygon([[757 mm, 252 mm], [760 mm, 252 mm], [760 mm, 447 mm], [1441 mm, 447 mm], [1441 mm, 450 mm], [757 mm, 450 mm]]), 2 mm) }
+  base = extrude(base_s, length_base)
+  sketch foot_panel_s on xz(-760 mm) { o = rect(1394 mm, 199.8 mm, center: [0, 350.1 mm]) - polygon([[-123.449 mm, 200 mm], [-111.449 mm, 442.399 mm], [111.449 mm, 442.399 mm], [123.449 mm, 200 mm]], corner: [0.5 mm, 44 mm, 44 mm, 0.5 mm]) }
+  foot_panel = extrude(foot_panel_s, sheet_thickness)
+  sketch tunnel_mouth_s on xz(-700 mm) { o = polygon([[-123.449 mm, 200 mm], [-111.449 mm, 442.399 mm], [111.449 mm, 442.399 mm], [123.449 mm, 200 mm]], corner: [0.5 mm, 44 mm, 44 mm, 0.5 mm]) }
+  tunnel_mouth = cut(tunnel_mouth_s, depth: 70 mm)
+  sketch roller_share_s on xz(-750 mm) { o = rect(74 mm, 134 mm, center: [673 mm, 307 mm], corner: 6 mm) + rect(74 mm, 134 mm, center: [-673 mm, 307 mm], corner: 6 mm) }
+  roller_share = cut(roller_share_s, depth: 15 mm)
+  sketch k_s on xy(450 mm) { o = repeat(slot(from: [0, 860 mm], to: [0, 1330 mm], width: 30 mm), at: row(from: [-360 mm, 0], to: [360 mm, 0], count: 5)) }
+  channel = cut(k_s, depth: 1.2 mm)
+  sketch belt_holes_s on xy(460 mm) { o = circle(d: hole_1, center: [295 mm, 1223 mm]) + circle(d: hole_1, center: [130 mm, 1224 mm]) + circle(d: hole_1, center: [-295 mm, 1223 mm]) + circle(d: hole_1, center: [-130 mm, 1224 mm]) }
+  belt_holes = cut(belt_holes_s, depth: 20 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

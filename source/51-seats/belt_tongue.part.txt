@@ -1,0 +1,19 @@
+partdown 3
+part "Belt tongue" {
+  material "1018 steel"
+  color "#c9ced3"
+  made by stamp then injection_mold
+  or made by laser then injection_mold
+  sketch tongue_s on yz(-1.25 mm) { o = rect(24 mm, 44 mm, center: [0, -30 mm], corner: 4 mm) - rect(11 mm, 12 mm, center: [0, -38 mm], corner: 1.5 mm) }
+  // Steel tongue that goes into the buckle.
+  tongue = extrude(tongue_s, 2.5 mm)
+  sketch hold_s on yz(-5.5 mm) { o = rect(56 mm, 28 mm, corner: 8 mm) }
+  // Plastic grip.
+  hold = extrude(hold_s, 11 mm)
+  soften = fillet(edges(hold.start, hold.sides) + edges(hold.end, hold.sides), 2.5 mm)
+  color hold "#26282b"
+  sketch slit_s on xy { o = rect(3.4 mm, 49 mm, corner: 1.5 mm) }
+  // Slot through which the belt passes.
+  slit = cut(slit_s)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

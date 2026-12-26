@@ -1,0 +1,15 @@
+partdown 3
+part "Throttle cable end and nipple" {
+  material "1018 steel"
+  color "#a3a8ad"
+  made by machine
+  or made by turn, material "304 stainless"
+  param outer_diameter = 4.5 mm in 3.96..5.04 mm "Diameter"
+  // Wire wrapped on the pulley with its nipple, at its real place with the throttle closed. It turns with the pulley. The straight end of the wire is the fixed part of the throttle cable.
+  nipple = tube(along: [[313.5 mm, -1504.497 mm, 691.712 mm], [316.5 mm, -1504.497 mm, 691.712 mm]], d: outer_diameter)
+  wire = tube(along: spline([[315 mm, -1504.497 mm, 691.712 mm], [315 mm, -1504.41 mm, 693.725 mm], [315 mm, -1504.069 mm, 695.747 mm], [315 mm, -1503.48 mm, 697.711 mm], [315 mm, -1502.652 mm, 699.587 mm], [315 mm, -1501.598 mm, 701.346 mm], [315 mm, -1500.334 mm, 702.96 mm], [315 mm, -1498.879 mm, 704.405 mm], [315 mm, -1497.257 mm, 705.659 mm], [315 mm, -1495.491 mm, 706.702 mm], [315 mm, -1493.609 mm, 707.517 mm], [315 mm, -1491.642 mm, 708.093 mm], [315 mm, -1489.617 mm, 708.421 mm], [315 mm, -1487.568 mm, 708.494 mm], [315 mm, -1485.526 mm, 708.313 mm], [315 mm, -1483.521 mm, 707.881 mm], [315 mm, -1481.586 mm, 707.202 mm], [315 mm, -1479.75 mm, 706.289 mm]]), d: 1.8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // Axis of the throttle shaft and centre of the nipple.
+  frame axis = place(origin: [262 mm, -1488 mm, 692 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame nipple_end = place(origin: [315 mm, -1504.497 mm, 691.712 mm], z: [1, 0, 0], x: [0, 0, 1])
+}

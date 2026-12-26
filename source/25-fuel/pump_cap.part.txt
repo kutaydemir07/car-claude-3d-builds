@@ -1,0 +1,28 @@
+partdown 3
+part "Pump outlet cover" {
+  material "POM" (density: 1410 kg/m3)
+  color "#2c2f33"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param end_d = 8.4 mm in 7.8..8.6 mm "Hose end"
+  // Brush pockets, upper bearing, chamber of the non-return valve and hose spout.
+  sketch body_s on xz(-1860 mm) { o = polygon([[326 mm, 354 mm], [343.85 mm, 354 mm], [343.85 mm, 380.95 mm], [342 mm, 380.95 mm], [342 mm, 382.4 mm], [337 mm, 386 mm], [326 mm + end_d / 2, 386 mm], [326 mm + end_d / 2, 400 mm], [330.6 mm, 401 mm], [330 mm, 404 mm], [326 mm, 404 mm]]) }
+  body = revolve(body_s, axis: y, at: 326 mm)
+  sketch chamber_s on xy(365.2 mm) { o = circle(r: 8.2 mm, center: [326 mm, 1860 mm]) }
+  chamber = cut(chamber_s, depth: 12.2 mm)
+  sketch bearing_s on xy(369.6 mm) { o = circle(r: 2 mm, center: [326 mm, 1860 mm]) }
+  bearing = cut(bearing_s, depth: 5.6 mm)
+  sketch passage_s on xy(373 mm) { o = move(spin(circle(d: 3.4 mm, center: [6.2 mm, 0]), count: 4), by: [326 mm, 1860 mm]) }
+  passage = cut(passage_s, depth: 9 mm)
+  sketch collect_s on xy(373.6 mm) { o = circle(r: 8 mm, center: [326 mm, 1860 mm]) }
+  collect = cut(collect_s, depth: 3 mm)
+  sketch valve_chamber_s on xy(384.6 mm) { o = circle(r: 3.6 mm, center: [326 mm, 1860 mm]) }
+  valve_chamber = cut(valve_chamber_s, depth: 11.6 mm)
+  outlet = cut(along: [[326 mm, 1860 mm, 384 mm], [326 mm, 1860 mm, 405 mm]], d: 5.5 mm)
+  sketch brush_s on yz(346 mm) { o = rect(4.2 mm, 5.2 mm, center: [1860 mm, 358.4 mm]) }
+  brush_route = cut(brush_s, depth: 40 mm)
+  sketch end_s on xy(383 mm) { o = rect(1 mm, 3 mm, center: [326 mm, 1873 mm]) + rect(1 mm, 3 mm, center: [326 mm, 1847 mm]) }
+  // Electrical terminals.
+  ends = extrude(end_s, 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Door cable grommet" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  param diameter_bellows = 26 mm in 22.1..29.9 mm "Bellows diameter"
+  param hole_1 = 20 mm in 18..23 mm "Hole diameter"
+  bellows = tube(along: [[736 mm, -548 mm, 522 mm], [734 mm, -510 mm, 520 mm], [736 mm, -474.4 mm, 522 mm]], d: diameter_bellows, bend: 30 mm)
+  hole_cut = cut(along: [[736 mm, -549 mm, 522 mm], [734 mm, -510 mm, 520 mm], [736 mm, -473 mm, 522 mm]], d: hole_1, bend: 30 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

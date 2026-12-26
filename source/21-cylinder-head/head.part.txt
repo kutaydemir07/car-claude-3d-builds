@@ -1,0 +1,149 @@
+partdown 3
+part "Cylinder head" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param intake_port = 35 mm in 32..36 mm "Intake port diameter"
+  param exhaust_port = 34 mm in 30..35 mm "Exhaust port diameter"
+  param guide_diameter = 13 mm in 12..14 mm "Valve guide bore"
+  param camshaft_bearing_diameter = 30 mm in 28..32 mm "Cam bearing diameter"
+  // Cast body.
+  sketch body_s on xz(1000 mm) { o = polygon([[-88 mm, 562.5 mm], [88 mm, 562.5 mm], [88 mm, 582 mm], [100 mm, 598 mm], [100 mm, 668 mm], [-100 mm, 668 mm], [-100 mm, 598 mm], [-88 mm, 582 mm]], corner: [1.5 mm, 1.5 mm, 10 mm, 10 mm, 2 mm, 2 mm, 10 mm, 10 mm]) }
+  body = extrude(body_s, 478 mm)
+  // Port faces for exhaust (right) and intake (left).
+  sketch exhaust_face_s on yz(-126 mm) { o = round(slot(from: [-1410 mm, 574 mm], to: [-1410 mm, 638 mm], width: 22 mm) + circle(d: 47 mm, center: [-1410 mm, 606 mm]), 5 mm) + round(slot(from: [-1298 mm, 574 mm], to: [-1298 mm, 638 mm], width: 22 mm) + circle(d: 47 mm, center: [-1298 mm, 606 mm]), 5 mm) + round(slot(from: [-1186 mm, 574 mm], to: [-1186 mm, 638 mm], width: 22 mm) + circle(d: 47 mm, center: [-1186 mm, 606 mm]), 5 mm) + round(slot(from: [-1074 mm, 574 mm], to: [-1074 mm, 638 mm], width: 22 mm) + circle(d: 47 mm, center: [-1074 mm, 606 mm]), 5 mm) }
+  exhaust_face = extrude(exhaust_face_s, 40 mm)
+  sketch intake_face_s on yz(86 mm) { o = round(slot(from: [-1410 mm, 574 mm], to: [-1410 mm, 638 mm], width: 22 mm) + circle(d: 47 mm, center: [-1410 mm, 606 mm]), 5 mm) + round(slot(from: [-1298 mm, 574 mm], to: [-1298 mm, 638 mm], width: 22 mm) + circle(d: 47 mm, center: [-1298 mm, 606 mm]), 5 mm) + round(slot(from: [-1186 mm, 574 mm], to: [-1186 mm, 638 mm], width: 22 mm) + circle(d: 47 mm, center: [-1186 mm, 606 mm]), 5 mm) + round(slot(from: [-1074 mm, 574 mm], to: [-1074 mm, 638 mm], width: 22 mm) + circle(d: 47 mm, center: [-1074 mm, 606 mm]), 5 mm) }
+  intake_face = extrude(intake_face_s, 40 mm)
+  // Seat of the thermostat housing.
+  sketch thermostat_face_s on yz(80 mm) { o = round(circle(d: 38 mm, center: [-1452 mm, 592 mm]) + circle(d: 16 mm, center: [-1465 mm, 605 mm]) + circle(d: 16 mm, center: [-1439 mm, 579 mm]), 3 mm) }
+  thermostat_face = extrude(thermostat_face_s, 24 mm)
+  // Casting radii.
+  r_intake = fillet(edges(intake_face, body.side(edge[3]), concave), 1.5 mm, run_on: false)
+  r_exhaust = fillet(edges(exhaust_face, body.side(edge[5]), concave), 1.5 mm, run_on: false)
+  // Oily space of the valve train, open to the chain cover at the front.
+  sketch upper_partition_s on xy(669 mm) { o = rect(176 mm, 462 mm, center: [0, -1241 mm], corner: 8 mm) + rect(128 mm, 17 mm, center: [0, -1470.5 mm]) }
+  upper_partition = cut(upper_partition_s, depth: 42 mm)
+  // Water jacket: the one volume that the casting core leaves. The walls below pass through it.
+  sketch water_jacket_s on xy(620 mm) { o = rect(162 mm, 445 mm, center: [0, -1232.5 mm], corner: 10 mm) }
+  water_jacket = cut(water_jacket_s, depth: 50 mm)
+  sketch chamber_wall_s on xz(1410 mm) { o = path([0, 566 mm], line([51 mm, 566 mm]), arc([0, 590.1 mm], through: [24.724 mm, 585.294 mm])) }
+  chamber_wall = revolve(chamber_wall_s, axis: y)
+  chamber_wall_other = repeat(chamber_wall, count: 4, by: [0, 112 mm, 0])
+  seat_wall_intake = tube(along: [[20.603 mm, -1421 mm, 575.095 mm], [24.724 mm, -1421 mm, 585.294 mm]], d: 50 mm)
+  seat_wall_intake_other = repeat(seat_wall_intake, count: 4, by: [0, 112 mm, 0])
+  channel_wall_intake = tube(along: [[21.727 mm, -1421 mm, 577.877 mm], [32.965 mm, -1421 mm, 605.692 mm], [112 mm, -1410 mm, 606 mm]], d: 46 mm, bend: 24 mm)
+  channel_wall_intake_other = repeat(channel_wall_intake, count: 4, by: [0, 112 mm, 0])
+  channel_wall_exhaust = tube(along: [[-21.727 mm, -1399 mm, 577.877 mm], [-32.965 mm, -1399 mm, 605.692 mm], [-112 mm, -1410 mm, 606 mm]], d: 45 mm, bend: 24 mm)
+  channel_wall_exhaust_other = repeat(channel_wall_exhaust, count: 4, by: [0, 112 mm, 0])
+  spark_plug_wall = tube(along: [[-12.719 mm, -1441 mm, 573.868 mm], [-96.099 mm, -1441 mm, 612.749 mm]], d: 31 mm)
+  spark_plug_wall_other = repeat(spark_plug_wall, count: 4, by: [0, 112 mm, 0])
+  sketch screw_walls_s on xy(567 mm) { o = circle(d: 27 mm, center: [-66 mm, -1460 mm]) + circle(d: 27 mm, center: [66 mm, -1460 mm]) + circle(d: 27 mm, center: [-66 mm, -1354 mm]) + circle(d: 27 mm, center: [66 mm, -1354 mm]) + circle(d: 27 mm, center: [-66 mm, -1242 mm]) + circle(d: 27 mm, center: [66 mm, -1242 mm]) + circle(d: 27 mm, center: [-66 mm, -1130 mm]) + circle(d: 27 mm, center: [66 mm, -1130 mm]) + circle(d: 27 mm, center: [-66 mm, -1023 mm]) + circle(d: 27 mm, center: [66 mm, -1023 mm]) }
+  screw_walls = extrude(screw_walls_s, 57 mm)
+  oil_wall = tube(along: [[-75.5 mm, -1146 mm, 566 mm], [-75.5 mm, -1146 mm, 603 mm]], d: 14 mm)
+  oil_wall_2 = tube(along: [[-76 mm, -1146.3 mm, 594 mm], [-58.3 mm, -1137.3 mm, 619 mm]], d: 12.6 mm)
+  sketch oil_wall_3_s on xy(612 mm) { o = circle(d: 13 mm, center: [-57.5 mm, -1137 mm]) }
+  oil_wall_3 = extrude(oil_wall_3_s, 9 mm)
+  // Camshaft bearing pedestals.
+  sketch feet_s on xy(622 mm) { o = repeat(rect(106 mm, 20 mm, corner: 3 mm), at: [[0, -1466 mm], [0, -1354 mm], [0, -1242 mm], [0, -1130 mm], [0, -1021 mm]]) }
+  feet = extrude(feet_s, 34 mm)
+  // Valve spring seats, on the valve axis.
+  seat_intake = tube(along: [[34.464 mm, -1421 mm, 609.401 mm], [44.204 mm, -1421 mm, 633.508 mm]], d: 35 mm)
+  seat_intake_other = repeat(seat_intake, count: 4, by: [0, 112 mm, 0])
+  seat_exhaust = tube(along: [[-34.464 mm, -1399 mm, 609.401 mm], [-44.204 mm, -1399 mm, 633.508 mm]], d: 35 mm)
+  seat_exhaust_other = repeat(seat_exhaust, count: 4, by: [0, 112 mm, 0])
+  // Hemispherical combustion chambers.
+  sketch chamber_s on xz(1410 mm) { o = path([0, 540 mm], line([44 mm, 540 mm]), line([44 mm, 562.5 mm]), arc([0, 582.5 mm], through: [21.877 mm, 578.248 mm])) }
+  chamber = cut(chamber_s, axis: y)
+  chamber_other = repeat(chamber, count: 4, by: [0, 112 mm, 0])
+  // Valve seats.
+  frame seat_intake_axis = place(origin: [21.165 mm, -1421 mm, 576.486 mm], z: [0, 1, 0], x: [0.3746065934, 0, 0.9271838546])
+  sketch seat_intake_s on seat_intake_axis { o = polygon([[-9 mm, 0], [-9 mm, 21.5 mm], [7.2 mm, 21.5 mm], [7.2 mm, 16.7 mm], [26 mm, 16.7 mm], [26 mm, 0]]) }
+  seat_intake_b = cut(seat_intake_s, axis: x)
+  seat_intake_other_b = repeat(seat_intake_b, count: 4, by: [0, 112 mm, 0])
+  frame seat_exhaust_axis = place(origin: [-21.165 mm, -1399 mm, 576.486 mm], z: [0, 1, 0], x: [-0.3746065934, 0, 0.9271838546])
+  sketch seat_exhaust_s on seat_exhaust_axis { o = polygon([[-9 mm, 0], [-9 mm, 18.5 mm], [7.2 mm, 18.5 mm], [7.2 mm, 13.7 mm], [26 mm, 13.7 mm], [26 mm, 0]]) }
+  seat_exhaust_b = cut(seat_exhaust_s, axis: x)
+  seat_exhaust_other_b = repeat(seat_exhaust_b, count: 4, by: [0, 112 mm, 0])
+  // Intake and exhaust ports.
+  channel_intake = cut(along: [[23.226 mm, -1421 mm, 581.585 mm], [32.965 mm, -1421 mm, 605.692 mm], [136 mm, -1409.07 mm, 606 mm]], d: intake_port, bend: 22 mm)
+  channel_intake_other = repeat(channel_intake, count: 4, by: [0, 112 mm, 0])
+  channel_exhaust = cut(along: [[-23.226 mm, -1399 mm, 581.585 mm], [-32.965 mm, -1399 mm, 605.692 mm], [-136 mm, -1410.93 mm, 606 mm]], d: exhaust_port, bend: 22 mm)
+  channel_exhaust_other = repeat(channel_exhaust, count: 4, by: [0, 112 mm, 0])
+  // Valve guide bores.
+  guide_intake = cut(along: [[32.965 mm, -1421 mm, 605.692 mm], [47.2 mm, -1421 mm, 640.925 mm]], d: guide_diameter)
+  guide_intake_other = repeat(guide_intake, count: 4, by: [0, 112 mm, 0])
+  guide_exhaust = cut(along: [[-32.965 mm, -1399 mm, 605.692 mm], [-47.2 mm, -1399 mm, 640.925 mm]], d: guide_diameter)
+  guide_exhaust_other = repeat(guide_exhaust, count: 4, by: [0, 112 mm, 0])
+  // Spark plug thread and deep plug well.
+  spark_plug_seat_1 = cut(along: [[-27.22 mm, -1441 mm, 580.63 mm], [-155.009 mm, -1441 mm, 640.219 mm]], d: 21 mm)
+  spark_plug_seat_2 = cut(along: [[-27.22 mm, -1329 mm, 580.63 mm], [-155.009 mm, -1329 mm, 640.219 mm]], d: 21 mm)
+  spark_plug_seat_3 = cut(along: [[-27.22 mm, -1217 mm, 580.63 mm], [-155.009 mm, -1217 mm, 640.219 mm]], d: 21 mm)
+  spark_plug_seat_4 = cut(along: [[-27.22 mm, -1105 mm, 580.63 mm], [-155.009 mm, -1105 mm, 640.219 mm]], d: 21 mm)
+  frame spark_plug_k_1 = place(origin: [-27.22 mm, -1441 mm, 580.63 mm], z: [-0.906307787, 0, 0.4226182617], x: [0, 1, 0])
+  spark_plug_hole_1 = hole(spark_plug_k_1, at: [0, 0], d: 12.65 mm, depth: 33 mm)
+  spark_plug_thread_1 = thread(spark_plug_hole_1.wall, pitch: 1.25 mm, length: 19 mm, from: spark_plug_seat_1.near([-27.22 mm, -1432.3 mm, 580.63 mm]))
+  frame spark_plug_k_2 = place(origin: [-27.22 mm, -1329 mm, 580.63 mm], z: [-0.906307787, 0, 0.4226182617], x: [0, 1, 0])
+  spark_plug_hole_2 = hole(spark_plug_k_2, at: [0, 0], d: 12.65 mm, depth: 33 mm)
+  spark_plug_thread_2 = thread(spark_plug_hole_2.wall, pitch: 1.25 mm, length: 19 mm, from: spark_plug_seat_2.near([-27.22 mm, -1320.3 mm, 580.63 mm]))
+  frame spark_plug_k_3 = place(origin: [-27.22 mm, -1217 mm, 580.63 mm], z: [-0.906307787, 0, 0.4226182617], x: [0, 1, 0])
+  spark_plug_hole_3 = hole(spark_plug_k_3, at: [0, 0], d: 12.65 mm, depth: 33 mm)
+  spark_plug_thread_3 = thread(spark_plug_hole_3.wall, pitch: 1.25 mm, length: 19 mm, from: spark_plug_seat_3.near([-27.22 mm, -1208.3 mm, 580.63 mm]))
+  frame spark_plug_k_4 = place(origin: [-27.22 mm, -1105 mm, 580.63 mm], z: [-0.906307787, 0, 0.4226182617], x: [0, 1, 0])
+  spark_plug_hole_4 = hole(spark_plug_k_4, at: [0, 0], d: 12.65 mm, depth: 33 mm)
+  spark_plug_thread_4 = thread(spark_plug_hole_4.wall, pitch: 1.25 mm, length: 19 mm, from: spark_plug_seat_4.near([-27.22 mm, -1096.3 mm, 580.63 mm]))
+  // Head bolts and their seating faces.
+  sketch cover_screws_s on xy(628 mm) { o = circle(d: 13 mm, center: [-66 mm, -1460 mm]) + circle(d: 13 mm, center: [66 mm, -1460 mm]) + circle(d: 13 mm, center: [-66 mm, -1354 mm]) + circle(d: 13 mm, center: [66 mm, -1354 mm]) + circle(d: 13 mm, center: [-66 mm, -1242 mm]) + circle(d: 13 mm, center: [66 mm, -1242 mm]) + circle(d: 13 mm, center: [-66 mm, -1130 mm]) + circle(d: 13 mm, center: [66 mm, -1130 mm]) + circle(d: 13 mm, center: [-66 mm, -1023 mm]) + circle(d: 13 mm, center: [66 mm, -1023 mm]) }
+  cover_screws = cut(cover_screws_s, depth: 66 mm)
+  // Camshaft bearings, the upper halves are in the caps.
+  sketch camshaft_bearing_s on xz(1479 mm) { o = circle(d: camshaft_bearing_diameter, center: [0, 656 mm]) }
+  camshaft_bearing = cut(camshaft_bearing_s, depth: 471 mm)
+  sketch rear_passage_s on xz(1011 mm) { o = circle(d: 16 mm, center: [0, 656 mm]) }
+  rear_passage = cut(rear_passage_s, depth: 12 mm)
+  frame bearing_cap_screws_k = place(origin: [0, 0, 656 mm], z: [0, 0, 1], x: [1, 0, 0])
+  bearing_cap_screws = hole(bearing_cap_screws_k, at: [[-23 mm, -1466 mm], [23 mm, -1466 mm], [-23 mm, -1354 mm], [23 mm, -1354 mm], [-23 mm, -1242 mm], [23 mm, -1242 mm], [-23 mm, -1130 mm], [23 mm, -1130 mm], [-23 mm, -1021 mm], [23 mm, -1021 mm]], thread: "M8", depth: 31 mm)
+  // Water passages from the block and the thermostat outlet.
+  sketch water_passages_s on xy(577 mm) { o = circle(d: 10 mm, center: [-55.8 mm, -1415 mm]) + circle(d: 10 mm, center: [-46 mm, -1378 mm]) + circle(d: 10 mm, center: [46 mm, -1378 mm]) + circle(d: 10 mm, center: [-55.8 mm, -1303 mm]) + circle(d: 10 mm, center: [-46 mm, -1266 mm]) + circle(d: 10 mm, center: [46 mm, -1330 mm]) + circle(d: 10 mm, center: [46 mm, -1266 mm]) + circle(d: 10 mm, center: [-55.8 mm, -1191 mm]) + circle(d: 10 mm, center: [-46 mm, -1154 mm]) + circle(d: 10 mm, center: [46 mm, -1218 mm]) + circle(d: 10 mm, center: [46 mm, -1154 mm]) + circle(d: 10 mm, center: [-55.8 mm, -1079 mm]) + circle(d: 10 mm, center: [-46 mm, -1042 mm]) + circle(d: 10 mm, center: [46 mm, -1106 mm]) + circle(d: 10 mm, center: [46 mm, -1042 mm]) }
+  water_passages = cut(water_passages_s, depth: 15 mm)
+  // Core plug holes in the front and rear faces.
+  sketch casting_core_hole_rear_s on xz(1012 mm) { o = circle(d: 26 mm, center: [-50 mm, 592 mm]) }
+  casting_core_hole_rear = cut(casting_core_hole_rear_s, depth: 13 mm)
+  sketch casting_core_hole_front_s on xz(1479 mm) { o = circle(d: 26 mm, center: [0, 592 mm]) }
+  casting_core_hole_front = cut(casting_core_hole_front_s, depth: 26 mm)
+  sketch water_outlet_upright_s on xy(577 mm) { o = circle(d: 12 mm, center: [40 mm, -1449 mm]) }
+  water_outlet_upright = cut(water_outlet_upright_s, depth: 15 mm)
+  sketch water_outlet_s on yz(90 mm) { o = circle(d: 18 mm, center: [-1446 mm, 592 mm]) }
+  water_outlet = cut(water_outlet_s, depth: 12 mm)
+  water_outlet_2 = cut(along: [[78 mm, -1446 mm, 592 mm], [110 mm, -1454 mm, 592 mm]], d: 17.6 mm)
+  // Pressure oil from the block rises through the fourth bearing pedestal to the rocker shafts.
+  oil_feed_1 = cut(along: [[-75.5 mm, -1146 mm, 562 mm], [-75.5 mm, -1146 mm, 597 mm]], d: 5 mm)
+  oil_feed_2 = cut(along: [[-76 mm, -1146.3 mm, 595 mm], [-44 mm, -1130 mm, 640 mm]], d: 4.4 mm)
+  oil_feed_3 = cut(along: [[-44 mm, -1130 mm, 638 mm], [-44 mm, -1130 mm, 657 mm]], d: 4.4 mm)
+  // Stud and screw holes.
+  sketch exhaust_studs_s on yz(-106 mm) { o = circle(d: 8 mm, center: [-1410 mm, 574 mm]) + circle(d: 8 mm, center: [-1410 mm, 638 mm]) + circle(d: 8 mm, center: [-1298 mm, 574 mm]) + circle(d: 8 mm, center: [-1298 mm, 638 mm]) + circle(d: 8 mm, center: [-1186 mm, 574 mm]) + circle(d: 8 mm, center: [-1186 mm, 638 mm]) + circle(d: 8 mm, center: [-1074 mm, 574 mm]) + circle(d: 8 mm, center: [-1074 mm, 638 mm]) }
+  exhaust_studs = cut(exhaust_studs_s, depth: 21 mm)
+  frame intake_studs_k = place(origin: [126 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  intake_studs = hole(intake_studs_k, at: [[-1410 mm, 574 mm], [-1410 mm, 638 mm], [-1298 mm, 574 mm], [-1298 mm, 638 mm], [-1186 mm, 574 mm], [-1186 mm, 638 mm], [-1074 mm, 574 mm], [-1074 mm, 638 mm]], thread: "M8", depth: 20 mm)
+  frame cover_upper_screws_k = place(origin: [0, 0, 668 mm], z: [0, 0, 1], x: [1, 0, 0])
+  cover_upper_screws = hole(cover_upper_screws_k, at: [[-94 mm, -1460 mm], [94 mm, -1460 mm], [-94 mm, -1354 mm], [94 mm, -1354 mm], [-94 mm, -1242 mm], [94 mm, -1242 mm], [-94 mm, -1130 mm], [94 mm, -1130 mm], [-94 mm, -1016 mm], [94 mm, -1016 mm]], thread: "M6", depth: 16 mm)
+  frame front_screws_k = place(origin: [0, -1478 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  front_screws = hole(front_screws_k, at: [[-81 mm, 588 mm], [81 mm, 588 mm]], thread: "M8", depth: 16 mm)
+  frame distributor_screws_k = place(origin: [0, -1000 mm, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  distributor_screws = hole(distributor_screws_k, at: [[26 mm, 641 mm], [-26 mm, 641 mm], [0, 628 mm]], thread: "M6", depth: 12 mm)
+  frame coil_screws_k = place(origin: [0, -1000 mm, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  coil_screws = hole(coil_screws_k, at: [[-84 mm, 650 mm], [-86 mm, 616 mm]], thread: "M8", depth: 8 mm)
+  frame thermostat_screws_k = place(origin: [104 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  thermostat_screws = hole(thermostat_screws_k, at: [[-1465 mm, 605 mm], [-1439 mm, 579 mm]], thread: "M6", depth: 14 mm)
+  // Heater water outlet.
+  sketch heater_outlet_s on xz(1014 mm) { o = circle(d: 14 mm, center: [60 mm, 600 mm]) }
+  heater_outlet = cut(heater_outlet_s, depth: 15 mm)
+  frame heater_screws_k = place(origin: [0, -1000 mm, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  heater_screws = hole(heater_screws_k, at: [[-49 mm, 584 mm], [-71 mm, 584 mm]], thread: "M6", depth: 7.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  datum A = face(body.bottom)
+  tolerance lower_face_t = flatness(body.bottom, within: 0.05 mm)
+  tolerance camshaft_t = size(camshaft_bearing.walls.near([0, -1354 mm, 641 mm]), fit: "H7")
+  tolerance guide_t = size(guide_intake.walls, fit: "H7")
+  tolerance camshaft_place = position(camshaft_bearing.walls.near([0, -1354 mm, 641 mm]), within: 0.05 mm, from: [A])
+}

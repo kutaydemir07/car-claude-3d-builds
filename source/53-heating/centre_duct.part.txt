@@ -1,0 +1,21 @@
+partdown 3
+part "Centre vent duct" {
+  material "Polypropylene" (density: 1040 kg/m3)
+  color "#2a2c2f"
+  made by "blow molding" then cut
+  or made by print, material "ABS"
+  sketch a on xz(557.8 mm) { o = rect(32 mm, 26 mm, center: [152 mm, 824.5 mm], corner: 5 mm) }
+  sketch b on xz(408 mm) { o = rect(60 mm, 23 mm, center: [110 mm, 826 mm], corner: 5 mm) }
+  sketch c on xz(350.2 mm) { o = rect(96 mm, 36 mm, center: [54 mm, 752 mm], corner: 5 mm) }
+  // Section that passes over the carrier tube.
+  channel = loft([a, b])
+  // Mouth that goes down to the centre vent.
+  mouth = loft([b, c])
+  sketch ia on xz(559 mm) { o = rect(28 mm, 22 mm, center: [152 mm, 824.5 mm], corner: 3 mm) }
+  sketch ib on xz(407.5 mm) { o = rect(54 mm, 19 mm, center: [110 mm, 826 mm], corner: 3 mm) }
+  sketch ib2 on xz(409 mm) { o = rect(54 mm, 18 mm, center: [110 mm, 826 mm], corner: 3 mm) }
+  sketch inner_part on xz(349.5 mm) { o = rect(90 mm, 30 mm, center: [54 mm, 752 mm], corner: 3 mm) }
+  clear_gap = cut(loft: [ia, ib])
+  mouth_inner = cut(loft: [ib2, inner_part])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Glovebox striker" {
+  material "1018 steel"
+  color "#8f959b"
+  made by bend then coat
+  or made by bend, material "304 stainless"
+  // U wire pressed into the upper wall of the box.
+  wire = tube(along: [[-352 mm, -347 mm, 752.8 mm], [-352 mm, -347 mm, 746.6 mm], [-328 mm, -347 mm, 746.6 mm], [-328 mm, -347 mm, 752.8 mm]], d: 2.6 mm, bend: 2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

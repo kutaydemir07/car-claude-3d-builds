@@ -1,0 +1,12 @@
+partdown 3
+part "Rear towing eye" {
+  material "1018 steel"
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine
+  param diameter_ring = 12 mm in 10.2..13.8 mm "Ring diameter"
+  param diameter_shaft = 16 mm in 13.6..18.4 mm "Shaft diameter"
+  ring_body = tube(along: spline([[420 mm, 2262 mm, 486 mm], [402 mm, 2262 mm, 470 mm], [420 mm, 2262 mm, 452 mm], [438 mm, 2262 mm, 470 mm], [420 mm, 2262 mm, 486 mm]]), d: diameter_ring)
+  shaft = tube(along: [[420 mm, 2243.8 mm, 486 mm], [420 mm, 2260 mm, 486 mm]], d: diameter_shaft)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

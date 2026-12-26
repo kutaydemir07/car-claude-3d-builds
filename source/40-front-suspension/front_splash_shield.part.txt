@@ -1,0 +1,23 @@
+partdown 3
+part "Front brake dust shield" {
+  material "1018 steel"
+  color "#2f3337"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 0.4 kg
+  param depth = 7 mm in 5.6..8.75 mm "Depth"
+  param hole_diameter = 6.6 mm in 5.28..8.25 mm "Hole diameter"
+  param sheet_thickness = 1.5 mm in 1.2..2 mm "Material thickness"
+  sketch sheet_s on yz(690 mm) {
+    full_shape = circle(d: 274 mm, center: [-1300 mm, 316 mm]) - circle(d: 116 mm, center: [-1300 mm, 316 mm])
+    open_shape = rect(120 mm, 194 mm, center: [-1185 mm, 316 mm]) + rect(205 mm, 146 mm, center: [-1232.5 mm, 243 mm]) + rect(140 mm, 83 mm, center: [-1400 mm, 211.5 mm]) + rect(102 mm, 76 mm, center: [-1419 mm, 238 mm])
+    o = round(full_shape - open_shape, 5 mm)
+  }
+  sheet = extrude(sheet_s, sheet_thickness)
+  sketch edge_s on yz(690 mm) { o = circle(d: 274 mm, center: [-1300 mm, 316 mm]) - circle(d: 271 mm, center: [-1300 mm, 316 mm]) - rect(115 mm, 258 mm, center: [-1182.5 mm, 299 mm]) - rect(340 mm, 113 mm, center: [-1300 mm, 226.5 mm]) }
+  // Folded edge.
+  edge_part = extrude(edge_s, depth)
+  sketch screw_holes_s on yz(694 mm) { o = circle(d: hole_diameter, center: [-1322 mm, 380 mm]) + circle(d: hole_diameter, center: [-1278 mm, 380 mm]) + circle(d: hole_diameter, center: [-1352 mm, 276 mm]) }
+  screw_holes = cut(screw_holes_s, depth: 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Mirror glass" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#c5d3da"
+  made by "float glass" then heat_treat
+  or made by thermoform, material "Polycarbonate" (density: 1200 kg/m3)
+  param length_glass = 3 mm in 2.55..3.45 mm "Glass length"
+  sketch glass_s on xz(361 mm) { o = polygon([[807.414 mm, 906.793 mm], [949.966 mm, 916.845 mm], [946.31 mm, 982.638 mm], [823.862 mm, 987.207 mm]], corner: 25 mm) }
+  glass = extrude(glass_s, length_glass)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

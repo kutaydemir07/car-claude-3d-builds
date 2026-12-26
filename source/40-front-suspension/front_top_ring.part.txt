@@ -1,0 +1,15 @@
+partdown 3
+part "Top mount clamping ring" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  param hole_diameter = 4 mm in 3.2..5 mm "Hole diameter"
+  sketch ring_s on xz(0) { o = polygon([[14.2 mm, 12 mm], [26.8 mm, 12 mm], [26.8 mm, 17.5 mm], [14.2 mm, 17.5 mm]], corner: [0.6 mm, 0.6 mm, 0.6 mm, 0.6 mm]) }
+  ring_body = revolve(ring_s, axis: y, at: 0)
+  sketch a_s on xy(17.5 mm) { o = spin(circle(d: hole_diameter, center: [21 mm, 0]), count: 4) }
+  // Holes for the pin spanner.
+  switch_holes = cut(a_s, depth: 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Door speaker" {
+  material "1018 steel"
+  color "#5a6067"
+  bought
+  designation "Speaker 130 mm"
+  sketch speaker_s on xy(440 mm) { o = polygon([[716 mm, -380 mm], [696 mm, -322 mm], [696 mm, -306 mm], [699 mm, -306 mm], [702 mm, -316 mm], [722 mm, -344 mm], [738 mm, -346 mm], [742 mm, -350 mm], [742 mm, -380 mm]]) }
+  speaker = revolve(speaker_s, axis: x, at: -380 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

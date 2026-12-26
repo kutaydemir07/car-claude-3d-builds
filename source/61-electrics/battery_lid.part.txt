@@ -1,0 +1,22 @@
+partdown 3
+part "Battery cover" {
+  material "ABS"
+  color "#4a4f55"
+  made by injection_mold
+  or made by print, material "ABS"
+  mass 0.35 kg
+  param fill_diameter = 18 mm in 14.4..22.5 mm "Filler hole diameter"
+  sketch cover_s on xy(618.05 mm) { o = rect(178 mm, 245 mm, center: [-537.5 mm, 1921 mm], corner: 6 mm) }
+  cover = extrude(cover_s, 22.95 mm)
+  sketch inner_s on xy(637 mm) { o = rect(167 mm, 234 mm, center: [-537.5 mm, 1921 mm], corner: 4 mm) }
+  inner_part = cut(inner_s, depth: 25 mm)
+  r_cover = fillet(edges(cover.end, cover.sides), 2.5 mm)
+  sketch fill_necks_s on xy(624 mm) { o = circle(d: 24 mm, center: [-538 mm, 1821.225 mm]) + circle(d: 24 mm, center: [-538 mm, 1860.675 mm]) + circle(d: 24 mm, center: [-538 mm, 1900.125 mm]) + circle(d: 24 mm, center: [-538 mm, 1939.575 mm]) + circle(d: 24 mm, center: [-538 mm, 1979.025 mm]) + circle(d: 24 mm, center: [-538 mm, 2018.475 mm]) }
+  fill_necks = extrude(fill_necks_s, 14 mm)
+  sketch fill_holes_s on xy(645 mm) { o = circle(d: fill_diameter, center: [-538 mm, 1821.225 mm]) + circle(d: fill_diameter, center: [-538 mm, 1860.675 mm]) + circle(d: fill_diameter, center: [-538 mm, 1900.125 mm]) + circle(d: fill_diameter, center: [-538 mm, 1939.575 mm]) + circle(d: fill_diameter, center: [-538 mm, 1979.025 mm]) + circle(d: fill_diameter, center: [-538 mm, 2018.475 mm]) }
+  fill_holes = cut(fill_holes_s, depth: 45 mm)
+  sketch pole_holes_s on xy(645 mm) { o = circle(d: 17.6 mm, center: [-600 mm, 1830 mm]) + circle(d: 17.6 mm, center: [-600 mm, 2012 mm]) }
+  pole_holes = cut(pole_holes_s, depth: 15 mm)
+  tolerance plug_seat = size(fill_holes.walls, fit: "H11")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

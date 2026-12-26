@@ -1,0 +1,22 @@
+partdown 3
+assembly "Connecting rod group" {
+  param length = 136 mm in 120..150 mm "Connecting rod length (centre to centre)"
+  param pin_diameter = 22 mm in 18..25 mm "Piston pin diameter"
+  use arm = part("rod.part", length: length, pin_diameter: pin_diameter)
+  use bush_small = part("rod_bush.part", inner_diameter: pin_diameter)
+  use bearing_cap = part("rod_cap.part")
+  use bush_upper = part("bearing_shell.part", inner_d: 48 mm, width: 21 mm)
+  use bush_lower = part("bearing_shell.part", inner_d: 48 mm, width: 21 mm)
+  use screw_a = part("engine_bolt.part", d: 8 mm, length: 46 mm, switch: 10 mm)
+  use screw_b = part("engine_bolt.part", d: 8 mm, length: 46 mm, switch: 10 mm)
+  joint hold_bearing_cap = fixed(arm.big, bearing_cap.big, same_way: true)
+  joint hold_bush_small = fixed(arm.small, bush_small.axis, same_way: true)
+  fit bush_press_fit = pressed(bush_small, arm)
+  fit screw_thread_a = threaded(screw_a, arm)
+  fit screw_thread_b = threaded(screw_b, arm)
+  check no_collisions()
+  joint hold_bush_upper = fixed(arm.big, bush_upper.axis, same_way: true)
+  joint hold_bush_lower = fixed(arm.big, bush_lower.axis, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0]))
+  joint hold_screw_a = fixed(arm.big, screw_a.seat, same_way: true, offset_a: place(origin: [31 mm, 17 mm, 0], z: [0, 1, 0], x: [1, 0, 0]))
+  joint hold_screw_b = fixed(arm.big, screw_b.seat, same_way: true, offset_a: place(origin: [-31 mm, 17 mm, 0], z: [0, 1, 0], x: [1, 0, 0]))
+}

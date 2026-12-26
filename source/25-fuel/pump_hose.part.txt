@@ -1,0 +1,12 @@
+partdown 3
+part "Pump inner hose" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#26282a"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param outer_d = 11.6 mm in 11..12 mm "Hose outer diameter"
+  param inner_d = 9.3 mm in 9.1..9.6 mm "Hose inner diameter"
+  hose = tube(along: [[326 mm, 1860 mm, 392 mm], [326 mm, 1860 mm, 406 mm], [320 mm, 1856 mm, 418 mm], [320 mm, 1856 mm, 428.5 mm]], d: outer_d, bend: 9 mm)
+  inner_part = cut(along: [[326 mm, 1860 mm, 391 mm], [326 mm, 1860 mm, 406 mm], [320 mm, 1856 mm, 418 mm], [320 mm, 1856 mm, 430 mm]], d: inner_d, bend: 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

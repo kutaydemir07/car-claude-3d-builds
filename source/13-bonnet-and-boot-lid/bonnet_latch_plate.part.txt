@@ -1,0 +1,16 @@
+partdown 3
+part "Bonnet latch mounting plate" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 0.3 kg
+  param sheet_thickness = 2.6 mm in 1.56..4.16 mm "Material thickness"
+  sketch panel_s on yz(-17.2 mm) { o = round(rect(105 mm, 47.8 mm, center: [-1902.5 mm, 676.1 mm]), 5 mm) - rect(15 mm, 26 mm, center: [-1885 mm, 699 mm]) }
+  panel = extrude(panel_s, sheet_thickness)
+  sketch flange_s on xy(652.2 mm) { o = rect(29 mm, 17 mm, center: [-29.5 mm, -1947.5 mm], corner: 4 mm) }
+  flange_plate = extrude(flange_s, sheet_thickness)
+  sketch lip_s on xy(652.2 mm) { o = rect(100 mm, 6 mm, center: [-10 mm, -1953 mm], corner: 2 mm) }
+  lip = extrude(lip_s, sheet_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Radiator fan" {
+  material "PA12"
+  color "#2f3337"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param diameter = 294 mm in 280..296 mm "Fan diameter"
+  param item_count: count = 7 in 5..9 "Number of blades"
+  // Hub bowl.
+  sketch hub_s on xz { o = polygon([[4.02 mm, -14 mm], [44 mm, -14 mm], [46 mm, -12 mm], [46 mm, 10 mm], [43 mm, 10 mm], [43 mm, -10 mm], [12 mm, -10 mm], [12 mm, 2 mm], [4.02 mm, 2 mm]], corner: [0.3 mm, 3 mm, 1 mm, 1 mm, 1 mm, 2 mm, 2 mm, 1 mm, 0.3 mm]) }
+  hub = revolve(hub_s, axis: y)
+  sketch blade_0 on place(origin: [0, 42 mm, 0], z: [0, 1, 0], x: [0.82904, 0, 0.55919]) { o = path([-17 mm, -1 mm], arc([17 mm, -0.6 mm], through: [0, 3 mm]), line([17 mm, 0.6 mm]), arc([-17 mm, 1.4 mm], through: [0, 5.6 mm])) }
+  sketch blade_1 on place(origin: [0, 98 mm, 0], z: [0, 1, 0], x: [0.89101, 0, 0.45399]) { o = path([-25 mm, -1 mm], arc([25 mm, -0.6 mm], through: [0, 3 mm]), line([25 mm, 0.6 mm]), arc([-25 mm, 1.4 mm], through: [0, 5.6 mm])) }
+  sketch blade_2 on place(origin: [0, 158 mm, 0], z: [0, 1, 0], x: [0.93969, 0, 0.34202]) { o = path([-29 mm, -1 mm], arc([29 mm, -0.6 mm], through: [0, 3 mm]), line([29 mm, 0.6 mm]), arc([-29 mm, 1.4 mm], through: [0, 5.6 mm])) }
+  // Seven twisted blades.
+  blade = loft([blade_0, blade_1, blade_2])
+  blades = spin(blade, count: item_count, about: z)
+  sketch limit_s on xy(-40 mm) { o = circle(d: diameter) }
+  limit_stop = cut(limit_s, outside: true)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

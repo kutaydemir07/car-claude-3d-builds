@@ -1,0 +1,13 @@
+partdown 3
+part "Fuel pipe clip" {
+  material "PA12"
+  color "#2f3337"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  use tube_body = part("fuel_line_feed.part")
+  param width = 16 mm in 12..20 mm "Clip width"
+  sketch body_s on xz(-width / 2) { o = round(rect(74 mm, 15 mm, center: [290 mm, 192 mm]) + rect(12 mm, 56 mm, center: [309 mm, 219.5 mm]) + rect(28 mm, 4 mm, center: [309 mm, 245.5 mm]), 1.8 mm) - circle(d: tube_body.tube_d + 0.1 mm, center: [262 mm, 192 mm]) - circle(d: tube_body.tube_d + 0.1 mm, center: [300 mm, 192 mm]) - circle(d: tube_body.tube_d + 0.1 mm, center: [318 mm, 192 mm]) }
+  // Plastic clip that hangs three pipes from the floor.
+  body = extrude(body_s, width)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

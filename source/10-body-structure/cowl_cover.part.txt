@@ -1,0 +1,13 @@
+partdown 3
+part "Cowl plenum upper panel" {
+  material "1018 steel"
+  color "#8b9096"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 1.4 kg
+  param sheet_thickness = 2 mm in 1.2..3.2 mm "Material thickness"
+  sketch k_s on xy(866 mm) { o = path([-540 mm, -614.5 mm], line([540 mm, -614.5 mm]), line([540 mm, -618.481 mm]), spline([[480 mm, -644.227 mm], [352.5 mm, -687.405 mm], [225 mm, -717.633 mm], [97.5 mm, -734.661 mm], [-30 mm, -738.239 mm], [-157.5 mm, -728.313 mm], [-285 mm, -705.03 mm], [-412.5 mm, -668.736 mm], [-540 mm, -618.481 mm]]), line([-540 mm, -614.5 mm])) }
+  // Closes the gap between the lower windscreen frame and the inner firewall.
+  cover = extrude(k_s, sheet_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

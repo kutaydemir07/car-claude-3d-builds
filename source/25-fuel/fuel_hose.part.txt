@@ -1,0 +1,12 @@
+partdown 3
+part "Fuel hose" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#26282a"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param length = 40 mm in 20..90 mm "Length"
+  param inner_part = 8 mm in 6..20 mm "Inner diameter"
+  sketch profile on xy { o = circle(d: inner_part + 6 mm) - circle(d: inner_part + 0.1 mm) }
+  hose = extrude(profile, length)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

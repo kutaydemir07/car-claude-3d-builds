@@ -1,0 +1,16 @@
+partdown 3
+part "Battery clamp rod" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "M6 × 200 stud with nuts"
+  param rod_diameter = 6 mm in 4.8..7.5 mm "Rod diameter"
+  param switch = 10 mm in 8..12.5 mm "Width across flats"
+  rod = tube(along: [[-431 mm, 1921 mm, 463 mm], [-431 mm, 1921 mm, 664 mm]], d: rod_diameter)
+  sketch lower_nut_s on xy(470.05 mm) { o = move(ngon(6, across: switch), by: [-431 mm, 1921 mm]) }
+  lower_nut = extrude(lower_nut_s, 4.95 mm)
+  sketch upper_nut_s on xy(649.05 mm) { o = move(ngon(6, across: switch), by: [-431 mm, 1921 mm]) }
+  upper_nut = extrude(upper_nut_s, 5.45 mm)
+  tolerance rod_size = size(rod.sides, fit: "h11")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

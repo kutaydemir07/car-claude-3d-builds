@@ -1,0 +1,27 @@
+partdown 3
+part "Front floor panel" {
+  material "1018 steel"
+  color "#8b9096"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 8.5 kg
+  param sheet_thickness = 2.5 mm in 1.5..4 mm "Body sheet thickness (whole body)"
+  param hole_1 = 30 mm in 27..34.5 mm "Hole diameter"
+  param hole_2 = 10.5 mm in 9.45..12.08 mm "Hole diameter 2"
+  param hole_3 = 6.4 mm in 5.76..7.36 mm "Hole diameter 3"
+  param hole_4 = 7 mm in 6.3..8.05 mm "Hole diameter 4"
+  sketch base_s on xy(247.5 mm) { o = polygon([[153.831 mm, -611 mm], [697 mm, -611 mm], [697 mm, 756.5 mm], [124.949 mm, 756.5 mm]], corner: [2 mm, 24 mm, 24 mm, 2 mm]) }
+  // Floor panel with pressed stiffening channels.
+  base = extrude(base_s, sheet_thickness)
+  sketch channel_s on xy(250 mm) { o = repeat(slot(from: [0, -470 mm], to: [0, 60 mm], width: 26 mm), at: [[270 mm, 0], [390 mm, 0], [510 mm, 0], [630 mm, 0]]) }
+  channel = cut(channel_s, depth: 1.2 mm)
+  sketch channel_lower_s on xy(247.5 mm) { o = repeat(slot(from: [0, -470 mm], to: [0, 60 mm], width: 25 mm), at: [[270 mm, 0], [390 mm, 0], [510 mm, 0], [630 mm, 0]]) }
+  channel_lower = extrude(channel_lower_s, 1.4 mm, down: true)
+  sketch plug_s on xy(260 mm) { o = circle(d: hole_1, center: [330 mm, 640 mm]) + circle(d: hole_1, center: [560 mm, -560 mm]) }
+  plug = cut(plug_s)
+  sketch seat_belt_holes_s on xy(262 mm) { o = circle(d: hole_2, center: [220 mm, 72 mm]) + circle(d: hole_2, center: [220 mm, 588 mm]) + circle(d: hole_2, center: [550 mm, 72 mm]) + circle(d: hole_2, center: [550 mm, 588 mm]) + circle(d: hole_2, center: [670 mm, 728 mm]) }
+  seat_belt_holes = cut(seat_belt_holes_s, depth: 27 mm)
+  sketch m6_holes_s on xy(262 mm) { o = circle(d: hole_3, center: [360 mm, -566 mm]) + circle(d: hole_3, center: [360 mm, -378 mm]) + circle(d: hole_3, center: [360 mm, -116 mm]) + circle(d: hole_3, center: [360 mm, 66 mm]) + circle(d: hole_3, center: [334 mm, -168 mm]) + circle(d: hole_3, center: [334 mm, -152 mm]) + circle(d: hole_3, center: [334 mm, 104 mm]) + circle(d: hole_3, center: [334 mm, 120 mm]) + circle(d: hole_3, center: [330 mm, 660 mm]) + circle(d: hole_3, center: [355.5 mm, 700 mm]) + circle(d: hole_4, center: [645 mm, -90 mm]) + circle(d: hole_4, center: [645 mm, 330 mm]) }
+  m6_holes = cut(m6_holes_s, depth: 27 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

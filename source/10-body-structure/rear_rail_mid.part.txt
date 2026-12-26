@@ -1,0 +1,17 @@
+partdown 3
+part "Rear longitudinal rail middle" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 1.2 kg
+  param length_beam = 205.6 mm in 174.76..236.44 mm "Beam length"
+  param length_overlap = 31.4 mm in 26.69..36.11 mm "Overlap length"
+  sketch beam_s on xz(-1679.8 mm) { o = polygon([[436 mm, 437 mm], [478 mm, 437 mm], [478 mm, 459.3 mm], [436 mm, 459.3 mm]], corner: 4 mm) - offset(polygon([[436 mm, 437 mm], [478 mm, 437 mm], [478 mm, 459.3 mm], [436 mm, 459.3 mm]], corner: 4 mm), -2.5 mm) }
+  beam = extrude(beam_s, length_beam)
+  sketch belt_passage_s on xy(470 mm) { o = rect(54 mm, 26 mm, center: [457 mm, 1677 mm]) }
+  belt_passage = cut(belt_passage_s, depth: 40 mm)
+  sketch overlap_s on xz(-1476 mm) { o = rect(42 mm, 2.4 mm, center: [457 mm, 448.4 mm]) }
+  overlap = extrude(overlap_s, length_overlap)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

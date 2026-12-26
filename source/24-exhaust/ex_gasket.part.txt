@@ -1,0 +1,12 @@
+partdown 3
+part "Exhaust manifold gasket" {
+  material "Graphite composite" (density: 1800 kg/m3)
+  color "#54575b"
+  made by stamp
+  or made by laser, material "304 stainless"
+  param part_thickness = 1.5 mm in 1..2 mm "Gasket thickness"
+  sketch gasket_s on yz(-127.5 mm) { o = round(slot(from: [-1410 mm, 574 mm], to: [-1410 mm, 638 mm], width: 25 mm) + circle(d: 46 mm, center: [-1410 mm, 606 mm]) + slot(from: [-1298 mm, 574 mm], to: [-1298 mm, 638 mm], width: 25 mm) + circle(d: 46 mm, center: [-1298 mm, 606 mm]) + slot(from: [-1186 mm, 574 mm], to: [-1186 mm, 638 mm], width: 25 mm) + circle(d: 46 mm, center: [-1186 mm, 606 mm]) + slot(from: [-1074 mm, 574 mm], to: [-1074 mm, 638 mm], width: 25 mm) + circle(d: 46 mm, center: [-1074 mm, 606 mm]) + rect(336 mm, 20 mm, center: [-1242 mm, 606 mm]), 5 mm) - repeat(circle(d: 35 mm), at: [[-1410 mm, 606 mm], [-1298 mm, 606 mm], [-1186 mm, 606 mm], [-1074 mm, 606 mm]]) - repeat(circle(d: 8.6 mm), at: [[-1410 mm, 574 mm], [-1410 mm, 638 mm], [-1298 mm, 574 mm], [-1298 mm, 638 mm], [-1186 mm, 574 mm], [-1186 mm, 638 mm], [-1074 mm, 574 mm], [-1074 mm, 638 mm]]) }
+  // Multi-layer gasket between head and manifold.
+  gasket = extrude(gasket_s, part_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

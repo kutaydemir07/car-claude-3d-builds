@@ -1,0 +1,19 @@
+partdown 3
+part "Heater core inlet and outlet tank" {
+  material "PA66 GF30" (density: 1370 kg/m3)
+  color "#26282b"
+  made by injection_mold then weld
+  or made by machine, material "6061-T6"
+  sketch tank_s on yz(48 mm) { o = rect(40 mm, 116 mm, center: [-536 mm, 574 mm], corner: 3 mm) }
+  // Tank with a partition: the upper half is the inlet, the lower half the outlet.
+  tank = extrude(tank_s, 57 mm)
+  edge_part = fillet(edges(tank.end, tank.sides), 3 mm)
+  inlet = tube(along: [[60 mm, -553 mm, 600 mm], [60 mm, -690 mm, 600 mm]], d: 18 mm)
+  outlet = tube(along: [[90 mm, -553 mm, 560 mm], [90 mm, -690 mm, 560 mm]], d: 18 mm)
+  passage = fillet(edges(tank.sides, inlet, concave) + edges(tank.sides, outlet, concave), 2 mm)
+  sketch inner_s on yz(103 mm) { o = rect(36 mm, 50.2 mm, center: [-536 mm, 543.1 mm], corner: 2.5 mm) + rect(36 mm, 59.8 mm, center: [-536 mm, 600.1 mm], corner: 2.5 mm) }
+  inner_part = cut(inner_s, depth: 60 mm)
+  inlet_inner = cut(along: [[60 mm, -545 mm, 600 mm], [60 mm, -692 mm, 600 mm]], d: 15 mm)
+  outlet_inner = cut(along: [[90 mm, -545 mm, 560 mm], [90 mm, -692 mm, 560 mm]], d: 15 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

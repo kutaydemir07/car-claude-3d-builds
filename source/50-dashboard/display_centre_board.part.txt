@@ -1,0 +1,24 @@
+partdown 3
+part "Centre screen board" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#1f5a3a"
+  made by "PCB etching" then solder
+  or made by "PCB etching"
+  use body = part("display_centre_case.part")
+  let w = body.width
+  let h = body.load_place
+  sketch board_s on xy(-8.6 mm) { o = rect(w - 12 mm, h - 12 mm, corner: 3 mm) - repeat(circle(d: 3.2 mm), at: mirrored([[w / 2 - 14 mm, h / 2 - 12 mm]], across: both)) }
+  // Printed circuit.
+  board = extrude(board_s, 1.6 mm)
+  sketch chip_s on xy(-7 mm) { o = rect(28 mm, 28 mm, center: [-46 mm, 30 mm]) + rect(12 mm, 16 mm, center: [-12 mm, 38 mm]) + rect(12 mm, 16 mm, center: [6 mm, 38 mm]) + repeat(rect(9 mm, 6 mm), at: grid(center: [-86 mm, -30 mm], count: [3, 3], step: [16 mm, 16 mm])) + repeat(rect(4 mm, 2.4 mm), at: grid(center: [30 mm, -44 mm], count: [8, 3], step: [8 mm, 8 mm])) }
+  chips = extrude(chip_s, 1.7 mm)
+  color chips "#1c1c1e"
+  sketch socket_s on xy(-8.6 mm) { o = rect(26 mm, 8 mm, center: [84 mm, 0], corner: 0.6 mm) - rect(23 mm, 5 mm, center: [84 mm, 0]) }
+  // Cable socket at the back of the housing.
+  socket = extrude(socket_s, 7 mm, down: true)
+  color socket "#e7e4da"
+  sketch end_s on xy(-8.6 mm) { o = repeat(rect(0.8 mm, 0.8 mm), at: grid(center: [84 mm, 0], count: [10, 2], step: [2 mm, 2.4 mm])) }
+  ends = extrude(end_s, 5 mm, down: true)
+  color ends "#c2a14a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

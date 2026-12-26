@@ -1,0 +1,14 @@
+partdown 3
+part "Inner brake pad" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then "hot pressing"
+  mass 0.32 kg
+  sketch back_s on yz(685 mm) { o = polygon([[-1218 mm, 288 mm], [-1202 mm, 276 mm], [-1174 mm, 270 mm], [-1167 mm, 276 mm], [-1167 mm, 356 mm], [-1174 mm, 362 mm], [-1202 mm, 356 mm], [-1218 mm, 344 mm]], corner: 4 mm) }
+  back_part = extrude(back_s, 5 mm)
+  sketch lining_s on yz(690 mm) { o = offset(polygon([[-1218 mm, 288 mm], [-1202 mm, 276 mm], [-1174 mm, 270 mm], [-1167 mm, 276 mm], [-1167 mm, 356 mm], [-1174 mm, 362 mm], [-1202 mm, 356 mm], [-1218 mm, 344 mm]], corner: 4 mm), -2.5 mm) - rect(70 mm, 3 mm, center: [-1194 mm, 316 mm]) }
+  // Friction material with a dust groove in the middle.
+  lining = extrude(lining_s, 9.6 mm)
+  color lining "#6b5a4a"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

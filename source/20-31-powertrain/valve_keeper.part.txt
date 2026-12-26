@@ -1,0 +1,12 @@
+partdown 3
+part "Valve collet" {
+  material "1018 steel"
+  color "#6b7077"
+  made by machine
+  or made by turn, material "304 stainless"
+  param outer_diameter = 13.5 mm in 11.9..15.1 mm "Outer diameter"
+  sketch profile on xz { o = polygon([[3.5 mm, 97.5 mm], [5.65 mm, 97.5 mm], [outer_diameter / 2, 105.7 mm], [3.5 mm, 105.7 mm], [3.5 mm, 105.5 mm], [2.8 mm, 105.3 mm], [2.8 mm, 104.1 mm], [3.5 mm, 103.9 mm]]) }
+  // Half conical collet, two for each valve.
+  claw = revolve(profile, axis: y, angle: 174 deg)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

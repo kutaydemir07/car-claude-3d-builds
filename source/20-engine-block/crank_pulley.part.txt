@@ -1,0 +1,19 @@
+partdown 3
+part "Crank pulley hub" {
+  material "1018 steel"
+  color "#33373b"
+  made by machine
+  or made by turn, material "304 stainless"
+  param outer_diameter = 100.8 mm in 88.7..113 mm "Outer diameter"
+  // Hub on which the seal runs, disc and damper seat.
+  sketch hub_s on yz(0) { o = polygon([[-1511.2 mm, 365 mm], [-1511.2 mm, 375 mm], [-1531 mm, 375 mm], [-1531 mm, 396 mm], [-1529.5 mm, 397.5 mm], [-1529.5 mm, 350 mm + outer_diameter / 2], [-1545.5 mm, 350 mm + outer_diameter / 2], [-1545.5 mm, 397.5 mm], [-1544 mm, 396 mm], [-1544 mm, 382 mm], [-1550 mm, 378 mm], [-1550 mm, 365 mm]]) }
+  hub = revolve(hub_s, axis: x, at: 350 mm)
+  sketch holes_s on xz(1548 mm) { o = circle(d: 9 mm, center: [33.342 mm, 369.25 mm]) + circle(d: 9 mm, center: [0, 388.5 mm]) + circle(d: 9 mm, center: [-33.342 mm, 369.25 mm]) + circle(d: 9 mm, center: [-33.342 mm, 330.75 mm]) + circle(d: 9 mm, center: [0, 311.5 mm]) + circle(d: 9 mm, center: [33.342 mm, 330.75 mm]) }
+  hole_set = cut(holes_s, depth: 21 mm)
+  sketch key_seat_s on xz(1551 mm) { o = rect(5.2 mm, 7.5 mm, center: [0, 363.75 mm]) }
+  key_seat = cut(key_seat_s, depth: 41 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame axis = place(origin: [0, -1500 mm, 350 mm], z: [0, 1, 0], x: [1, 0, 0])
+  tolerance hole_t = size(hub.near([0, -1520 mm, 335 mm]), fit: "H7")
+  tolerance seal_face_t = size(hub.near([0, -1520 mm, 375 mm]), fit: "h11")
+}

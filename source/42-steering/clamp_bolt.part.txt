@@ -1,0 +1,13 @@
+partdown 3
+part "Column adjusting bolt" {
+  material "Steel 10.9" (density: 7850 kg/m3)
+  color "#b9bdc2"
+  bought
+  designation "M8 x 55"
+  param diameter = 7.9 mm in 7.8..8 mm "Thread diameter"
+  sketch b_s on xy(-23.2 mm) { o = ngon(6, across: 13 mm) }
+  head = extrude(b_s, 5.5 mm)
+  sketch g_s on xy(-18 mm) { o = circle(d: diameter) }
+  body = extrude(g_s, 55.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

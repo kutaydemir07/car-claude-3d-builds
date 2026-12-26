@@ -1,0 +1,17 @@
+partdown 3
+part "Floor side rail" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 5.2 kg
+  param length_beam = 1350 mm in 1147.5..1552.5 mm "Beam length"
+  param hole_1 = 20 mm in 18..23 mm "Hole diameter"
+  sketch beam_s on xz(-752 mm) { o = polygon([[440.2 mm, 206 mm], [480 mm, 206 mm], [480 mm, 247.3 mm], [440.2 mm, 247.3 mm]], corner: 5 mm) - offset(polygon([[440.2 mm, 206 mm], [480 mm, 206 mm], [480 mm, 247.3 mm], [440.2 mm, 247.3 mm]], corner: 5 mm), -2.2 mm) }
+  beam = extrude(beam_s, length_beam)
+  sketch relief_s on xy(215 mm) { o = circle(d: hole_1, center: [460 mm, -400 mm]) + circle(d: hole_1, center: [460 mm, -100 mm]) + circle(d: hole_1, center: [460 mm, 400 mm]) }
+  relief_cut = cut(relief_s, depth: 15 mm)
+  sketch spot_weld_s on xy(205.6 mm) { o = circle(d: 6 mm, center: [460 mm, -580 mm]) + circle(d: 6 mm, center: [460 mm, -530 mm]) + circle(d: 6 mm, center: [460 mm, -480 mm]) + circle(d: 6 mm, center: [460 mm, -430 mm]) + circle(d: 6 mm, center: [460 mm, 520 mm]) + circle(d: 6 mm, center: [460 mm, 575 mm]) + circle(d: 6 mm, center: [460 mm, 630 mm]) + circle(d: 6 mm, center: [460 mm, 685 mm]) + circle(d: 6 mm, center: [460 mm, 740 mm]) }
+  spot_weld = extrude(spot_weld_s, 0.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

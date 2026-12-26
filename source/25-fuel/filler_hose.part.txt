@@ -1,0 +1,12 @@
+partdown 3
+part "Filler hose" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#26282a"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  use tube_body = part("filler_neck.part")
+  param sheet_thickness = 5 mm in 4..6 mm "Hose wall thickness"
+  sketch hose_s on yz(562 mm) { o = circle(d: tube_body.tube_d + 2 * sheet_thickness, center: [1900 mm, 392 mm]) - circle(d: tube_body.tube_d + 0.2 mm, center: [1900 mm, 392 mm]) }
+  hose = extrude(hose_s, 42 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

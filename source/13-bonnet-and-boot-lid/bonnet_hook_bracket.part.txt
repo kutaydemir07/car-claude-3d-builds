@@ -1,0 +1,20 @@
+partdown 3
+part "Safety hook bearing" {
+  material "1018 steel"
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine
+  param length_lug0 = 5 mm in 4.25..5.75 mm "Lug 1 length"
+  param length_lug1 = 5 mm in 4.25..5.75 mm "Lug 2 length"
+  param diameter_pin = 7 mm in 5.95..8.05 mm "Pin diameter"
+  sketch lug0_s on yz(74 mm) { o = round(rect(20 mm, 65 mm, center: [-1925 mm, 737.5 mm]), 4 mm) }
+  lug0 = extrude(lug0_s, length_lug0)
+  sketch lug1_s on yz(89 mm) { o = round(rect(20 mm, 65 mm, center: [-1925 mm, 737.5 mm]), 4 mm) }
+  lug1 = extrude(lug1_s, length_lug1)
+  pin = tube(along: [[73 mm, -1925 mm, 714 mm], [95 mm, -1925 mm, 714 mm]], d: diameter_pin)
+  let seating_y = [[[50 mm, -1960 mm, 720.521 mm], [58.75 mm, -1960 mm, 720.483 mm], [67.5 mm, -1960 mm, 720.438 mm], [76.25 mm, -1960 mm, 720.387 mm], [85 mm, -1960 mm, 720.329 mm], [93.75 mm, -1960 mm, 720.266 mm], [102.5 mm, -1960 mm, 720.196 mm], [111.25 mm, -1960 mm, 720.12 mm], [120 mm, -1960 mm, 720.037 mm]], [[50 mm, -1951.25 mm, 722.884 mm], [58.75 mm, -1951.25 mm, 722.845 mm], [67.5 mm, -1951.25 mm, 722.801 mm], [76.25 mm, -1951.25 mm, 722.749 mm], [85 mm, -1951.25 mm, 722.692 mm], [93.75 mm, -1951.25 mm, 722.628 mm], [102.5 mm, -1951.25 mm, 722.558 mm], [111.25 mm, -1951.25 mm, 722.482 mm], [120 mm, -1951.25 mm, 722.4 mm]], [[50 mm, -1942.5 mm, 725.165 mm], [58.75 mm, -1942.5 mm, 725.126 mm], [67.5 mm, -1942.5 mm, 725.081 mm], [76.25 mm, -1942.5 mm, 725.03 mm], [85 mm, -1942.5 mm, 724.973 mm], [93.75 mm, -1942.5 mm, 724.909 mm], [102.5 mm, -1942.5 mm, 724.839 mm], [111.25 mm, -1942.5 mm, 724.763 mm], [120 mm, -1942.5 mm, 724.681 mm]], [[50 mm, -1933.75 mm, 727.368 mm], [58.75 mm, -1933.75 mm, 727.329 mm], [67.5 mm, -1933.75 mm, 727.283 mm], [76.25 mm, -1933.75 mm, 727.232 mm], [85 mm, -1933.75 mm, 727.175 mm], [93.75 mm, -1933.75 mm, 727.111 mm], [102.5 mm, -1933.75 mm, 727.041 mm], [111.25 mm, -1933.75 mm, 726.965 mm], [120 mm, -1933.75 mm, 726.883 mm]], [[50 mm, -1925 mm, 729.579 mm], [58.75 mm, -1925 mm, 729.536 mm], [67.5 mm, -1925 mm, 729.486 mm], [76.25 mm, -1925 mm, 729.429 mm], [85 mm, -1925 mm, 729.366 mm], [93.75 mm, -1925 mm, 729.297 mm], [102.5 mm, -1925 mm, 729.22 mm], [111.25 mm, -1925 mm, 729.138 mm], [120 mm, -1925 mm, 729.05 mm]], [[50 mm, -1916.25 mm, 731.978 mm], [58.75 mm, -1916.25 mm, 731.927 mm], [67.5 mm, -1916.25 mm, 731.869 mm], [76.25 mm, -1916.25 mm, 731.803 mm], [85 mm, -1916.25 mm, 731.729 mm], [93.75 mm, -1916.25 mm, 731.647 mm], [102.5 mm, -1916.25 mm, 731.558 mm], [111.25 mm, -1916.25 mm, 731.462 mm], [120 mm, -1916.25 mm, 731.359 mm]], [[50 mm, -1907.5 mm, 734.648 mm], [58.75 mm, -1907.5 mm, 734.589 mm], [67.5 mm, -1907.5 mm, 734.521 mm], [76.25 mm, -1907.5 mm, 734.444 mm], [85 mm, -1907.5 mm, 734.358 mm], [93.75 mm, -1907.5 mm, 734.263 mm], [102.5 mm, -1907.5 mm, 734.159 mm], [111.25 mm, -1907.5 mm, 734.047 mm], [120 mm, -1907.5 mm, 733.927 mm]], [[50 mm, -1898.75 mm, 737.574 mm], [58.75 mm, -1898.75 mm, 737.508 mm], [67.5 mm, -1898.75 mm, 737.432 mm], [76.25 mm, -1898.75 mm, 737.346 mm], [85 mm, -1898.75 mm, 737.25 mm], [93.75 mm, -1898.75 mm, 737.143 mm], [102.5 mm, -1898.75 mm, 737.027 mm], [111.25 mm, -1898.75 mm, 736.901 mm], [120 mm, -1898.75 mm, 736.765 mm]], [[50 mm, -1890 mm, 740.041 mm], [58.75 mm, -1890 mm, 740.596 mm], [67.5 mm, -1890 mm, 740.515 mm], [76.25 mm, -1890 mm, 740.424 mm], [85 mm, -1890 mm, 740.321 mm], [93.75 mm, -1890 mm, 740.208 mm], [102.5 mm, -1890 mm, 740.083 mm], [111.25 mm, -1890 mm, 739.948 mm], [120 mm, -1890 mm, 739.802 mm]]]
+  // Sits flush on the lower face of the frame.
+  seating = cut(surface: seating_y, toward: [0, 0, 1])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame pivot = place(origin: [84 mm, -1925 mm, 714 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

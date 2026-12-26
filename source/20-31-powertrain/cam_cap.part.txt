@@ -1,0 +1,37 @@
+partdown 3
+part "Cam cap and rocker pedestal" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param bearing_diameter = 30 mm in 28..32 mm "Cam bearing diameter"
+  param shaft_diameter = 16 mm in 14..18 mm "Rocker shaft diameter"
+  sketch bearing_cap_s on xz(-10 mm) {
+    lower = rect(104 mm, 23 mm, center: [0, 667.5 mm])
+    left_b = circle(r: 13.5 mm, center: [41 mm, 694 mm]) + rect(24.5 mm, 26 mm, center: [39.75 mm, 681 mm])
+    right = circle(r: 13.5 mm, center: [-41 mm, 694 mm]) + rect(24.5 mm, 26 mm, center: [-39.75 mm, 681 mm])
+    middle_b = rect(68 mm, 26 mm, center: [0, 677 mm])
+    o = round(lower + left_b + right + middle_b, 3 mm)
+  }
+  bearing_cap = extrude(bearing_cap_s, 20 mm)
+  // Upper half of the camshaft bearing.
+  sketch bearing_s on xz(11 mm) { o = circle(d: bearing_diameter, center: [0, 656 mm]) }
+  bearing = cut(bearing_s, depth: 22 mm)
+  sketch shaft_holes_s on xz(11 mm) { o = circle(d: shaft_diameter, center: [41 mm, 694 mm]) + circle(d: shaft_diameter, center: [-41 mm, 694 mm]) }
+  shaft_holes = cut(shaft_holes_s, depth: 22 mm)
+  sketch screws_s on xy(691 mm) { o = circle(d: 8.4 mm, center: [-23 mm, 0]) + circle(d: 8.4 mm, center: [23 mm, 0]) }
+  screws = cut(screws_s, depth: 36 mm)
+  sketch screw_faces_s on xy(712 mm) { o = circle(d: 13.4 mm, center: [-23 mm, 0]) + circle(d: 13.4 mm, center: [23 mm, 0]) }
+  screw_faces = cut(screw_faces_s, depth: 25 mm)
+  // Oil holes that feed the two rocker shafts and the camshaft bearing.
+  sketch oil_upright_s on xy(688 mm) { o = circle(d: 4 mm, center: [-44 mm, 0]) }
+  oil_upright = cut(oil_upright_s, depth: 33 mm)
+  sketch bearing_oil_s on xy(685 mm) { o = circle(d: 3 mm, center: [0, 0]) }
+  bearing_oil = cut(bearing_oil_s, depth: 15 mm)
+  oil_cross = cut(along: [[-37 mm, 0, 682.8 mm], [37 mm, 0, 682.8 mm]], d: 3.4 mm)
+  oil_shaft_right = cut(along: [[-36.8 mm, 0, 681.8 mm], [-38.5 mm, 0, 689 mm]], d: 3.4 mm)
+  oil_shaft_left = cut(along: [[36.8 mm, 0, 681.8 mm], [38.5 mm, 0, 689 mm]], d: 3.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  tolerance bearing_t = size(bearing.walls, fit: "H7")
+  tolerance shaft_t = size(shaft_holes.walls.near([41 mm, 0, 702 mm]), fit: "H7")
+}

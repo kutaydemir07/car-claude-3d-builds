@@ -1,0 +1,24 @@
+partdown 3
+part "B-pillar outer cover" {
+  material "ABS"
+  color "#0f1012"
+  made by injection_mold
+  or made by print, material "ABS"
+  mass 0.25 kg
+  param sheet_thickness = 5 mm in 3..8 mm "Material thickness"
+  // One surface of continuous curvature, taken from the same master surface as the panels next to it.
+  skin_face = skin([
+    [[731.3416 mm, 703.8138 mm, 950 mm], [730.7168 mm, 713.3138 mm, 950 mm], [730.0752 mm, 722.8138 mm, 950 mm]],
+    [[722.4598 mm, 702.8061 mm, 979.2227 mm], [721.8367 mm, 712.3061 mm, 979.2227 mm], [721.1969 mm, 721.8061 mm, 979.2227 mm]],
+    [[712.9203 mm, 701.7984 mm, 1008.4454 mm], [712.2989 mm, 711.2984 mm, 1008.4454 mm], [711.6609 mm, 720.7984 mm, 1008.4454 mm]],
+    [[702.7095 mm, 700.7908 mm, 1037.6681 mm], [702.09 mm, 710.2908 mm, 1037.6681 mm], [701.4537 mm, 719.7908 mm, 1037.6681 mm]],
+    [[691.8128 mm, 699.7831 mm, 1066.8908 mm], [691.1951 mm, 709.2831 mm, 1066.8908 mm], [690.5606 mm, 718.7831 mm, 1066.8908 mm]],
+    [[680.2139 mm, 698.7754 mm, 1096.1136 mm], [679.5979 mm, 708.2754 mm, 1096.1136 mm], [678.9652 mm, 717.7754 mm, 1096.1136 mm]],
+    [[667.8949 mm, 697.7677 mm, 1125.3363 mm], [667.2807 mm, 707.2677 mm, 1125.3363 mm], [666.6497 mm, 716.7677 mm, 1125.3363 mm]],
+    [[654.8362 mm, 696.76 mm, 1154.559 mm], [654.2237 mm, 706.26 mm, 1154.559 mm], [653.5946 mm, 715.76 mm, 1154.559 mm]],
+    [[641.0161 mm, 695.7524 mm, 1183.7817 mm], [640.4055 mm, 705.2524 mm, 1183.7817 mm], [639.7781 mm, 714.7524 mm, 1183.7817 mm]],
+    [[626.411 mm, 694.7447 mm, 1213.0044 mm], [625.8021 mm, 704.2447 mm, 1213.0044 mm], [625.1765 mm, 713.7447 mm, 1213.0044 mm]],
+    [[610.9289 mm, 693.737 mm, 1242.2271 mm], [610.293 mm, 703.237 mm, 1242.2271 mm], [609.631 mm, 712.737 mm, 1242.2271 mm]]
+  ], thick: sheet_thickness, side: inside)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

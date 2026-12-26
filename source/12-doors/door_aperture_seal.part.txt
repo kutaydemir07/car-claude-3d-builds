@@ -1,0 +1,16 @@
+partdown 3
+part "Door aperture seal" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  mass 0.7 kg
+  param length_seal = 5.5 mm in 4.68..6.32 mm "Seal length"
+  sketch seal_s on yz(694 mm) { o = offset(polygon([[-519 mm, 296 mm], [-519 mm, 842 mm], [712 mm, 842 mm], [712 mm, 296 mm]], corner: 34 mm), -4 mm) - offset(polygon([[-519 mm, 296 mm], [-519 mm, 842 mm], [712 mm, 842 mm], [712 mm, 296 mm]], corner: 34 mm), -10 mm) - rect(1196 mm, 578 mm, center: [98 mm, 611 mm]) - rect(1320 mm, 64 mm, center: [100 mm, 868 mm]) }
+  seal = extrude(seal_s, length_seal)
+  sketch grip_slit_s on yz(699.6 mm) { o = offset(polygon([[-519 mm, 296 mm], [-519 mm, 842 mm], [712 mm, 842 mm], [712 mm, 296 mm]], corner: 34 mm), -6 mm) - offset(polygon([[-519 mm, 296 mm], [-519 mm, 842 mm], [712 mm, 842 mm], [712 mm, 296 mm]], corner: 34 mm), -8 mm) }
+  grip_slit = cut(grip_slit_s, depth: 3.1 mm)
+  sketch roller_share_s on yz(699.7 mm) { o = rect(14 mm, 214 mm, center: [705 mm, 413 mm]) }
+  roller_share = cut(roller_share_s, depth: 6.7 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

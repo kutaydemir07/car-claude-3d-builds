@@ -1,0 +1,20 @@
+partdown 3
+part "Cable grommet" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  param part_thickness = 2.6 mm in 2.08..3.25 mm "Thickness"
+  param round_diameter = 50 mm in 40..62.5 mm "Diameter"
+  param inner_diameter = 14 mm in 4..30 mm "Cable diameter"
+  sketch g_s on xy { o = circle(d: 39.6 mm) - circle(d: inner_diameter + 0.4 mm) }
+  neck = extrude(g_s, part_thickness, from: -0.05 mm)
+  sketch f_s on xy(2.55 mm) { o = circle(d: round_diameter) - circle(d: inner_diameter + 0.4 mm) }
+  flange_plate = extrude(f_s, 3 mm)
+  sketch f2_s on xy(-0.05 mm) { o = circle(d: 48 mm) - circle(d: inner_diameter + 0.4 mm) }
+  flange2 = extrude(f2_s, 3 mm, down: true)
+  sketch m_s on xy(5.5 mm) { o = circle(d: inner_diameter + 7 mm) - circle(d: inner_diameter + 0.4 mm) }
+  sleeve = extrude(m_s, 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,25 @@
+partdown 3
+part "Air filter box cover" {
+  material "PA66-GF30" (density: 1370 kg/m3)
+  color "#26282b"
+  made by injection_mold
+  or made by print, material "PA12"
+  param length = 122 mm in 107..137 mm "Length"
+  param height = 142 mm in 125..159 mm "Height"
+  param width = 96 mm in 84.5..108 mm "Width"
+  sketch body_s on xy(568 mm) { o = rect(width, height, center: [384 mm, -1797 mm], corner: 10 mm) }
+  body = extrude(body_s, length)
+  sketch flange_s on xy(568 mm) { o = rect(104 mm, 150 mm, center: [384 mm, -1797 mm], corner: 12 mm) }
+  flange_plate = extrude(flange_s, 6 mm)
+  upper = fillet(edges(body.end, body.sides), 8 mm)
+  // Outlet to the air flow meter.
+  sketch outlet_s on xz(1716 mm) { o = rect(76 mm, 76 mm, center: [384 mm, 640 mm], corner: 8 mm) }
+  outlet = extrude(outlet_s, 14 mm)
+  sketch ribs_s on xy(688 mm) { o = rect(4 mm, 110 mm, center: [362 mm, -1797 mm], corner: 1.9 mm) + rect(4 mm, 110 mm, center: [384 mm, -1797 mm], corner: 1.9 mm) + rect(4 mm, 110 mm, center: [406 mm, -1797 mm], corner: 1.9 mm) }
+  ribs = extrude(ribs_s, 5 mm)
+  sketch inner_s on xy(686.5 mm) { o = rect(89.6 mm, 135.6 mm, center: [384 mm, -1797 mm], corner: 7 mm) }
+  inner_part = cut(inner_s, depth: 119.5 mm)
+  sketch outlet_inside_s on xz(1735 mm) { o = rect(64 mm, 64 mm, center: [384 mm, 640 mm], corner: 5 mm) }
+  outlet_inside = cut(outlet_inside_s, depth: 20 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

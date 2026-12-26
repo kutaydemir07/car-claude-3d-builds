@@ -1,0 +1,14 @@
+partdown 3
+assembly "Water pump rotating group" {
+  use wheel = part("water_pump_rotor.part")
+  use pulley = part("water_pump_pulley.part")
+  use nut = part("shaft_nut.part", d: 16 mm)
+  use bearing_inner = part("bearing_pump_inner.part")
+  joint hold_pulley = fixed(wheel.o, pulley.o, same_way: true)
+  fit pulley_press_fit = pressed(pulley, wheel)
+  fit bearing_press_fit = pressed(bearing_inner, wheel)
+  fit nut_thread = threaded(nut, wheel, pitch: 1.5 mm)
+  check no_collisions()
+  joint hold_nut = fixed(wheel.axis, nut.seat, same_way: true, offset_a: place(origin: [0, 0, -45.6 mm], z: [0, 0, -1], x: [1, 0, 0]))
+  joint hold_bearing_inner = fixed(wheel.axis, bearing_inner.axis, same_way: true, offset_a: place(origin: [0, 0, -34 mm], z: [0, 0, 1], x: [1, 0, 0]))
+}

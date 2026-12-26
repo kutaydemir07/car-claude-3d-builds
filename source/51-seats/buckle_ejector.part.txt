@@ -1,0 +1,12 @@
+partdown 3
+part "Tongue ejector" {
+  material "PA12"
+  color "#e7e4da"
+  made by injection_mold
+  or made by machine, material "POM" (density: 1410 kg/m3)
+  sketch pusher_s on xy(-22 mm) { o = rect(3 mm, 22 mm, center: [-0.4 mm, 0], corner: 0.8 mm) }
+  // Slide that pushes the tongue out when it opens.
+  pusher = extrude(pusher_s, 8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame spring = place(origin: [0.1 mm, 7 mm, -22 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

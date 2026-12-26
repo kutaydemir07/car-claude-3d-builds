@@ -1,0 +1,20 @@
+partdown 3
+part "Seat slide lever" {
+  material "1018 steel"
+  color "#26282b"
+  made by bend then weld then coat
+  or made by bend, material "304 stainless"
+  // Lifting its front opens the locks of both rails together.
+  arm = tube(along: [[246.5 mm, 330 mm, 296 mm], [262 mm, 330 mm, 296 mm], [262 mm, 300 mm, 282 mm], [262 mm, 74 mm, 282 mm], [508 mm, 74 mm, 282 mm], [508 mm, 300 mm, 282 mm], [508 mm, 330 mm, 296 mm], [523.5 mm, 330 mm, 296 mm]], d: 9.8 mm, bend: 9 mm)
+  param lift = 68 mm in 60..75 mm "Distance from shaft to pawl"
+  sketch claw_s on yz(244 mm) { o = circle(d: 5.2 mm, center: [330 mm - lift, 283.5 mm]) }
+  // Round tabs that go under the lock plate.
+  claw = extrude(claw_s, 20 mm)
+  sketch claw2_s on yz(506 mm) { o = circle(d: 5.2 mm, center: [330 mm - lift, 283.5 mm]) }
+  claw2 = extrude(claw2_s, 20 mm)
+  sketch grip_s on yz(385 mm) { o = circle(d: 16 mm, center: [74 mm, 282 mm]) }
+  // Rubber grip.
+  grip = extrude(grip_s, 120 mm, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame shaft = place(origin: [385 mm, 330 mm, 296 mm], z: [-1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,29 @@
+partdown 3
+part "Rail to floor transition" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 2.2 kg
+  sketch outer0 on xz(704.8 mm) { o = rect(27.8 mm, 86 mm, center: [454.1 mm, 349 mm], corner: 5 mm) }
+  sketch outer1 on xz(691.475 mm) { o = rect(27.8 mm, 85.507 mm, center: [454.1 mm, 347.67 mm], corner: 5 mm) }
+  sketch outer2 on xz(678.15 mm) { o = rect(27.8 mm, 80.256 mm, center: [454.1 mm, 333.5 mm], corner: 5 mm) }
+  sketch outer3 on xz(664.825 mm) { o = rect(27.864 mm, 67.723 mm, center: [454.132 mm, 299.675 mm], corner: 5 mm) }
+  sketch outer4 on xz(651.5 mm) { o = rect(30.036 mm, 52.922 mm, center: [455.218 mm, 259.734 mm], corner: 5 mm) }
+  sketch outer5 on xz(638.175 mm) { o = rect(35.446 mm, 43.292 mm, center: [457.923 mm, 233.744 mm], corner: 5 mm) }
+  sketch outer6 on xz(624.85 mm) { o = rect(39.294 mm, 40.752 mm, center: [459.847 mm, 226.891 mm], corner: 5 mm) }
+  sketch outer7 on xz(611.525 mm) { o = rect(39.8 mm, 40.7 mm, center: [460.1 mm, 226.75 mm], corner: 5 mm) }
+  sketch outer8 on xz(598.2 mm) { o = rect(39.8 mm, 40.7 mm, center: [460.1 mm, 226.75 mm], corner: 5 mm) }
+  box = loft([outer0, outer1, outer2, outer3, outer4, outer5, outer6, outer7, outer8])
+  sketch inner0 on xz(705.8 mm) { o = rect(23 mm, 81.2 mm, center: [454.1 mm, 349 mm], corner: 2.6 mm) }
+  sketch inner1 on xz(691.475 mm) { o = rect(23 mm, 80.707 mm, center: [454.1 mm, 347.67 mm], corner: 2.6 mm) }
+  sketch inner2 on xz(678.15 mm) { o = rect(23 mm, 75.456 mm, center: [454.1 mm, 333.5 mm], corner: 2.6 mm) }
+  sketch inner3 on xz(664.825 mm) { o = rect(23.064 mm, 62.923 mm, center: [454.132 mm, 299.675 mm], corner: 2.6 mm) }
+  sketch inner4 on xz(651.5 mm) { o = rect(25.236 mm, 48.122 mm, center: [455.218 mm, 259.734 mm], corner: 2.6 mm) }
+  sketch inner5 on xz(638.175 mm) { o = rect(30.646 mm, 38.492 mm, center: [457.923 mm, 233.744 mm], corner: 2.6 mm) }
+  sketch inner6 on xz(624.85 mm) { o = rect(34.494 mm, 35.952 mm, center: [459.847 mm, 226.891 mm], corner: 2.6 mm) }
+  sketch inner7 on xz(611.525 mm) { o = rect(35 mm, 35.9 mm, center: [460.1 mm, 226.75 mm], corner: 2.6 mm) }
+  sketch inner8 on xz(597.2 mm) { o = rect(35 mm, 35.9 mm, center: [460.1 mm, 226.75 mm], corner: 2.6 mm) }
+  clear_gap = cut(loft: [inner0, inner1, inner2, inner3, inner4, inner5, inner6, inner7, inner8])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

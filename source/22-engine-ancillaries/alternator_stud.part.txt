@@ -1,0 +1,18 @@
+partdown 3
+part "Battery terminal stud" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by turn, material "304 stainless"
+  param length = 30 mm in 26.4..33.6 mm "Length"
+  param outer_diameter = 5.9 mm in 5.19..6.61 mm "Outer diameter"
+  sketch stud_s on xz(1390 mm) { o = circle(d: outer_diameter, center: [202 mm, 508 mm]) }
+  stud = extrude(stud_s, length)
+  sketch insulator_s on xz(1403.4 mm) { o = circle(d: 16 mm, center: [202 mm, 508 mm]) - circle(d: 5.9 mm, center: [202 mm, 508 mm]) }
+  insulator = extrude(insulator_s, 2.5 mm)
+  sketch press_fit_s on xz(1403.5 mm) { o = circle(d: 8.8 mm, center: [202 mm, 508 mm]) }
+  press_fit = extrude(press_fit_s, 5.5 mm)
+  sketch nut_s on xz(1398.5 mm) { o = ngon(6, across: 10 mm, center: [202 mm, 508 mm]) }
+  nut = extrude(nut_s, 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

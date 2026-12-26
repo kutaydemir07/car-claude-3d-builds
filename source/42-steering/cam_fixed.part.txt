@@ -1,0 +1,14 @@
+partdown 3
+part "Locking cam fixed half" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#8f9296"
+  made by turn then heat_treat
+  or made by forge then machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param diameter = 24 mm in 23..28 mm "Cam diameter"
+  sketch d_s on xy(17.6 mm) { o = circle(d: diameter) - circle(d: 8.2 mm) }
+  disc = extrude(d_s, 4 mm)
+  sketch k_s on xy(21.5 mm) { o = spin((circle(r: 11.8 mm) - circle(r: 6.5 mm)) & polygon([[0, 0], [20 mm, -7 mm], [20 mm, 7 mm]]), count: 3) }
+  // Bumps that ride up when the lever is turned.
+  cam = extrude(k_s, 1.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

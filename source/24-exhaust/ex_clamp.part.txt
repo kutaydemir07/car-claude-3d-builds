@@ -1,0 +1,19 @@
+partdown 3
+part "Exhaust clamp" {
+  material "304 stainless"
+  color "#c2c5c9"
+  bought
+  designation "54.5 mm"
+  param inner_d = 54.6 mm in 50..60 mm "Clamp inner diameter"
+  param width = 16 mm in 12..20 mm "Band width"
+  sketch ring_s on xy(-width / 2) { o = round(circle(d: inner_d + 3.8 mm) + rect(18 mm, 16 mm, center: [0, 34 mm]), 2 mm) - circle(d: inner_d) - rect(3 mm, 30 mm, center: [0, 40 mm]) }
+  // Band that clamps the sleeve on the pipe.
+  ring_body = extrude(ring_s, width)
+  sketch bolt_s on yz(-16 mm) { o = circle(d: 7.8 mm, center: [36.5 mm, 0]) }
+  bolt = extrude(bolt_s, 32 mm)
+  sketch head_s on yz(9 mm) { o = move(ngon(6, across: 11 mm), by: [36.5 mm, 0]) }
+  head = extrude(head_s, 5 mm)
+  sketch nut_s on yz(-14 mm) { o = move(ngon(6, across: 11 mm), by: [36.5 mm, 0]) }
+  nut = extrude(nut_s, 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

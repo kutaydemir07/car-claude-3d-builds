@@ -1,0 +1,13 @@
+partdown 3
+part "Front buckle arm" {
+  material "1018 steel"
+  color "#8f959b"
+  made by laser then bend then coat
+  or made by stamp then coat
+  // Steel arm from the seat base to the buckle.
+  sketch arm_s on yz(143 mm) { o = slot(from: [480 mm, 296 mm], to: [463.2 mm, 392.6 mm], width: 24 mm) + move(turn(rect(20 mm, 24 mm, corner: 2 mm), 9.82 deg), by: [460.6 mm, 407.4 mm]) - circle(d: 8.6 mm, center: [480 mm, 296 mm]) - circle(d: 6.2 mm, center: [460.6 mm, 407.4 mm]) }
+  arm = extrude(arm_s, 2.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame buckle = place(origin: [139 mm, 456 mm, 434 mm], z: [0, -0.1706, 0.98534], x: [-1, 0, 0])
+  frame rivet = place(origin: [141 mm, 460.6 mm, 407.4 mm], z: [-1, 0, 0], x: [0, 1, 0])
+}

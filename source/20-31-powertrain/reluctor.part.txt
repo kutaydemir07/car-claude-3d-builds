@@ -1,0 +1,14 @@
+partdown 3
+part "Ignition trigger wheel" {
+  material "1018 steel"
+  color "#a3a8ad"
+  made by machine
+  or made by turn, material "304 stainless"
+  param part_thickness = 7 mm in 6.16..7.84 mm "Thickness"
+  param outer_diameter = 17 mm in 15..19 mm "Outer diameter"
+  // Wheel with four arms, each arm gives one ignition signal.
+  sketch wheel_s on xz(953 mm) { o = round(circle(d: outer_diameter, center: [0, 656 mm]) + slot(from: [8.662 mm, 664.662 mm], to: [-8.662 mm, 647.338 mm], width: 4 mm) + slot(from: [-8.662 mm, 664.662 mm], to: [8.662 mm, 647.338 mm], width: 4 mm), 1 mm) - circle(d: 12 mm, center: [0, 656 mm]) }
+  wheel = extrude(wheel_s, part_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  tolerance hole_t = size(wheel.near([6 mm, -956.5 mm, 656 mm]), fit: "H7")
+}

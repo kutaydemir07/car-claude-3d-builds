@@ -1,0 +1,11 @@
+partdown 3
+part "Heater core sealing foam" {
+  material "PU foam" (density: 60 kg/m3)
+  color "#3b3e42"
+  made by "die cutting"
+  or made by waterjet
+  // Keeps the air from passing round the core.
+  sketch foam_s on xz(521 mm) { o = polygon([[-126 mm, 584 mm], [-126 mm, 517 mm], [-121 mm, 511.4 mm], [121 mm, 511.4 mm], [126 mm, 517 mm], [126 mm, 584 mm], [105.3 mm, 584 mm], [105.3 mm, 515.7 mm], [-122.3 mm, 515.7 mm], [-122.3 mm, 584 mm]]) }
+  foam = extrude(foam_s, 30 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Intake valve seat" {
+  material "Sintered valve seat steel" (density: 7000 kg/m3)
+  color "#8a8478"
+  made by mold then heat_treat then grind
+  or made by turn
+  param outer_diameter = 43 mm in 42..45 mm "Outer diameter"
+  // Sintered ring with a 45 degree seat face. Pressed into the head.
+  sketch ring_s on xz { o = polygon([[outer_diameter / 2, 0.4 mm], [outer_diameter / 2, 7.2 mm], [16.7 mm, 7.2 mm], [16.7 mm, 5.32 mm], [20.3 mm, 1.72 mm], [20.3 mm, 0.4 mm]]) }
+  ring_body = revolve(ring_s, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  tolerance outer_t = size(ring_body.near([outer_diameter / 2, 0, 4 mm]), fit: "s6")
+}

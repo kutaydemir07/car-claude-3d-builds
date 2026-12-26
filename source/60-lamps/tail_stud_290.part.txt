@@ -1,0 +1,14 @@
+partdown 3
+part "Tail lamp bolt M5" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "M5 × 21 bolt"
+  param part_thickness = 3.55 mm in 2.84..4.44 mm "Thickness"
+  param round_diameter = 5 mm in 4..6.25 mm "Diameter"
+  sketch head_s on xz(-2211.797 mm) { o = move(ngon(6, across: 8 mm), by: [290 mm, 822 mm]) }
+  head = extrude(head_s, part_thickness)
+  sketch body_s on xz(-2208.497 mm) { o = circle(d: round_diameter, center: [290 mm, 822 mm]) }
+  body = extrude(body_s, 20.497 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

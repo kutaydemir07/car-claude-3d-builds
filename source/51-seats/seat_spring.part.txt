@@ -1,0 +1,12 @@
+partdown 3
+part "Zigzag seat spring" {
+  material "1018 steel"
+  color "#8f959b"
+  made by bend then heat_treat then coat
+  or made by bend, material "304 stainless"
+  // Wavy wire from front to back; the origin is the middle of the spring.
+  wire = tube(along: [[-9 mm, -135 mm, 0], [18 mm, -135 mm, 0], [18 mm, -108 mm, 0], [-18 mm, -108 mm, 0], [-18 mm, -81 mm, 0], [18 mm, -81 mm, 0], [18 mm, -54 mm, 0], [-18 mm, -54 mm, 0], [-18 mm, -27 mm, 0], [18 mm, -27 mm, 0], [18 mm, 0, 0], [-18 mm, 0, 0], [-18 mm, 27 mm, 0], [18 mm, 27 mm, 0], [18 mm, 54 mm, 0], [-18 mm, 54 mm, 0], [-18 mm, 81 mm, 0], [18 mm, 81 mm, 0], [18 mm, 108 mm, 0], [-18 mm, 108 mm, 0], [-18 mm, 135 mm, 0], [9 mm, 135 mm, 0]], d: 3.2 mm, bend: 11 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame front_clip = place(origin: [0, -135 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rear_clip = place(origin: [0, 135 mm, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

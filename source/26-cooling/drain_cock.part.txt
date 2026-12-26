@@ -1,0 +1,13 @@
+partdown 3
+part "Radiator drain screw" {
+  material "PA12"
+  color "#1f2123"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param outer_d = 9.8 mm in 9..9.9 mm "Thread diameter"
+  sketch profile_s on xz { o = polygon([[0, -9 mm], [3.5 mm, -9 mm], [outer_d / 2, -7.5 mm], [outer_d / 2, 0], [8 mm, 0], [8 mm, 3 mm], [5 mm, 3 mm], [5 mm, 6 mm], [0, 6 mm]]) }
+  body = revolve(profile_s, axis: y)
+  sketch blade_s on xy(5 mm) { o = rect(18 mm, 4 mm, corner: 1.5 mm) }
+  blade = extrude(blade_s, 9 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,23 @@
+partdown 3
+part "Flap actuator" {
+  material "PBT GF30" (density: 1530 kg/m3)
+  color "#2f3337"
+  bought
+  designation "12 V air flap actuator"
+  param width = 36 mm in 12..50 mm "Width"
+  param load_place = 28 mm in 10..40 mm "Height"
+  param thick = 20 mm in 10..40 mm "Thickness"
+  mass 0.06 kg
+  // Z axis along the flap shaft, the housing points to +Z.
+  sketch body_s on xy(0.6 mm) { o = rect(width, load_place, corner: 2 mm) }
+  body = extrude(body_s, thick)
+  edge_part = fillet(edges(body.end, body.sides), 1.5 mm)
+  sketch eye_s on xy(thick - 1.4 mm) { o = rect(width - 3 mm, load_place - 3 mm, corner: 1 mm) }
+  // A small motor and gear set inside.
+  eye = cut(eye_s, depth: thick - 3 mm)
+  sketch cover_hole_s on xy(4 mm) { o = circle(d: 4.2 mm) }
+  shaft_hole = cut(cover_hole_s, depth: 6 mm)
+  sketch socket_s on xy(thick) { o = rect(9 mm, 6 mm, corner: 1 mm) - rect(7 mm, 4 mm) }
+  socket = extrude(socket_s, 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

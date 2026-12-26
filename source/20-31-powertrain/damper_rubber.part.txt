@@ -1,0 +1,12 @@
+partdown 3
+part "Vibration damper rubber" {
+  material "NBR rubber" (density: 1200 kg/m3)
+  color "#1f2022"
+  made by mold
+  or made by injection_mold
+  param outer_diameter = 108.9 mm in 95.8..122 mm "Outer diameter"
+  // Vulcanised rubber between the hub and the inertia ring.
+  sketch ring_s on yz(0) { o = polygon([[-1545 mm, 400.45 mm], [-1545 mm, 350 mm + outer_diameter / 2], [-1543.5 mm, 404 mm], [-1531.5 mm, 404 mm], [-1530 mm, 350 mm + outer_diameter / 2], [-1530 mm, 400.45 mm], [-1531.5 mm, 400.9 mm], [-1543.5 mm, 400.9 mm]]) }
+  ring_body = revolve(ring_s, axis: x, at: 350 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

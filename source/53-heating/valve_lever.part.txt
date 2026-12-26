@@ -1,0 +1,13 @@
+partdown 3
+part "Valve lever" {
+  material "1018 steel"
+  color "#8f959b"
+  made by stamp then coat
+  or made by laser then coat
+  sketch arm_s on xy(17.5 mm) { o = slot(from: [0, 0], to: [0, 34 mm], width: 14 mm, end_width: 9 mm) - rect(7.1 mm, 7.1 mm, corner: 0.6 mm) }
+  arm = extrude(arm_s, 3 mm)
+  sketch pin_s on xy(20 mm) { o = circle(d: 4 mm, center: [0, 34 mm]) }
+  pin = extrude(pin_s, 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_axis = place(origin: [0, 34 mm, 22.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

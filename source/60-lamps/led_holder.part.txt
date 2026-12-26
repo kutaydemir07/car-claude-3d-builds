@@ -1,0 +1,17 @@
+partdown 3
+part "Lens holder" {
+  material "ABS"
+  color "#2a2c2f"
+  made by injection_mold
+  or made by print, material "ABS"
+  mass 0.009 kg
+  param depth = 13 mm in 10.4..16.25 mm "Depth"
+  sketch ring_s on xz(0) { o = polygon([[14.6 mm, -5.6 mm], [18 mm, -5.6 mm], [18 mm, -16 mm], [15.8 mm, -16 mm], [15.8 mm, -7.3 mm], [14.6 mm, -7.3 mm]], corner: [0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm]) }
+  ring_body = revolve(ring_s, axis: y, at: 0)
+  sketch claw_s on xz(0) { o = polygon([[13.4 mm, -9.7 mm], [16 mm, -9.7 mm], [16 mm, -11.4 mm], [13.4 mm, -11.4 mm]], corner: [0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm]) }
+  claw = revolve(claw_s, axis: y, at: 0)
+  sketch a_s on xy(-27.6 mm) { o = spin(rect(5 mm, 2 mm, center: [0, 16.8 mm]), count: 3) }
+  foot = extrude(a_s, depth)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

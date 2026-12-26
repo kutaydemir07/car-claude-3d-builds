@@ -1,0 +1,27 @@
+partdown 3
+part "Door lock body" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 0.55 kg
+  param length_box = 27 mm in 22.95..31.05 mm "Box length"
+  param diameter_fork_pin = 10 mm in 8.5..11.5 mm "Claw pin diameter"
+  param diameter_pawl_pin = 8 mm in 6.8..9.2 mm "Pawl pin diameter"
+  sketch box_s on xz(-703 mm) { o = rect(60.5 mm, 87 mm, center: [750.25 mm, 633.5 mm], corner: 6 mm) }
+  box = extrude(box_s, length_box)
+  sketch gap_s on xz(-679 mm) { o = rect(55.4 mm, 82 mm, center: [750.7 mm, 634 mm], corner: 4 mm) }
+  clear_gap = cut(gap_s, depth: 21 mm)
+  sketch striker_mouth_s on xz(-670 mm) { o = rect(51 mm, 14 mm, center: [725.5 mm, 640 mm], corner: 6 mm) }
+  striker_mouth = cut(striker_mouth_s, depth: 40 mm)
+  fork_pin = tube(along: [[752 mm, 677 mm, 621 mm], [752 mm, 702 mm, 621 mm]], d: diameter_fork_pin)
+  pawl_pin = tube(along: [[768 mm, 677 mm, 667 mm], [768 mm, 702 mm, 667 mm]], d: diameter_pawl_pin)
+  sketch pawl_window_s on yz(784 mm) { o = rect(16 mm, 52 mm, center: [690 mm, 638 mm], corner: 2 mm) }
+  pawl_window = cut(pawl_window_s, depth: 8 mm)
+  tolerance fork_pin_fit = size(fork_pin.sides, plus: 0, minus: 0.022 mm)
+  tolerance pawl_pin_fit = size(pawl_pin.sides, plus: 0, minus: 0.022 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame fork = place(origin: [752 mm, 690 mm, 621 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame striker = place(origin: [744 mm, 690 mm, 640 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame pawl_b = place(origin: [768 mm, 690 mm, 667 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

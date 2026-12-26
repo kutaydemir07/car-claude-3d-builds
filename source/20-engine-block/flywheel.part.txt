@@ -1,0 +1,22 @@
+partdown 3
+part "Flywheel" {
+  material "Grey cast iron" (density: 7200 kg/m3)
+  color "#6f757b"
+  made by cast then machine
+  or made by machine, material "1018 steel"
+  param outer_diameter = 250 mm in 220..280 mm "Outer diameter"
+  // Hub, disc and clutch face.
+  sketch disc_s on yz(0) { o = polygon([[-996 mm, 368 mm], [-996 mm, 406 mm], [-988 mm, 414 mm], [-988 mm, 350 mm + outer_diameter / 2], [-976 mm, 350 mm + outer_diameter / 2], [-976 mm, 410 mm], [-987 mm, 402 mm], [-987 mm, 368 mm]], corner: [0.5 mm, 6 mm, 6 mm, 1 mm, 1 mm, 5 mm, 5 mm, 0.5 mm]) }
+  disc = revolve(disc_s, axis: x, at: 350 mm)
+  sketch gear_bearing_s on xz(987 mm) { o = circle(r: 117 mm, center: [0, 350 mm]) - circle(r: 106 mm, center: [0, 350 mm]) }
+  gear_bearing = extrude(gear_bearing_s, 10 mm)
+  sketch crank_screws_s on xz(999 mm) { o = circle(d: 10.4 mm, center: [27 mm, 350 mm]) + circle(d: 10.4 mm, center: [13.5 mm, 373.383 mm]) + circle(d: 10.4 mm, center: [-13.5 mm, 373.383 mm]) + circle(d: 10.4 mm, center: [-27 mm, 350 mm]) + circle(d: 10.4 mm, center: [-13.5 mm, 326.617 mm]) + circle(d: 10.4 mm, center: [13.5 mm, 326.617 mm]) }
+  crank_screws = cut(crank_screws_s, depth: 24 mm)
+  // Six M8 bolts of the clutch cover, starting at 30 degrees.
+  sketch pressure_screws_s on xz(987.5 mm) { o = circle(d: 8 mm, center: [102.191 mm, 409 mm]) + circle(d: 8 mm, center: [0, 468 mm]) + circle(d: 8 mm, center: [-102.191 mm, 409 mm]) + circle(d: 8 mm, center: [-102.191 mm, 291 mm]) + circle(d: 8 mm, center: [0, 232 mm]) + circle(d: 8 mm, center: [102.191 mm, 291 mm]) }
+  pressure_screws = cut(pressure_screws_s, depth: 12.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame axis = place(origin: [0, -1500 mm, 350 mm], z: [0, 1, 0], x: [1, 0, 0])
+  tolerance centre_t = size(disc.near([0, -991 mm, 368 mm]), fit: "H7")
+  tolerance friction_t = flatness(disc.near([0, -976 mm, 440 mm]), within: 0.05 mm)
+}

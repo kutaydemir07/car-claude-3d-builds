@@ -1,0 +1,23 @@
+partdown 3
+part "Differential spider gear" {
+  material "20MnCr5 steel" (density: 7850 kg/m3)
+  color "#a3a6aa"
+  made by forge then machine then heat_treat
+  or made by machine, material "20MnCr5 steel" (density: 7850 kg/m3)
+  param hub_d = 22 mm in 20..24 mm "Hub diameter"
+  use cage = part("diff_carrier.part")
+  sketch outer_a on xy(13 mm) { o = gear(10, module: 1.625 mm, cone: 32.0054 deg, pressure_angle: 28 deg, backlash: 0.2 mm, turn: 18 deg) }
+  sketch outer_b on xy(23.6 mm) { o = gear(10, module: 2.95 mm, cone: 32.0054 deg, pressure_angle: 28 deg, backlash: 0.3 mm, turn: 18 deg) }
+  outer_part = loft([outer_a, outer_b])
+  sketch limit_s on xz { o = path([0, 5 mm], line([15.6 mm, 5 mm]), line([15.6 mm, 26 mm]), line([0, 30.6 mm])) }
+  limit_stop = cut(limit_s, axis: y, outside: true)
+  sketch hub_s on xy(23.5 mm) { o = circle(d: hub_d) }
+  hub = extrude(hub_s, 4.8 mm)
+  sketch hole_s on xy(35 mm) { o = circle(d: cage.pin_d + 0.12 mm) }
+  hole_cut = cut(hole_s, depth: 32 mm)
+  frame vertical = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame axis_b = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, -1300 mm, -316 mm], z: [0, 0, 1], x: [0, 1, 0])
+  // Fit and position tolerances.
+  tolerance hole_diameter = size(hole_cut.walls, fit: "F7")
+}

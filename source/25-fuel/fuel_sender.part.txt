@@ -1,0 +1,17 @@
+partdown 3
+part "Fuel level sender" {
+  material "PA12"
+  color "#d9d6cc"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param part_thickness = 12 mm in 10..14 mm "Box thickness"
+  param shaft_d = 3.1 mm in 2.6..3.6 mm "Shaft hole"
+  sketch box_s on xz(-7 mm) { o = rect(12 mm, 40 mm, center: [7.2 mm, -6 mm], corner: 2 mm) }
+  // Box fixed to the reservoir with its resistor tracks.
+  box = extrude(box_s, part_thickness)
+  sketch route_s on xz(4.9 mm) { o = (circle(r: 14 mm, center: [10 mm, 0]) - circle(r: 12.4 mm, center: [10 mm, 0]) + circle(r: 10.6 mm, center: [10 mm, 0]) - circle(r: 9 mm, center: [10 mm, 0])) & rect(11 mm, 38 mm, center: [7.2 mm, -6 mm]) }
+  route = extrude(route_s, 0.4 mm)
+  shaft_hole = cut(along: [[10 mm, -8 mm, 0], [10 mm, 8 mm, 0]], d: shaft_d)
+  frame seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame shaft = place(origin: [10 mm, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

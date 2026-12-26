@@ -1,0 +1,10 @@
+partdown 3
+part "Tie rod end boot" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  sketch bellows_s on xz(1415 mm) { o = path([676.75 mm, 227 mm], line([676.75 mm, 228.7 mm]), line([681.724 mm, 228.7 mm]), arc([688.039 mm, 220 mm], through: [685.596 mm, 224.869 mm]), line([686.619 mm, 220 mm]), arc([681.732 mm, 227 mm], through: [684.668 mm, 223.844 mm]), line([676.75 mm, 227 mm])) }
+  bellows = revolve(bellows_s, axis: y, at: 672 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

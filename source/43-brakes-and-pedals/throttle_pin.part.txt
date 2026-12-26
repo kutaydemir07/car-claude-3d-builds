@@ -1,0 +1,15 @@
+partdown 3
+part "Throttle pedal pin" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "8 × 32 clevis pin with clip"
+  param pin_diameter = 8 mm in 6.4..10 mm "Pin diameter"
+  shaft = tube(along: [[235.5 mm, -588 mm, 600 mm], [273 mm, -588 mm, 600 mm]], d: pin_diameter)
+  sketch head_s on yz(232 mm) { o = circle(d: 13 mm, center: [-588 mm, 600 mm]) }
+  head = extrude(head_s, 6 mm)
+  sketch circlip_s on yz(270.2 mm) { o = circle(d: 14 mm, center: [-588 mm, 600 mm]) }
+  circlip = extrude(circlip_s, 1.4 mm)
+  tolerance pin = size(shaft.sides.near([254 mm, -588 mm, 604 mm]), fit: "h9")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

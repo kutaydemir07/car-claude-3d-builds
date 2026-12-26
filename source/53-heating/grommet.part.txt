@@ -1,0 +1,13 @@
+partdown 3
+part "Pass-through grommet" {
+  material "EPDM" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by turn, material "PU 70A" (density: 1200 kg/m3)
+  param hole_cut = 30 mm in 8..60 mm "Sheet hole"
+  param inner_part = 18 mm in 3..50 mm "Inner diameter"
+  // Z axis along the part that passes through; the groove in the middle holds the sheet.
+  sketch profile on xz { o = polygon([[inner_part / 2, -3.6 mm], [hole_cut / 2 + 2.6 mm, -3.6 mm], [hole_cut / 2 + 3.6 mm, -1.3 mm], [hole_cut / 2 - 0.1 mm, -1.3 mm], [hole_cut / 2 - 0.1 mm, 1.3 mm], [hole_cut / 2 + 3.6 mm, 1.3 mm], [hole_cut / 2 + 2.6 mm, 3.6 mm], [inner_part / 2, 3.6 mm]]) }
+  rubber = revolve(profile, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Glovebox damper body" {
+  material "ABS"
+  color "#26282b"
+  made by injection_mold
+  or made by print, material "PETG"
+  param shaft_d = 3 mm in 2..4 mm "Shaft diameter"
+  param inner_d = 5 mm in 4..6 mm "Cylinder diameter"
+  // Z axis along the damper; the origin is the rear joint.
+  sketch body_s on xy(9 mm) { o = circle(d: inner_d + 2 mm) }
+  body = extrude(body_s, 70 mm)
+  sketch inner_s on xy(79 mm) { o = circle(d: inner_d) }
+  inner_part = cut(inner_s, depth: 66.5 mm)
+  sketch mouth_s on xy(76.8 mm) { o = circle(d: inner_d + 0.6 mm) - circle(d: shaft_d + 0.3 mm) }
+  // Bearing and seal of the rod.
+  mouth = extrude(mouth_s, 2.2 mm)
+  sketch eye_s on yz(-1.4 mm) { o = circle(d: 9 mm) + rect(5 mm, 11 mm, center: [0, 5.5 mm]) - circle(d: 4.1 mm) }
+  eye = extrude(eye_s, 2.8 mm)
+  tolerance cylinder = size(inner_part.walls, fit: "H9")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivot_b = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

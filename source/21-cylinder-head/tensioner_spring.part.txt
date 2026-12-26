@@ -1,0 +1,10 @@
+partdown 3
+part "Chain tensioner spring" {
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#5c6167"
+  made by form then heat_treat
+  or made by form
+  param wire_diameter = 0.9 mm in 0.792..1.01 mm "Wire diameter"
+  spring = tube(along: helix(d: 5.2 mm, turns: [1, 0.3, 5, 0.3, 1], pitch: [0.95 mm, 0.95 mm, 2.05 mm, 2.05 mm, 0.95 mm, 0.95 mm], about: place(origin: [-66.1 mm, -1489 mm, 443 mm], z: [1, 0, 0], x: [0, 1, 0])), d: wire_diameter)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

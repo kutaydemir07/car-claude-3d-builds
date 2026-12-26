@@ -1,0 +1,17 @@
+partdown 3
+part "Rear indicator light guide" {
+  material "Acrylic" (density: 1190 kg/m3)
+  color "#e08a1e"
+  made by injection_mold
+  or made by print, material "PETG"
+  mass 0.02 kg
+  param wall_thickness = 9 mm in 7.2..11.25 mm "Material thickness"
+  guide_piece = skin([
+    [[560 mm, 2194.288 mm, 798 mm], [573 mm, 2191.812 mm, 798 mm], [586 mm, 2189.255 mm, 798 mm], [599 mm, 2186.613 mm, 798 mm], [612 mm, 2183.878 mm, 798 mm], [625 mm, 2181.039 mm, 798 mm], [638 mm, 2178.083 mm, 798 mm], [651 mm, 2174.987 mm, 798 mm], [664 mm, 2171.72 mm, 798 mm], [677 mm, 2168.235 mm, 798 mm], [690 mm, 2164.459 mm, 798 mm], [703 mm, 2160.287 mm, 798 mm], [716 mm, 2155.57 mm, 798 mm], [729 mm, 2150.104 mm, 798 mm], [742 mm, 2143.613 mm, 798 mm]],
+    [[560 mm, 2194.215 mm, 802.5 mm], [573 mm, 2191.736 mm, 802.5 mm], [586 mm, 2189.177 mm, 802.5 mm], [599 mm, 2186.534 mm, 802.5 mm], [612 mm, 2183.798 mm, 802.5 mm], [625 mm, 2180.961 mm, 802.5 mm], [638 mm, 2178.006 mm, 802.5 mm], [651 mm, 2174.913 mm, 802.5 mm], [664 mm, 2171.652 mm, 802.5 mm], [677 mm, 2168.178 mm, 802.5 mm], [690 mm, 2164.422 mm, 802.5 mm], [703 mm, 2160.284 mm, 802.5 mm], [716 mm, 2155.619 mm, 802.5 mm], [729 mm, 2150.229 mm, 802.5 mm], [742 mm, 2143.838 mm, 802.5 mm]],
+    [[560 mm, 2194.189 mm, 807 mm], [573 mm, 2191.708 mm, 807 mm], [586 mm, 2189.146 mm, 807 mm], [599 mm, 2186.501 mm, 807 mm], [612 mm, 2183.766 mm, 807 mm], [625 mm, 2180.929 mm, 807 mm], [638 mm, 2177.977 mm, 807 mm], [651 mm, 2174.888 mm, 807 mm], [664 mm, 2171.635 mm, 807 mm], [677 mm, 2168.173 mm, 807 mm], [690 mm, 2164.438 mm, 807 mm], [703 mm, 2160.334 mm, 807 mm], [716 mm, 2155.723 mm, 807 mm], [729 mm, 2150.409 mm, 807 mm], [742 mm, 2144.123 mm, 807 mm]]
+  ], thick: wall_thickness, side: both)
+  sketch outline_s on xz { o = rect(165 mm, 3 mm, center: [650.5 mm, 802.5 mm], corner: 1.2 mm) }
+  contour = cut(outline_s, outside: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

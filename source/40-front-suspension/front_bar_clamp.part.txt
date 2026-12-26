@@ -1,0 +1,14 @@
+partdown 3
+part "Anti-roll bar clamp" {
+  material "1018 steel"
+  color "#2f3337"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  param depth = 36 mm in 28.8..45 mm "Depth"
+  param hole_diameter = 8.6 mm in 6.88..10.75 mm "Hole diameter"
+  sketch k_s on yz(232 mm) { o = round(polygon([[-1628 mm, 184.05 mm], [-1544 mm, 184.05 mm], [-1544 mm, 189 mm], [-1566 mm, 189 mm], [-1566 mm, 212 mm], [-1606 mm, 212 mm], [-1606 mm, 189 mm], [-1628 mm, 189 mm]]) + circle(d: 40 mm, center: [-1586 mm, 212 mm]), 2 mm) - circle(d: 34 mm, center: [-1586 mm, 210 mm]) - rect(34 mm, 30 mm, center: [-1586 mm, 195 mm]) }
+  clamp = extrude(k_s, depth)
+  sketch holes_s on xy(195 mm) { o = circle(d: hole_diameter, center: [250 mm, -1616.5 mm]) + circle(d: hole_diameter, center: [250 mm, -1555.5 mm]) }
+  hole_set = cut(holes_s, depth: 15 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

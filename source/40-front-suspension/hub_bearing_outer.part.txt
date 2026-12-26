@@ -1,0 +1,18 @@
+partdown 3
+part "Wheel bearing outer ring" {
+  material "1018 steel"
+  color "#d4d7da"
+  bought
+  designation "Double-row hub bearing 40 × 72 × 38, outer ring"
+  mass 0.3 kg
+  param outer_diameter = 72 mm in 57.6..90 mm "Outer diameter"
+  param inner_diameter = 62 mm in 49.6..77.5 mm "Inner diameter"
+  sketch outer_ring_s on xy(316 mm) { o = polygon([[672 mm, -1300 mm + inner_diameter / 2], [672 mm, -1300 mm + outer_diameter / 2], [710 mm, -1300 mm + outer_diameter / 2], [710 mm, -1300 mm + inner_diameter / 2]], corner: [0.6 mm, 0.6 mm, 0.6 mm, 0.6 mm]) }
+  outer_ring = revolve(outer_ring_s, axis: x, at: -1300 mm)
+  sketch route0_s on xy(316 mm) { o = circle(r: 4.2 mm, center: [681.5 mm, -1272 mm]) }
+  route0 = cut(route0_s, axis: x, at: -1300 mm)
+  sketch route1_s on xy(316 mm) { o = circle(r: 4.2 mm, center: [700.5 mm, -1272 mm]) }
+  route1 = cut(route1_s, axis: x, at: -1300 mm)
+  tolerance outer_part = size(outer_ring.sides.near([691 mm, -1300 mm, 352 mm]), fit: "h6")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

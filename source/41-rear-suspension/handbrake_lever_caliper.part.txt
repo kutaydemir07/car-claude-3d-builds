@@ -1,0 +1,16 @@
+partdown 3
+part "Caliper handbrake lever" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by stamp then machine
+  param shaft_diameter = 14 mm in 11.2..17.5 mm "Shaft diameter"
+  sketch shaft_s on yz(613 mm) { o = circle(d: shaft_diameter, center: [1402 mm, 316 mm]) }
+  shaft = extrude(shaft_s, 35 mm)
+  sketch arm_s on yz(613 mm) { o = slot(from: [1402 mm, 316 mm], to: [1402 mm, 366 mm], width: 26 mm, end_width: 16 mm) }
+  arm = extrude(arm_s, 5 mm)
+  sketch nut_s on yz(606 mm) { o = move(ngon(6, across: 17 mm), by: [1402 mm, 316 mm]) }
+  nut = extrude(nut_s, 7.2 mm)
+  cable_hole = cut(along: [[608 mm, 1402 mm, 366 mm], [622 mm, 1402 mm, 366 mm]], d: 6.2 mm)
+  tolerance shaft = size(shaft.sides.near([635 mm, 1402 mm, 323 mm]), fit: "f7")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Distributor centre brush" {
+  material "Carbon brush" (density: 1700 kg/m3)
+  color "#2a2a2c"
+  made by mold
+  or made by machine
+  param length = 19.7 mm in 17.3..22.1 mm "Length"
+  param outer_diameter = 5 mm in 4.4..5.6 mm "Outer diameter"
+  sketch s on xy { o = circle(d: outer_diameter) }
+  end_piece = extrude(s, length)
+  peak = fillet(edges(end_piece.start), 1.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

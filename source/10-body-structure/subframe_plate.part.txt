@@ -1,0 +1,14 @@
+partdown 3
+part "Subframe bolt reinforcement" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 0.4 kg
+  param sheet_thickness = 2.7 mm in 1.62..4.32 mm "Material thickness"
+  sketch front_plate_s on xy(427.1 mm) { o = rect(64 mm, 52 mm, center: [370 mm, 870 mm], corner: 8 mm) - circle(d: 23 mm, center: [370 mm, 870 mm]) }
+  front_plate = extrude(front_plate_s, sheet_thickness)
+  sketch rear_plate_s on xy(427.1 mm) { o = rect(64 mm, 58 mm, center: [260 mm, 1439 mm], corner: 8 mm) - circle(d: 23 mm, center: [260 mm, 1440 mm]) }
+  rear_plate = extrude(rear_plate_s, sheet_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

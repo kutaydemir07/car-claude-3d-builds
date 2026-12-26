@@ -1,0 +1,15 @@
+partdown 3
+part "Relay cover" {
+  material "ABS"
+  color "#3a3f45"
+  made by injection_mold
+  or made by print, material "ABS"
+  param depth = 27.95 mm in 22.36..34.94 mm "Depth"
+  sketch cover_s on xy(0.05 mm) { o = rect(26 mm, 26 mm, center: [0, 0], corner: 2.5 mm) }
+  cover = extrude(cover_s, depth)
+  sketch inner_s on xy(26.4 mm) { o = rect(23.2 mm, 23.2 mm, center: [0, 0], corner: 1.6 mm) }
+  inner_part = cut(inner_s, depth: 27.4 mm)
+  r = fillet(edges(cover.end, cover.sides), 1.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

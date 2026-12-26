@@ -1,0 +1,11 @@
+partdown 3
+part "Fork pivot ball" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#9b9ea3"
+  made by turn then heat_treat
+  or made by forge then machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  sketch profile on xy(350 mm) { o = path([-62 mm, -907 mm], arc([-57 mm, -890.51669 mm], through: [-53 mm, -898 mm]), line([-57 mm, -870 mm]), line([-54 mm, -870 mm]), line([-54 mm, -866 mm]), line([-57.1 mm, -866 mm]), line([-57.1 mm, -857 mm]), line([-62 mm, -857 mm])) }
+  // Pin with a ball that fits into the housing.
+  pin = revolve(profile, axis: y, at: -62 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Rack pressure pad" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#aeb2b6"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param diameter = 28.9 mm in 26..29 mm "Mount diameter"
+  sketch g_s on xy(5 mm) { o = circle(d: diameter) }
+  body = extrude(g_s, 20 mm)
+  sketch y_s on yz(20 mm) { o = circle(r: 13.85 mm) }
+  // Groove round the rack.
+  groove = cut(y_s, depth: 40 mm)
+  sketch p_s on xy(26 mm) { o = circle(d: 15.4 mm) }
+  spring_place = cut(p_s, depth: 8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

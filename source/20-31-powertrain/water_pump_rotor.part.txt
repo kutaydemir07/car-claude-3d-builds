@@ -1,0 +1,18 @@
+partdown 3
+part "Water pump shaft and impeller" {
+  material "1018 steel"
+  color "#a3a8ad"
+  made by machine
+  or made by turn, material "304 stainless"
+  param shaft_diameter = 16 mm in 14..18 mm "Shaft diameter"
+  sketch shaft_s on xz(1512 mm) { o = circle(d: shaft_diameter, center: [-112 mm, 476 mm]) }
+  shaft = extrude(shaft_s, 39 mm)
+  // Impeller with seven curved blades.
+  sketch disc_s on xz(1520.5 mm) { o = circle(d: 54 mm, center: [-112 mm, 476 mm]) }
+  disc = extrude(disc_s, 3 mm)
+  sketch blades_s on xz(1510 mm) { o = slot(from: [-102 mm, 476 mm], to: [-93.088 mm, 461.224 mm], width: 3.4 mm) + slot(from: [-105.765 mm, 483.818 mm], to: [-88.656 mm, 481.574 mm], width: 3.4 mm) + slot(from: [-114.225 mm, 485.749 mm], to: [-101.803 mm, 497.726 mm], width: 3.4 mm) + slot(from: [-121.01 mm, 480.339 mm], to: [-122.628 mm, 497.518 mm], width: 3.4 mm) + slot(from: [-121.01 mm, 471.661 mm], to: [-135.45 mm, 481.107 mm], width: 3.4 mm) + slot(from: [-114.225 mm, 466.251 mm], to: [-130.614 mm, 460.85 mm], width: 3.4 mm) + slot(from: [-105.765 mm, 468.182 mm], to: [-111.761 mm, 452.001 mm], width: 3.4 mm) }
+  blades = extrude(blades_s, 11 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame axis = place(origin: [-112 mm, -1500 mm, 476 mm], z: [0, 1, 0], x: [1, 0, 0])
+  tolerance shaft_t = size(shaft.near([-112 mm, -1534 mm, 484 mm]), fit: "k5")
+}

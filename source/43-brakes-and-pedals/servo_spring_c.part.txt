@@ -1,0 +1,11 @@
+partdown 3
+part "Servo return spring upper coil" {
+  material "1018 steel"
+  color "#c9ccd1"
+  made by "cold coiling" then heat_treat
+  param wire_diameter = 3.6 mm in 2.88..4.5 mm "Wire diameter"
+  param spring_diameter = 50 mm in 40..62.5 mm "Mean coil diameter"
+  spring = tube(along: helix(d: spring_diameter, pitch: [15.135 mm, 3.78 mm, 3.78 mm], turns: [0.35, 0.75], about: place(origin: [0, 0, 76.067 mm], z: [0, 0, 1], x: [-0.806068, -0.591823, 0])), d: wire_diameter)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

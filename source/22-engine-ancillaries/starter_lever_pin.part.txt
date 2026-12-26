@@ -1,0 +1,11 @@
+partdown 3
+part "Starter fork pin" {
+  material "1018 steel"
+  color "#a3a8ad"
+  made by turn
+  or made by machine, material "304 stainless"
+  param diameter = 6 mm in 5..8 mm "Pin diameter"
+  pin = tube(along: [[0, 0, -24 mm], [0, 0, 24 mm]], d: diameter)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  tolerance pin_t = size(pin.sides, fit: "m6")
+}

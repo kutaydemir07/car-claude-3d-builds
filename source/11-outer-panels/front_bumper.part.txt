@@ -1,0 +1,21 @@
+partdown 3
+part "Front bumper cover" {
+  material "PA12"
+  color "#6e1019"
+  made by injection_mold then coat
+  or made by print(process: "SLS"), material "PA12"
+  param hole_1 = 52 mm in 46.8..59.8 mm "Hole diameter"
+  param sheet = 3 mm in 1.8..4.5 mm "Material thickness"
+  // Outer face: one B-spline surface of continuous curvature, taken from the master surface shared by the whole car.
+  skin_face = import("surface_front_bumper.step", thick: sheet, side: inside)
+  sketch bonnet_line_s on xy(700 mm) { o = path([-535.847 mm, -2027.338 mm], spline([[-403.444 mm, -2054.477 mm], [-269.725 mm, -2074.125 mm], [-135.095 mm, -2086.004 mm], [0, -2089.981 mm], [135.095 mm, -2086.004 mm], [269.725 mm, -2074.125 mm], [403.444 mm, -2054.477 mm], [535.847 mm, -2027.338 mm]]), arc([551.245 mm, -2010.239 mm], through: [546.22 mm, -2021.196 mm]), spline([[572.397 mm, -1843.116 mm], [592.694 mm, -1675.887 mm], [611.346 mm, -1508.468 mm], [627.63 mm, -1340.802 mm], [640.902 mm, -1172.873 mm], [650.624 mm, -1004.701 mm], [656.382 mm, -836.347 mm], [657.954 mm, -667.903 mm]]), arc([649.652 mm, -662.442 mm], through: [655.27 mm, -662.942 mm]), spline([[493.224 mm, -721.541 mm], [331.909 mm, -765.544 mm], [166.942 mm, -792.784 mm], [0, -801.959 mm], [-166.942 mm, -792.784 mm], [-331.909 mm, -765.544 mm], [-493.224 mm, -721.541 mm], [-649.652 mm, -662.442 mm]]), arc([-657.954 mm, -667.903 mm], through: [-655.27 mm, -662.942 mm]), spline([[-656.382 mm, -836.347 mm], [-650.624 mm, -1004.701 mm], [-640.902 mm, -1172.873 mm], [-627.63 mm, -1340.802 mm], [-611.346 mm, -1508.468 mm], [-592.694 mm, -1675.887 mm], [-572.397 mm, -1843.116 mm], [-551.245 mm, -2010.239 mm]]), arc([-535.847 mm, -2027.338 mm], through: [-546.22 mm, -2021.196 mm])) }
+  // The edge is cut along the joint line shared with the next part.
+  bonnet_line = cut(bonnet_line_s)
+  sketch wing_line_s on yz { o = circle(d: 716 mm, center: [-1300 mm, 322 mm]) + polygon([[-1496.9 mm, 420 mm], [-1938.5 mm, 900 mm], [-1300 mm, 900 mm], [-1300 mm, 420 mm]]) }
+  // The edge is cut along the joint line shared with the next part.
+  wing_line = cut(wing_line_s)
+  sketch openings_s on xz { o = polygon([[436 mm, 618 mm], [560 mm, 598 mm], [752 mm, 648 mm], [812 mm, 706 mm], [784 mm, 720 mm], [640 mm, 682 mm], [450 mm, 656 mm]], corner: [10 mm, 24 mm, 30 mm, 8 mm, 8 mm, 40 mm, 10 mm]) + polygon([[-436 mm, 618 mm], [-560 mm, 598 mm], [-752 mm, 648 mm], [-812 mm, 706 mm], [-784 mm, 720 mm], [-640 mm, 682 mm], [-450 mm, 656 mm]], corner: [10 mm, 24 mm, 30 mm, 8 mm, 8 mm, 40 mm, 10 mm]) + polygon([[-400 mm, 232 mm], [400 mm, 232 mm], [470 mm, 330 mm], [420 mm, 418 mm], [-420 mm, 418 mm], [-470 mm, 330 mm]], corner: 16 mm) + polygon([[540 mm, 236 mm], [680 mm, 262 mm], [752 mm, 470 mm], [700 mm, 462 mm], [572 mm, 336 mm]], corner: 14 mm) + polygon([[-540 mm, 236 mm], [-680 mm, 262 mm], [-752 mm, 470 mm], [-700 mm, 462 mm], [-572 mm, 336 mm]], corner: 14 mm) + circle(d: hole_1, center: [-300 mm, 458 mm]) + rect(2000 mm, 116.5 mm, center: [0, 158.25 mm]) }
+  // The edge is cut along the joint line shared with the next part.
+  openings = cut(openings_s)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

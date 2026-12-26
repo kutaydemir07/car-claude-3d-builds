@@ -1,0 +1,24 @@
+partdown 3
+part "Engine undertray" {
+  material "ABS"
+  color "#2a2c2f"
+  made by injection_mold
+  or made by print, material "ABS"
+  mass 2.4 kg
+  param length_panel = 3 mm in 2.55..3.45 mm "Sheet plate length"
+  param length_foot = 7.8 mm in 6.63..8.97 mm "Foot length"
+  param hole_1 = 8.5 mm in 7.65..9.77 mm "Hole diameter"
+  sketch panel_s on xy(147 mm) { o = polygon([[-540 mm, -1975 mm], [540 mm, -1975 mm], [600 mm, -1720 mm], [420 mm, -1680 mm], [420 mm, -960 mm], [600 mm, -900 mm], [600 mm, -700 mm], [-600 mm, -700 mm], [-600 mm, -900 mm], [-420 mm, -960 mm], [-420 mm, -1680 mm], [-600 mm, -1720 mm]], corner: [60 mm, 60 mm, 30 mm, 40 mm, 40 mm, 30 mm, 10 mm, 10 mm, 30 mm, 40 mm, 40 mm, 30 mm]) - rect(84 mm, 490 mm, center: [-250 mm, -935 mm], corner: 20 mm) - rect(320 mm, 60 mm, center: [0, -1670 mm], corner: 14 mm) - polygon([[160 mm, -860 mm], [240 mm, -860 mm], [207 mm, -970 mm], [193 mm, -970 mm]], corner: 5 mm) - polygon([[-40 mm, -860 mm], [40 mm, -860 mm], [7 mm, -970 mm], [-7 mm, -970 mm]], corner: 5 mm) }
+  panel = extrude(panel_s, length_panel)
+  sketch foot_s on xy(149 mm) { o = circle(d: 22 mm, center: [-300 mm, -1530 mm]) + circle(d: 22 mm, center: [300 mm, -1530 mm]) + circle(d: 22 mm, center: [-300 mm, -1070 mm]) + circle(d: 22 mm, center: [300 mm, -1070 mm]) }
+  foot = extrude(foot_s, length_foot)
+  sketch hole_s on xy(162 mm) { o = circle(d: hole_1, center: [-300 mm, -1530 mm]) + circle(d: hole_1, center: [300 mm, -1530 mm]) + circle(d: hole_1, center: [-300 mm, -1070 mm]) + circle(d: hole_1, center: [300 mm, -1070 mm]) }
+  hole_cut = cut(hole_s, depth: 16 mm)
+  sketch rib0_s on xy(149.8 mm) { o = rect(460 mm, 8 mm, center: [-50 mm, -1500 mm], corner: 2 mm) }
+  rib0 = extrude(rib0_s, 6.2 mm)
+  sketch rib1_s on xy(149.8 mm) { o = rect(460 mm, 8 mm, center: [-50 mm, -1300 mm], corner: 2 mm) }
+  rib1 = extrude(rib1_s, 6.2 mm)
+  sketch rib2_s on xy(149.8 mm) { o = rect(460 mm, 8 mm, center: [-50 mm, -1100 mm], corner: 2 mm) }
+  rib2 = extrude(rib2_s, 6.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

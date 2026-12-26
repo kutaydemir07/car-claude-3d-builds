@@ -1,0 +1,33 @@
+partdown 3
+part "Gearbox input shaft" {
+  material "20MnCr5 steel" (density: 7850 kg/m3)
+  color "#a3a6aa"
+  made by forge then machine then heat_treat
+  or made by machine, material "20MnCr5 steel" (density: 7850 kg/m3)
+  param bearing_d = 30 mm in 25..35 mm "Bearing seat"
+  param pilot_d = 15 mm in 12..17 mm "Pilot diameter"
+  use data = part("layshaft.part")
+  let z = data.sum_of_teeth - data.z_fixed
+  // Pilot, splines, bearing seat and gear hub.
+  sketch shaft_s on xy { o = polygon([[0, -1006.5 mm], [pilot_d / 2 - 0.05 mm, -1006.5 mm], [pilot_d / 2 - 0.05 mm, -988 mm], [11 mm, -985 mm], [11 mm, -872 mm], [bearing_d / 2, -869 mm], [bearing_d / 2, -849 mm], [26 mm, -847 mm], [26 mm, -816 mm], [18 mm, -816 mm], [18 mm, -818.4 mm], [11 mm, -818.4 mm], [11 mm, -842 mm], [0, -842 mm]], corner: [0, 1 mm, 1 mm, 1 mm, 0.5 mm, 0.5 mm, 0.5 mm, 1 mm, 0.5 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.5 mm, 0]) }
+  shaft = revolve(shaft_s, axis: y)
+  // Splines on which the disc slides.
+  sketch spline_s on xz(920 mm) { o = spin(rect(3 mm, 3 mm, center: [11.2 mm, 0]), count: 12) }
+  spline_teeth = extrude(spline_s, 64 mm)
+  // Constant mesh gear, 24 teeth.
+  let b_gear = tan(data.helix_angle) * 20 mm / (data.gear_module * z) * 1 rad
+  sketch gear_0 on xz(846 mm) { o = gear(z, module: data.gear_module, backlash: data.clear_gap, turn: b_gear) }
+  sketch gear_1 on xz(836 mm) { o = gear(z, module: data.gear_module, backlash: data.clear_gap) }
+  sketch gear_2 on xz(826 mm) { o = gear(z, module: data.gear_module, backlash: data.clear_gap, turn: -b_gear) }
+  gear_body = loft([gear_0, gear_1, gear_2])
+sketch pilot_seat_s on xz(842 mm) { o = circle(r: 11.05 mm) }
+pilot_seat = cut(pilot_seat_s, depth: 27 mm)
+  // Locking teeth of fourth gear.
+  sketch lock_s on xz(816 mm) { o = circle(r: 32.3 mm) + spin(rect(4 mm, 3 mm, center: [32.6 mm, 0]), count: 24) - circle(r: 20 mm) }
+  lock = extrude(lock_s, 10 mm)
+  frame axis_b = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  // Fit and position tolerances.
+  tolerance bearing_seat = size(shaft.near([bearing_d / 2, -858 mm, 0]), fit: "k6")
+  tolerance pilot = size(shaft.near([pilot_d / 2 - 0.05 mm, -998 mm, 0]), fit: "f7")
+  tolerance pilot_seat_b = size(pilot_seat.walls, fit: "G6")
+}

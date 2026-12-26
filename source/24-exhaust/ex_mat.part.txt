@@ -1,0 +1,12 @@
+partdown 3
+part "Honeycomb support mat" {
+  material "Basalt wool" (density: 120 kg/m3)
+  color "#8c7f5c"
+  made by form
+  or made by form, material "Glass wool" (density: 90 kg/m3)
+  use body = part("ex_cat.part")
+  param y0 = -570 mm in -700..0 mm "Front face"
+  sketch seal_s on xz(-y0 - 4 mm) { o = rect(body.width - 2 * body.sheet_thickness - 0.2 mm, body.load_place - 2 * body.sheet_thickness - 0.2 mm, center: [-250 mm, 160 mm], corner: 30.3 mm) - rect(body.width - 2 * body.sheet_thickness - 9.6 mm, body.load_place - 2 * body.sheet_thickness - 9.6 mm, center: [-250 mm, 160 mm], corner: 26.1 mm) }
+  seal = extrude(seal_s, 80 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

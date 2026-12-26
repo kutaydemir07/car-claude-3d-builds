@@ -1,0 +1,20 @@
+partdown 3
+part "Propshaft coupling" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#26282a"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param part_thickness = 24 mm in 20..28 mm "Coupling thickness"
+  param hole_d = 10.8 mm in 10.4..11.2 mm "Bolt hole"
+  sketch body_s on xz(-part_thickness / 2) { o = round(circle(r: 40 mm) + spin(circle(r: 15 mm, center: [40 mm, 0]), count: 6), 5 mm) - circle(r: 24.5 mm) }
+  body = extrude(body_s, part_thickness)
+  edge_part = fillet(edges(body.end, body.sides, convex) + edges(body.start, body.sides, convex), 2 mm)
+  // Steel bushes for the bolts.
+  sketch bush_s on xz(-part_thickness / 2 - 1 mm) { o = spin(circle(r: 8.5 mm, center: [40 mm, 0]), count: 6) }
+  bush = extrude(bush_s, part_thickness + 2 mm)
+  hole_cut = hole(bush.back, at: [[40 mm, 13 mm, 0], [20 mm, 13 mm, 34.641 mm], [-20 mm, 13 mm, 34.641 mm], [-40 mm, 13 mm, 0], [-20 mm, 13 mm, -34.641 mm], [20 mm, 13 mm, -34.641 mm]], d: hole_d)
+  color bush.end "#9b9ea3"
+  color bush.start "#9b9ea3"
+  frame axis_b = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 352.159 mm, -342.796 mm], z: [0, -0.020664, 0.999786], x: [0, 0.999786, 0.020664])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Oil relief valve piston" {
+  material "1018 steel"
+  color "#a3a8ad"
+  made by machine
+  or made by turn, material "304 stainless"
+  param piston_diameter = 12 mm in 11..13 mm "Piston diameter"
+  sketch piston_s on xz(1508 mm) { o = polygon([[51.4 mm, 360 mm], [51.4 mm, 363 mm], [53.1 mm, 360 mm + piston_diameter / 2], [67.1 mm, 360 mm + piston_diameter / 2], [67.1 mm, 364.6 mm], [56.1 mm, 364.6 mm], [56.1 mm, 360 mm]]) }
+  piston = revolve(piston_s, axis: x, at: 360 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  tolerance piston_t = size(piston.near([62 mm, -1508 mm, 360 mm + piston_diameter / 2]), fit: "f7")
+}

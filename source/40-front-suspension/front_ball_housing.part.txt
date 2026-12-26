@@ -1,0 +1,16 @@
+partdown 3
+part "Lower ball joint housing" {
+  material "1018 steel"
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine
+  param flange_diameter = 47 mm in 37.6..58.8 mm "Flange diameter"
+  sketch body_s on xz(1300 mm) { o = path([672 mm, 183.5 mm], line([691.98 mm, 183.5 mm]), line([691.98 mm, 206.5 mm]), line([689.536 mm, 206.5 mm]), arc([686.125 mm, 215.5 mm], through: [688.458 mm, 211.238 mm]), line([672 mm, 215.5 mm]), line([672 mm, 183.5 mm])) }
+  body = revolve(body_s, axis: y, at: 672 mm)
+  sketch flange_s on xy(183.5 mm) { o = circle(d: flange_diameter, center: [672 mm, -1300 mm]) }
+  flange_plate = extrude(flange_s, 4 mm)
+  sketch seat_s on xz(1300 mm) { o = path([672 mm, 218.5 mm], line([682.072 mm, 218.5 mm]), line([682.072 mm, 215.5 mm]), arc([686.55 mm, 205 mm], through: [685.384 mm, 210.707 mm]), line([686.55 mm, 189.9 mm]), line([688.2 mm, 189.9 mm]), line([688.2 mm, 182.5 mm]), line([672 mm, 182.5 mm]), line([672 mm, 218.5 mm])) }
+  seat_b = cut(seat_s, axis: y, at: 672 mm)
+  tolerance press_fit = size(body.sides.near([672 mm, -1280.02 mm, 200 mm]), fit: "s7")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

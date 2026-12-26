@@ -1,0 +1,44 @@
+partdown 3
+part "Rocker cover" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#9b1c22"
+  made by cast then coat
+  or made by injection_mold, material "PA12"
+  param part_thickness = 7 mm in 6.16..7.84 mm "Thickness"
+  param height = 478 mm in 421..535 mm "Height"
+  param width = 200 mm in 176..224 mm "Width"
+  // Gasket flange and domed cover.
+  sketch flange_s on xy(669.5 mm) { o = rect(width, height, center: [0, -1239 mm], corner: 6 mm) + rect(156 mm, 35 mm, center: [0, -1487.5 mm], corner: 4 mm) }
+  flange_plate = extrude(flange_s, part_thickness)
+  sketch dome_s on xz(1004 mm) { o = polygon([[-86 mm, 669.5 mm], [86 mm, 669.5 mm], [86 mm, 706 mm], [66 mm, 733 mm], [-66 mm, 733 mm], [-86 mm, 706 mm]], corner: [0.5 mm, 0.5 mm, 16 mm, 14 mm, 14 mm, 16 mm]) }
+  dome = extrude(dome_s, 470 mm)
+  sketch front_dome_s on xz(1470 mm) { o = polygon([[-64 mm, 669.5 mm], [64 mm, 669.5 mm], [64 mm, 704 mm], [50 mm, 733 mm], [-50 mm, 733 mm], [-64 mm, 704 mm]], corner: [0.5 mm, 0.5 mm, 14 mm, 12 mm, 12 mm, 14 mm]) }
+  front_dome = extrude(front_dome_s, 33 mm)
+  r_flange = fillet(edges(dome, flange_plate, concave), 2.5 mm)
+  // Lengthwise fins on the top face.
+  sketch blades_s on xy(728 mm) { o = rect(5 mm, 420 mm, center: [-45 mm, -1238 mm], corner: 2.4 mm) + rect(5 mm, 420 mm, center: [-30 mm, -1238 mm], corner: 2.4 mm) + rect(5 mm, 420 mm, center: [30 mm, -1238 mm], corner: 2.4 mm) + rect(5 mm, 420 mm, center: [45 mm, -1238 mm], corner: 2.4 mm) }
+  blades = extrude(blades_s, 9 mm)
+  // Oil filler neck.
+  sketch fill_neck_s on xy(725 mm) { o = circle(d: 46 mm, center: [0, -1130 mm]) }
+  fill_neck = extrude(fill_neck_s, 15 mm)
+  // Inside of the cover.
+  // Crankcase breather outlet.
+  sketch air_neck_s on yz(83 mm) { o = circle(d: 21 mm, center: [-1440 mm, 690 mm]) }
+  air_neck = extrude(air_neck_s, 8 mm)
+  sketch air_mouth_s on yz(90 mm) { o = circle(d: 14 mm, center: [-1440 mm, 690 mm]) }
+  air_mouth = extrude(air_mouth_s, 18 mm)
+  sketch inner_s on xz(1470 mm) { o = polygon([[-82 mm, 668 mm], [82 mm, 668 mm], [82 mm, 706 mm], [64.4 mm, 729 mm], [-64.4 mm, 729 mm], [-82 mm, 706 mm]], corner: [0.5 mm, 0.5 mm, 12 mm, 10 mm, 10 mm, 12 mm]) }
+  inner_part = cut(inner_s, depth: 462 mm)
+  sketch front_inner_s on xz(1499 mm) { o = polygon([[-60 mm, 668 mm], [60 mm, 668 mm], [60 mm, 704 mm], [48.4 mm, 729 mm], [-48.4 mm, 729 mm], [-60 mm, 704 mm]], corner: [0.5 mm, 0.5 mm, 10 mm, 8 mm, 8 mm, 10 mm]) }
+  front_inner = cut(front_inner_s, depth: 34 mm)
+  sketch fill_hole_s on xy(741 mm) { o = circle(d: 34 mm, center: [0, -1130 mm]) }
+  fill_hole = cut(fill_hole_s, depth: 26 mm)
+  sketch air_hole_s on yz(109 mm) { o = circle(d: 10 mm, center: [-1440 mm, 690 mm]) }
+  air_hole = cut(air_hole_s, depth: 29 mm)
+  sketch screws_s on xy(678 mm) { o = circle(d: 6.6 mm, center: [-94 mm, -1460 mm]) + circle(d: 6.6 mm, center: [94 mm, -1460 mm]) + circle(d: 6.6 mm, center: [-94 mm, -1354 mm]) + circle(d: 6.6 mm, center: [94 mm, -1354 mm]) + circle(d: 6.6 mm, center: [-94 mm, -1242 mm]) + circle(d: 6.6 mm, center: [94 mm, -1242 mm]) + circle(d: 6.6 mm, center: [-94 mm, -1130 mm]) + circle(d: 6.6 mm, center: [94 mm, -1130 mm]) + circle(d: 6.6 mm, center: [-94 mm, -1016 mm]) + circle(d: 6.6 mm, center: [94 mm, -1016 mm]) + circle(d: 6.6 mm, center: [-72 mm, -1491 mm]) + circle(d: 6.6 mm, center: [72 mm, -1491 mm]) }
+  screws = cut(screws_s, depth: 9 mm)
+  sketch screw_faces_s on xy(690 mm) { o = circle(d: 13.4 mm, center: [-94 mm, -1460 mm]) + circle(d: 13.4 mm, center: [94 mm, -1460 mm]) + circle(d: 13.4 mm, center: [-94 mm, -1354 mm]) + circle(d: 13.4 mm, center: [94 mm, -1354 mm]) + circle(d: 13.4 mm, center: [-94 mm, -1242 mm]) + circle(d: 13.4 mm, center: [94 mm, -1242 mm]) + circle(d: 13.4 mm, center: [-94 mm, -1130 mm]) + circle(d: 13.4 mm, center: [94 mm, -1130 mm]) + circle(d: 13.4 mm, center: [-94 mm, -1016 mm]) + circle(d: 13.4 mm, center: [94 mm, -1016 mm]) }
+  screw_faces = cut(screw_faces_s, depth: 13.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  tolerance face_t = flatness(flange_plate.start, within: 0.2 mm)
+}

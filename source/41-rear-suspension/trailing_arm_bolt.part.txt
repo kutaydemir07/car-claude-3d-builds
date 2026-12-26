@@ -1,0 +1,15 @@
+partdown 3
+part "Control arm pivot bolt M14" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "M14 × 224 pivot bolt"
+  param diameter = 14 mm in 11.2..17.5 mm "Bolt diameter"
+  param switch = 22 mm in 17.6..27.5 mm "Width across flats"
+  sketch head_s on yz(408.5 mm) { o = move(ngon(6, across: switch), by: [870 mm, 300 mm]) }
+  head = extrude(head_s, 9.5 mm)
+  body = tube(along: [[416 mm, 870 mm, 300 mm], [642 mm, 870 mm, 300 mm]], d: diameter)
+  chamfer_edge = chamfer(edges(body.end), 1.5 mm)
+  tolerance shaft_fit = size(body.sides.near([520 mm, 870 mm, 307 mm]), fit: "h8")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

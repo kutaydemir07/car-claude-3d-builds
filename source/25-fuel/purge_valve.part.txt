@@ -1,0 +1,21 @@
+partdown 3
+part "Fuel vapour valve body" {
+  material "PA12"
+  color "#26282b"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param end_d = 8 mm in 7..8.4 mm "Hose end"
+  sketch end_s on xz(930 mm) { o = circle(d: end_d, center: [240 mm, 716 mm]) }
+  end_piece = extrude(end_s, 76 mm)
+  sketch body_s on xz(951 mm) { o = rect(34 mm, 31 mm, center: [240 mm, 716.5 mm], corner: 4 mm) }
+  body = extrude(body_s, 34 mm)
+  // Inlet chamber, the seat tube in the middle and the way out below it.
+  sketch chamber_s on xy(733 mm) { o = circle(r: 7.2 mm, center: [240 mm, -968 mm]) - circle(r: 3.8 mm, center: [240 mm, -968 mm]) }
+  chamber = cut(chamber_s, depth: 21.5 mm)
+  sketch upper_s on xy(733 mm) { o = circle(r: 7.2 mm, center: [240 mm, -968 mm]) }
+  upper = cut(upper_s, depth: 13 mm)
+  inlet = cut(along: [[240 mm, -929 mm, 716 mm], [240 mm, -962.4 mm, 716 mm]], d: 5 mm)
+  outlet = cut(along: [[240 mm, -1007 mm, 716 mm], [240 mm, -980.2 mm, 716 mm], [240 mm, -980.2 mm, 706.2 mm], [240 mm, -968 mm, 706.2 mm]], d: 4.6 mm, bend: 3 mm)
+  seat = cut(along: [[240 mm, -968 mm, 706.2 mm], [240 mm, -968 mm, 721 mm]], d: 4.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

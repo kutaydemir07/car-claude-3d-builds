@@ -1,0 +1,14 @@
+partdown 3
+part "Longitudinal baffle" {
+  material "1018 steel"
+  color "#7d8187"
+  made by stamp then coat
+  or made by laser then bend then weld, material "1018 steel"
+  param sheet_thickness = 1.5 mm in 1..2 mm "Sheet thickness"
+  sketch sheet_s on yz(214 mm) { o = rect(428 mm, 163 mm, center: [1925 mm, 346.5 mm], corner: 23 mm) - repeat(circle(d: 62 mm), at: [[1796.6 mm, 352 mm], [1925 mm, 352 mm], [2053.4 mm, 352 mm]]) - repeat(circle(d: 26 mm), at: [[1860.8 mm, 265 mm], [1989.2 mm, 265 mm]]) }
+  // Perforated sheet that stops the fuel from surging.
+  sheet = extrude(sheet_s, sheet_thickness)
+  sketch base_s on xy(265 mm) { o = rect(12 mm, 60 mm, center: [220 mm, 1770 mm]) + rect(12 mm, 60 mm, center: [220 mm, 2080 mm]) }
+  base = extrude(base_s, 1.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

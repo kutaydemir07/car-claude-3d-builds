@@ -1,0 +1,12 @@
+partdown 3
+part "Slave cylinder boot" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#26282a"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param mouth_d = 31.6 mm in 30.4..32 mm "Boot opening"
+  sketch bellows_s on xy(350 mm) { o = polygon([[150 mm + mouth_d / 2, -884 mm], [150 mm + mouth_d / 2, -889.5 mm], [163 mm, -891 mm], [164.5 mm, -893 mm], [159.5 mm, -895 mm], [161 mm, -897 mm], [156.4 mm, -899 mm], [154.6 mm, -902.5 mm], [156.2 mm, -902.5 mm], [157.9 mm, -899.4 mm], [162.5 mm, -897.4 mm], [161 mm, -895.4 mm], [166 mm, -893.4 mm], [164.5 mm, -891.4 mm], [167.3 mm, -889.9 mm], [167.3 mm, -884.4 mm]]) }
+  // Dust boot round the cylinder mouth and the push rod.
+  bellows = revolve(bellows_s, axis: y, at: 150 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Damper eye bush" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  param bolt_hole = 12.6 mm in 10.1..15.8 mm "Bolt hole diameter"
+  sketch rubber_s on xy(0) { o = polygon([[-15.5 mm, 9 mm], [-16.4 mm, 14.9 mm], [16.4 mm, 14.9 mm], [15.5 mm, 9 mm]], corner: [0.5 mm, 1 mm, 1 mm, 0.5 mm]) }
+  rubber = revolve(rubber_s, axis: x, at: 0)
+  sketch sleeve_s on xy(0) { o = polygon([[-16.95 mm, bolt_hole / 2], [-16.95 mm, 9.2 mm], [16.95 mm, 9.2 mm], [16.95 mm, bolt_hole / 2]]) }
+  sleeve = revolve(sleeve_s, axis: x, at: 0)
+  color sleeve "#b9bdc2"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame eye_center = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame eye = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

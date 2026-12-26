@@ -1,0 +1,12 @@
+partdown 3
+part "Top joint ball" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  sketch k_s on xz { o = path([6.65 mm, -15.5 mm], line([9.152 mm, -15.5 mm]), arc([9.152 mm, 15.5 mm], through: [18 mm, 0]), line([6.65 mm, 15.5 mm]), line([6.05 mm, 14.9 mm]), line([6.05 mm, -14.9 mm]), line([6.65 mm, -15.5 mm])) }
+  sphere = revolve(k_s, axis: y)
+  tolerance hole_cut = size(sphere.sides.near([6.05 mm, 0, 0]), fit: "H8")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

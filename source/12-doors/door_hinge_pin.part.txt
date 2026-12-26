@@ -1,0 +1,18 @@
+partdown 3
+part "Hinge pin" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  param length_pin = 72 mm in 61.2..82.8 mm "Pin length"
+  param length_head = 3.4 mm in 2.89..3.91 mm "Head length"
+  param length_rivet = 2 mm in 1.7..2.3 mm "Rivet length"
+  sketch pin_s on xy(404 mm) { o = circle(d: 7.9 mm, center: [796 mm, -486.5 mm]) }
+  pin = extrude(pin_s, length_pin)
+  sketch head_s on xy(472.1 mm) { o = circle(d: 13 mm, center: [796 mm, -486.5 mm]) }
+  head = extrude(head_s, length_head)
+  sketch rivet_s on xy(404 mm) { o = circle(d: 10 mm, center: [796 mm, -486.5 mm]) }
+  rivet = extrude(rivet_s, length_rivet)
+  tolerance pin_fit = size(pin.sides, plus: 0, minus: 0.022 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

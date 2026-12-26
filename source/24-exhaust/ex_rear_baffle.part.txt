@@ -1,0 +1,12 @@
+partdown 3
+part "Rear silencer baffle" {
+  material "304 stainless"
+  color "#b9bbbd"
+  made by stamp
+  or made by laser, material "304 stainless"
+  use body = part("ex_rear.part")
+  param y0 = 0 mm in -200..2200 mm "Position"
+  sketch sheet_s on xz(-y0) { o = rect(body.width - 2 * body.sheet_thickness - 0.2 mm, body.load_place - 2 * body.sheet_thickness - 0.2 mm, center: [-340 mm, 322 mm], corner: 58.4 mm) - (circle(r: 25.1 mm, center: [-250 mm, 290 mm]) + circle(r: 27.1 mm, center: [-340 mm, 366 mm]) + circle(r: 25.1 mm, center: [-452 mm, 270 mm]) + circle(r: 25.1 mm, center: [-388 mm, 270 mm]) + repeat(circle(d: 8 mm), at: [[-180 mm, 340 mm], [-180 mm, 370 mm], [-200 mm, 390 mm], [-500 mm, 340 mm], [-500 mm, 370 mm], [-480 mm, 390 mm], [-160 mm, 355 mm], [-520 mm, 355 mm]])) }
+  sheet = extrude(sheet_s, 1.5 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

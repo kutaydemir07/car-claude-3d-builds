@@ -1,0 +1,14 @@
+partdown 3
+part "Boot electric latch release" {
+  material "ABS"
+  color "#2a2c2f"
+  bought
+  designation "Boot release actuator 12 V"
+  mass 0.12 kg
+  param length_body = 28 mm in 23.8..32.2 mm "Body length"
+  param diameter_pusher = 5 mm in 4.25..5.75 mm "Pusher diameter"
+  sketch body_s on xz(-2138 mm) { o = rect(54 mm, 32 mm, center: [43 mm, 796 mm], corner: 6 mm) }
+  body = extrude(body_s, length_body)
+  pusher = tube(along: [[18 mm, 2112 mm, 806 mm], [14.8 mm, 2112 mm, 806 mm]], d: diameter_pusher)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

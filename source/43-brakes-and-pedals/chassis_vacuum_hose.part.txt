@@ -1,0 +1,10 @@
+partdown 3
+part "Servo vacuum hose" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  param hose_diameter = 16 mm in 12.8..20 mm "Hose outer diameter"
+  hose = tube(along: spline([[275 mm, -787 mm, 778 mm], [275 mm, -805 mm, 778 mm], [275 mm, -823 mm, 778 mm], [275 mm, -841 mm, 778 mm], [275 mm, -859 mm, 778 mm], [275 mm, -877 mm, 777 mm], [278 mm, -950 mm, 752 mm], [283 mm, -995 mm, 722 mm], [285 mm, -1016 mm, 712.5 mm], [285 mm, -1026 mm, 712 mm], [285 mm, -1036 mm, 712 mm]]), d: hose_diameter, wall: 2.25 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

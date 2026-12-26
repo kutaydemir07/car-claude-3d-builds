@@ -1,0 +1,24 @@
+partdown 3
+part "Headlamp driver cover and board" {
+  material "ABS"
+  color "#2a2c2f"
+  bought
+  designation "LED driver board"
+  mass 0.05 kg
+  param part_thickness = 1.95 mm in 1.56..2.44 mm "Thickness"
+  param round_diameter = 5 mm in 4..6.25 mm "Diameter"
+  sketch cover_s on xz(1848 mm) { o = rect(54 mm, 42 mm, center: [701 mm, 669 mm], corner: 4 mm) }
+  cover = extrude(cover_s, part_thickness)
+  sketch board_s on xz(1858.6 mm) { o = rect(47.2 mm, 35.2 mm, center: [701 mm, 669 mm], corner: 2 mm) }
+  board = extrude(board_s, 1.4 mm)
+  sketch pillars_s on xz(1849.9 mm) { o = circle(d: round_diameter, center: [683 mm, 656 mm]) + circle(d: round_diameter, center: [719 mm, 682 mm]) }
+  pillars = extrude(pillars_s, 8.8 mm)
+  sketch elements_s on xz(1859.9 mm) { o = rect(14 mm, 7 mm, center: [687 mm, 681.5 mm], corner: 1 mm) + circle(d: 9 mm, center: [719 mm, 657 mm]) }
+  elements = extrude(elements_s, 4.6 mm)
+  sketch pins_s on xz(1859.9 mm) { o = repeat(rect(1.2 mm, 1.2 mm), at: grid(center: [701 mm, 669 mm], count: [6, 2], step: [3.6 mm, 4 mm])) }
+  pins = extrude(pins_s, 19.1 mm)
+  color board "#1f5a3a"
+  color elements "#1b1c1e"
+  color pins "#c9a15a"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

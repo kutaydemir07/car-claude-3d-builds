@@ -1,0 +1,42 @@
+partdown 3
+part "Rear carpet felt" {
+  material "Felt" (density: 90 kg/m3)
+  color "#7d776c"
+  made by thermoform then cut
+  or made by cut then glue
+  param inner_layer = 1 mm in 0.5..12 mm "From sheet to inner face"
+  param outer_layer = 4.4 mm in 2..16 mm "From sheet to outer face"
+  let z0 = 249.6 mm + inner_layer
+  let thick = outer_layer - inner_layer
+  let profile = formula(y, e, is: polygon([
+  [-151.83 mm + (y + 612 mm) * 0.0211 - e, 230 mm], [-139.83 mm + (y + 612 mm) * 0.0211 - e, 499.66 mm - (y + 612 mm) * 0.0422 + e],
+  [139.83 mm - (y + 612 mm) * 0.0211 + e, 499.66 mm - (y + 612 mm) * 0.0422 + e], [151.83 mm - (y + 612 mm) * 0.0211 + e, 230 mm]
+  ], corner: [0.5 mm, 48 mm + e, 48 mm + e, 0.5 mm]))
+  // The inside follows the tunnel's corner radius, which gets smaller towards the rear.
+  let inner_profile = formula(y, e, is: polygon([
+  [-151.83 mm + (y + 612 mm) * 0.0211 - e, 230 mm], [-139.83 mm + (y + 612 mm) * 0.0211 - e, 499.66 mm - (y + 612 mm) * 0.0422 + e],
+  [139.83 mm - (y + 612 mm) * 0.0211 + e, 499.66 mm - (y + 612 mm) * 0.0422 + e], [151.83 mm - (y + 612 mm) * 0.0211 + e, 230 mm]
+  ], corner: [0.5 mm, 48 mm - (y + 612 mm) * 0.002922 + e, 48 mm - (y + 612 mm) * 0.002922 + e, 0.5 mm]))
+  // Ridge above the handbrake cables.
+  let back_part = formula(y, e, is: rect(68.34 mm + 1.666 * e, 60 mm, center: [0, 484.83 mm - (y + 612 mm) * 0.0422 + 0.8333 * e], corner: 6 mm))
+  sketch base_s on xy(z0) { o = rect(1240 mm, 753 mm - inner_layer - 632 mm, center: [-11 mm, (753 mm - inner_layer + 632 mm) / 2]) }
+  base = extrude(base_s, thick)
+  sketch bead_seat_s on xz(inner_layer - 753 mm) { o = rect(1240 mm, 445.6 mm - z0, center: [-11 mm, (445.6 mm + z0) / 2]) }
+  // Upright section in front of the rear seat.
+  bead_seat = extrude(bead_seat_s, thick)
+  sketch outer_1 on xz(-632 mm) { o = profile(632 mm, outer_layer) }
+  sketch outer_2 on xz(-752 mm) { o = profile(752 mm, outer_layer) }
+  tunnel = loft([outer_1, outer_2])
+  sketch back_outer_1 on xz(-632 mm) { o = back_part(632 mm, outer_layer) }
+  sketch back_outer_2 on xz(-705 mm - outer_layer) { o = back_part(705 mm + outer_layer, outer_layer) }
+  // Ridge that ends where the cables go down into the tunnel.
+  back_upper = loft([back_outer_1, back_outer_2])
+  sketch inner_1 on xz(-631 mm) { o = inner_profile(631 mm, inner_layer) }
+  sketch inner_2 on xz(-754 mm) { o = inner_profile(754 mm, inner_layer) }
+  inner_part = cut(loft: [inner_1, inner_2])
+  sketch back_inner_1 on xz(-631 mm) { o = back_part(631 mm, inner_layer) }
+  sketch back_inner_2 on xz(-705 mm - inner_layer) { o = back_part(705 mm + inner_layer, inner_layer) }
+  back_lower = cut(loft: [back_inner_1, back_inner_2])
+  lower = cut(below: xy(z0))
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

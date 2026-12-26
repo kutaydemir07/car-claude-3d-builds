@@ -1,0 +1,16 @@
+partdown 3
+part "Spider pin" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#9b9ea3"
+  made by turn then heat_treat
+  or made by forge then machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param length = 80 mm in 76..82 mm "Pin length"
+  use cage = part("diff_carrier.part")
+  sketch pin_s on xy(-length / 2) { o = circle(d: cage.pin_d) }
+  pin = extrude(pin_s, length)
+  end_piece = chamfer(edges(pin.end) + edges(pin.start), 1 mm)
+  frame axis_b = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, -1300 mm, -316 mm], z: [0, 0, 1], x: [0, 1, 0])
+  // Fit and position tolerances.
+  tolerance pin_diameter = size(pin.sides, fit: "h6")
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Radiator cap spring" {
+  material "51CrV4 spring steel" (density: 7850 kg/m3)
+  color "#b6babe"
+  bought
+  designation "17.6 x 1.6 x 12 mm"
+  param diameter = 16 mm in 14..18 mm "Spring diameter"
+  param wire_d = 1.6 mm in 1.2..2 mm "Wire diameter"
+  spring = tube(along: helix(d: diameter, pitch: 3 mm, turns: 3.6), d: wire_d)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

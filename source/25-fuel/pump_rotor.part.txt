@@ -1,0 +1,22 @@
+partdown 3
+part "Pump rotor" {
+  material "1018 steel"
+  color "#7a7f85"
+  made by stamp then "winding"
+  or made by machine then "winding", material "1018 steel"
+  param shaft_d = 3.9 mm in 3..3.95 mm "Shaft diameter"
+  shaft = tube(along: [[326 mm, 1860 mm, 293.5 mm], [326 mm, 1860 mm, 369.2 mm]], d: shaft_d)
+  // Flat that drives the impeller.
+  sketch flat_s on xy(303 mm) { o = rect(6 mm, 1.4 mm, center: [326 mm, 1862.25 mm]) }
+  flat_face = cut(flat_s, depth: 5 mm)
+  sketch stack_s on xy(314 mm) { o = circle(r: 11.6 mm, center: [326 mm, 1860 mm]) - move(spin(slot(from: [6 mm, 0], to: [9 mm, 0], width: 2.6 mm) + rect(4 mm, 1.2 mm, center: [11 mm, 0]), count: 10), by: [326 mm, 1860 mm]) }
+  stack = extrude(stack_s, 34 mm)
+  sketch winding_s on xy(311 mm) { o = move(spin(slot(from: [6 mm, 0], to: [9 mm, 0], width: 2.6 mm), count: 10), by: [326 mm, 1860 mm]) + circle(r: 6.4 mm, center: [326 mm, 1860 mm]) }
+  winding = extrude(winding_s, 40 mm)
+  sketch commutator_s on xy(350 mm) { o = circle(r: 6 mm, center: [326 mm, 1860 mm]) - move(spin(rect(3 mm, 0.5 mm, center: [6 mm, 0]), count: 10), by: [326 mm, 1860 mm]) }
+  commutator = extrude(commutator_s, 14 mm)
+  color winding.end "#b5652a"
+  color winding.start "#b5652a"
+  color commutator.sides "#c98a4e"
+  frame axis_b = place(origin: [326 mm, 1860 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

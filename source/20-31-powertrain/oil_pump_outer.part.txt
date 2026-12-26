@@ -1,0 +1,15 @@
+partdown 3
+part "Oil pump outer rotor" {
+  material "1018 steel"
+  color "#777c82"
+  made by machine
+  or made by turn, material "304 stainless"
+  param outer_diameter = 93.86 mm in 90..94.5 mm "Outer diameter"
+  sketch ring_s on xy(-10.4 mm) {
+    inner_part = circle(d: 77 mm) - spin(circle(r: 11 mm, center: [42 mm, 0]), count: 7)
+    o = circle(d: outer_diameter) - round(inner_part, 0.6 mm)
+  }
+  ring_body = extrude(ring_s, 10 mm)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  tolerance outer_t = size(ring_body.near([outer_diameter / 2, 0, -5 mm]), fit: "h7")
+}

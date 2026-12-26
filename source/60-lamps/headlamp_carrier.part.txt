@@ -1,0 +1,18 @@
+partdown 3
+part "Headlamp module carrier" {
+  material "1018 steel"
+  color "#2f3337"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 0.03 kg
+  param part_thickness = 2.4 mm in 1.92..3 mm "Thickness"
+  param round_diameter = 35 mm in 28..43.75 mm "Diameter"
+  param length = 20 mm in 1..80 mm "Foot length"
+  sketch h_s on xy(-44.05 mm) { o = circle(d: round_diameter) - circle(d: 15 mm) }
+  ring_body = extrude(h_s, part_thickness, down: true)
+  sketch p_s on xy(-46.4 mm) { o = spin(circle(d: 5 mm, center: [12.6 mm, 0]), count: 3) }
+  // Adjusting rods of the headlamp.
+  foot = extrude(p_s, length, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

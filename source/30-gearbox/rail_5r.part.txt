@@ -1,0 +1,26 @@
+partdown 3
+part "Fifth and reverse gear rail" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#9b9ea3"
+  made by turn then heat_treat
+  or made by forge then machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param diameter = 12 mm in 10..14 mm "Rod diameter"
+  param stroke_length = 8 mm in 6..9 mm "Shift stroke"
+  param ball_d = 6.3 mm in 5..7 mm "Detent ball"
+  let groove_r = ball_d / 2 + 0.05 mm
+  let groove_z = diameter / 2 + groove_r - 1.55 mm
+  sketch rod_s on xz(433.2 mm) { o = circle(d: diameter) }
+  rod = extrude(rod_s, 419.8 mm)
+  end_piece = chamfer(edges(rod.start, rod.sides) + edges(rod.end, rod.sides), 0.8 mm)
+  // Three detent grooves for the ball.
+  sketch groove_s on xy { o = repeat(circle(r: groove_r), at: [[groove_z, -550.5 mm - stroke_length], [groove_z, -550.5 mm], [groove_z, -550.5 mm + stroke_length]]) }
+  groove = cut(groove_s, axis: y)
+  sketch pin_s on xy(8 mm) { o = circle(d: 3.05 mm, center: [0, -609 mm]) + circle(d: 3.05 mm, center: [0, -438 mm]) }
+  pin_hole = cut(pin_s, depth: 16 mm)
+  frame axis_b = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  // Profile that the ball follows.
+  sketch track_line on yz { profile = rect(419.8 mm, diameter, center: [-643.1 mm, 0]) - repeat(circle(r: groove_r), at: [[-550.5 mm - stroke_length, groove_z], [-550.5 mm, groove_z], [-550.5 mm + stroke_length, groove_z]]) }
+  frame track_route = track(track_line)
+  // Fit and position tolerances.
+  tolerance rod_diameter = size(rod.near([0, -700 mm, -diameter / 2]), fit: "h7")
+}

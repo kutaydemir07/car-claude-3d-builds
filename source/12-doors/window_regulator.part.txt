@@ -1,0 +1,32 @@
+partdown 3
+part "Window regulator rails" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 1.6 kg
+  param length_foot0 = 70.356 mm in 59.8..80.91 mm "Foot 1 length"
+  param length_foot1 = 31.63 mm in 26.89..36.37 mm "Foot 2 length"
+  param length_arm0 = 8 mm in 6.8..9.2 mm "Arm 1 length"
+  param diameter_rail = 13 mm in 11.05..14.95 mm "Rail diameter"
+  param hole_1 = 40 mm in 36..46 mm "Hole diameter"
+  param hole_2 = 21 mm in 18.9..24.15 mm "Hole diameter 2"
+  rail = tube(along: spline([[769.343 mm, -150 mm, 446 mm], [771.046 mm, -150 mm, 489 mm], [771.486 mm, -150 mm, 532 mm], [770.664 mm, -150 mm, 575 mm], [768.579 mm, -150 mm, 618 mm], [765.225 mm, -150 mm, 661 mm], [760.592 mm, -150 mm, 704 mm], [754.67 mm, -150 mm, 747 mm], [747.442 mm, -150 mm, 790 mm], [738.888 mm, -150 mm, 833 mm], [728.984 mm, -150 mm, 876 mm]]), d: diameter_rail)
+  sketch foot0_s on yz(701.3 mm) { o = rect(28 mm, 22 mm, center: [-150 mm, 452 mm], corner: 5 mm) }
+  foot0 = extrude(foot0_s, length_foot0)
+  sketch foot1_s on yz(701.3 mm) { o = rect(28 mm, 22 mm, center: [-150 mm, 868 mm], corner: 5 mm) }
+  foot1 = extrude(foot1_s, length_foot1)
+  sketch arm0_s on yz(705 mm) { o = slot(from: [-150 mm, 452 mm], to: [-126 mm, 452 mm], width: 16 mm) }
+  arm0 = extrude(arm0_s, length_arm0)
+  sketch arm1_s on yz(705 mm) { o = slot(from: [-150 mm, 868 mm], to: [-126 mm, 868 mm], width: 16 mm) }
+  arm1 = extrude(arm1_s, 8 mm)
+  sketch roller0_s on yz(713 mm) { o = circle(d: 26 mm, center: [-126 mm, 452 mm]) }
+  roller0 = extrude(roller0_s, 9 mm)
+  sketch roller1_s on yz(713 mm) { o = circle(d: 26 mm, center: [-126 mm, 868 mm]) }
+  roller1 = extrude(roller1_s, 9 mm)
+  sketch cable_channel0_s on yz(719 mm) { o = circle(d: hole_1, center: [-126 mm, 452 mm]) - circle(d: hole_2, center: [-126 mm, 452 mm]) }
+  cable_channel0 = cut(cable_channel0_s, depth: 3 mm)
+  sketch cable_channel1_s on yz(719 mm) { o = circle(d: hole_1, center: [-126 mm, 868 mm]) - circle(d: hole_2, center: [-126 mm, 868 mm]) }
+  cable_channel1 = cut(cable_channel1_s, depth: 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

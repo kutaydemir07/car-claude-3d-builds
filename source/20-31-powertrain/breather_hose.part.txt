@@ -1,0 +1,12 @@
+partdown 3
+part "Crankcase breather hose" {
+  material "NBR rubber" (density: 1200 kg/m3)
+  color "#1f2022"
+  made by mold
+  or made by injection_mold
+  param outer_diameter = 19 mm in 16.7..21.3 mm "Outer diameter"
+  // From the rocker cover to the plenum, fitted over both spouts.
+  hose = tube(along: [[93 mm, -1440 mm, 690 mm], [117 mm, -1440 mm, 690 mm], [146 mm, -1440 mm, 703 mm], [176 mm, -1440 mm, 703 mm], [198 mm, -1440 mm, 692 mm], [218 mm, -1440 mm, 692 mm]], d: outer_diameter, bend: 20 mm)
+  inner_part = cut(along: [[92 mm, -1440 mm, 690 mm], [117 mm, -1440 mm, 690 mm], [146 mm, -1440 mm, 703 mm], [176 mm, -1440 mm, 703 mm], [198 mm, -1440 mm, 692 mm], [219 mm, -1440 mm, 692 mm]], d: 14.2 mm, bend: 20 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

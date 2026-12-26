@@ -1,0 +1,23 @@
+partdown 3
+part "Handbrake boot" {
+  material "Leather" (density: 860 kg/m3)
+  color "#26282b"
+  made by cut then sew
+  or made by mold, material "Rubber" (density: 1150 kg/m3)
+  // The lever rises in the slit between the two leaves.
+  sketch lower_1 on xy(506.5 mm) { o = rect(48 mm, 194 mm, center: [0, 113 mm], corner: 18 mm) }
+  sketch lower_2 on xy(530 mm) { o = rect(38 mm, 184 mm, center: [0, 113 mm], corner: 16 mm) }
+  sketch lower_3 on xy(541 mm) { o = rect(30 mm, 174 mm, center: [0, 113 mm], corner: 13 mm) }
+  bellows = loft([lower_1, lower_2, lower_3])
+  sketch skirt_s on yz(33 mm) { o = polygon([[44 mm, 520 mm], [220 mm, 508.2 mm], [220 mm, 506.2 mm], [44 mm, 518 mm]]) }
+  // Skirt that holds on below the console.
+  skirt = extrude(skirt_s, 66 mm, down: true)
+  sketch inner_1 on xy(505 mm) { o = rect(45 mm, 191 mm, center: [0, 113 mm], corner: 16.5 mm) }
+  sketch inner_2 on xy(530 mm) { o = rect(35 mm, 181 mm, center: [0, 113 mm], corner: 14.5 mm) }
+  sketch inner_3 on xy(542 mm) { o = rect(26.4 mm, 171 mm, center: [0, 113 mm], corner: 11.5 mm) }
+  inner_part = cut(loft: [inner_1, inner_2, inner_3])
+  sketch front_s on xy(545 mm) { o = rect(24 mm, 40 mm, center: [0, 24 mm]) }
+  // Front opening for the lever.
+  front_opening = cut(front_s, depth: 42 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Buckle spring" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "Compression spring 3.6 x 0.5 mm"
+  param length = 14 mm in 6..24 mm "Length"
+  // The origin is its upper end; it reaches down.
+  spring = tube(along: helix(d: 3.1 mm, pitch: (length - 0.6 mm) / 6, turns: 6, about: place(origin: [0, 0, 0.3 mm - length], z: [0, 0, 1], x: [1, 0, 0])), d: 0.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

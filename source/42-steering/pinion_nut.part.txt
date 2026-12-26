@@ -1,0 +1,15 @@
+partdown 3
+part "Pinion cover ring" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#8f9296"
+  made by turn then heat_treat
+  or made by forge then machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param outer_d = 31.9 mm in 31..32 mm "Thread diameter"
+  param seal_d = 24 mm in 22..26 mm "Seal bore"
+  sketch profile_s on xz { o = polygon([[14 mm, 26.05 mm], [outer_d / 2, 26.05 mm], [outer_d / 2, 37.2 mm], [seal_d / 2, 37.2 mm], [seal_d / 2, 31.6 mm], [9.9 mm, 31.6 mm], [9.9 mm, 29.4 mm], [14 mm, 29.4 mm]], corner: 0.3 mm) }
+  // Holds the bearing and carries the seal.
+  ring_body = revolve(profile_s, axis: y)
+  sketch slit_s on xy(37.3 mm) { o = spin(rect(3 mm, 4 mm, center: [15.2 mm, 0]), count: 4) }
+  slit = cut(slit_s, depth: 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

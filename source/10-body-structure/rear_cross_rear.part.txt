@@ -1,0 +1,15 @@
+partdown 3
+part "Rear axle upper crossmember" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 4.6 kg
+  param length_crossmember = 956 mm in 812.6..1099.4 mm "Crossmember length"
+  param hole_1 = 13 mm in 11.7..14.95 mm "Hole diameter"
+  sketch crossmember_s on yz(-478 mm) { o = polygon([[1396 mm, 424 mm], [1474 mm, 424 mm], [1474 mm, 446.6 mm], [1396 mm, 446.6 mm]], corner: 5 mm) - offset(polygon([[1396 mm, 424 mm], [1474 mm, 424 mm], [1474 mm, 446.6 mm], [1396 mm, 446.6 mm]], corner: 5 mm), -3 mm) }
+  crossmember = extrude(crossmember_s, length_crossmember)
+  sketch hole_s on xy(446 mm) { o = circle(d: hole_1, center: [260 mm, 1440 mm]) + circle(d: hole_1, center: [-260 mm, 1440 mm]) }
+  hole_cut = cut(hole_s, depth: 26 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

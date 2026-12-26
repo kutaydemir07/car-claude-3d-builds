@@ -1,0 +1,14 @@
+partdown 3
+part "Sill trim" {
+  material "304 stainless"
+  color "#c9ced3"
+  made by stamp then grind
+  or made by laser then bend then grind
+  sketch profile on xz(-660 mm) { o = stroke([[697.6 mm, 268 mm], [697.6 mm, 297.6 mm], [742 mm, 297.6 mm]], width: 1.2 mm) }
+  // Sheet that protects the top and the inner edge of the sill.
+  sheet = extrude(profile, 1120 mm)
+  bend_outer = fillet(edges(near: [697 mm, 100 mm, 298.2 mm]), 3 mm)
+  sketch groove_s on xy(298.2 mm) { o = repeat(rect(3 mm, 900 mm, corner: 1.4 mm), at: [[708 mm, 100 mm], [718 mm, 100 mm], [728 mm, 100 mm]]) }
+  groove_set = cut(groove_s, depth: 0.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

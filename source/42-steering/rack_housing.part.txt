@@ -1,0 +1,39 @@
+partdown 3
+part "Steering rack housing" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bc"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  mass 1.9 kg
+  param tube_d = 42 mm in 40..46 mm "Body tube diameter"
+  param bearing_d_b = 26.8 mm in 26.4..28 mm "Rack bore"
+  param bearing_d = 32 mm in 30..35 mm "Pinion bearing bore"
+  param pressure_d = 29 mm in 26..32 mm "Pressure pad bore"
+  // Rack tube; the bellows fit on its ends.
+  sketch tube_s on xy(215 mm) { o = polygon([[-250 mm, -1415 mm], [-250 mm, -1396 mm], [-234 mm, -1396 mm], [-232 mm, -1415 mm + tube_d / 2], [232 mm, -1415 mm + tube_d / 2], [234 mm, -1396 mm], [250 mm, -1396 mm], [250 mm, -1415 mm]], corner: [0, 1 mm, 1 mm, 1 mm, 1 mm, 1 mm, 1 mm, 0]) }
+  tube_body = revolve(tube_s, axis: x, at: -1415 mm)
+  // Tower of the pinion: ball bearing on top, bush below.
+  tower = tube(along: [[211.268 mm, -1399.566 mm, 207.577 mm], [214.225 mm, -1375.632 mm, 218.561 mm]], d: bearing_d + 8 mm)
+  body = tube(along: [[207.987 mm, -1426.12 mm, 195.391 mm], [211.491 mm, -1397.76 mm, 208.406 mm]], d: 23.6 mm)
+  lower = tube(along: [[206.983 mm, -1434.248 mm, 191.66 mm], [208.366 mm, -1423.049 mm, 196.8 mm]], d: 15.4 mm)
+  // Tower of the pad that presses the rack on the pinion.
+  pressure = tube(along: [[210.04 mm, -1415 mm, 215 mm], [210.04 mm, -1430.016 mm, 247.719 mm]], d: pressure_d + 8 mm)
+  fusion = fillet(edges(pressure, tube_body, concave), 3 mm)
+  rack_hole = cut(along: [[-252 mm, -1415 mm, 215 mm], [252 mm, -1415 mm, 215 mm]], d: bearing_d_b)
+  bush_place = cut(along: [[-252 mm, -1415 mm, 215 mm], [-226 mm, -1415 mm, 215 mm]], d: 32 mm)
+  tooth_place = cut(along: [[208.255 mm, -1423.952 mm, 196.386 mm], [212.049 mm, -1393.244 mm, 210.478 mm]], d: 18.4 mm)
+  lower_bush = cut(along: [[207.295 mm, -1431.719 mm, 192.821 mm], [208.366 mm, -1423.049 mm, 196.8 mm]], d: 11 mm)
+  bearing_place = cut(along: [[211.926 mm, -1394.237 mm, 210.023 mm], [214.504 mm, -1373.374 mm, 219.597 mm]], d: bearing_d)
+  pressure_place = cut(along: [[210.04 mm, -1416.251 mm, 217.727 mm], [210.04 mm, -1430.85 mm, 249.537 mm]], d: pressure_d)
+  frame rack = place(origin: [0, -1415 mm, 215 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame rack_right = place(origin: [0, -1415 mm, 215 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame pinion = place(origin: [210.04028654 mm, -1409.5009915 mm, 203.01760078 mm], z: [0.1115980443, 0.9031841718, 0.4144927361], x: [0.9937534284, -0.1014271592, -0.04654734])
+  frame pinion_bearing = place(origin: [211.93745329 mm, -1394.14686058 mm, 210.06397729 mm], z: [0.1115980443, 0.9031841718, 0.4144927361], x: [0.9937534284, -0.1014271592, -0.04654734])
+  frame pressure_axis = place(origin: [210.04028654 mm, -1415 mm, 215 mm], z: [0, -0.4170981696, 0.9088614399], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // Fit and position tolerances.
+  tolerance bearing_seat = size(bearing_place.walls, fit: "K7")
+  tolerance pressure_seat = size(pressure_place.walls, fit: "H8")
+  tolerance lower_bush_seat = size(lower_bush.walls, fit: "H7")
+  tolerance rack_bush_seat = size(bush_place.walls, fit: "H7")
+}

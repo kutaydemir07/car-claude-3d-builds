@@ -1,0 +1,14 @@
+partdown 3
+part "Water pump bearing balls and cage" {
+  material "100Cr6 bearing steel" (density: 7850 kg/m3)
+  color "#e0e3e6"
+  made by machine
+  or made by turn, material "304 stainless"
+  sketch cage_s on xz { o = rect(1.417 mm, 2.73 mm, center: [11.5 mm, 0]) }
+  // Cage that keeps the balls evenly spaced.
+  cage = revolve(cage_s, axis: y)
+  sketch ball_s on xz { o = circle(r: 2.1 mm, center: [11.5 mm, 0]) & rect(4.2 mm, 8.4 mm, center: [13.6 mm, 0]) }
+  ball_b = revolve(ball_s, axis: y, at: 11.5 mm)
+  balls = spin(ball_b, count: 9, about: z)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

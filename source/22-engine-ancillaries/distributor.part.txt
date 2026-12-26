@@ -1,0 +1,23 @@
+partdown 3
+part "Distributor body" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param shaft_diameter = 12 mm in 10..14 mm "Shaft bearing diameter"
+  // Body fastened to the back of the head with three screws.
+  sketch flange_s on xz(993 mm) { o = round(circle(d: 58 mm, center: [0, 656 mm]) + circle(d: 16 mm, center: [-26 mm, 641 mm]) + circle(d: 16 mm, center: [26 mm, 641 mm]) + circle(d: 16 mm, center: [0, 628 mm]), 4 mm) }
+  flange_plate = extrude(flange_s, 7 mm)
+  sketch body_s on yz(0) { o = polygon([[-994 mm, 656 mm], [-994 mm, 677.5 mm], [-980 mm, 678 mm], [-968 mm, 689 mm], [-950 mm, 689 mm], [-950 mm, 656 mm]], corner: [0.5 mm, 1 mm, 6 mm, 5 mm, 0.5 mm, 0.5 mm]) }
+  body = revolve(body_s, axis: x, at: 656 mm)
+  sketch inner_s on yz(0) { o = polygon([[-985 mm, 656 mm], [-985 mm, 673 mm], [-978 mm, 674.5 mm], [-965 mm, 685.5 mm], [-949 mm, 685.5 mm], [-949 mm, 656 mm]]) }
+  inner_part = cut(inner_s, axis: x, at: 656 mm)
+  sketch shaft_bearing_s on xz(1001 mm) { o = circle(d: shaft_diameter, center: [0, 656 mm]) }
+  shaft_bearing = cut(shaft_bearing_s, depth: 17 mm)
+  sketch clutch_seat_s on xz(1001 mm) { o = circle(d: 16.4 mm, center: [0, 656 mm]) }
+  clutch_seat = cut(clutch_seat_s, depth: 5.6 mm)
+  sketch screws_s on xz(1001 mm) { o = circle(d: 6.4 mm, center: [-26 mm, 641 mm]) + circle(d: 6.4 mm, center: [26 mm, 641 mm]) + circle(d: 6.4 mm, center: [0, 628 mm]) }
+  screws = cut(screws_s, depth: 26 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  tolerance shaft_t = size(shaft_bearing.walls, fit: "H8")
+}

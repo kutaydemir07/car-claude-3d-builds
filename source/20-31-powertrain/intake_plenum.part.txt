@@ -1,0 +1,63 @@
+partdown 3
+part "Intake plenum" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param length = 424 mm in 373..475 mm "Length"
+  param height = 84 mm in 73.9..94.1 mm "Height"
+  param width = 84 mm in 73.9..94.1 mm "Width"
+  // Air chamber shared by the four cylinders.
+  sketch body_s on xz(1038 mm) { o = rect(width, height, center: [262 mm, 692 mm], corner: 30 mm) }
+  body = extrude(body_s, length)
+  edge_parts = fillet(edges(body.end, body.sides) + edges(body.start, body.sides), 6 mm)
+  // Cast ribs.
+  sketch ribs_s on xz(1351 mm) { o = rect(90 mm, 90 mm, center: [262 mm, 692 mm], corner: 33 mm) - rect(82 mm, 82 mm, center: [262 mm, 692 mm], corner: 29 mm) }
+  ribs = extrude(ribs_s, 6 mm)
+  sketch rib_2_s on xz(1239 mm) { o = rect(90 mm, 90 mm, center: [262 mm, 692 mm], corner: 33 mm) - rect(82 mm, 82 mm, center: [262 mm, 692 mm], corner: 29 mm) }
+  rib_2 = extrude(rib_2_s, 6 mm)
+  sketch rib_3_s on xz(1127 mm) { o = rect(90 mm, 90 mm, center: [262 mm, 692 mm], corner: 33 mm) - rect(82 mm, 82 mm, center: [262 mm, 692 mm], corner: 29 mm) }
+  rib_3 = extrude(rib_3_s, 6 mm)
+  // Throttle body flange.
+  sketch front_flange_s on xz(1458 mm) { o = rect(86 mm, 86 mm, center: [262 mm, 692 mm], corner: 14 mm) }
+  front_flange = extrude(front_flange_s, 12 mm)
+  // Spout for the crankcase breather hose.
+  sketch air_mouth_s on yz(203 mm) { o = circle(d: 14 mm, center: [-1440 mm, 692 mm]) }
+  air_mouth = extrude(air_mouth_s, 21 mm)
+  // Vacuum spout for the fuel pressure regulator.
+  sketch regulator_mouth_s on yz(206 mm) { o = circle(d: 5 mm, center: [-1058 mm, 712 mm]) }
+  regulator_mouth = extrude(regulator_mouth_s, 20 mm)
+  // Spout for the fuel vapour hose.
+  sketch vapour_mouth_s on xz(1016 mm) { o = circle(d: 8 mm, center: [240 mm, 716 mm]) }
+  vapour_mouth = extrude(vapour_mouth_s, 24 mm)
+  // Vacuum spout for the brake servo.
+  sketch servo_mouth_s on xz(1016 mm) { o = circle(d: 11 mm, center: [285 mm, 712 mm]) }
+  servo_mouth = extrude(servo_mouth_s, 24 mm)
+  // Necks to which the runners are welded.
+  neck = tube(along: [[221.984 mm, -1410 mm, 646.182 mm], [240.663 mm, -1410 mm, 667.04 mm]], d: 51 mm)
+  necks = repeat(neck, count: 4, by: [0, 112 mm, 0])
+  sketch inner_s on xz(1457 mm) { o = rect(75 mm, 75 mm, center: [262 mm, 692 mm], corner: 25.5 mm) }
+  inner_part = cut(inner_s, depth: 414 mm)
+  sketch throttle_plate_mouth_s on xz(1471 mm) { o = circle(d: 64 mm, center: [262 mm, 692 mm]) }
+  throttle_plate_mouth = cut(throttle_plate_mouth_s, depth: 16 mm)
+  sketch air_hole_s on yz(230 mm) { o = circle(d: 10 mm, center: [-1440 mm, 692 mm]) }
+  air_hole = cut(air_hole_s, depth: 28 mm)
+  sketch servo_hole_s on xz(1050 mm) { o = circle(d: 8 mm, center: [285 mm, 712 mm]) }
+  servo_hole = cut(servo_hole_s, depth: 35 mm)
+  sketch regulator_hole_s on yz(232 mm) { o = circle(d: 2.8 mm, center: [-1058 mm, 712 mm]) }
+  regulator_hole = cut(regulator_hole_s, depth: 27 mm)
+  sketch vapour_hole_s on xz(1050 mm) { o = circle(d: 5 mm, center: [240 mm, 716 mm]) }
+  vapour_hole = cut(vapour_hole_s, depth: 35 mm)
+  // Pockets that take the intake runners.
+  tube_inlet = cut(along: [[221.317 mm, -1410 mm, 645.437 mm], [250 mm, -1410 mm, 677.467 mm]], d: 43.2 mm)
+  tube_inlets = repeat(tube_inlet, count: 4, by: [0, 112 mm, 0])
+  frame throttle_plate_screws_k = place(origin: [0, -1470 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  throttle_plate_screws = hole(throttle_plate_screws_k, at: [[228 mm, 658 mm], [296 mm, 658 mm], [228 mm, 726 mm], [296 mm, 726 mm]], thread: "M6", depth: 12 mm)
+  // Closed inner boss for the screw of the throttle cable bracket.
+  sketch bracket_hub_s on yz(292 mm) { o = circle(d: 14 mm, center: [-1447 mm, 692 mm]) }
+  bracket_hub = extrude(bracket_hub_s, 9 mm)
+  frame bracket_screw_k = place(origin: [304 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  bracket_screw = hole(bracket_screw_k, at: [[-1447 mm, 692 mm]], thread: "M6", depth: 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  tolerance face_t = flatness(front_flange.end, within: 0.1 mm)
+}

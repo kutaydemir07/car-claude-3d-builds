@@ -1,0 +1,14 @@
+partdown 3
+part "Radiator cap" {
+  material "1018 steel"
+  color "#c2c5c9"
+  bought
+  designation "1.2 bar"
+  param diameter = 52 mm in 48..56 mm "Cap diameter"
+  sketch cover_s on yz(347 mm) { o = round(circle(d: diameter, center: [-1908 mm, 480 mm]) + rect(66 mm, 15 mm, center: [-1908 mm, 480 mm]), 3 mm) }
+  cover = extrude(cover_s, 7 mm)
+  sketch skirt_s on yz(341 mm) { o = circle(d: 50 mm, center: [-1908 mm, 480 mm]) - circle(d: 42.6 mm, center: [-1908 mm, 480 mm]) }
+  skirt = extrude(skirt_s, 7 mm)
+  edge_part = fillet(edges(cover.end), 2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

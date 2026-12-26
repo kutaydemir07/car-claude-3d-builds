@@ -1,0 +1,14 @@
+partdown 3
+part "Heater core return tank" {
+  material "PA66 GF30" (density: 1370 kg/m3)
+  color "#26282b"
+  made by injection_mold
+  or made by machine, material "6061-T6"
+  sketch tank_s on yz(-122 mm) { o = rect(40 mm, 116 mm, center: [-536 mm, 574 mm], corner: 3 mm) }
+  tank = extrude(tank_s, 12.5 mm)
+  edge_part = fillet(edges(tank.start, tank.sides), 3 mm)
+  sketch inner_s on yz(-107 mm) { o = rect(36 mm, 112 mm, center: [-536 mm, 574 mm], corner: 2.5 mm) }
+  // Space where the water turns from the upper row to the lower row.
+  inner_part = cut(inner_s, depth: 13 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

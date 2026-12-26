@@ -1,0 +1,16 @@
+partdown 3
+part "Centre bearing rubber" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#26282a"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param outer_d = 88 mm in 84..92 mm "Rubber outer diameter"
+  param bearing_d = 62 mm in 55..72 mm "Bearing bore"
+  // Bellows ring that suspends the bearing.
+  sketch ring_s on xy { o = polygon([[30.6 mm, 634 mm], [35 mm, 634 mm], [36 mm, 640 mm], [39.5 mm, 640 mm], [40.5 mm, 634 mm], [outer_d / 2, 634 mm], [outer_d / 2, 656 mm], [40.5 mm, 656 mm], [39.5 mm, 650 mm], [36 mm, 650 mm], [35 mm, 656 mm], [30.6 mm, 656 mm]], corner: [0.5 mm, 1 mm, 1 mm, 1 mm, 1 mm, 0.5 mm, 0.5 mm, 1 mm, 1 mm, 1 mm, 1 mm, 0.5 mm]) }
+  ring_body = revolve(ring_s, axis: y)
+  sketch seat_s on xz(-637 mm) { o = circle(d: bearing_d) }
+  seat_b = cut(seat_s, depth: 16 mm)
+  frame axis_b = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 352.159 mm, -342.796 mm], z: [0, -0.020664, 0.999786], x: [0, 0.999786, 0.020664])
+}

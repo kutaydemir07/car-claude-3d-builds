@@ -1,0 +1,35 @@
+partdown 3
+part "Clutch slave cylinder" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bc"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param cylinder_d = 22 mm in 19..24 mm "Cylinder diameter"
+  param body_d = 30 mm in 28..34 mm "Body diameter"
+  sketch body_s on xy(350 mm) { o = polygon([[150 mm, -888 mm], [150 mm + body_d / 2, -888 mm], [150 mm + body_d / 2, -816 mm], [160 mm, -808 mm], [150 mm, -808 mm]], corner: [0, 2 mm, 1 mm, 1 mm, 0]) }
+  // Cylinder body and mounting flange.
+  body = revolve(body_s, axis: y, at: 150 mm)
+  sketch flange_s on xz(847 mm) { o = round(circle(r: 19 mm, center: [150 mm, 350 mm]) + slot(from: [150 mm, 324.5 mm], to: [150 mm, 375.5 mm], width: 18 mm), 4 mm) }
+  flange_plate = extrude(flange_s, 9 mm)
+  flange_bottom = fillet(edges(flange_plate.back, body.sides, concave), 1 mm)
+  // Hydraulic inlet union and bleed boss.
+  sketch union_s on xz(796 mm) { o = circle(r: 7.5 mm, center: [154 mm, 352 mm]) }
+  union = extrude(union_s, 14 mm)
+  sketch air_s on xy(362 mm) { o = circle(r: 6 mm, center: [150 mm, -824 mm]) }
+  air = extrude(air_s, 14 mm)
+  sketch piston_s on xy(350 mm) { o = polygon([[150 mm, -889 mm], [150 mm + cylinder_d / 2, -889 mm], [150 mm + cylinder_d / 2, -818 mm], [150 mm, -818 mm]]) }
+  // Cylinder in which the piston slides.
+  piston_seat = cut(piston_s, axis: y, at: 150 mm)
+  hole_cut = hole(flange_plate.back, at: [[150 mm, -847 mm, 375.5 mm], [150 mm, -847 mm, 324.5 mm]], d: 8.4 mm)
+  union_hole = cut(along: [[154 mm, -795 mm, 352 mm], [154 mm, -806 mm, 352 mm]], d: 9 mm)
+  inlet = cut(along: [[154 mm, -805 mm, 352 mm], [152 mm, -819 mm, 351 mm]], d: 3 mm)
+  air_hole = cut(along: [[150 mm, -824 mm, 377 mm], [150 mm, -824 mm, 366 mm]], d: 6.8 mm)
+  air_inlet = cut(along: [[150 mm, -824 mm, 367 mm], [150 mm, -824 mm, 355 mm]], d: 2.5 mm)
+  frame bolt = axis(hole_cut, at: flange_plate.back)
+  frame air_place = place(origin: [150 mm, -824 mm, 376 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // Fit and position tolerances.
+  tolerance cylinder = size(piston_seat.near([150 mm + cylinder_d / 2, -850 mm, 350 mm]), fit: "H8")
+  // Way of the push rod; Z towards the cylinder. At rest the push rod is here with its ball centre.
+  frame pusher_route = place(origin: [150 mm, -901 mm, 350 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

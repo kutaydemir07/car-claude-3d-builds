@@ -1,0 +1,26 @@
+partdown 3
+part "Centre console" {
+  material "ABS"
+  color "#2b2d31"
+  made by injection_mold
+  or made by print, material "ABS"
+  // Side view; its bottom follows the slope of the tunnel.
+  sketch side_s on yz { o = polygon([[-372 mm, 497.6 mm], [-372 mm, 650 mm], [-322 mm, 650 mm], [-304 mm, 572 mm], [-268 mm, 540 mm], [-146 mm, 540 mm], [40 mm, 524 mm], [250 mm, 510 mm], [261 mm, 470.9 mm]], corner: [1 mm, 1 mm, 12 mm, 26 mm, 26 mm, 60 mm, 60 mm, 12 mm, 1 mm]) }
+  body = extrude(side_s, 150 mm, both: true)
+  edge_parts = fillet(edges(body.start, body.sides) + edges(body.end, body.sides), 2.5 mm)
+  sketch inner_s on yz(72 mm) { o = polygon([[-380 mm, 480 mm], [-380 mm, 647 mm], [-324.5 mm, 647 mm], [-306.6 mm, 570.4 mm], [-269 mm, 537 mm], [-146 mm, 537 mm], [40 mm, 521 mm], [247.6 mm, 507 mm], [259 mm, 455 mm]], corner: [1 mm, 1 mm, 9 mm, 23 mm, 23 mm, 57 mm, 57 mm, 9 mm, 1 mm]) }
+  // Bottom open above the tunnel.
+  inner_part = cut(inner_s, depth: 144 mm)
+  sketch gear_s on xz(385 mm) { o = rect(96 mm, 200 mm, center: [0, 540 mm], corner: 20 mm) }
+  // Clearance for the gear lever's movement.
+  gear_number = cut(gear_s, depth: 119 mm)
+  sketch panel_s on xy(545 mm) { o = rect(134 mm, 102 mm, center: [0, -208 mm], corner: 6 mm) }
+  panel_seat = cut(panel_s, depth: 12 mm)
+  sketch brake_s on xy(560 mm) { o = rect(50 mm, 356 mm, center: [0, 36 mm], corner: 20 mm) }
+  // Slot for the handbrake.
+  brake_pedal = cut(brake_s, depth: 70 mm)
+  sketch cable_s on xz(-240 mm) { o = rect(82 mm, 60 mm, center: [0, 455 mm], corner: 6 mm) }
+  // Opening where the handbrake cables go under the carpet.
+  cable = cut(cable_s, depth: 40 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

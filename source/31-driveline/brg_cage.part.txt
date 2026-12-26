@@ -1,0 +1,21 @@
+partdown 3
+part "Bearing cage" {
+  material "360 brass"
+  color "#c08f45"
+  bought
+  designation ""
+  param inner_part = 30 mm in 8..60 mm "Inner diameter"
+  param outer_part = 62 mm in 16..110 mm "Outer diameter"
+  param width = 16 mm in 4..30 mm "Width"
+  let bd = 0.3 * (outer_part - inner_part)
+  let pit = (outer_part + inner_part) / 4
+  param n: count = 8 in 5..16 "Number of balls"
+  sketch ring_s on xy(width / 2 - 0.66 * bd) { o = circle(r: pit + 0.1 * bd) - circle(r: pit - 0.1 * bd) }
+  ring_body = extrude(ring_s, 1.32 * bd)
+  // Pockets of the balls.
+  sketch pocket_s on xz(pit + 0.4 * bd) { o = circle(r: 0.53 * bd, center: [0, width / 2]) }
+  pocket = cut(pocket_s, depth: 0.8 * bd)
+  pockets = spin(pocket, count: n, about: z)
+  frame seat_b = spin(place(origin: [0, -pit, width / 2], z: [0, 0, 1], x: [1, 0, 0]), count: n, about: z)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

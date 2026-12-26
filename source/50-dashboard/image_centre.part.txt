@@ -1,0 +1,25 @@
+partdown 3
+part "Centre screen picture" {
+  material "PET film" (density: 1380 kg/m3)
+  color "#dfe9ee"
+  made by "printing"
+  or made by "printing"
+  let frame_piece = formula(a, b, x, y, is: move(rect(a, b, corner: 5 mm) - rect(a - 1.6 mm, b - 1.6 mm, corner: 4.2 mm), by: [x, y]))
+  // Sample picture at start-up: map, music, phone and climate.
+  sketch stripe_s on xy(-0.2 mm) {
+  map = frame_piece(170 mm, 104 mm, -46 mm, 14 mm)
+  music = frame_piece(82 mm, 49 mm, 87 mm, 41.5 mm)
+  phone = frame_piece(82 mm, 49 mm, 87 mm, -13.5 mm)
+  lower = frame_piece(256 mm, 22 mm, 0 mm, -60 mm)
+  route = stroke([[-124 mm, -26 mm], [-80 mm, -6 mm], [-46 mm, 2 mm], [-20 mm, 34 mm], [26 mm, 52 mm]], width: 3 mm)
+  street = stroke([[-100 mm, 60 mm], [-80 mm, -6 mm], [-70 mm, -34 mm]], width: 1.2 mm) + stroke([[-20 mm, 34 mm], [10 mm, -30 mm]], width: 1.2 mm)
+  location = circle(d: 11 mm, center: [-46 mm, 2 mm])
+  note = circle(d: 7 mm, center: [60 mm, 34 mm]) + rect(1.8 mm, 20 mm, center: [62.6 mm, 44 mm])
+  handset = stroke([[56 mm, -4 mm], [56 mm, -18 mm], [66 mm, -26 mm]], width: 4 mm)
+  left_degrees = text("21°", height: 9 mm, font: bold, at: [-104 mm, -64 mm], align: center)
+  right_degrees = text("21°", height: 9 mm, font: bold, at: [104 mm, -64 mm], align: center)
+  clock = text("10:24", height: 8 mm, font: bold, at: [0, -64 mm], align: center)
+  }
+  picture = extrude(stripe_s, 0.25 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

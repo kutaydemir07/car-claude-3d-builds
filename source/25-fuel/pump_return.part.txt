@@ -1,0 +1,12 @@
+partdown 3
+part "Return pipe" {
+  material "PA12"
+  color "#2f3337"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param outer_d = 11.4 mm in 11..12 mm "Pipe outer diameter"
+  param inner_d = 9.1 mm in 9.05..9.6 mm "Pipe inner diameter"
+  tube_body = tube(along: [[346 mm, 1838 mm, 428.5 mm], [346 mm, 1838 mm, 300 mm]], d: outer_d)
+  inner_part = cut(along: [[346 mm, 1838 mm, 429.5 mm], [346 mm, 1838 mm, 299 mm]], d: inner_d)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

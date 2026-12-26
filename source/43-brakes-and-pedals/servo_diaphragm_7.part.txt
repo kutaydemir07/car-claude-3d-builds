@@ -1,0 +1,12 @@
+partdown 3
+part "Servo diaphragm ring 7" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  param outer_diameter = 181.77 mm in 145.42..227.21 mm "Outer diameter"
+  sketch ring_s on xy(735 mm) { o = polygon([[417.49 mm, -726.502 mm], [330 mm + outer_diameter / 2, -727.843 mm], [330 mm + outer_diameter / 2, -729.643 mm], [417.49 mm, -728.302 mm]]) }
+  ring_body = revolve(ring_s, axis: y, at: 330 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame axis_b = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,23 @@
+partdown 3
+part "Steering rack clamp" {
+  material "1018 steel"
+  color "#3a3d41"
+  made by stamp then coat
+  or made by laser then bend then weld, material "1018 steel"
+  param sheet = 3 mm in 2.5..4 mm "Sheet thickness"
+  param width = 30 mm in 24..36 mm "Clamp width"
+  let inner_part = 23.15 mm
+  // Strap over the rubber and two feet.
+  sketch k_s on yz(118 mm) {
+    outer_part = circle(r: inner_part + sheet, center: [-1415 mm, 215 mm]) + rect(2 * (inner_part + sheet), 31 mm, center: [-1415 mm, 199.5 mm]) + rect(90 mm, sheet, center: [-1415 mm, 184 mm + sheet / 2])
+    o = round(outer_part, 0.5 mm) - circle(r: inner_part, center: [-1415 mm, 215 mm]) - rect(2 * inner_part, 32 mm, center: [-1415 mm, 199 mm])
+  }
+  clamp = extrude(k_s, width)
+  sketch hole_s on xy(200 mm) { o = repeat(circle(d: 8.4 mm), at: [[133 mm, -1450 mm], [133 mm, -1380 mm]]) }
+  hole_cut = cut(hole_s, depth: 20 mm)
+  frame bolt = place(origin: [133 mm, -1450 mm, 184 mm + sheet], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolt_2 = place(origin: [133 mm, -1380 mm, 184 mm + sheet], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut = place(origin: [133 mm, -1450 mm, 158 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame nut_2 = place(origin: [133 mm, -1380 mm, 158 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

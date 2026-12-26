@@ -1,0 +1,19 @@
+partdown 3
+part "Subframe bolt M12" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "M12 × 80 flange bolt"
+  param depth = 7.5 mm in 6..9.38 mm "Depth"
+  param round_diameter = 26 mm in 20.8..32.5 mm "Diameter"
+  // Its head is below.
+  sketch head_s on xy(-0.05 mm) { o = ngon(6, across: 18 mm) }
+  head = extrude(head_s, depth, down: true)
+  sketch p_s on xy(-0.05 mm) { o = circle(d: round_diameter) }
+  washer = extrude(p_s, 2 mm, down: true)
+  sketch g_s on xy(-1 mm) { o = circle(d: 12 mm) }
+  body = extrude(g_s, 81 mm)
+  end_piece = chamfer(edges(body.end), 1.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

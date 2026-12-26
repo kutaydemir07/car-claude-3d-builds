@@ -1,0 +1,22 @@
+partdown 3
+part "Floor longitudinal rail" {
+  material "1018 steel"
+  color "#8b9096"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 4.8 kg
+  param length_beam = 1358 mm in 1154.3..1561.7 mm "Beam length"
+  param hole_1 = 30 mm in 27..34.5 mm "Hole diameter"
+  param hole_2 = 11 mm in 9.9..12.65 mm "Hole diameter 2"
+  param hole_3 = 6.4 mm in 5.76..7.36 mm "Hole diameter 3"
+  sketch beam_s on xz(-752 mm) { o = polygon([[162 mm, 206 mm], [240 mm, 206 mm], [240 mm, 247.4 mm], [162 mm, 247.4 mm]], corner: 6 mm) - offset(polygon([[162 mm, 206 mm], [240 mm, 206 mm], [240 mm, 247.4 mm], [162 mm, 247.4 mm]], corner: 6 mm), -2.5 mm) }
+  beam = extrude(beam_s, length_beam)
+
+  sketch relief_s on xy(216 mm) { o = circle(d: hole_1, center: [195 mm, 300 mm]) }
+  relief_cut = cut(relief_s, depth: 16 mm)
+  sketch seat_bolt_s on xy(250 mm) { o = circle(d: hole_2, center: [220 mm, 72 mm]) + circle(d: hole_2, center: [220 mm, 588 mm]) }
+  seat_bolt = cut(seat_bolt_s, depth: 10 mm)
+  sketch shield_screw_s on xy(216 mm) { o = circle(d: hole_3, center: [194 mm, -566 mm]) + circle(d: hole_3, center: [194 mm, -378 mm]) + circle(d: hole_3, center: [194 mm, -116 mm]) + circle(d: hole_3, center: [194 mm, 66 mm]) }
+  shield_screw = cut(shield_screw_s, depth: 16 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

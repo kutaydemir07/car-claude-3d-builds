@@ -1,0 +1,12 @@
+partdown 3
+part "Side cover gasket" {
+  material "Gasket fibre" (density: 1500 kg/m3)
+  color "#7d6a4a"
+  made by stamp
+  or made by laser, material "Gasket fibre" (density: 1500 kg/m3)
+  param part_thickness = 0.5 mm in 0.3..0.8 mm "Gasket thickness"
+  sketch gasket_s on yz(73.5 mm) { o = round(circle(r: 46 mm) + repeat(circle(r: 9 mm), at: [[37 mm, 37 mm], [-37 mm, 37 mm], [-37 mm, -37 mm], [37 mm, -37 mm]]), 4 mm) - circle(r: 38.1 mm) - repeat(circle(d: 8.8 mm), at: [[37 mm, 37 mm], [-37 mm, 37 mm], [-37 mm, -37 mm], [37 mm, -37 mm]]) }
+  gasket = extrude(gasket_s, part_thickness)
+  frame axis_b = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, -1300 mm, -316 mm], z: [0, 0, 1], x: [0, 1, 0])
+}

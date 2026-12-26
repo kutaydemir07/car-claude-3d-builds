@@ -1,0 +1,16 @@
+partdown 3
+part "Slave cylinder push rod" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#9b9ea3"
+  made by turn then heat_treat
+  or made by forge then machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param diameter = 9 mm in 8..11 mm "Pusher diameter"
+  sketch shaft_s on xy(350 mm) { o = path([150 mm, -901 mm - diameter / 2], arc([150 mm + diameter / 2, -901 mm], through: [150 mm + 0.70710678 * diameter / 2, -901 mm - 0.70710678 * diameter / 2]), line([150 mm + diameter / 2, -880 mm]), line([153.4 mm, -872 mm]), line([153.4 mm, -866 mm]), line([150 mm, -862.6 mm])) }
+  shaft = revolve(shaft_s, axis: y, at: 150 mm)
+  frame push = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // Ends: the ball centre in the fork's socket and the end that rests on the piston. Z towards the cylinder.
+  frame fork_end = place(origin: [150 mm, -901 mm, 350 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame piston_end = place(origin: [150 mm, -862.6 mm, 350 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame fork_pin = place(origin: [150 mm, -901 mm, 350 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

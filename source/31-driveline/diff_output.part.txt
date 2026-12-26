@@ -1,0 +1,19 @@
+partdown 3
+part "Half shaft output flange" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param seal_d = 34.9 mm in 30..40 mm "Seal face diameter"
+  // Splined shaft into the side gear, seal face and flange.
+  sketch shaft_s on xy { o = polygon([[17 mm, 0], [17 mm, 11.1 mm], [32 mm, 11.1 mm], [32 mm, 12.2 mm], [74 mm, 12.2 mm], [76 mm, seal_d / 2], [100 mm, seal_d / 2], [108 mm, 22 mm], [108 mm, 37 mm], [118 mm, 37 mm], [118 mm, 0]], corner: [0, 1 mm, 0.3 mm, 0.3 mm, 0.5 mm, 1 mm, 6 mm, 0.5 mm, 1 mm, 1 mm, 0]) }
+  shaft = revolve(shaft_s, axis: x)
+  sketch spline_s on yz(17.5 mm) { o = spin(rect(2.4 mm, 2.4 mm, center: [11.1 mm, 0]), count: 16) }
+  spline_teeth = extrude(spline_s, 13.5 mm)
+  hole_cut = hole(shaft.left.near([108 mm, 30.6 mm, 0]), at: [[108 mm, 30.6 mm, 0], [108 mm, 15.3 mm, 26.5 mm], [108 mm, -15.3 mm, 26.5 mm], [108 mm, -30.6 mm, 0], [108 mm, -15.3 mm, -26.5 mm], [108 mm, 15.3 mm, -26.5 mm]], d: 6.4 mm)
+  frame bolt = axis(hole_cut, at: shaft.left.near([108 mm, 30.6 mm, 0]))
+  frame axis_b = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, -1300 mm, -316 mm], z: [0, 0, 1], x: [0, 1, 0])
+  // Fit and position tolerances.
+  tolerance seal_surface = size(shaft.near([90 mm, seal_d / 2, 0]), fit: "h11")
+}

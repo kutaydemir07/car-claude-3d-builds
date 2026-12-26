@@ -1,0 +1,14 @@
+partdown 3
+part "Piston ring" {
+  material "Grey cast iron" (density: 7200 kg/m3)
+  color "#4d5257"
+  made by cast then machine
+  or made by machine, material "1018 steel"
+  param diameter = 88 mm in 80..92 mm "Cylinder diameter"
+  param part_thickness = 1.5 mm in 1..4 mm "Thickness"
+  sketch ring_body on xy { o = circle(d: diameter - 0.02 mm) - circle(d: diameter - 7.6 mm) - rect(0.35 mm, 10 mm, center: [0, diameter / 2 - 2 mm]) }
+  // Sprung ring with a gap.
+  circlip = extrude(ring_body, part_thickness)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  tolerance thickness_t = size(circlip.end, plus: 0, minus: 0.02 mm)
+}

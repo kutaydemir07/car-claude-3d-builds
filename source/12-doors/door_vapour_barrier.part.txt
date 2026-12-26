@@ -1,0 +1,10 @@
+partdown 3
+part "Vapour barrier film" {
+  material "ABS"
+  color "#9aa0a5"
+  made by cut
+  param length_film = 1 mm in 0.85..1.15 mm "Film length"
+  sketch film_s on yz(698.6 mm) { o = offset(polygon([[-474 mm, 303 mm], [-474 mm, 884 mm], [706 mm, 884 mm], [706 mm, 303 mm]], corner: 30 mm), -20 mm) - circle(d: 156 mm, center: [-380 mm, 440 mm]) - rect(156 mm, 76 mm, center: [540 mm, 646 mm], corner: 14 mm) }
+  film = extrude(film_s, length_film)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

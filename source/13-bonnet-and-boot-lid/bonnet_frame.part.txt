@@ -1,0 +1,14 @@
+partdown 3
+part "Bonnet inner frame" {
+  material "1018 steel"
+  color "#8b9096"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  param sheet_thickness = 0.95 mm in 0.57..1.42 mm "Material thickness"
+  // One surface of continuous curvature, taken from the same master surface as the panels next to it.
+  skin_face = import("surface_bonnet_frame.step", thick: sheet_thickness, side: inside)
+  sketch lightening_s on xy(1000 mm) { o = rect(334 mm, 510 mm, center: [253 mm, -1675 mm], corner: 46 mm) + rect(334 mm, 510 mm, center: [-253 mm, -1675 mm], corner: 46 mm) + rect(364 mm, 310 mm, center: [268 mm, -1085 mm], corner: 46 mm) + rect(364 mm, 310 mm, center: [-268 mm, -1085 mm], corner: 46 mm) }
+  lightening = cut(lightening_s, depth: 400 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame hinge = place(origin: [0, -645 mm, 848 mm], z: [-1, 0, 0], x: [0, 1, 0])
+}

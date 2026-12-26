@@ -1,0 +1,17 @@
+partdown 3
+part "Filler non-return flap" {
+  material "PA12"
+  color "#c9b458"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  use shaft = part("nonreturn_pin.part")
+  param diameter = 48 mm in 47..49 mm "Flap diameter"
+  param part_thickness = 2 mm in 1.5..2 mm "Flap thickness"
+  // Hinged flap that closes the filler opening from inside.
+  sketch disc_s on yz(543 mm) { o = circle(d: diameter, center: [1900 mm, 391 mm]) }
+  disc = extrude(disc_s, part_thickness)
+  sketch eye_s on xz(-1908 mm) { o = circle(d: 6 mm, center: [541.5 mm, 418 mm]) + polygon([[539.5 mm, 417 mm], [545 mm, 410 mm], [543 mm, 406 mm]]) - circle(d: shaft.diameter + 0.1 mm, center: [541.5 mm, 418 mm]) }
+  eye = extrude(eye_s, 16 mm)
+  frame hinge = place(origin: [541.5 mm, 1900 mm, 418 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

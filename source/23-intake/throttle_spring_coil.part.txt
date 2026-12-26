@@ -1,0 +1,10 @@
+partdown 3
+part "Throttle return spring" {
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#5c6167"
+  made by form then heat_treat
+  or made by form
+  param wire_diameter = 1.1 mm in 0.968..1.23 mm "Wire diameter"
+  coil = tube(along: helix(d: 6.5 mm, turns: 1.01171, pitch: 1.245 mm, about: place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])), d: wire_diameter)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

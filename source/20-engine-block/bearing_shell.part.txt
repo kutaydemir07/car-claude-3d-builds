@@ -1,0 +1,17 @@
+partdown 3
+part "Bearing shell half" {
+  material "Bearing steel strip" (density: 7850 kg/m3)
+  color "#c9c3b4"
+  made by stamp then machine
+  or made by machine, material "360 brass"
+  param inner_d = 60 mm in 40..70 mm "Inner diameter"
+  param part_thickness = 2 mm in 1.5..3 mm "Material thickness"
+  param width = 16 mm in 10..24 mm "Width"
+  sketch ring_body on xy(-width / 2) { o = (circle(d: inner_d + 2 * part_thickness) - circle(d: inner_d)) & rect(100 mm, 50 mm, center: [0, -25 mm]) }
+  // Half bush.
+  bush = extrude(ring_body, width)
+  // Oil hole.
+  oil_hole = cut(along: [[-13 mm, -14.3 mm, 0], [-30 mm, -33 mm, 0]], d: 5 mm)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  tolerance inner_t = size(bush.near([0, -inner_d / 2, 0]), fit: "H7")
+}

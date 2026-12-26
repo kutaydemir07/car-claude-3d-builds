@@ -1,0 +1,14 @@
+partdown 3
+part "Oxygen sensor" {
+  material "304 stainless"
+  color "#b7babd"
+  bought
+  designation "M18 x 1.5"
+  param switch = 22 mm in 19..24 mm "Width across flats"
+  sketch profile on xz { o = polygon([[0, -24 mm], [4 mm, -24 mm], [4.5 mm, -20 mm], [6 mm, -13 mm], [8.8 mm, -12 mm], [8.8 mm, 0], [12 mm, 0], [12 mm, 2 mm], [10 mm, 2 mm], [10 mm, 12 mm], [7.5 mm, 14 mm], [7.5 mm, 38 mm], [5 mm, 42 mm], [0, 42 mm]], corner: [0, 2 mm, 1 mm, 0.5 mm, 0.5 mm, 0.2 mm, 0.4 mm, 0.4 mm, 0.4 mm, 0.6 mm, 0.6 mm, 1.5 mm, 1 mm, 0]) }
+  // Tip, thread and body.
+  body = revolve(profile, axis: y)
+  sketch six_s on xy(3 mm) { o = ngon(6, across: switch) }
+  six = extrude(six_s, 8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Fuel tank strap" {
+  material "1018 steel"
+  color "#7d8187"
+  made by stamp then coat
+  or made by laser then bend then weld, material "1018 steel"
+  param spot = 200 mm in 100..560 mm "Position"
+  sketch band_s on yz(spot - 16 mm) { o = stroke([1670 mm, 458.7 mm], line([1694 mm, 458.7 mm]), line([1694 mm, 289 mm]), arc([1722 mm, 261 mm], center: [1722 mm, 289 mm], way: ccw), line([2128 mm, 261 mm]), arc([2156 mm, 289 mm], center: [2128 mm, 289 mm], way: ccw), line([2156 mm, 458.7 mm]), line([2180 mm, 458.7 mm]), width: 1.6 mm) }
+  // Band that hangs the tank from the boot floor.
+  band = extrude(band_s, 32 mm)
+  sketch hole_s on xy(462 mm) { o = repeat(circle(d: 8.6 mm), at: [[spot, 1680 mm], [spot, 2170 mm]]) }
+  hole_cut = cut(hole_s, depth: 6 mm)
+  frame bolt_front = place(origin: [spot, 1680 mm, 457.9 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bolt_rear = place(origin: [spot, 2170 mm, 457.9 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

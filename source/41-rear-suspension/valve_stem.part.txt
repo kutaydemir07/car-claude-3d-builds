@@ -1,0 +1,11 @@
+partdown 3
+part "Valve stem" {
+  material "360 brass"
+  color "#c9a35a"
+  bought
+  designation "8V1"
+  param outer_d = 7.7 mm in 7..7.85 mm "Thread diameter"
+  sketch profile_s on xz { o = polygon([[1.6 mm, -9 mm], [3.9 mm, -9 mm], [3.9 mm, 31 mm], [outer_d / 2, 31.4 mm], [outer_d / 2, 42.5 mm], [3.2 mm, 43.5 mm], [2.65 mm, 43.5 mm], [2.65 mm, 24 mm], [1.6 mm, 22 mm]]) }
+  tube_body = revolve(profile_s, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

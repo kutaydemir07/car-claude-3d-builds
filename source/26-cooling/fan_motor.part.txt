@@ -1,0 +1,17 @@
+partdown 3
+part "Fan motor housing" {
+  material "1018 steel"
+  color "#3d4247"
+  made by stamp then coat
+  or made by laser then bend then weld, material "1018 steel"
+  param d = 81.6 mm in 70..84 mm "Body diameter"
+  sketch profile_s on xy(426 mm) { o = polygon([[8.1 mm, -1855.5 mm], [d / 2, -1855.5 mm], [d / 2, -1846 mm], [47 mm, -1846 mm], [47 mm, -1843 mm], [40 mm, -1843 mm], [40 mm, -1806 mm], [34 mm, -1798 mm], [0, -1798 mm], [0, -1800 mm], [33 mm, -1800 mm], [38.2 mm, -1806.6 mm], [38.2 mm, -1853.5 mm], [8.1 mm, -1853.5 mm]], corner: [0.3 mm, 2 mm, 0.3 mm, 0.8 mm, 0.8 mm, 0.5 mm, 6 mm, 4 mm, 0, 0, 3 mm, 5 mm, 1.5 mm, 0.3 mm]) }
+  // Deep-drawn housing and mounting flange.
+  body = revolve(profile_s, axis: y)
+  sketch socket_s on yz(39 mm) { o = rect(22 mm, 14 mm, center: [-1818 mm, 426 mm], corner: 2 mm) - rect(18 mm, 10 mm, center: [-1818 mm, 426 mm], corner: 1 mm) }
+  socket = extrude(socket_s, 13 mm)
+  sketch bearing_s on xz(1799.5 mm) { o = circle(r: 9 mm, center: [0, 426 mm]) - circle(r: 4.1 mm, center: [0, 426 mm]) }
+  bearing = extrude(bearing_s, 7.5 mm)
+  frame fan = place(origin: [0, -1869.5 mm, 426 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

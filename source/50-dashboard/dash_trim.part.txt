@@ -1,0 +1,17 @@
+partdown 3
+part "Trim strip" {
+  material "6061-T6"
+  color "#b9bdc2"
+  made by stamp then grind then coat
+  or made by laser then bend then grind
+  param centre = -330 mm in -400..500 mm "Middle of the strip"
+  param length = 416 mm in 60..450 mm "Strip length"
+  // Thin strip with the same curve as the surface of the dashboard.
+  param wall_body = 3 mm in 2..4 mm "Shell wall thickness"
+  use clear_gap_b = part("dash_form.part", share: wall_body)
+  surface_face = import("dash_form.part")
+  clear_gap = cut(import: clear_gap_b)
+  sketch limit_stop on xz(426 mm) { o = rect(length, 5 mm, center: [centre, 770.5 mm], corner: 0.7 mm) }
+  strip = cut(limit_stop, outside: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

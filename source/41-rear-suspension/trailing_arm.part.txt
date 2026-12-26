@@ -1,0 +1,81 @@
+partdown 3
+part "Rear trailing arm" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  mass 7.2 kg
+  param bearing_seat_diameter = 72 mm in 57.6..90 mm "Bearing housing diameter"
+  param bush_seat_diameter = 46 mm in 36.8..57.5 mm "Bush bore diameter"
+  param pivot_gap_diameter = 96 mm in 76.8..120 mm "Shaft joint clearance diameter"
+  param pivot_tube_diameter = 64 mm in 51.2..80 mm "Pivot tube diameter"
+  param arm_thickness = 62 mm in 49.6..77.5 mm "Arm thickness"
+  param hub_passage_diameter = 62 mm in 49.6..77.5 mm "Hub passage diameter"
+  // Cast body: pivot, arm and hub bore join in one outline.
+  sketch contour on yz(540 mm) { o = round(circle(d: 74 mm, center: [870 mm, 300 mm]) + slot(from: [870 mm, 300 mm], to: [1300 mm, 316 mm], width: 66 mm, end_width: 116 mm) + circle(d: 126 mm, center: [1300 mm, 316 mm]), 24 mm) }
+  body = extrude(contour, arm_thickness)
+  r_outline = fillet(edges(body.start, body.sides), 3 mm)
+  sketch seat_body_s on yz(600 mm) { o = circle(d: 124 mm, center: [1300 mm, 316 mm]) }
+  seat_body = extrude(seat_body_s, 68 mm)
+  sketch brake_s on yz(664 mm) { o = round(circle(d: 108 mm, center: [1300 mm, 316 mm]) + slot(from: [1300 mm, 316 mm], to: [1400 mm, 388 mm], width: 48 mm, end_width: 34 mm) + slot(from: [1300 mm, 316 mm], to: [1400 mm, 244 mm], width: 48 mm, end_width: 34 mm), 8 mm) }
+  brake_arms = extrude(brake_s, 26 mm)
+  sketch bearing_s on yz(664 mm) { o = circle(d: 98 mm, center: [1300 mm, 316 mm]) }
+  bearing = extrude(bearing_s, 64 mm)
+  pivot_pipe = tube(along: [[434 mm, 870 mm, 300 mm], [606 mm, 870 mm, 300 mm]], d: pivot_tube_diameter)
+  sketch corner_bead_s on xy(290 mm) { o = polygon([[442 mm, 862 mm], [560 mm, 862 mm], [560 mm, 1020 mm], [540 mm, 1020 mm]], corner: [6 mm, 0.5 mm, 0.5 mm, 10 mm]) }
+  corner_bead = extrude(corner_bead_s, 20 mm)
+  sketch damper_lug_inner_s on yz(540 mm) { o = slot(from: [1190 mm, 330 mm], to: [1190 mm, 392 mm], width: 62 mm, end_width: 38 mm) }
+  damper_lug_inner = extrude(damper_lug_inner_s, 13 mm)
+  sketch damper_lug_outer_s on yz(587 mm) { o = slot(from: [1190 mm, 330 mm], to: [1190 mm, 392 mm], width: 62 mm, end_width: 38 mm) }
+  damper_lug_outer = extrude(damper_lug_outer_s, 15 mm)
+  sketch hanger_hub_s on yz(535 mm) { o = circle(d: 28 mm, center: [1232 mm, 309 mm]) }
+  hanger_hub = extrude(hanger_hub_s, 7 mm)
+  sketch hose_lug_s on xz(-1040 mm) { o = round(rect(32 mm, 24 mm, center: [529 mm, 300 mm]) + circle(d: 26 mm, center: [524 mm, 300 mm]), 3 mm) }
+  hose_lug = extrude(hose_lug_s, 10 mm)
+  sketch cable_rest_s on xz(-1322 mm) { o = round(circle(d: 19 mm, center: [609.5 mm, 386 mm]) + rect(19 mm, 18 mm, center: [609.5 mm, 377 mm]), 2 mm) }
+  cable_rest = extrude(cable_rest_s, 16 mm)
+  // Casting radii.
+  r_seat = fillet(edges(seat_body, body, concave), 0.8 mm)
+  r_brake = fillet(edges(brake_arms, seat_body, concave), 5 mm)
+  r_bearing = fillet(edges(bearing, brake_arms, concave), 2 mm)
+  // Lightening pockets; a 14 mm web remains in the middle.
+  sketch pocket_outer_s on yz(602 mm) { o = slot(from: [948 mm, 303 mm], to: [1118 mm, 309 mm], width: 38 mm, end_width: 66 mm) }
+  pocket_outer = cut(pocket_outer_s, depth: 25 mm)
+  sketch pocket_inner_s on yz(563 mm) { o = slot(from: [1062 mm, 307 mm], to: [1118 mm, 309 mm], width: 56 mm, end_width: 66 mm) }
+  pocket_inner = cut(pocket_inner_s, depth: 23 mm)
+  sketch bead_s on yz(560 mm) { o = rect(8 mm, 76 mm, center: [1034 mm, 306 mm]) }
+  bead = extrude(bead_s, 42 mm)
+  r_pocket = fillet(edges(pocket_outer.floor, pocket_outer.walls), 6 mm)
+  r_pivot = fillet(edges(corner_bead, pivot_pipe, concave), 4 mm)
+  // Machined bores.
+  hose_hole = cut(along: [[524 mm, 1020 mm, 300 mm], [524 mm, 1050 mm, 300 mm]], d: 12 mm)
+  cable_hole = cut(along: [[609.5 mm, 1300 mm, 386 mm], [609.5 mm, 1330 mm, 386 mm]], d: 8.2 mm)
+  sketch pivot_gap_s on yz(664 mm) { o = circle(d: pivot_gap_diameter, center: [1300 mm, 316 mm]) }
+  pivot_gap = cut(pivot_gap_s, depth: 134 mm)
+  sketch hub_passage_s on yz(680 mm) { o = circle(d: hub_passage_diameter, center: [1300 mm, 316 mm]) }
+  hub_passage = cut(hub_passage_s, depth: 40 mm)
+  sketch bearing_seat_s on yz(740 mm) { o = circle(d: bearing_seat_diameter, center: [1300 mm, 316 mm]) }
+  bearing_seat = cut(bearing_seat_s, depth: 68 mm)
+  sketch caliper_screws_s on yz(700 mm) { o = circle(d: 11 mm, center: [1400 mm, 388 mm]) + circle(d: 11 mm, center: [1400 mm, 244 mm]) }
+  caliper_screws = cut(caliper_screws_s, depth: 50 mm)
+  pivot_hole = cut(along: [[425 mm, 870 mm, 300 mm], [615 mm, 870 mm, 300 mm]], d: 30 mm)
+  bush_seat_inner = cut(along: [[425 mm, 870 mm, 300 mm], [479 mm, 870 mm, 300 mm]], d: bush_seat_diameter)
+  bush_seat_outer = cut(along: [[561 mm, 870 mm, 300 mm], [615 mm, 870 mm, 300 mm]], d: bush_seat_diameter)
+  damper_hole = cut(along: [[530 mm, 1190 mm, 392 mm], [610 mm, 1190 mm, 392 mm]], d: 12.4 mm)
+  sketch hanger_hole_s on yz(561 mm) { o = circle(d: 10.1 mm, center: [1232 mm, 309 mm]) }
+  hanger_hole = cut(hanger_hole_s, depth: 31 mm)
+  speed_sensor_seat = cut(along: [[715 mm, 1278.787 mm, 337.213 mm], [715 mm, 1257.574 mm, 358.426 mm]], d: 8.1 mm)
+  sketch dust_shield_screws_s on yz(695 mm) { o = circle(d: 6.1 mm, center: [1354 mm, 355 mm]) + circle(d: 6.1 mm, center: [1354 mm, 277 mm]) }
+  dust_shield_screws = cut(dust_shield_screws_s, depth: 19 mm)
+  tolerance bearing_fit = size(bearing_seat.walls.near([700 mm, 1300 mm, 352 mm]), fit: "N7")
+  tolerance bush_fit_inner = size(bush_seat_inner.walls.near([450 mm, 870 mm, 323 mm]), fit: "H7")
+  tolerance bush_fit_outer = size(bush_seat_outer.walls.near([590 mm, 870 mm, 323 mm]), fit: "H7")
+  tolerance sensor_seat = size(speed_sensor_seat.walls, fit: "H8")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame pivot = place(origin: [520 mm, 870 mm, 300 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame hub = place(origin: [740 mm, 1300 mm, 316 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame caliper = place(origin: [680 mm, 1410 mm, 316 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame damper = place(origin: [570 mm, 1190 mm, 392 mm], z: [0, 0.0648, 0.9979], x: [1, 0, 0])
+  frame eye = place(origin: [570 mm, 1190 mm, 392 mm], z: [1, 0, 0], x: [0, 0.0648, 0.9979])
+  frame hanger = place(origin: [520 mm, 1232 mm, 309 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

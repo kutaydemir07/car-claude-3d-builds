@@ -1,0 +1,31 @@
+partdown 3
+part "Gear selector cradle" {
+  material "1018 steel"
+  color "#8f9296"
+  made by cast then machine
+  or made by machine, material "7075-T6"
+  use arm = part("gear_lever.part")
+  param body_d = 34 mm in 32..35 mm "Cradle diameter"
+  param journal_d = 16 mm in 14..18 mm "Journal diameter"
+  sketch body_s on xz(392 mm) { o = circle(d: body_d, center: [0, 436 mm]) }
+  body = extrude(body_s, 28 mm)
+  sketch journal_s on xz(380.5 mm) { o = circle(d: journal_d, center: [0, 436 mm]) }
+  journal = extrude(journal_s, 49.5 mm)
+  // Segment that locks the two rails that are not selected; only the selected jaw passes through the gap in its middle.
+  sketch circlip_s on xz(417.2 mm) { o = (circle(r: 40 mm, center: [0, 436 mm]) - circle(r: 14 mm, center: [0, 436 mm])) & polygon([[0, 440 mm], [-34 mm, 380 mm], [34 mm, 380 mm]]) - rect(10.8 mm, 40 mm, center: [0, 408 mm]) }
+  circlip = extrude(circlip_s, 5.6 mm)
+  sketch upper_s on xy(456 mm) { o = rect(12.8 mm, 22 mm, center: [0, -406 mm], corner: 5 mm) }
+  upper = cut(upper_s, depth: 20 mm)
+  sketch lower_s on xy(436 mm) { o = rect(10.8 mm, 20 mm, center: [0, -406 mm], corner: 4 mm) }
+  lower = cut(lower_s, depth: 20 mm)
+  sketch sphere_s on xz(406 mm) { o = path([0, 423.9 mm], arc([0, 448.1 mm], through: [12.1 mm, 436 mm])) }
+  // Seat of the lever's ball and the slots for the lever.
+  sphere = cut(sphere_s, axis: y)
+  pin_hole = cut(along: [[-18 mm, -406 mm, 436 mm], [18 mm, -406 mm, 436 mm]], d: arm.pin_d)
+  frame selector = place(origin: [0, -406 mm, 436 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame lever = place(origin: [0, -406 mm, 436 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // Fit and position tolerances.
+  tolerance journal = size(journal.near([0, -390 mm, 428 mm]), fit: "f7")
+  tolerance pin_seat = size(pin_hole.walls, fit: "H7")
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Coil bracket" {
+  material "1018 steel"
+  color "#b7bbc0"
+  made by stamp
+  or made by laser, material "304 stainless"
+  param length = 24 mm in 21.1..26.9 mm "Length"
+  // Bent sheet screwed to the head and the clamp round the coil.
+  sketch body_s on yz(74 mm) { o = polygon([[-1000 mm, 604 mm], [-996 mm, 604 mm], [-996 mm, 634 mm], [-930 mm, 634 mm], [-930 mm, 638 mm], [-996 mm, 638 mm], [-996 mm, 662 mm], [-1000 mm, 662 mm]], corner: [1 mm, 1 mm, 4 mm, 1 mm, 1 mm, 1 mm, 1 mm, 1 mm]) }
+  body = extrude(body_s, length)
+  sketch clamp_s on xz(942 mm) { o = circle(d: 61 mm, center: [102 mm, 670 mm]) - circle(d: 54.3 mm, center: [102 mm, 670 mm]) }
+  clamp = extrude(clamp_s, 20 mm)
+  sketch clamp_foot_s on xz(942 mm) { o = rect(28 mm, 9 mm, center: [90 mm, 638.5 mm]) }
+  clamp_foot = extrude(clamp_foot_s, 20 mm)
+  sketch clamp_inside_s on xz(963 mm) { o = circle(d: 54.3 mm, center: [102 mm, 670 mm]) }
+  clamp_inside = cut(clamp_inside_s, depth: 22 mm)
+  sketch screws_s on xz(1001 mm) { o = circle(d: 8.4 mm, center: [84 mm, 650 mm]) + circle(d: 8.4 mm, center: [86 mm, 616 mm]) }
+  screws = cut(screws_s, depth: 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

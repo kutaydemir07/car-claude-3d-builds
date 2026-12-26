@@ -1,0 +1,14 @@
+partdown 3
+part "Reservoir inlet valve" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#26282a"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param diameter = 17 mm in 15..18 mm "Flap diameter"
+  param part_thickness = 0.8 mm in 0.5..1 mm "Flap thickness"
+  sketch washer_s on xy(268 mm) { o = circle(d: diameter, center: [352 mm, 1860 mm]) }
+  washer = extrude(washer_s, part_thickness)
+  sketch stem_s on xy(268.5 mm) { o = circle(d: 3 mm, center: [352 mm, 1860 mm]) }
+  stem = extrude(stem_s, 2.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

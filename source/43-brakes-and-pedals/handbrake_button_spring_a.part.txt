@@ -1,0 +1,11 @@
+partdown 3
+part "Handbrake button spring lower coil" {
+  material "1018 steel"
+  color "#c9ccd1"
+  made by "cold coiling" then heat_treat
+  param wire_diameter = 0.9 mm in 0.72..1.13 mm "Wire diameter"
+  param spring_diameter = 6.1 mm in 4.88..7.63 mm "Mean coil diameter"
+  spring = tube(along: helix(d: spring_diameter, pitch: [0.945 mm, 0.945 mm, 4.725 mm], turns: [0.75, 0.34400], about: place(origin: [0, 0, 0.45 mm], z: [0, 0, 1], x: [1, 0, 0])), d: wire_diameter)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

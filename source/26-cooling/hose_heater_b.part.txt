@@ -1,0 +1,13 @@
+partdown 3
+part "Heater return hose" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#26282a"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param inner_d = 18.1 mm in 17.1..19.1 mm "Hose inner diameter"
+  param sheet_thickness = 3.95 mm in 2.5..5 mm "Hose wall thickness"
+  hose = tube(along: [[90 mm, -976 mm, 560 mm], [90 mm, -672 mm, 560 mm]], d: inner_d + 2 * sheet_thickness, bend: 10 mm)
+  // Inner space that fits over the spouts.
+  inner_part = cut(along: [[90 mm, -976 mm, 560 mm], [90 mm, -672 mm, 560 mm]], d: inner_d, bend: 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

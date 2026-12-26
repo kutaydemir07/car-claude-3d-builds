@@ -1,0 +1,10 @@
+partdown 3
+part "Flap pinion" {
+  material "360 brass"
+  color "#c9b458"
+  made by machine
+  or made by injection_mold, material "POM" (density: 1410 kg/m3)
+  sketch pinion_s on xy(2.5 mm) { o = turn(gear(10, module: 0.35 mm, backlash: 0.06 mm), -126 deg) }
+  pinion = extrude(pinion_s, 3.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

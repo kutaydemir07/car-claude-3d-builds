@@ -1,0 +1,16 @@
+partdown 3
+part "Pinion flange" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param plate_d = 84 mm in 80..90 mm "Flange diameter"
+  param seal_d = 34.9 mm in 30..40 mm "Seal face diameter"
+  sketch body_s on xy { o = polygon([[11.4 mm, -135 mm], [plate_d / 2, -135 mm], [plate_d / 2, -125 mm], [21 mm, -125 mm], [seal_d / 2, -123.5 mm], [seal_d / 2, -114.2 mm], [11.4 mm, -114.2 mm]], corner: [0.5 mm, 1 mm, 1 mm, 2 mm, 1 mm, 0.5 mm, 0.5 mm]) }
+  body = revolve(body_s, axis: y)
+  sketch spline_s on xz(136 mm) { o = spin(rect(2.8 mm, 2.8 mm, center: [11.3 mm, 0]), count: 16) }
+  spline_teeth = cut(spline_s, depth: 23 mm)
+  hole_cut = hole(body.back.near([24 mm, -125 mm, 24 mm]), at: [[24.042 mm, -125 mm, 24.042 mm], [-24.042 mm, -125 mm, 24.042 mm], [-24.042 mm, -125 mm, -24.042 mm], [24.042 mm, -125 mm, -24.042 mm]], thread: "M8")
+  frame axis_b = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, -1293.192 mm, -342.796 mm], z: [0, -0.020664, 0.999786], x: [0, 0.999786, 0.020664])
+}

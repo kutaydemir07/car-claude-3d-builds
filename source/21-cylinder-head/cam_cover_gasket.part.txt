@@ -1,0 +1,11 @@
+partdown 3
+part "Rocker cover gasket" {
+  material "NBR rubber" (density: 1200 kg/m3)
+  color "#1f2022"
+  made by mold
+  or made by injection_mold
+  param part_thickness = 1.5 mm in 1.32..1.68 mm "Thickness"
+  sketch gasket_s on xy(668 mm) { o = (rect(200 mm, 478 mm, center: [0, -1239 mm], corner: 6 mm) + rect(156 mm, 35 mm, center: [0, -1487.5 mm], corner: 4 mm)) - (rect(176 mm, 456 mm, center: [0, -1238 mm], corner: 6 mm) + rect(131 mm, 40 mm, center: [0, -1480 mm], corner: 4 mm)) - (circle(d: 6.8 mm, center: [-94 mm, -1460 mm]) + circle(d: 6.8 mm, center: [94 mm, -1460 mm]) + circle(d: 6.8 mm, center: [-94 mm, -1354 mm]) + circle(d: 6.8 mm, center: [94 mm, -1354 mm]) + circle(d: 6.8 mm, center: [-94 mm, -1242 mm]) + circle(d: 6.8 mm, center: [94 mm, -1242 mm]) + circle(d: 6.8 mm, center: [-94 mm, -1130 mm]) + circle(d: 6.8 mm, center: [94 mm, -1130 mm]) + circle(d: 6.8 mm, center: [-94 mm, -1016 mm]) + circle(d: 6.8 mm, center: [94 mm, -1016 mm]) + circle(d: 6.8 mm, center: [-72 mm, -1491 mm]) + circle(d: 6.8 mm, center: [72 mm, -1491 mm])) }
+  gasket = extrude(gasket_s, part_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

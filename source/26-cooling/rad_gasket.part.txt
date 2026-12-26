@@ -1,0 +1,11 @@
+partdown 3
+part "Radiator tank gasket" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#26282a"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param part_thickness = 1 mm in 0.8..1 mm "Gasket thickness"
+  sketch gasket_s on yz(283 mm) { o = rect(50 mm, 348 mm, center: [-1908 mm, 426 mm], corner: 9 mm) - rect(44 mm, 342 mm, center: [-1908 mm, 426 mm], corner: 6 mm) }
+  gasket = extrude(gasket_s, part_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

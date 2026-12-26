@@ -1,0 +1,13 @@
+partdown 3
+part "Control cable spool" {
+  material "POM" (density: 1410 kg/m3)
+  color "#e7e4da"
+  made by injection_mold
+  or made by turn, material "PA12"
+  use button = part("heater_knob.part")
+  // Pressed onto the knob's shaft; the control wire winds round it.
+  sketch profile on xz { o = polygon([[button.shaft_d / 2, -2.2 mm], [9.4 mm, -2.2 mm], [9.4 mm, -1.2 mm], [7.1 mm, -0.8 mm], [7.1 mm, 0.8 mm], [9.4 mm, 1.2 mm], [9.4 mm, 2.2 mm], [button.shaft_d / 2, 2.2 mm]]) }
+  roller = revolve(profile, axis: y)
+  tolerance hole_cut = size(roller.side(o.edge[7]), fit: "P9")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

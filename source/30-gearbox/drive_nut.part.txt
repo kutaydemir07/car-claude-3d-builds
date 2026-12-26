@@ -1,0 +1,13 @@
+partdown 3
+part "Flange nut" {
+  material "Steel 10.9" (density: 7850 kg/m3)
+  color "#b9bdc2"
+  bought
+  designation "EN 1661 M{d:mm}"
+  param d = 8 mm in 5..24 mm "Thread diameter"
+  sketch flange_s on xy { o = circle(d: 2.05 * d) - circle(d: d) }
+  flange_plate = extrude(flange_s, 0.18 * d)
+  sketch body_s on xy { o = ngon(6, across: 1.5 * d + 1 mm) - circle(d: d) }
+  body = extrude(body_s, 0.95 * d)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

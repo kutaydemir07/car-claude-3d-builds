@@ -1,0 +1,18 @@
+partdown 3
+part "Reel shaft" {
+  material "Zinc alloy" (density: 6600 kg/m3)
+  color "#a9adb3"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  // The Z axis is the shaft; the end of the belt goes into its slot.
+  sketch body_s on xy(-23.1 mm) { o = circle(d: 17 mm) - rect(1.8 mm, 9 mm, center: [0, -5 mm]) }
+  body = extrude(body_s, 46.2 mm)
+  sketch shaft_s on xy(-26.5 mm) { o = circle(d: 10 mm) }
+  // Ends that turn in the bearings.
+  shaft = extrude(shaft_s, 53.1 mm)
+  tolerance shaft_fit = size(shaft.sides, fit: "e8")
+  sketch square_s on xy(26.5 mm) { o = rect(6 mm, 6 mm) }
+  // Square end that seats ratchet and spring hub.
+  square = extrude(square_s, 10.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

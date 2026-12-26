@@ -1,0 +1,13 @@
+partdown 3
+part "Adhesive balance weight" {
+  material "Zinc" (density: 7100 kg/m3)
+  color "#a9adb1"
+  made by cast
+  or made by stamp, material "1018 steel"
+  param part_thickness = 3.4 mm in 2.5..4 mm "Thickness"
+  sketch strip_s on yz(12 mm) { o = (circle(r: 205.9 mm) - circle(r: 205.9 mm - part_thickness)) & polygon([[0, 0], [-52 mm, -230 mm], [52 mm, -230 mm]]) - repeat(rect(1.2 mm, 2.2 mm), at: [[-32 mm, -199.956 mm], [-16 mm, -201.867 mm], [0, -202.5 mm], [16 mm, -201.867 mm], [32 mm, -199.956 mm]]) }
+  // Strip that breaks into five-gram pieces.
+  strip = extrude(strip_s, 15 mm)
+  frame o = place(origin: [-740 mm, 1300 mm, -316 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

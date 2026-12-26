@@ -1,0 +1,18 @@
+partdown 3
+part "Horn pad" {
+  material "TPE" (density: 1050 kg/m3)
+  color "#1d1f22"
+  made by injection_mold
+  or made by mold, material "Polyurethane" (density: 1200 kg/m3)
+  param sheet_thickness = 2.6 mm in 2..3.5 mm "Cover wall thickness"
+  sketch p_s on xy(-15 mm) { o = offset(round(polygon([[-60 mm, 52 mm], [60 mm, 52 mm], [58 mm, -34 mm], [26 mm, -54 mm], [-26 mm, -54 mm], [-58 mm, -34 mm]]), 14 mm), 0) }
+  hub = extrude(p_s, 24 mm, draft: 6 deg)
+  soft = fillet(edges(hub.end, hub.sides), 6 mm)
+  sketch i_s on xy(9 mm - 1.6 * sheet_thickness) { o = offset(round(polygon([[-60 mm, 52 mm], [60 mm, 52 mm], [58 mm, -34 mm], [26 mm, -54 mm], [-26 mm, -54 mm], [-58 mm, -34 mm]]), 14 mm), -4.6 mm) }
+  // Hollow cover that the airbag opens.
+  inner_part = cut(i_s, depth: 24 mm)
+  sketch y_s on xy(9 mm - 1.6 * sheet_thickness + 1.6 mm) { o = stroke([[-44 mm, -4 mm], [44 mm, -4 mm]], width: 1 mm) + stroke([[0, 20 mm], [0, -40 mm]], width: 1 mm) }
+  tear_line = cut(y_s, depth: 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

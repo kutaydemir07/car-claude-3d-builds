@@ -1,0 +1,12 @@
+partdown 3
+part "Heater core header plate" {
+  material "3003 aluminium" (density: 2730 kg/m3)
+  color "#c9ced3"
+  made by stamp then braze
+  or made by laser then braze
+  param spot = 45.5 mm in -120..60 mm "X position"
+  sketch sheet_s on yz(spot) { o = rect(38 mm, 114 mm, center: [-536 mm, 574 mm], corner: 2 mm) - repeat(rect(28.2 mm, 2.2 mm, corner: 1.05 mm), at: [[-536 mm, 526 mm], [-536 mm, 535.6 mm], [-536 mm, 545.2 mm], [-536 mm, 554.8 mm], [-536 mm, 564.4 mm], [-536 mm, 574 mm], [-536 mm, 583.6 mm], [-536 mm, 593.2 mm], [-536 mm, 602.8 mm], [-536 mm, 612.4 mm], [-536 mm, 622 mm]]) }
+  // Plate through which the eleven tubes pass.
+  sheet = extrude(sheet_s, 1.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

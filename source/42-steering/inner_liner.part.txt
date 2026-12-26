@@ -1,0 +1,12 @@
+partdown 3
+part "Inner tie rod joint liner" {
+  material "POM" (density: 1410 kg/m3)
+  color "#e4e1d6"
+  made by injection_mold
+  or made by turn, material "PA66" (density: 1140 kg/m3)
+  param sheet_thickness = 1.1 mm in 0.8..1.12 mm "Bearing wall thickness"
+  sketch y_s on xy(215 mm) { o = (circle(r: 12.05 mm + sheet_thickness, center: [335 mm, -1415 mm]) - circle(r: 12.05 mm, center: [335 mm, -1415 mm])) & rect(18 mm, 14 mm, center: [331.6 mm, -1408 mm]) }
+  // Plastic liner that holds the ball without play.
+  bearing = revolve(y_s, axis: x, at: -1415 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

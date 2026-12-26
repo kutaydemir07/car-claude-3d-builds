@@ -1,0 +1,26 @@
+partdown 3
+part "Air filter box lower half" {
+  material "PA66-GF30" (density: 1370 kg/m3)
+  color "#26282b"
+  made by injection_mold
+  or made by print, material "PA12"
+  param length = 120 mm in 106..134 mm "Length"
+  param height = 142 mm in 125..159 mm "Height"
+  param width = 96 mm in 84.5..108 mm "Width"
+  sketch body_s on xy(442 mm) { o = rect(width, height, center: [384 mm, -1797 mm], corner: 10 mm) }
+  body = extrude(body_s, length)
+  sketch flange_s on xy(556 mm) { o = rect(100 mm, 150 mm, center: [386 mm, -1797 mm], corner: 12 mm) }
+  flange_plate = extrude(flange_s, 6 mm)
+  // Air inlet that reaches to the nose.
+  nose = tube(along: [[390 mm, -1862 mm, 500 mm], [390 mm, -1948 mm, 500 mm]], d: 58 mm)
+  // Three feet fastened to the rail.
+  sketch feet_s on xy(430 mm) { o = circle(d: 26 mm, center: [356 mm, -1846 mm]) + circle(d: 26 mm, center: [412 mm, -1846 mm]) + circle(d: 26 mm, center: [384 mm, -1746 mm]) }
+  feet = extrude(feet_s, 13 mm)
+  r_nose = fillet(edges(nose, body, concave), 3 mm)
+  sketch inner_s on xy(563 mm) { o = rect(89.6 mm, 135.6 mm, center: [384 mm, -1797 mm], corner: 7 mm) }
+  inner_part = cut(inner_s, depth: 118 mm)
+  nose_inside = cut(along: [[390 mm, -1855 mm, 500 mm], [390 mm, -1949 mm, 500 mm]], d: 52 mm)
+  sketch foot_screws_s on xy(443 mm) { o = circle(d: 8 mm, center: [356 mm, -1846 mm]) + circle(d: 8 mm, center: [412 mm, -1846 mm]) + circle(d: 8 mm, center: [384 mm, -1746 mm]) }
+  foot_screws = cut(foot_screws_s, depth: 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

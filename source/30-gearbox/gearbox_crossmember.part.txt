@@ -1,0 +1,21 @@
+partdown 3
+part "Gearbox crossmember" {
+  material "1018 steel"
+  color "#7d8187"
+  made by stamp then coat
+  or made by laser then bend then weld, material "1018 steel"
+  param sheet = 4 mm in 3..5 mm "Sheet thickness"
+  param width = 70 mm in 60..74 mm "Crossmember width"
+  let stripe = [[-172 mm, 204 mm], [-117 mm, 204 mm], [-90 mm, 230 mm], [90 mm, 230 mm], [117 mm, 204 mm], [172 mm, 204 mm]]
+  sketch profile_s on xz(410 mm) { o = round(stroke(stripe, width: sheet), 1.5 mm) }
+  // Bent sheet that passes below the tunnel.
+  profile = extrude(profile_s, width)
+  sketch edge_s on xz(410 mm) { o = round(stroke([[-130 mm, 200 mm], [-113 mm, 200 mm], [-87 mm, 224.5 mm], [87 mm, 224.5 mm], [113 mm, 200 mm], [130 mm, 200 mm]], width: 9 mm), 1.5 mm) }
+  front_edge = extrude(edge_s, 3 mm)
+  rear_edge = repeat(front_edge, count: 2, by: [0, -67 mm, 0])
+  body_hole = hole(profile.bottom.near([150 mm, -445 mm, 202 mm]), at: [[150 mm, -460 mm, 202 mm], [150 mm, -430 mm, 202 mm], [-150 mm, -460 mm, 202 mm], [-150 mm, -430 mm, 202 mm]], d: 10.6 mm)
+  mount_hole = hole(profile.top.near([0, -445 mm, 232 mm]), at: [[50 mm, -445 mm, 232 mm], [-50 mm, -445 mm, 232 mm]], d: 10.6 mm)
+  frame body_bolt = axis(body_hole, at: profile.bottom.near([150 mm, -445 mm, 202 mm]))
+  frame mount_bolt = axis(mount_hole, at: profile.bottom.near([0, -445 mm, 228 mm]))
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

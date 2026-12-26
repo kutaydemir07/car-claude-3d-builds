@@ -1,0 +1,23 @@
+partdown 3
+part "Wheel brace" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#b2b6ba"
+  made by forge then machine then heat_treat
+  or made by machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param shaft_d = 14 mm in 12..16 mm "Arm diameter"
+  param socket = 17.3 mm in 17.1..19.4 mm "Socket opening"
+  arm = tube(along: [[575 mm, 1768 mm, 470.4 mm], [575 mm, 1990 mm, 470.4 mm], [575 mm, 1990 mm, 520 mm]], d: shaft_d, bend: 24 mm)
+  // Forged flat end of the arm: the round section runs into the flat section without a step.
+  sketch passage_head on xz(-1768 mm) { o = circle(d: shaft_d, center: [575 mm, 470.4 mm]) }
+  sketch passage_end on xz(-1742 mm) { o = rect(17 mm, 5.6 mm, center: [575 mm, 470.4 mm], corner: 2.6 mm) }
+  passage = loft([passage_head, passage_end])
+  // End that takes off the centre cap, it gets thinner towards its edge.
+  sketch mouth_end on xz(-1721 mm) { o = rect(18 mm, 2 mm, center: [575 mm, 470.4 mm], corner: 0.8 mm) }
+  end_piece = loft([passage_end, mouth_end])
+  sketch l_s on xy(512 mm) { o = circle(d: 26 mm, center: [575 mm, 1990 mm]) }
+  socket_body = extrude(l_s, 32 mm)
+  edge_part = chamfer(edges(socket_body.end + socket_body.start), 1.5 mm)
+  sketch a_s on xy(545 mm) { o = move(ngon(6, across: socket), by: [575 mm, 1990 mm]) }
+  mouth = cut(a_s, depth: 22 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Lower spring seat" {
+  material "1018 steel"
+  color "#2f3337"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  param outer_diameter = 110.8 mm in 88.64..138.5 mm "Outer diameter"
+  sketch plate_s on xz(0) { o = polygon([[25 mm, -172 mm], [27 mm, -172 mm], [27 mm, -160 mm], [34 mm, -152 mm], [44 mm, -148 mm], [53.4 mm, -148 mm], [outer_diameter / 2, -139 mm], [53.4 mm, -139 mm], [51.4 mm, -145.6 mm], [42 mm, -145.6 mm], [32 mm, -150 mm], [25 mm, -157 mm]], corner: [0, 0.8 mm, 4 mm, 6 mm, 6 mm, 3 mm, 0.8 mm, 0.8 mm, 3 mm, 6 mm, 6 mm, 0]) }
+  plate = revolve(plate_s, axis: y, at: 0)
+  // Weld bead.
+  sketch weld_s on xz(0) { o = polygon([[25 mm, -171.5 mm], [25 mm, -175.5 mm], [28.4 mm, -171.5 mm], [27 mm, -169.5 mm]]) }
+  weld = revolve(weld_s, axis: y, at: 0)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

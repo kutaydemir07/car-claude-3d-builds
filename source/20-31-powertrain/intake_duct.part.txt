@@ -1,0 +1,12 @@
+partdown 3
+part "Intake air duct" {
+  material "NBR rubber" (density: 1200 kg/m3)
+  color "#1f2022"
+  made by mold
+  or made by injection_mold
+  param outer_diameter = 82 mm in 72.2..91.8 mm "Outer diameter"
+  // Rubber bellows duct from the flow meter to the throttle body. Drawn on its fixed path.
+  channel = tube(along: [[384 mm, -1656 mm, 640 mm], [384 mm, -1613 mm, 640 mm], [262 mm, -1545 mm, 692 mm], [262 mm, -1504 mm, 692 mm]], d: outer_diameter, bend: 46 mm)
+  inner_part = cut(along: [[384 mm, -1657 mm, 640 mm], [384 mm, -1613 mm, 640 mm], [262 mm, -1545 mm, 692 mm], [262 mm, -1503 mm, 692 mm]], d: 72.4 mm, bend: 46 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

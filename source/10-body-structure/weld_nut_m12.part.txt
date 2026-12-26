@@ -1,0 +1,12 @@
+partdown 3
+part "Weld nut M12" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "M12 weld nut"
+  param length_nut = 10 mm in 8.5..11.5 mm "Nut length"
+  sketch s_s on xy(427.2 mm) { o = move(ngon(6, across: 19 mm), by: [370 mm, 870 mm]) - circle(d: 12.1 mm, center: [370 mm, 870 mm]) }
+  nut = extrude(s_s, length_nut)
+  chamfer_edge = chamfer(edges(nut.end, nut.sides), 1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

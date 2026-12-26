@@ -1,0 +1,13 @@
+partdown 3
+part "Washer pump" {
+  material "1018 steel"
+  color "#5a6067"
+  bought
+  designation "Washer pump 12 V"
+  param length_mouth = 15.8 mm in 13.43..18.17 mm "Mouth length"
+  param diameter_pump = 28 mm in 23.8..32.2 mm "Pump diameter"
+  pump = tube(along: [[520 mm, -1731 mm, 470 mm], [520 mm, -1731 mm, 520 mm]], d: diameter_pump)
+  sketch mouth_s on xz(1732 mm) { o = circle(d: 12 mm, center: [520 mm, 480 mm]) }
+  mouth = extrude(mouth_s, length_mouth)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

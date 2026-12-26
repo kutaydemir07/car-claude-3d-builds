@@ -1,0 +1,22 @@
+partdown 3
+part "Outer shaft joint" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param ball_d = 16 mm in 14..17 mm "Ball diameter"
+  sketch profile on xy { o = polygon([[610 mm, 0], [603 mm, 39 mm], [622 mm, 39 mm], [624 mm, 42 mm], [644 mm, 42 mm], [660 mm, 26 mm], [672 mm, 24 mm], [672 mm, 12.9 mm], [737 mm, 12.9 mm], [737 mm, 9.9 mm], [753 mm, 9.9 mm], [753 mm, 0]], corner: [0, 1 mm, 1 mm, 1 mm, 8 mm, 3 mm, 0.5 mm, 0.3 mm, 1 mm, 0.3 mm, 1.5 mm, 0]) }
+  // Spherical bowl and the splined stub that goes into the hub.
+  bowl = revolve(profile, axis: x)
+  sketch seat_s on xy { o = path([597.85 mm, 0], arc([658.15 mm, 0], through: [628 mm, 30.15 mm])) }
+  seat_b = cut(seat_s, axis: x)
+  sketch mouth_s on xy { o = polygon([[602 mm, 0], [602 mm, 29.5 mm], [609 mm, 29.5 mm], [613.5 mm, 26.4 mm], [613.5 mm, 0]]) }
+  mouth = cut(mouth_s, axis: x)
+  // Six arc-shaped ball grooves with offset centres.
+  groove = cut(along: spline([[606.819 mm, 18.827 mm, 0], [611.02 mm, 22.126 mm, 0], [615.804 mm, 24.504 mm, 0], [620.97 mm, 25.86 mm, 0], [626.305 mm, 26.14 mm, 0], [631.585 mm, 25.331 mm, 0], [636.59 mm, 23.466 mm, 0], [641.113 mm, 20.624 mm, 0]]), d: ball_d + 0.5 mm)
+  groove_set = spin(groove, count: 6, about: x)
+  sketch spline_s on yz(674 mm) { o = spin(rect(1.5 mm, 2.2 mm, center: [0, 12.7 mm]), count: 24) }
+  spline_teeth = extrude(spline_s, 62 mm)
+  frame cup = place(origin: [628 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, -1300 mm, -316 mm], z: [0, 0, 1], x: [0, 1, 0])
+}

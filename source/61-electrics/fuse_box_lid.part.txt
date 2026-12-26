@@ -1,0 +1,17 @@
+partdown 3
+part "Fuse box cover" {
+  material "ABS"
+  color "#1f2124"
+  made by injection_mold
+  or made by print, material "ABS"
+  mass 0.1 kg
+  param depth = 18 mm in 14.4..22.5 mm "Depth"
+  sketch skirt_s on xy(738 mm) { o = rect(99.2 mm, 75.6 mm, center: [-385 mm, -708.8 mm], corner: 7 mm) - rect(94.6 mm, 79.3 mm, center: [-385 mm, -704.65 mm], corner: 5 mm) }
+  skirt = extrude(skirt_s, depth)
+  sketch roof_s on xy(742.1 mm) { o = rect(99.2 mm, 75.6 mm, center: [-385 mm, -708.8 mm], corner: 7 mm) }
+  roof = extrude(roof_s, 13.9 mm)
+  sketch inner_s on xy(753.6 mm) { o = rect(92 mm, 70.4 mm, center: [-385 mm, -707.8 mm], corner: 4 mm) }
+  inner_part = cut(inner_s, depth: 13.6 mm)
+  r = fillet(edges(roof.end, roof.sides), 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

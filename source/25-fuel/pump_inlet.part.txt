@@ -1,0 +1,17 @@
+partdown 3
+part "Pump inlet cover" {
+  material "PPS GF40" (density: 1650 kg/m3)
+  color "#4a4338"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param mouth_d = 11 mm in 9..13 mm "Suction opening"
+  sketch body_s on xz(-1860 mm) { o = polygon([[326 mm, 286 mm], [335 mm, 286 mm], [335 mm, 290.05 mm], [343.85 mm, 290.05 mm], [343.85 mm, 298 mm], [326 mm, 298 mm]]) }
+  body = revolve(body_s, axis: y, at: 326 mm)
+  // Way from the strainer to the impeller's channel.
+  inlet = cut(along: [[326 mm, 1860 mm, 285 mm], [326 mm, 1860 mm, 291.5 mm]], d: mouth_d)
+  passage = cut(along: [[330.4 mm, 1860 mm, 291 mm], [338.7 mm, 1860 mm, 296 mm], [338.7 mm, 1860 mm, 298.5 mm]], d: 4 mm, bend: 2.1 mm)
+  sketch channel_s on xz(-1860 mm) { o = circle(r: 2 mm, center: [338.7 mm, 298 mm]) }
+  channel = cut(channel_s, axis: y, at: 326 mm)
+  bearing = cut(along: [[326 mm, 1860 mm, 293.4 mm], [326 mm, 1860 mm, 299 mm]], d: 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

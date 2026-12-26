@@ -1,0 +1,12 @@
+partdown 3
+part "Rack bellows tie rod mouth" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#1d1f21"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param neck_d = 16.1 mm in 16..18 mm "Tie rod mouth"
+  // Swings with the tie rod in the ring, about the ball centre.
+  sketch dome_s on xy(215 mm) { o = path([345.386 mm, -1398.378 mm], arc([352.871 mm, -1415 mm + neck_d / 2], through: [349.566 mm, -1401.885 mm]), line([368 mm, -1415 mm + neck_d / 2]), line([368 mm, -1405.4 mm]), line([353.339 mm, -1405.4 mm]), arc([345.969 mm, -1397.445 mm], through: [350.139 mm, -1400.883 mm])) }
+  dome = revolve(dome_s, axis: x, at: -1415 mm)
+  frame inner = place(origin: [335 mm, -1415 mm, 215 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

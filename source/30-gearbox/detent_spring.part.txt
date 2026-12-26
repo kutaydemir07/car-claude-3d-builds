@@ -1,0 +1,11 @@
+partdown 3
+part "Detent spring" {
+  material "51CrV4 spring steel" (density: 7850 kg/m3)
+  color "#b6babe"
+  bought
+  designation "5.6 x 1 x 18 mm"
+  param diameter = 4.6 mm in 4..5 mm "Spring diameter"
+  param wire_d = 1 mm in 0.7..1.2 mm "Wire diameter"
+  spring = tube(along: helix(d: diameter, pitch: 2.1 mm, turns: 8), d: wire_d)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

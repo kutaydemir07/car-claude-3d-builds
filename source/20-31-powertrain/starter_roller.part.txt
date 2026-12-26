@@ -1,0 +1,13 @@
+partdown 3
+part "Clutch roller" {
+  material "100Cr6 bearing steel" (density: 7850 kg/m3)
+  color "#c9cdd1"
+  made by machine
+  or made by turn, material "304 stainless"
+  param part_thickness = 9.3 mm in 8.18..10.4 mm "Thickness"
+  param outer_diameter = 4 mm in 3.52..4.48 mm "Outer diameter"
+  sketch s on xy { o = circle(d: outer_diameter) }
+  roller = extrude(s, part_thickness)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  tolerance diameter_t = size(roller.sides, fit: "h6")
+}

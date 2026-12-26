@@ -1,0 +1,20 @@
+partdown 3
+part "Flange bolt" {
+  material "Steel 10.9" (density: 7850 kg/m3)
+  color "#b9bdc2"
+  bought
+  designation "EN 1665 M{d:mm} x {length:mm} 10.9"
+  param d = 8 mm in 5..14 mm "Thread diameter"
+  param length = 25 mm in 8..120 mm "Length"
+  let mouth = 1.5 * d + 1 mm
+  sketch flange_s on xy { o = circle(d: 2.05 * d) }
+  // Washer-shaped flange below the head.
+  flange_plate = extrude(flange_s, 0.18 * d)
+  sketch head_s on xy { o = ngon(6, across: mouth) }
+  head = extrude(head_s, 0.72 * d)
+  head_chamfer = chamfer(edges(head.end), 0.07 * d)
+  sketch body_s on xy { o = circle(d: 0.985 * d) }
+  body = extrude(body_s, length, down: true)
+  end_piece = chamfer(edges(body.end), 0.12 * d)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

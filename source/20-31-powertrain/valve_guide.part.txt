@@ -1,0 +1,14 @@
+partdown 3
+part "Valve guide" {
+  material "Bearing bronze" (density: 8800 kg/m3)
+  color "#b08a4f"
+  made by turn
+  or made by machine, material "360 brass"
+  param inner_diameter = 7 mm in 6..8 mm "Valve stem hole"
+  param outer_diameter = 13 mm in 12..14 mm "Outer diameter"
+  sketch guide_s on xz { o = polygon([[inner_diameter / 2, 0], [outer_diameter / 2 - 1.1 mm, 0], [outer_diameter / 2, 5 mm], [outer_diameter / 2, 34 mm], [outer_diameter / 2 - 0.9 mm, 35 mm], [inner_diameter / 2, 35 mm]]) }
+  guide_piece = revolve(guide_s, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  tolerance inner_t = size(guide_piece.near([inner_diameter / 2, 0, 20 mm]), fit: "H7")
+  tolerance outer_t = size(guide_piece.near([outer_diameter / 2, 0, 20 mm]), fit: "r6")
+}

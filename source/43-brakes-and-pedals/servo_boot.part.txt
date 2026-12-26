@@ -1,0 +1,11 @@
+partdown 3
+part "Servo boot" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  param outer_diameter = 58.4 mm in 46.72..73 mm "Outer diameter"
+  sketch bellows_s on xy(735 mm) { o = polygon([[357.3 mm, -645 mm], [357.3 mm, -640.8 mm], [354.3 mm, -640.8 mm], [347 mm, -634 mm], [350 mm, -628 mm], [343 mm, -622 mm], [345 mm, -616 mm], [337 mm, -611 mm], [337 mm, -608 mm], [339 mm, -608 mm], [347.5 mm, -614 mm], [346 mm, -621 mm], [352.5 mm, -627 mm], [350 mm, -634 mm], [330 mm + outer_diameter / 2, -638 mm], [330 mm + outer_diameter / 2, -645 mm]]) }
+  bellows = revolve(bellows_s, axis: y, at: 330 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

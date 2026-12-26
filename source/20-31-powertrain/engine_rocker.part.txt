@@ -1,0 +1,26 @@
+partdown 3
+part "Rocker arm" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#8d9399"
+  made by forge then machine
+  or made by machine, material "1018 steel"
+  param shaft_diameter = 16 mm in 14..18 mm "Shaft hole diameter"
+  param shoe_diameter = 20 mm in 19..21 mm "Shoe face diameter"
+  // Curved shoe that runs on the cam, hub, and the fork end that carries the adjusting eccentric.
+  sketch arm_s on xy(-6.5 mm) { o = round(slot(from: [0, -3 mm], to: [-34.012 mm, 11.92 mm], width: 17 mm, end_width: shoe_diameter) + slot(from: [0, -4 mm], to: [23.756 mm, 4.443 mm], width: 15 mm, end_width: 7 mm) + circle(d: 9.4 mm, center: [24.556 mm, 7.643 mm]) + circle(d: 26 mm), 2 mm) }
+  arm = extrude(arm_s, 13 mm)
+  sketch hub_s on xy(-9 mm) { o = circle(d: 25 mm) }
+  hub = extrude(hub_s, 18 mm)
+  hole_cut = hole(hub.end, at: [0, 0], d: shaft_diameter)
+  // Fork and pin of the adjusting eccentric.
+  sketch fork_s on xy(2.7 mm) { o = circle(d: 15 mm, center: [25.156 mm, 7.643 mm]) }
+  fork = cut(fork_s, depth: 5.4 mm)
+  sketch pin_s on xy { o = circle(d: 4 mm, center: [24.556 mm, 7.643 mm]) }
+  pin_hole = cut(pin_s, depth: 20 mm, both: true)
+  oil_hole = cut(along: [[0, 0, 0], [-25.509 mm, 5.94 mm, 0]], d: 2.4 mm)
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame shoe = place(origin: [-34.012 mm, 11.92 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame end_piece = place(origin: [24.556 mm, 7.643 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  tolerance hole_t = size(hole_cut.wall, fit: "F7")
+  tolerance pin_t = size(pin_hole.walls, fit: "H7")
+}

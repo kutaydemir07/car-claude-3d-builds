@@ -1,0 +1,11 @@
+partdown 3
+part "Taper roller" {
+  material "100Cr6 bearing steel" (density: 7810 kg/m3)
+  color "#e2e5e8"
+  bought
+  designation ""
+  param length = 9 mm in 7..10 mm "Roller length"
+  sketch profile_s on xz { o = polygon([[0, -length / 2], [3.473 mm, -length / 2], [3.767 mm, length / 2], [0, length / 2]], corner: [0, 0.35 mm, 0.35 mm, 0]) }
+  roller = revolve(profile_s, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

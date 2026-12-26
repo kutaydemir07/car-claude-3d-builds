@@ -1,0 +1,73 @@
+partdown 3
+part "Gearbox rear cover" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bc"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param bearing_d = 62 mm in 52..72 mm "Rear bearing bore"
+  param seal_d = 50 mm in 45..55 mm "Seal bore"
+  param flange_width = 19 mm in 16..24 mm "Flange width"
+  use data = part("layshaft.part")
+  let shell_body = formula(e, is: offset(slot(from: [0, 350 mm], to: [0, (350 mm - data.halfshaft_between)], width: 140 mm, end_width: 132 mm) + rect(84 mm, 44 mm, center: [0, 414 mm], corner: 10 mm), e))
+  // Flange that bolts to the case.
+  sketch flange_s on xz(533 mm) { o = shell_body(flange_width) }
+  flange_plate = extrude(flange_s, 10.5 mm)
+  sketch head_s on xz(534 mm) { o = slot(from: [0, 350 mm], to: [0, 285 mm], width: 136 mm, end_width: 116 mm) }
+  sketch middle_s on xz(470 mm) { o = slot(from: [0, 350 mm], to: [0, 342 mm], width: 100 mm, end_width: 94 mm) }
+  // Body that narrows towards the output bearing.
+  cone_face = loft([middle_s, head_s])
+  // Seat of rear bearing and seal.
+  sketch nose_s on xz(380 mm) { o = circle(r: 42 mm, center: [0, 350 mm]) }
+  nose = extrude(nose_s, 94 mm)
+  // Channel for the three shift rails.
+  sketch channel_s on xz(452 mm) { o = rect(66 mm, 46 mm, center: [0, 405 mm], corner: 12 mm) }
+  channel = extrude(channel_s, 84 mm)
+  // Room in which the shift jaws work and the bolt lugs of the cover.
+  sketch tower_s on xy(380 mm) { o = round(rect(68 mm, 77 mm, center: [0, -418.5 mm], corner: 10 mm) + repeat(circle(r: 7.5 mm), at: [[35.5 mm, -446 mm], [-35.5 mm, -446 mm], [35.5 mm, -391 mm], [-35.5 mm, -391 mm]]), 3 mm) }
+  tower = extrude(tower_s, 56 mm)
+  // Bearing of the speedometer gear.
+  km_bearing = tube(along: [[12 mm, -430 mm, 323.34 mm], [-62 mm, -430 mm, 323.34 mm]], d: 30 mm)
+  // Flat foot that takes the mount.
+  sketch foot_s on xy(288 mm) { o = rect(96 mm, 62 mm, center: [0, -445 mm], corner: 12 mm) }
+  foot = extrude(foot_s, 32 mm)
+  sketch inner_head_s on xz(545 mm) { o = slot(from: [0, 350 mm], to: [0, 285 mm], width: 122 mm, end_width: 102 mm) }
+  sketch inner_middle_s on xz(472 mm) { o = slot(from: [0, 350 mm], to: [0, 342 mm], width: 86 mm, end_width: 80 mm) }
+  // Hollow cone.
+  inner_cone = cut(loft: [inner_middle_s, inner_head_s])
+  sketch inner_nose_s on xz(474 mm) { o = circle(r: 32 mm, center: [0, 350 mm]) }
+  inner_nose = cut(inner_nose_s, depth: 71.5 mm)
+  sketch bearing_seat_s on xz(404 mm) { o = circle(d: bearing_d, center: [0, 350 mm]) }
+  bearing_seat_b = cut(bearing_seat_s, depth: 17 mm)
+  sketch seal_seat_s on xz(388 mm) { o = circle(d: seal_d, center: [0, 350 mm]) }
+  seal_seat_b = cut(seal_seat_s, depth: 9 mm)
+  sketch rod_seat_s on xz(545 mm) { o = repeat(circle(d: 12.1 mm), at: [[-19 mm, 415 mm], [0, 415 mm], [19 mm, 415 mm]]) }
+  rod_seat = cut(rod_seat_s, depth: 105 mm)
+  sketch chamber_s on xy(437 mm) { o = rect(60 mm, 67 mm, center: [0, -418.5 mm], corner: 5 mm) }
+  // Room of the jaws.
+  chamber = cut(chamber_s, depth: 48 mm)
+  // Front bearing bridge of the selector cradle.
+  sketch bearing_bridge_s on xz(424 mm) { o = rect(62 mm, 10.5 mm, center: [0, 430.75 mm]) }
+  bearing_bridge = extrude(bearing_bridge_s, 6 mm)
+  sketch cradle_bearing_s on xz(431 mm) { o = circle(r: 8.1 mm, center: [0, 436 mm]) }
+  cradle_bearing = cut(cradle_bearing_s, depth: 53 mm)
+  km_hole = cut(along: [[15 mm, -430 mm, 323.34 mm], [-63 mm, -430 mm, 323.34 mm]], d: 20.6 mm)
+  flange_hole = hole(flange_plate.back, at: [[81 mm, -533 mm, 352 mm], [-81 mm, -533 mm, 352 mm], [77 mm, -533 mm, 274 mm], [-77 mm, -533 mm, 274 mm], [47.4 mm, -533 mm, 214.3 mm], [-47.4 mm, -533 mm, 214.3 mm], [54 mm, -533 mm, 420 mm], [-54 mm, -533 mm, 420 mm]], d: 8.5 mm)
+  tower_thread = hole(tower.top.near([35.5 mm, -446 mm, 436 mm]), at: [[35.5 mm, -446 mm, 436 mm], [-35.5 mm, -446 mm, 436 mm], [35.5 mm, -391 mm, 436 mm], [-35.5 mm, -391 mm, 436 mm]], thread: "M6", depth: 14 mm)
+  mount_thread = hole(foot.bottom, at: [[34 mm, -445 mm, 288 mm], [-34 mm, -445 mm, 288 mm]], thread: "M10", depth: 19 mm)
+  frame flange_bolt = axis(flange_hole, at: flange_plate.back)
+  frame mount = axis(mount_thread, at: foot.bottom)
+  frame km_place = place(origin: [-62 mm, -430 mm, 323.34 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame bearing = place(origin: [0, -403 mm, 350 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame seal = place(origin: [0, -387 mm, 350 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame propshaft = place(origin: [0, -345 mm, 350 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame lever = place(origin: [0, -406 mm, 436 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame selector = place(origin: [0, -406 mm, 436 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // Fit and position tolerances.
+  datum A = face(flange_plate.start)
+  tolerance bearing_seat = size(bearing_seat_b.walls, fit: "K7")
+  tolerance seal_seat = size(seal_seat_b.walls, fit: "H8")
+  tolerance rod_bearings = size(rod_seat.walls, fit: "F8")
+  tolerance cradle_bearing_b = size(cradle_bearing.walls, fit: "H8")
+  tolerance bearing_axis = position(bearing_seat_b.walls, within: 0.05 mm, from: [A])
+}

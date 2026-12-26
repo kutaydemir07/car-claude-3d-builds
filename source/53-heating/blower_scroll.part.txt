@@ -1,0 +1,33 @@
+partdown 3
+part "Blower scroll" {
+  material "Polypropylene" (density: 1040 kg/m3)
+  color "#2a2c2f"
+  made by injection_mold then weld
+  or made by print, material "ABS"
+  // Widening scroll; it blows into the box from below.
+  let outer_part = formula(e, is: path([-68 mm - e, -536 mm], arc([0, -468.6 mm + e], through: [-48.4 mm - e * 0.7, -487.8 mm + e * 0.7]), arc([72 mm + e, -536 mm], through: [51 mm + e * 0.7, -487 mm + e * 0.7]), arc([0, -607.4 mm - e], through: [51.6 mm + e * 0.7, -586.6 mm - e * 0.7]), arc([-68 mm - e, -536 mm], through: [-49 mm - e * 0.7, -585.6 mm - e * 0.7])))
+  sketch outer_s on xy(673 mm) { o = outer_part(0) }
+  body = extrude(outer_s, 79 mm)
+  edge_part = fillet(edges(body.top, body.sides), 5 mm)
+  sketch inner_s on xy(749 mm) { o = outer_part(-3 mm) }
+  inner_part = cut(inner_s, depth: 73 mm)
+  sketch outlet_s on xy(680 mm) { o = circle(d: 92 mm, center: [0, -536 mm]) - circle(d: 66 mm, center: [0, -536 mm]) - rect(5 mm, 120 mm, center: [0, -536 mm]) - rect(120 mm, 5 mm, center: [0, -536 mm]) }
+  // Air that goes down into the box round the motor hub.
+  outlet = cut(outlet_s, depth: 12 mm)
+  sketch motor_s on xy(680 mm) { o = circle(d: 58.6 mm, center: [0, -536 mm]) }
+  motor_hole = cut(motor_s, depth: 12 mm)
+  sketch inlet_s on xy(760 mm) { o = circle(d: 96 mm, center: [0, -536 mm]) }
+  // Fresh air inlet.
+  inlet = cut(inlet_s, depth: 14 mm)
+  sketch lug_s on xz(608.4 mm) { o = repeat(rect(30 mm, 34 mm, corner: 6 mm) - circle(d: 8.6 mm, center: [0, 7 mm]), at: [[-92 mm, 757 mm], [92 mm, 757 mm]]) }
+  sketch arm_s on xz(608.4 mm) { o = rect(212 mm, 16 mm, center: [0, 745 mm], corner: 3 mm) - rect(108 mm, 20 mm, center: [0, 745 mm]) }
+  // Lugs bolted to the firewall.
+  lugs = extrude(lug_s, 3.4 mm)
+  arms = extrude(arm_s, 3.4 mm)
+  sketch tie2_s on xy(737 mm) { o = polygon([[-104 mm, -608.4 mm], [104 mm, -608.4 mm], [60 mm, -580 mm], [-60 mm, -580 mm]]) - circle(d: 134 mm, center: [0, -536 mm]) }
+  tie = extrude(tie2_s, 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame shaft = place(origin: [0, -536 mm, 673 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolt_l = place(origin: [92 mm, -608.4 mm, 764 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame bolt_r = place(origin: [-92 mm, -608.4 mm, 764 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

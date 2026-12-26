@@ -1,0 +1,18 @@
+partdown 3
+part "Clock spring hub" {
+  material "ABS"
+  color "#3b3e42"
+  made by injection_mold
+  or made by print, material "ABS"
+  param outer_d = 86 mm in 80..88 mm "Plate disc diameter"
+  sketch t_s on xy(-77.4 mm) { o = circle(d: outer_d) - circle(r: 13.4 mm) }
+  plate = extrude(t_s, 2 mm)
+  sketch g_s on xy(-91 mm) { o = circle(r: 20.6 mm) - circle(r: 13.4 mm) }
+  hub = extrude(g_s, 15 mm)
+  sketch b_s on xy(-76 mm) { o = circle(r: 19.5 mm) - circle(r: 13.4 mm) }
+  throat = extrude(b_s, 17.6 mm)
+  // Two tabs that the steering wheel hub turns.
+  sketch d_s on xy(-59 mm) { o = rect(5 mm, 5.6 mm, center: [16.6 mm, 0]) + rect(5 mm, 5.6 mm, center: [-16.6 mm, 0]) }
+  claw = extrude(d_s, 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

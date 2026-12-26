@@ -1,0 +1,10 @@
+partdown 3
+part "Rear body loom" {
+  material "Copper cable" (density: 3500 kg/m3)
+  color "#1f2023"
+  bought
+  designation "Rear body loom"
+  param bundle_diameter = 11 mm in 8.8..13.8 mm "Bundle diameter"
+  bundle = tube(along: [[560.1 mm, -580 mm, 822 mm], [660 mm, -580 mm, 822 mm], [684 mm, -582 mm, 760 mm], [684 mm, -590 mm, 290 mm], [684 mm, -560 mm, 259 mm], [684 mm, 560 mm, 259 mm], [622 mm, 660 mm, 259 mm], [622 mm, 744 mm, 262 mm], [622 mm, 744 mm, 750 mm], [640 mm, 830 mm, 750 mm], [640 mm, 1700 mm, 750 mm], [672 mm, 1740 mm, 740 mm], [680 mm, 1790 mm, 600 mm], [679 mm, 2080 mm, 600 mm], [596 mm, 2179.5 mm, 590 mm], [578 mm, 2181 mm, 552 mm], [-578 mm, 2181 mm, 552 mm], [-592 mm, 2181 mm, 590 mm]], d: bundle_diameter, bend: 16 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Headlamp vent plug" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  param depth = 8 mm in 6.4..10 mm "Depth"
+  param round_diameter = 14 mm in 11.2..17.5 mm "Diameter"
+  sketch neck_s on xz(1964 mm) { o = circle(d: 8.8 mm, center: [600 mm, 655 mm]) }
+  neck = extrude(neck_s, depth)
+  sketch head_s on xz(1961.2 mm) { o = circle(d: round_diameter, center: [600 mm, 655 mm]) }
+  head = extrude(head_s, 3.7 mm)
+  air = cut(along: [[600 mm, -1974 mm, 655 mm], [600 mm, -1960 mm, 655 mm]], d: 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

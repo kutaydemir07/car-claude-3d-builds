@@ -1,0 +1,20 @@
+partdown 3
+part "Vented rear brake disc" {
+  material "Grey cast iron" (density: 7200 kg/m3)
+  color "#7c8084"
+  made by cast then machine
+  or made by machine
+  mass 5.4 kg
+  param disc_diameter = 260 mm in 208..325 mm "Disc diameter"
+  param centre_hole = 64.4 mm in 51.5..80.5 mm "Centre hole diameter"
+  param wheel_bolt_hole = 13.5 mm in 10.8..16.9 mm "Wheel bolt hole diameter"
+  sketch disc_s on xy(316 mm) { o = polygon([[742 mm, 1300 mm + centre_hole / 2], [742 mm, 1367 mm], [706 mm, 1367 mm], [700 mm, 1373 mm], [700 mm, 1300 mm + disc_diameter / 2], [707 mm, 1300 mm + disc_diameter / 2], [707 mm, 1382 mm], [715 mm, 1382 mm], [715 mm, 1300 mm + disc_diameter / 2], [722 mm, 1300 mm + disc_diameter / 2], [722 mm, 1378 mm], [726 mm, 1375 mm], [747 mm, 1375 mm], [750 mm, 1372 mm], [750 mm, 1300 mm + centre_hole / 2]], corner: [0.8 mm, 0.8 mm, 0.8 mm, 0.8 mm, 0.8 mm, 0.8 mm, 0.8 mm, 0.8 mm, 0.8 mm, 0.8 mm, 0.8 mm, 0.8 mm, 0.8 mm, 0.8 mm, 0.8 mm]) }
+  disc = revolve(disc_s, axis: x, at: 1300 mm)
+  sketch blade_s on yz(706 mm) { o = move(spin(rect(4.5 mm, 44 mm, center: [0, 105 mm]), count: 30), by: [1300 mm, 316 mm]) }
+  // Cooling fins.
+  blade = extrude(blade_s, 10 mm)
+  sketch wheel_bolt_holes_s on yz(760 mm) { o = repeat(circle(d: wheel_bolt_hole), at: [[1300 mm, 371 mm], [1247.692 mm, 332.996 mm], [1267.672 mm, 271.504 mm], [1332.328 mm, 271.504 mm], [1352.308 mm, 332.996 mm]]) }
+  wheel_bolt_holes = cut(wheel_bolt_holes_s, depth: 25 mm)
+  tolerance centring = size(disc.sides.near([746 mm, 1300 mm, 348.2 mm]), fit: "H9")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

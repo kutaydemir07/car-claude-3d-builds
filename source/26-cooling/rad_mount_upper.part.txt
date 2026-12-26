@@ -1,0 +1,13 @@
+partdown 3
+part "Radiator upper mount" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#26282a"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param inner_d = 14 mm in 13.9..16 mm "Pin hole"
+  param outer_d = 36 mm in 32..40 mm "Mount outer diameter"
+  sketch profile on xz(1905 mm) { o = polygon([[306 mm + inner_d / 2, 601 mm], [306 mm + outer_d / 2, 601 mm], [306 mm + outer_d / 2, 605.9 mm], [318 mm, 605.9 mm], [318 mm, 609.6 mm], [306 mm + outer_d / 2, 609.6 mm], [306 mm + outer_d / 2, 614 mm], [306 mm + inner_d / 2, 614 mm]], corner: 0.25 mm) }
+  // Grooved bush round the pin.
+  bush = revolve(profile, axis: y, at: 306 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

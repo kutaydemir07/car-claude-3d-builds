@@ -1,0 +1,13 @@
+partdown 3
+part "Copper washer 10 × 14" {
+  material "360 brass"
+  color "#b4683a"
+  bought
+  designation "Copper sealing washer 10 × 15 × 1.3"
+  param part_thickness = 1.3 mm in 1.04..1.63 mm "Thickness"
+  param round_diameter = 15 mm in 12..18.75 mm "Diameter"
+  sketch p_s on xy { o = circle(d: round_diameter) - circle(d: 10.2 mm) }
+  washer = extrude(p_s, part_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

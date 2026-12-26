@@ -1,0 +1,16 @@
+partdown 3
+part "Oil filler cap" {
+  material "PA66-GF30" (density: 1370 kg/m3)
+  color "#26282b"
+  made by injection_mold
+  or made by print, material "PA12"
+  param part_thickness = 11 mm in 9.68..12.3 mm "Thickness"
+  param outer_diameter = 50 mm in 44..56 mm "Outer diameter"
+  sketch body_s on xy(740 mm) { o = circle(d: outer_diameter, center: [0, -1130 mm]) - repeat(circle(d: 7 mm), at: [[27 mm, -1130 mm], [21.843 mm, -1114.13 mm], [8.343 mm, -1104.321 mm], [-8.343 mm, -1104.321 mm], [-21.843 mm, -1114.13 mm], [-27 mm, -1130 mm], [-21.843 mm, -1145.87 mm], [-8.343 mm, -1155.679 mm], [8.343 mm, -1155.679 mm], [21.843 mm, -1145.87 mm]]) }
+  body = extrude(body_s, part_thickness)
+  sketch inner_s on xy(722 mm) { o = circle(d: 33.4 mm, center: [0, -1130 mm]) }
+  inner_part = extrude(inner_s, 19 mm)
+  sketch grip_s on xy(750 mm) { o = rect(34 mm, 9 mm, center: [0, -1130 mm], corner: 4 mm) }
+  grip = extrude(grip_s, 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

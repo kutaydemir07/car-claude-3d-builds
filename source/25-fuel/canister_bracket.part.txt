@@ -1,0 +1,19 @@
+partdown 3
+part "Charcoal canister bracket" {
+  material "1018 steel"
+  color "#7d8187"
+  made by stamp then coat
+  or made by laser then bend then weld, material "1018 steel"
+  use box = part("canister.part")
+  param sheet = 1.7 mm in 1.2..2 mm "Band thickness"
+  param width = 26 mm in 20..30 mm "Band width"
+  sketch band_s on xz(-1826 mm) { o = round(circle(r: box.d / 2 + 0.1 mm + sheet, center: [10 mm, 380 mm]) + rect(30 mm, 60 mm, center: [10 mm, 428 mm]), 4 mm) - circle(r: box.d / 2 + 0.1 mm, center: [10 mm, 380 mm]) - rect(24 mm, 40 mm, center: [10 mm, 440 mm]) }
+  band = extrude(band_s, width)
+  sketch foot_s on xy(457.5 mm) { o = rect(80 mm, 26 mm, center: [10 mm, 1813 mm], corner: 5 mm) - rect(14 mm, 30 mm, center: [10 mm, 1813 mm]) }
+  foot = extrude(foot_s, 2 mm)
+  sketch hole_s on xy(462 mm) { o = repeat(circle(d: 6.6 mm), at: [[-20 mm, 1813 mm], [40 mm, 1813 mm]]) }
+  hole_cut = cut(hole_s, depth: 6 mm)
+  frame bolt_a = place(origin: [-20 mm, 1813 mm, 457.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bolt_b = place(origin: [40 mm, 1813 mm, 457.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

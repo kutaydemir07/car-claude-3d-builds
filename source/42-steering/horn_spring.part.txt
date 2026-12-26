@@ -1,0 +1,11 @@
+partdown 3
+part "Horn spring" {
+  material "51CrV4 spring steel" (density: 7850 kg/m3)
+  color "#b6babe"
+  bought
+  designation "10.6 x 1.2 mm"
+  param diameter = 9.4 mm in 8..11 mm "Spring diameter"
+  param wire_d = 1.2 mm in 0.9..1.5 mm "Wire diameter"
+  spring = tube(along: helix(d: diameter, pitch: 2.9 mm, turns: 3.4), d: wire_d)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Roof skin" {
+  material "1018 steel"
+  color "#6e1019"
+  made by stamp then weld then coat
+  or made by stamp then coat, material "6061-T6"
+  param hole_1 = 14.5 mm in 13.05..16.67 mm "Hole diameter"
+  param sheet = 2 mm in 1.2..3.0 mm "Material thickness"
+  // Outer face: one B-spline surface of continuous curvature, taken from the master surface shared by the whole car.
+  skin_face = import("surface_roof_skin.step", thick: sheet, side: inside)
+  sketch edge_s on xy(1200 mm) { o = path([-577.624 mm, 12.257 mm], spline([[-464.561 mm, -18.921 mm], [-349.906 mm, -43.603 mm], [-233.999 mm, -61.496 mm], [-117.222 mm, -72.341 mm], [0, -75.974 mm], [117.222 mm, -72.341 mm], [233.999 mm, -61.496 mm], [349.906 mm, -43.603 mm], [464.561 mm, -18.921 mm], [577.624 mm, 12.257 mm]]), arc([581.165 mm, 18.549 mm], through: [580.659 mm, 14.691 mm]), spline([[562.158 mm, 101.106 mm], [549.027 mm, 184.79 mm], [541.949 mm, 269.21 mm], [538.646 mm, 353.871 mm], [537.384 mm, 438.59 mm], [537.346 mm, 523.319 mm], [537.853 mm, 608.047 mm], [538.437 mm, 692.774 mm], [539.236 mm, 777.5 mm], [539.985 mm, 862.226 mm]]), arc([535.031 mm, 867.818 mm], through: [538.572 mm, 865.964 mm]), spline([[428.394 mm, 879.37 mm], [321.512 mm, 888.379 mm], [214.444 mm, 894.825 mm], [107.253 mm, 898.698 mm], [0, 899.991 mm], [-107.253 mm, 898.698 mm], [-214.444 mm, 894.825 mm], [-321.512 mm, 888.379 mm], [-428.394 mm, 879.37 mm], [-535.031 mm, 867.818 mm]]), arc([-539.985 mm, 862.226 mm], through: [-538.572 mm, 865.964 mm]), spline([[-539.236 mm, 777.5 mm], [-538.437 mm, 692.774 mm], [-537.853 mm, 608.047 mm], [-537.346 mm, 523.319 mm], [-537.384 mm, 438.59 mm], [-538.646 mm, 353.871 mm], [-541.949 mm, 269.21 mm], [-549.027 mm, 184.79 mm], [-562.158 mm, 101.106 mm], [-581.165 mm, 18.549 mm]]), arc([-577.624 mm, 12.257 mm], through: [-580.659 mm, 14.691 mm])) }
+  // The edge is cut along the joint line shared with the next part.
+  edge_part = cut(edge_s, outside: true)
+  sketch aerial_hole_s on xy(1400 mm) { o = circle(d: hole_1, center: [0, 812 mm]) }
+  aerial_hole = cut(aerial_hole_s, depth: 200 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

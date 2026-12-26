@@ -1,0 +1,13 @@
+partdown 3
+part "Reel bearing" {
+  material "POM" (density: 1410 kg/m3)
+  color "#e7e4da"
+  made by injection_mold
+  or made by turn, material "PA12"
+  // Flanged bearing that fits in the cheek; the flange is on the inside.
+  sketch body_s on xy { o = circle(d: 12.1 mm) - circle(d: 10.2 mm) }
+  body = extrude(body_s, 2.5 mm)
+  sketch flange_s on xy { o = circle(d: 17 mm) - circle(d: 10.2 mm) }
+  flange_plate = extrude(flange_s, 0.8 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Adjusting lever grip" {
+  material "PA12"
+  color "#1d1f22"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param length = 46 mm in 38..56 mm "Grip length"
+  sketch t_s on xy(-5 mm) { o = rect(18 mm, 12 mm, corner: 5 mm) }
+  grip = extrude(t_s, length)
+  sketch u_s on xy(37 mm) { o = rect(12.2 mm, 4.6 mm) }
+  seat_b = cut(u_s, depth: 43 mm)
+  end_piece = fillet(edges(grip.end), 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

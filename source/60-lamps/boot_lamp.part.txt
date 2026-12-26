@@ -1,0 +1,20 @@
+partdown 3
+part "Boot lamp housing" {
+  material "ABS"
+  color "#2a2c2f"
+  made by injection_mold
+  or made by print, material "ABS"
+  mass 0.04 kg
+  param depth = 7 mm in 5.6..8.75 mm "Depth"
+  sketch body_s on xz(-1451.25 mm) { o = rect(64 mm, 28 mm, center: [0, 830 mm], corner: 5 mm) }
+  body = extrude(body_s, depth)
+  sketch inner_s on xz(-1446.25 mm) { o = rect(58 mm, 22 mm, center: [0, 830 mm], corner: 3 mm) }
+  inner_part = cut(inner_s, depth: 6 mm)
+  sketch board_s on xz(-1447.65 mm) { o = rect(54 mm, 18 mm, center: [0, 830 mm], corner: 1 mm) }
+  board = extrude(board_s, 1.6 mm)
+  sketch leds_s on xz(-1448.85 mm) { o = rect(3.2 mm, 3.2 mm, center: [-18 mm, 830 mm]) + rect(3.2 mm, 3.2 mm, center: [-6 mm, 830 mm]) + rect(3.2 mm, 3.2 mm, center: [6 mm, 830 mm]) + rect(3.2 mm, 3.2 mm, center: [18 mm, 830 mm]) }
+  leds = extrude(leds_s, 1.3 mm)
+  color board "#1f5a3a"
+  color leds "#f6e9a8"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

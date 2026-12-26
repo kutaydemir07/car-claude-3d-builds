@@ -1,0 +1,11 @@
+partdown 3
+part "Door pull handle" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#a9adb2"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  mass 0.3 kg
+  param diameter_arm = 15 mm in 12.75..17.25 mm "Arm diameter"
+  arm = tube(along: spline([[673.6 mm, 150 mm, 690 mm], [661.8 mm, 153 mm, 689.5 mm], [647.8 mm, 176 mm, 682 mm], [636.8 mm, 250 mm, 668 mm], [644.8 mm, 326 mm, 654 mm], [661.8 mm, 349 mm, 648.5 mm], [673.6 mm, 352 mm, 648 mm]]), d: diameter_arm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

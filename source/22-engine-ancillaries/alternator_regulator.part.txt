@@ -1,0 +1,21 @@
+partdown 3
+part "Voltage regulator and brush holder" {
+  material "PA66-GF30" (density: 1370 kg/m3)
+  color "#26282b"
+  made by injection_mold
+  or made by print, material "PA12"
+  param length = 18 mm in 15.8..20.2 mm "Length"
+  param height = 14.6 mm in 12.8..16.4 mm "Height"
+  param width = 12 mm in 10.6..13.4 mm "Width"
+  // Brush box on the slip rings and regulator body.
+  sketch seat_s on xy(491 mm) { o = rect(width, height, center: [172 mm, -1428.7 mm], corner: 1 mm) }
+  seat_b = extrude(seat_s, length)
+  sketch body_s on xz(1414.5 mm) { o = rect(34 mm, 14 mm, center: [172 mm, 509 mm], corner: 2 mm) }
+  body = extrude(body_s, 11 mm)
+  // Cooling fins.
+  sketch blades_s on xz(1409.9 mm) { o = rect(2 mm, 10 mm, center: [160 mm, 508 mm]) + rect(2 mm, 10 mm, center: [166 mm, 508 mm]) + rect(2 mm, 10 mm, center: [172 mm, 508 mm]) + rect(2 mm, 10 mm, center: [178 mm, 508 mm]) + rect(2 mm, 10 mm, center: [184 mm, 508 mm]) }
+  blades = extrude(blades_s, 5.1 mm)
+  sketch brush_seats_s on xy(507.5 mm) { o = rect(4.8 mm, 4.4 mm, center: [172 mm, -1432.75 mm]) + rect(4.8 mm, 4.4 mm, center: [172 mm, -1425.75 mm]) }
+  brush_seats = cut(brush_seats_s, depth: 17.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

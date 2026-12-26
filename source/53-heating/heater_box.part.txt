@@ -1,0 +1,47 @@
+partdown 3
+part "Heater box" {
+  material "Polypropylene" (density: 1040 kg/m3)
+  color "#2a2c2f"
+  made by injection_mold
+  or made by print, material "ABS"
+  param half_piece: count = 0 in 0..1 "Lower or upper half"
+  param wall_body = 3 mm in 2..4 mm "Shell wall thickness"
+  param slope = 0.5 deg in 0.3..2 deg "Draft angle"
+  sketch plan on xy(508 mm) { o = rect(260 mm, 138 mm, center: [0, -538 mm], corner: 14 mm) }
+  // Box round the heater core and the air ways.
+  box = extrude(plan, 164 mm)
+  // It tapers to both sides from the mould's parting plane.
+  draft_angle = draft(box.sides, angle: slope, from: xy(589 mm), both: true)
+  edge_part = fillet(edges(box.bottom, box.sides), 7 mm)
+  inner_part = shell(wall: wall_body)
+  sketch partition_s on xy(632.3 mm) { o = rect(256 mm, 90 mm, center: [0, -560.5 mm]) }
+  // Partition that leads the air forwards first and then back through the core.
+  partition = extrude(partition_s, 2.4 mm)
+  sketch flange_s on xy(586 mm) { o = rect(268 mm, 146 mm, center: [0, -538 mm], corner: 17 mm) - rect(256 mm, 134 mm, center: [0, -538 mm], corner: 12 mm) }
+  // Flange where clips join the two halves.
+  flange_plate = extrude(flange_s, 6 mm)
+  sketch rib_s on xz(470 mm) { o = repeat(rect(2.4 mm, 60 mm), at: [[-100 mm, 548 mm], [-50 mm, 548 mm], [0, 548 mm], [50 mm, 548 mm], [100 mm, 548 mm]]) }
+  // Ribs that stiffen the front face.
+  rib = extrude(rib_s, 6 mm, down: true)
+  sketch upper_s on xy(676 mm) { o = circle(d: 92 mm, center: [0, -536 mm]) }
+  // Air coming from the blower.
+  upper = cut(upper_s, depth: 10 mm)
+  sketch tube_s on xz(612 mm) { o = repeat(circle(d: 20 mm), at: [[60 mm, 600 mm], [90 mm, 560 mm]]) }
+  tube_body = cut(tube_s, depth: 12 mm)
+  sketch outlet_s on yz(140 mm) { o = rect(44 mm, 40 mm, center: [-560 mm, 552 mm], corner: 6 mm) + rect(32 mm, 32 mm, center: [-575 mm, 611 mm], corner: 5 mm) }
+  // Outlets to footwell and windscreen.
+  outlet = cut(outlet_s, depth: 280 mm)
+  sketch lug_s on xz(605.5 mm) { o = repeat(rect(66 mm, 28 mm, corner: 6 mm), at: [[-131 mm, 524 mm], [131 mm, 524 mm]]) - repeat(circle(d: 8.6 mm), at: [[-146 mm, 524 mm], [146 mm, 524 mm]]) }
+  // Lugs bolted to the firewall.
+  lugs = extrude(lug_s, 6.3 mm)
+  sketch groove_s on xy(589 mm) { o = rect(263 mm, 141 mm, center: [0, -538 mm], corner: 15 mm) - rect(258.6 mm, 136.6 mm, center: [0, -538 mm], corner: 13 mm) }
+  // Seal groove.
+  groove = cut(groove_s, depth: 1.4 mm)
+  sketch rubber_share_s on xy(600 mm) { o = rect(78 mm, 8 mm, center: [75 mm, -613.4 mm]) }
+  // Room for the pipe grommets.
+  rubber_share = cut(rubber_share_s, depth: 30 mm)
+  seam = split(by: xy(589 mm), half: half_piece)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame bolt_l = place(origin: [146 mm, -605.5 mm, 524 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame bolt_r = place(origin: [-146 mm, -605.5 mm, 524 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

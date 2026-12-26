@@ -1,0 +1,15 @@
+partdown 3
+part "ABS control unit cover" {
+  material "ABS"
+  color "#33363a"
+  made by injection_mold
+  or made by print, material "ABS"
+  mass 0.05 kg
+  param part_thickness = 2.95 mm in 2.36..3.69 mm "Thickness"
+  sketch cover_s on yz(424.05 mm) { o = rect(126 mm, 94 mm, center: [-939 mm, 547 mm], corner: 6 mm) }
+  cover = extrude(cover_s, part_thickness)
+  sketch edge_s on yz(422 mm) { o = rect(120.4 mm, 88.4 mm, center: [-939 mm, 547 mm], corner: 4 mm) - rect(116.4 mm, 84.4 mm, center: [-939 mm, 547 mm], corner: 3 mm) }
+  edge_part = extrude(edge_s, 2.2 mm)
+  r = fillet(edges(cover.end, cover.sides), 1.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

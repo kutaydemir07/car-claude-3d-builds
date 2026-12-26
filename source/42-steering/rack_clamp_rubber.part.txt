@@ -1,0 +1,13 @@
+partdown 3
+part "Clamp rubber" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#1d1f21"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param width = 34 mm in 30..38 mm "Rubber bush width"
+  use box = part("rack_housing.part")
+  use clamp = part("rack_clamp.part")
+  sketch rubber_s on yz(116 mm) { o = circle(r: clamp.inner_part - 0.05 mm, center: [-1415 mm, 215 mm]) + rect(2 * clamp.inner_part - 0.1 mm, 30.95 mm, center: [-1415 mm, 199.525 mm]) - circle(d: box.tube_d + 0.1 mm, center: [-1415 mm, 215 mm]) }
+  rubber = extrude(rubber_s, width)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

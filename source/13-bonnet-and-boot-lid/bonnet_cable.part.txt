@@ -1,0 +1,11 @@
+partdown 3
+part "Bonnet release cable" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  mass 0.12 kg
+  param diameter_sheath = 5 mm in 4.25..5.75 mm "Sheath diameter"
+  sheath = tube(along: spline([[664 mm, -596 mm, 436 mm], [663 mm, -603 mm, 500 mm], [662 mm, -613.5 mm, 546 mm], [655 mm, -625 mm, 560 mm], [628 mm, -654 mm, 690 mm], [582 mm, -662 mm, 770 mm], [552 mm, -668 mm, 826 mm], [528 mm, -770 mm, 828 mm], [478 mm, -870 mm, 820 mm], [456 mm, -1050 mm, 802 mm], [449 mm, -1300 mm, 775 mm], [454 mm, -1560 mm, 753 mm], [452 mm, -1780 mm, 729 mm], [410 mm, -1895 mm, 722 mm], [240 mm, -1890 mm, 712 mm], [90 mm, -1868 mm, 688 mm], [24 mm, -1866 mm, 678 mm]]), d: diameter_sheath)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

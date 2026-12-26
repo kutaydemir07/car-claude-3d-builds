@@ -1,0 +1,14 @@
+partdown 3
+part "Oil pump inner rotor" {
+  material "1018 steel"
+  color "#8a8f95"
+  made by machine
+  or made by turn, material "304 stainless"
+  param hole_cut = 30 mm in 26..34 mm "Shaft hole"
+  // Inner rotor with six lobes, fitted on the crank nose. Drawn on its own axis (Z).
+  sketch lop_s on xy(-10.4 mm) { o = spline([[27.38 mm, 0], [28.938 mm, -6.443 mm], [30.128 mm, -8.791 mm], [30.747 mm, -10.416 mm], [31.031 mm, -12.379 mm], [30.763 mm, -14.748 mm], [29.774 mm, -17.19 mm], [28.154 mm, -19.268 mm], [26.236 mm, -20.684 mm], [24.394 mm, -21.419 mm], [22.677 mm, -21.696 mm], [20.049 mm, -21.839 mm], [13.69 mm, -23.712 mm], [8.889 mm, -28.283 mm], [7.451 mm, -30.487 mm], [6.353 mm, -31.835 mm], [4.795 mm, -33.064 mm], [2.609 mm, -34.016 mm], [0, -34.38 mm], [-2.609 mm, -34.016 mm], [-4.795 mm, -33.064 mm], [-6.353 mm, -31.835 mm], [-7.451 mm, -30.487 mm], [-8.889 mm, -28.283 mm], [-13.69 mm, -23.712 mm], [-20.049 mm, -21.839 mm], [-22.677 mm, -21.696 mm], [-24.394 mm, -21.419 mm], [-26.236 mm, -20.684 mm], [-28.154 mm, -19.268 mm], [-29.774 mm, -17.19 mm], [-30.763 mm, -14.748 mm], [-31.031 mm, -12.379 mm], [-30.747 mm, -10.416 mm], [-30.128 mm, -8.791 mm], [-28.938 mm, -6.443 mm], [-27.38 mm, 0], [-28.938 mm, 6.443 mm], [-30.128 mm, 8.791 mm], [-30.747 mm, 10.416 mm], [-31.031 mm, 12.379 mm], [-30.763 mm, 14.748 mm], [-29.774 mm, 17.19 mm], [-28.154 mm, 19.268 mm], [-26.236 mm, 20.684 mm], [-24.394 mm, 21.419 mm], [-22.677 mm, 21.696 mm], [-20.049 mm, 21.839 mm], [-13.69 mm, 23.712 mm], [-8.889 mm, 28.283 mm], [-7.451 mm, 30.487 mm], [-6.353 mm, 31.835 mm], [-4.795 mm, 33.064 mm], [-2.609 mm, 34.016 mm], [0, 34.38 mm], [2.609 mm, 34.016 mm], [4.795 mm, 33.064 mm], [6.353 mm, 31.835 mm], [7.451 mm, 30.487 mm], [8.889 mm, 28.283 mm], [13.69 mm, 23.712 mm], [20.049 mm, 21.839 mm], [22.677 mm, 21.696 mm], [24.394 mm, 21.419 mm], [26.236 mm, 20.684 mm], [28.154 mm, 19.268 mm], [29.774 mm, 17.19 mm], [30.763 mm, 14.748 mm], [31.031 mm, 12.379 mm], [30.747 mm, 10.416 mm], [30.128 mm, 8.791 mm], [28.938 mm, 6.443 mm]]) - circle(d: hole_cut) - turn(rect(5.2 mm, 8 mm, center: [0, -13.5 mm]), -30 deg) }
+  lop = extrude(lop_s, 10 mm)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  tolerance hole_t = size(lop.near([15 mm, 0, -5 mm]), fit: "H7")
+  tolerance face_t = size(lop.end, plus: 0, minus: 0.02 mm)
+}

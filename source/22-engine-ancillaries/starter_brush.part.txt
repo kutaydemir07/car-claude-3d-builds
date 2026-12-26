@@ -1,0 +1,15 @@
+partdown 3
+part "Starter brush" {
+  material "Copper graphite" (density: 4200 kg/m3)
+  color "#2a2a2c"
+  made by mold
+  or made by machine
+  param part_thickness = 11 mm in 9.68..12.3 mm "Thickness"
+  param height = 9.4 mm in 8.27..10.5 mm "Height"
+  param width = 7 mm in 6.16..7.84 mm "Width"
+  sketch s on xy { o = rect(width, height, corner: 0.3 mm) }
+  brush = extrude(s, part_thickness)
+  sketch curve on xz { o = circle(r: 15.05 mm, center: [0, -14.6 mm]) }
+  end_piece = cut(curve)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

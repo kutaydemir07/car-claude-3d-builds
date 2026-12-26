@@ -1,0 +1,27 @@
+partdown 3
+part "Fuse box" {
+  material "ABS"
+  color "#2a2c2f"
+  made by injection_mold
+  or made by print, material "ABS"
+  mass 0.35 kg
+  param depth = 48 mm in 38.4..60 mm "Depth"
+  param hole_diameter = 6.4 mm in 5.12..8 mm "Hole diameter"
+  sketch case_s on xy(694 mm) { o = rect(94 mm, 74 mm, center: [-385 mm, -707 mm], corner: 6 mm) }
+  case = extrude(case_s, depth)
+  sketch inner_s on xy(745 mm) { o = rect(89 mm, 69 mm, center: [-385 mm, -707 mm], corner: 4 mm) }
+  inner_part = cut(inner_s, depth: 47 mm)
+  sketch lugs_s on xz(665.05 mm) { o = round(rect(20 mm, 24 mm, center: [-414 mm, 754 mm]) + rect(20 mm, 24 mm, center: [-356 mm, 754 mm]) + rect(86 mm, 24 mm, center: [-385 mm, 732 mm]), 2 mm) }
+  lugs = extrude(lugs_s, 5.45 mm)
+  sketch screw_s on xz(675 mm) { o = circle(d: hole_diameter, center: [-414 mm, 758 mm]) + circle(d: hole_diameter, center: [-356 mm, 758 mm]) }
+  screw = cut(screw_s, depth: 15 mm)
+  sketch fuse_seat_s on xy(697 mm) { o = rect(86 mm, 14 mm, center: [-385 mm, -681 mm], corner: 1 mm) }
+  fuse_seat = extrude(fuse_seat_s, 9 mm)
+  sketch fuse_slits_s on xy(707 mm) { o = repeat(rect(1.2 mm, 3.4 mm, center: [0, -3.6 mm]) + rect(1.2 mm, 3.4 mm, center: [0, 3.6 mm]), at: [[-422 mm, -681 mm], [-415.273 mm, -681 mm], [-408.545 mm, -681 mm], [-401.818 mm, -681 mm], [-395.091 mm, -681 mm], [-388.364 mm, -681 mm], [-381.636 mm, -681 mm], [-374.909 mm, -681 mm], [-368.182 mm, -681 mm], [-361.455 mm, -681 mm], [-354.727 mm, -681 mm], [-348 mm, -681 mm]]) }
+  fuse_slits = cut(fuse_slits_s, depth: 8.5 mm)
+  sketch terminal_seats_s on xy(699.05 mm) { o = rect(82.7 mm, 4.6 mm, center: [-384.95 mm, -684.5 mm]) + repeat(rect(3.2 mm, 3.6 mm), at: [[-422 mm, -677.4 mm], [-415.273 mm, -677.4 mm], [-408.545 mm, -677.4 mm], [-401.818 mm, -677.4 mm], [-395.091 mm, -677.4 mm], [-388.364 mm, -677.4 mm], [-381.636 mm, -677.4 mm], [-374.909 mm, -677.4 mm], [-368.182 mm, -677.4 mm], [-361.455 mm, -677.4 mm], [-354.727 mm, -677.4 mm], [-348 mm, -677.4 mm]]) }
+  terminal_seats = cut(terminal_seats_s, depth: 9.05 mm)
+  sketch cable_inlet_s on xy(700 mm) { o = circle(d: 10.4 mm, center: [-385 mm, -697 mm]) }
+  cable_inlet = cut(cable_inlet_s, depth: 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

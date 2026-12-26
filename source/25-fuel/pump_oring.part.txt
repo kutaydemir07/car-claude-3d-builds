@@ -1,0 +1,11 @@
+partdown 3
+part "Pump cover gasket" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#26282a"
+  bought
+  designation "92.6 x 2.16 mm"
+  param wire_d = 2.16 mm in 1.8..2.2 mm "Seal section"
+  sketch profile_s on xz(-1860 mm) { o = circle(d: wire_d, center: [373.4 mm, 435.1 mm]) }
+  ring_body = revolve(profile_s, axis: y, at: 326 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

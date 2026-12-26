@@ -1,0 +1,11 @@
+partdown 3
+part "Fuel vapour pipe" {
+  material "1018 steel"
+  color "#8a8e93"
+  made by saw then bend then weld
+  or made by weld, material "304 stainless"
+  use feed = part("fuel_line_feed.part")
+  param bend_radius = 16 mm in 12..20 mm "Bend radius"
+  tube_body = tube(along: [[10 mm, 1666 mm, 396 mm], [10 mm, 1632 mm, 396 mm], [262 mm, 1632 mm, 396 mm], [262 mm, 1632 mm, 192 mm], [262 mm, -600 mm, 192 mm], [174 mm, -690 mm, 192 mm], [174 mm, -690 mm, 716 mm], [174 mm, -770 mm, 716 mm], [240 mm, -850 mm, 716 mm], [240 mm, -926 mm, 716 mm]], d: feed.tube_d, bend: bend_radius, wall: feed.sheet_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

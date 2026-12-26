@@ -1,0 +1,29 @@
+partdown 3
+part "Differential rear cover" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bc"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param flange_thickness = 8 mm in 6..10 mm "Flange thickness"
+  param blade_thickness = 4 mm in 3..5 mm "Fin thickness"
+  sketch flange_s on xz(-1354 mm) { o = rect(140 mm, 176 mm, center: [0, 316 mm], corner: 24 mm) }
+  flange_plate = extrude(flange_s, flange_thickness)
+  sketch outer_a on xz(-1352 mm) { o = rect(108 mm, 140 mm, center: [0, 316 mm], corner: 22 mm) }
+  sketch outer_b on xz(-1384 mm) { o = rect(94 mm, 108 mm, center: [0, 316 mm], corner: 22 mm) }
+  // Domed cover.
+  dome = loft([outer_a, outer_b])
+  dome_edge = fillet(edges(dome.end, dome.sides), 8 mm)
+  // Fins that give off the heat.
+  sketch blade_s on xy(262 mm) { o = repeat(rect(blade_thickness, 30 mm, center: [0, 1376 mm], corner: 1.5 mm), at: row(from: [-36 mm, 0], to: [36 mm, 0], count: 7)) }
+  blade = extrude(blade_s, 108 mm)
+  sketch inner_a on xz(-1345 mm) { o = rect(102 mm, 130 mm, center: [0, 316 mm], corner: 18 mm) }
+  sketch inner_b on xz(-1378 mm) { o = rect(89 mm, 98 mm, center: [0, 316 mm], corner: 18 mm) }
+  inner_part = cut(loft: [inner_a, inner_b])
+  sketch plug_s on xz(-1376 mm) { o = circle(r: 15 mm, center: [0, 300 mm]) }
+  plug = extrude(plug_s, 17 mm, down: true)
+  hole_cut = hole(flange_plate.back, at: [[62 mm, 1354 mm, 368 mm], [-62 mm, 1354 mm, 368 mm], [62 mm, 1354 mm, 264 mm], [-62 mm, 1354 mm, 264 mm], [40 mm, 1354 mm, 395.5 mm], [-40 mm, 1354 mm, 395.5 mm], [40 mm, 1354 mm, 236.5 mm], [-40 mm, 1354 mm, 236.5 mm], [0, 1354 mm, 395.5 mm], [0, 1354 mm, 236.5 mm]], d: 8.5 mm)
+  plug_hole = hole(plug.back, at: [[0, 1393 mm, 300 mm]], thread: "M18x1.5", depth: 18 mm)
+  frame bolt = axis(hole_cut, at: flange_plate.back)
+  frame filling = axis(plug_hole, at: plug.back)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Mirror glass" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#c5d3da"
+  made by "glass cutting" then grind then "silvering"
+  or made by "glass cutting" then grind
+  param thick = 3 mm in 2..4 mm "Glass thickness"
+  sketch glass_s on xy(20.8 mm) { o = rect(235.4 mm, 59.4 mm, corner: 26.8 mm) }
+  glass = extrude(glass_s, thick)
+  edge_part = chamfer(edges(glass.end), 0.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

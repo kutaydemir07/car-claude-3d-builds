@@ -1,0 +1,14 @@
+partdown 3
+part "Flap small motor" {
+  material "1018 steel"
+  color "#8f959b"
+  bought
+  designation "8 mm micro gear motor"
+  mass 0.004 kg
+  // The pinion on its shaft turns the output gear.
+  sketch body_s on xy(6.6 mm) { o = circle(d: 8 mm, center: [0, -5.6 mm]) }
+  body = extrude(body_s, 8.6 mm)
+  sketch shaft_s on xy(6 mm) { o = circle(d: 1 mm, center: [0, -5.6 mm]) }
+  shaft = extrude(shaft_s, 0.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

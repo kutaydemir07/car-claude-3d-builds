@@ -1,0 +1,13 @@
+partdown 3
+part "Rear silencer packing" {
+  material "Basalt wool" (density: 120 kg/m3)
+  color "#8c7f5c"
+  made by form
+  or made by form, material "Glass wool" (density: 90 kg/m3)
+  use body = part("ex_rear.part")
+  param length = 127 mm in 100..130 mm "Packing length"
+  sketch filler_s on xz(-1871 mm) { o = rect(body.width - 2 * body.sheet_thickness - 0.6 mm, body.load_place - 2 * body.sheet_thickness - 0.6 mm, center: [-340 mm, 322 mm], corner: 58.2 mm) - (circle(r: 25.4 mm, center: [-250 mm, 290 mm]) + circle(r: 27.4 mm, center: [-340 mm, 366 mm]) + circle(r: 25.4 mm, center: [-452 mm, 270 mm]) + circle(r: 25.4 mm, center: [-388 mm, 270 mm])) }
+  // Sound-absorbing packing that fills the middle chamber.
+  filler = extrude(filler_s, length, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

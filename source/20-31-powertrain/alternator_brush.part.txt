@@ -1,0 +1,16 @@
+partdown 3
+part "Alternator brush" {
+  material "Carbon brush" (density: 1700 kg/m3)
+  color "#2a2a2c"
+  made by mold
+  or made by machine
+  param length = 13 mm in 11.4..14.6 mm "Length"
+  param height = 4 mm in 3.52..4.48 mm "Height"
+  param width = 4.4 mm in 3.87..4.93 mm "Width"
+  // Carbon brush pressed on the slip ring by a spring, its tip curved to the ring.
+  sketch s on xy { o = rect(width, height, corner: 0.2 mm) }
+  brush = extrude(s, length)
+  sketch curve on xz { o = circle(r: 11.05 mm, center: [0, -10.8 mm]) }
+  end_piece = cut(curve)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

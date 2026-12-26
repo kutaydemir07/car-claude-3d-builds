@@ -1,0 +1,34 @@
+partdown 3
+part "Throttle pedal" {
+  material "ABS"
+  color "#2a2c2f"
+  made by injection_mold
+  or made by print, material "ABS"
+  mass 0.3 kg
+  param hub_diameter = 20 mm in 16..25 mm "Hub diameter"
+  param shaft_hole = 8.2 mm in 6.6..10.3 mm "Shaft hole diameter"
+  hub = tube(along: [[241.5 mm, -588 mm, 600 mm], [266.5 mm, -588 mm, 600 mm]], d: hub_diameter)
+  sketch arm0_s on xy(600 mm) { o = rect(12 mm, 18 mm, center: [254 mm, -588 mm], corner: 3 mm) }
+  sketch arm1_s on xy(520 mm) { o = rect(12 mm, 16 mm, center: [254 mm, -566 mm], corner: 3 mm) }
+  sketch arm2_s on xy(452 mm) { o = rect(14 mm, 14 mm, center: [254 mm, -541 mm], corner: 3 mm) }
+  sketch arm3_s on xy(432 mm) { o = rect(14 mm, 13 mm, center: [254 mm, -531 mm], corner: 3 mm) }
+  arm = loft([arm0_s, arm1_s, arm2_s, arm3_s])
+  // Cable arm: it rises from the hub and turns inwards above the bracket; the wire is fastened 90 mm up.
+  sketch cable_lever_s on yz(250 mm) { o = slot(from: [-588 mm, 600 mm], to: [-590 mm, 642 mm], width: 18 mm, end_width: 14 mm) }
+  cable_lever = extrude(cable_lever_s, 8 mm)
+  sketch bridge_s on yz(214 mm) { o = slot(from: [-590.3 mm, 642 mm], to: [-590.8 mm, 648 mm], width: 14 mm, end_width: 14 mm) }
+  bridge = extrude(bridge_s, 44 mm)
+  sketch upper_arm_s on yz(214 mm) { o = slot(from: [-590.5 mm, 645 mm], to: [-594.1 mm, 691 mm], width: 14 mm, end_width: 15 mm) }
+  upper_arm = extrude(upper_arm_s, 8 mm)
+  frame foot = place(origin: [254 mm, -520 mm, 420 mm], z: [0, 0.9, 0.436], x: [1, 0, 0])
+  sketch shoe_s on foot { o = rect(46 mm, 104 mm, corner: 9 mm) }
+  shoe = extrude(shoe_s, 7 mm)
+  hole_cut = cut(along: [[230 mm, -588 mm, 600 mm], [280 mm, -588 mm, 600 mm]], d: shaft_hole)
+  sketch cable_eye_s on yz(226 mm) { o = slot(from: [-593.95 mm, 688.2 mm], to: [-594.18 mm, 691.7 mm], width: 6 mm) }
+  cable_eye = cut(cable_eye_s, depth: 16 mm)
+  sketch wire_slit_s on yz(219.6 mm) { o = rect(17 mm, 20.5 mm, center: [-597.5 mm, 691.75 mm]) }
+  wire_slit = cut(wire_slit_s, depth: 3.2 mm)
+  tolerance shaft_bearing = size(hole_cut.walls.near([246 mm, -588 mm, 604.1 mm]), fit: "H9")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame shaft = place(origin: [254 mm, -588 mm, 600 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

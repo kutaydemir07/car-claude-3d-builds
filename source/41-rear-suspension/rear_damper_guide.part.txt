@@ -1,0 +1,16 @@
+partdown 3
+part "Rod guide and oil seal" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  mass 0.09 kg
+  param outer_diameter = 39.8 mm in 31.8..49.8 mm "Outer diameter"
+  param shaft_hole = 14.2 mm in 11.4..17.8 mm "Shaft hole diameter"
+  sketch guide_s on xz(0) { o = polygon([[shaft_hole / 2, 148 mm], [outer_diameter / 2, 148 mm], [outer_diameter / 2, 163.9 mm], [12.5 mm, 163.9 mm], [12.5 mm, 157 mm], [shaft_hole / 2, 157 mm]], corner: [0.5 mm, 0.5 mm, 0.5 mm, 0.5 mm, 0.5 mm, 0.5 mm]) }
+  guide_piece = revolve(guide_s, axis: y, at: 0)
+  tolerance shaft_bearing = size(guide_piece.sides.near([7.1 mm, 0, 152 mm]), fit: "H7")
+  tolerance body_fit = size(guide_piece.sides.near([19.9 mm, 0, 156 mm]), fit: "h7")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame eye_center = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Spring and ratchet cover" {
+  material "ABS"
+  color "#26282b"
+  made by injection_mold
+  or made by print, material "ABS"
+  // Cover on the rear cheek; it keeps the spring and the ratchet in separate bays.
+  sketch outer_s on xy { o = round(circle(r: 21 mm) + rect(42 mm, 38 mm, center: [-18.5 mm, 17 mm]), 4 mm) }
+  outer_part = extrude(outer_s, 12.4 mm)
+  edge_part = fillet(edges(outer_part.end, outer_part.sides), 2 mm)
+  sketch lower_eye_s on xy(3.2 mm) { o = round(circle(r: 19.4 mm) + rect(38.8 mm, 34.8 mm, center: [-18.5 mm, 17 mm]), 3 mm) }
+  lower_eye = cut(lower_eye_s, depth: 3.2 mm)
+  sketch sensor_s on xy(10 mm) { o = rect(15 mm, 14 mm, center: [-31 mm, 26.4 mm], corner: 2 mm) }
+  // Bay of the sensor.
+  sensor = cut(sensor_s, depth: 10 mm)
+  sketch spring_eye_s on xy(10.9 mm) { o = circle(r: 16.6 mm) }
+  spring_eye = cut(spring_eye_s, depth: 7 mm)
+  sketch middle_s on xy(5 mm) { o = circle(r: 6 mm) }
+  middle_b = cut(middle_s, depth: 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

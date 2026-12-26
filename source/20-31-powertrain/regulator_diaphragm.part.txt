@@ -1,0 +1,11 @@
+partdown 3
+part "Regulator diaphragm" {
+  material "NBR rubber" (density: 1200 kg/m3)
+  color "#1f2022"
+  made by mold
+  or made by injection_mold
+  param outer_diameter = 33.6 mm in 29.6..37.6 mm "Outer diameter"
+  sketch diaphragm_s on xz(1050 mm) { o = polygon([[160.3 mm, 670 mm], [160.3 mm, 670 mm + outer_diameter / 2], [161 mm, 670 mm + outer_diameter / 2], [161 mm, 670 mm]]) }
+  diaphragm = revolve(diaphragm_s, axis: x, at: 670 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

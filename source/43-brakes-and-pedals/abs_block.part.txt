@@ -1,0 +1,74 @@
+partdown 3
+part "ABS valve block" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  mass 0.85 kg
+  param valve_seat_diameter = 14 mm in 11.2..17.5 mm "Valve bore diameter"
+  param channel_diameter = 3 mm in 2.4..3.8 mm "Gallery diameter"
+  param union_seat = 10.2 mm in 8.2..12.8 mm "Union bore diameter"
+  param pump_cylinder = 7 mm in 5.6..8.8 mm "Pump cylinder diameter"
+  param tank_diameter = 13 mm in 10.4..16.3 mm "Accumulator diameter"
+  sketch block_s on yz(372 mm) { o = rect(116 mm, 85 mm, center: [-938 mm, 547.5 mm], corner: 5 mm) }
+  block = extrude(block_s, 30 mm)
+  r = chamfer(edges(block.start + block.end, block.sides), 1 mm)
+  sketch union_seats_s on xy(592 mm) { o = circle(d: union_seat, center: [387 mm, -979 mm]) + circle(d: union_seat, center: [387 mm, -962 mm]) + circle(d: union_seat, center: [387 mm, -945 mm]) + circle(d: union_seat, center: [387 mm, -928 mm]) + circle(d: union_seat, center: [387 mm, -911 mm]) }
+  union_seats = cut(union_seats_s, depth: 17 mm)
+  sketch foot_threads_s on xy(517 mm) { o = circle(d: 6.1 mm, center: [387 mm, -978 mm]) + circle(d: 6.1 mm, center: [387 mm, -912 mm]) }
+  foot_threads = cut(foot_threads_s, depth: 17 mm)
+  // Six valve bores: the upper row holds the inlet valves, the lower row the outlet valves.
+  sketch valve_seats_s on yz(404 mm) { o = circle(d: valve_seat_diameter, center: [-962 mm, 562 mm]) + circle(d: valve_seat_diameter, center: [-962 mm, 532 mm]) + circle(d: valve_seat_diameter, center: [-945 mm, 562 mm]) + circle(d: valve_seat_diameter, center: [-945 mm, 532 mm]) + circle(d: valve_seat_diameter, center: [-911 mm, 562 mm]) + circle(d: valve_seat_diameter, center: [-911 mm, 532 mm]) }
+  valve_seats = cut(valve_seats_s, depth: 14 mm)
+  // Inlet channels from the master cylinder to the rings round the inlet valves.
+  sketch inlet_vertical_s on xy(580 mm) { o = circle(d: 4 mm, center: [387 mm, -979 mm]) + circle(d: 4 mm, center: [387 mm, -928 mm]) }
+  inlet_vertical = cut(inlet_vertical_s, depth: 31 mm)
+  front_gallery = cut(along: [[387 mm, -979.4 mm, 549 mm], [387 mm, -943 mm, 549 mm]], d: channel_diameter)
+  rear_gallery = cut(along: [[387 mm, -928.4 mm, 549 mm], [387 mm, -909 mm, 549 mm]], d: channel_diameter)
+  inlet_side0 = cut(along: [[386 mm, -962 mm, 549 mm], [396 mm, -962 mm, 549 mm]], d: channel_diameter)
+  inlet_outline0 = cut(along: [[396 mm, -962 mm, 548 mm], [396 mm, -962 mm, 558 mm]], d: channel_diameter)
+  inlet_side1 = cut(along: [[386 mm, -945 mm, 549 mm], [396 mm, -945 mm, 549 mm]], d: channel_diameter)
+  inlet_outline1 = cut(along: [[396 mm, -945 mm, 548 mm], [396 mm, -945 mm, 558 mm]], d: channel_diameter)
+  inlet_side2 = cut(along: [[386 mm, -911 mm, 549 mm], [396 mm, -911 mm, 549 mm]], d: channel_diameter)
+  inlet_outline2 = cut(along: [[396 mm, -911 mm, 548 mm], [396 mm, -911 mm, 558 mm]], d: channel_diameter)
+  // Wheel channels: from the valve base to the union and to the outlet valve.
+  sketch wheel_vertical_s on xy(580 mm) { o = circle(d: 4 mm, center: [387 mm, -962 mm]) + circle(d: 4 mm, center: [387 mm, -945 mm]) + circle(d: 4 mm, center: [387 mm, -911 mm]) }
+  wheel_vertical = cut(wheel_vertical_s, depth: 18 mm)
+  wheel_upper0 = cut(along: [[378 mm, -962 mm, 562 mm], [391 mm, -962 mm, 562 mm]], d: channel_diameter)
+  wheel_descent0 = cut(along: [[378 mm, -962 mm, 563 mm], [378 mm, -962 mm, 531 mm]], d: channel_diameter)
+  wheel_lower0 = cut(along: [[378 mm, -962 mm, 532 mm], [391 mm, -962 mm, 532 mm]], d: channel_diameter)
+  spin0 = cut(along: [[396 mm, -962 mm, 528 mm], [396 mm, -962 mm, 519 mm]], d: channel_diameter)
+  wheel_upper1 = cut(along: [[378 mm, -945 mm, 562 mm], [391 mm, -945 mm, 562 mm]], d: channel_diameter)
+  wheel_descent1 = cut(along: [[378 mm, -945 mm, 563 mm], [378 mm, -945 mm, 531 mm]], d: channel_diameter)
+  wheel_lower1 = cut(along: [[378 mm, -945 mm, 532 mm], [391 mm, -945 mm, 532 mm]], d: channel_diameter)
+  spin1 = cut(along: [[396 mm, -945 mm, 528 mm], [396 mm, -945 mm, 519 mm]], d: channel_diameter)
+  wheel_upper2 = cut(along: [[378 mm, -911 mm, 562 mm], [391 mm, -911 mm, 562 mm]], d: channel_diameter)
+  wheel_descent2 = cut(along: [[378 mm, -911 mm, 563 mm], [378 mm, -911 mm, 531 mm]], d: channel_diameter)
+  wheel_lower2 = cut(along: [[378 mm, -911 mm, 532 mm], [391 mm, -911 mm, 532 mm]], d: channel_diameter)
+  spin2 = cut(along: [[396 mm, -911 mm, 528 mm], [396 mm, -911 mm, 519 mm]], d: channel_diameter)
+  // Return galleries, accumulators and two pump cylinders.
+  spin_front = cut(along: [[396 mm, -984 mm, 519 mm], [396 mm, -927 mm, 519 mm]], d: channel_diameter)
+  tank_front_connection = cut(along: [[396 mm, -984 mm, 519 mm], [386 mm, -984 mm, 527 mm]], d: channel_diameter)
+  suction_front = cut(along: [[396 mm, -927 mm, 519 mm], [377 mm, -927 mm, 519 mm]], d: channel_diameter)
+  spin_rear = cut(along: [[396 mm, -912 mm, 519 mm], [396 mm, -889 mm, 519 mm]], d: channel_diameter)
+  tank_rear_connection = cut(along: [[396 mm, -889 mm, 519 mm], [386 mm, -889 mm, 527 mm]], d: channel_diameter)
+  sketch tank_front_s on xz(996 mm) { o = circle(d: tank_diameter, center: [385 mm, 530 mm]) }
+  tank_front = cut(tank_front_s, depth: 21 mm)
+  sketch tank_rear_s on xz(899 mm) { o = circle(d: tank_diameter, center: [385 mm, 530 mm]) }
+  tank_rear = cut(tank_rear_s, depth: 19 mm)
+  sketch camshaft_gap_s on yz(383 mm) { o = circle(d: 22 mm, center: [-928 mm, 547 mm]) }
+  camshaft_gap = cut(camshaft_gap_s, depth: 11 mm)
+  sketch pump_lower_s on xy(540 mm) { o = circle(d: pump_cylinder, center: [377 mm, -928 mm]) }
+  pump_lower = cut(pump_lower_s, depth: 35 mm)
+  sketch pump_upper_s on xy(573 mm) { o = circle(d: pump_cylinder, center: [377 mm, -928 mm]) }
+  pump_upper = cut(pump_upper_s, depth: 19 mm)
+  press_rear = cut(along: [[377 mm, -928 mm, 570 mm], [388 mm, -928 mm, 570 mm]], d: channel_diameter)
+  press_front_1 = cut(along: [[375 mm, -928 mm, 513 mm], [375 mm, -989 mm, 513 mm]], d: 2.6 mm)
+  press_front_2 = cut(along: [[375 mm, -989 mm, 512 mm], [375 mm, -989 mm, 555 mm]], d: 2.6 mm)
+  press_front_3 = cut(along: [[375 mm, -989 mm, 553.5 mm], [388 mm, -978 mm, 553.5 mm]], d: 2.6 mm)
+  suction_rear_1 = cut(along: [[379 mm, -888 mm, 533 mm], [374.6 mm, -888 mm, 563 mm]], d: 2.4 mm)
+  suction_rear_2 = cut(along: [[374.6 mm, -888 mm, 562 mm], [374.6 mm, -928 mm, 562 mm]], d: 2.4 mm)
+  tolerance pump_fit = size(pump_upper.walls, fit: "H7")
+  tolerance tank_fit = size(tank_front.walls, fit: "H8")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

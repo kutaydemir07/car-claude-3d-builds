@@ -1,0 +1,17 @@
+partdown 3
+part "Mirror foot" {
+  material "ABS"
+  color "#2a2c2f"
+  made by injection_mold
+  or made by print, material "ABS"
+  mass 0.3 kg
+  sketch a_s on xy(864 mm) { o = rect(54 mm, 128 mm, center: [800 mm, -410 mm], corner: 22 mm) }
+  sketch b_s on xy(886 mm) { o = rect(58 mm, 112 mm, center: [810 mm, -412 mm], corner: 22 mm) }
+  sketch c_s on xy(906 mm) { o = rect(64 mm, 88 mm, center: [830 mm, -416 mm], corner: 22 mm) }
+  sketch d_s on xy(924 mm) { o = rect(66 mm, 56 mm, center: [848 mm, -421 mm], corner: 21 mm) }
+  // Low foot that runs from the door shoulder straight under the mirror housing.
+  foot = loft([a_s, b_s, c_s, d_s])
+  let shoulder_face = [[[744.773 mm, -500 mm, 880.362 mm], [758.662 mm, -500 mm, 879.431 mm], [772.552 mm, -500 mm, 878.005 mm], [786.442 mm, -500 mm, 874.887 mm], [800.331 mm, -500 mm, 867.831 mm], [814.221 mm, -500 mm, 852.171 mm], [828.11 mm, -500 mm, 819.288 mm], [842 mm, -500 mm, 620.1 mm]], [[746.718 mm, -475 mm, 880.877 mm], [760.329 mm, -475 mm, 879.952 mm], [773.941 mm, -475 mm, 878.437 mm], [787.553 mm, -475 mm, 875.102 mm], [801.165 mm, -475 mm, 867.666 mm], [814.776 mm, -475 mm, 851.41 mm], [828.388 mm, -475 mm, 818.125 mm], [842 mm, -475 mm, 620.1 mm]], [[747.927 mm, -450 mm, 881.445 mm], [761.366 mm, -450 mm, 880.519 mm], [774.805 mm, -450 mm, 878.935 mm], [788.244 mm, -450 mm, 875.437 mm], [801.683 mm, -450 mm, 867.706 mm], [815.122 mm, -450 mm, 850.969 mm], [828.561 mm, -450 mm, 817.322 mm], [842 mm, -450 mm, 620.1 mm]], [[749.048 mm, -425 mm, 882.023 mm], [762.327 mm, -425 mm, 881.091 mm], [775.606 mm, -425 mm, 879.433 mm], [788.885 mm, -425 mm, 875.771 mm], [802.164 mm, -425 mm, 867.751 mm], [815.442 mm, -425 mm, 850.553 mm], [828.721 mm, -425 mm, 816.588 mm], [842 mm, -425 mm, 620.1 mm]], [[750.107 mm, -400 mm, 882.611 mm], [763.235 mm, -400 mm, 881.666 mm], [776.362 mm, -400 mm, 879.929 mm], [789.49 mm, -400 mm, 876.102 mm], [802.617 mm, -400 mm, 867.799 mm], [815.745 mm, -400 mm, 850.156 mm], [828.872 mm, -400 mm, 815.915 mm], [842 mm, -400 mm, 620.1 mm]], [[751.103 mm, -375 mm, 883.207 mm], [764.089 mm, -375 mm, 882.243 mm], [777.074 mm, -375 mm, 880.424 mm], [790.059 mm, -375 mm, 876.433 mm], [803.044 mm, -375 mm, 867.851 mm], [816.03 mm, -375 mm, 849.787 mm], [829.015 mm, -375 mm, 815.306 mm], [842 mm, -375 mm, 620.1 mm]], [[752.038 mm, -350 mm, 883.809 mm], [764.89 mm, -350 mm, 882.822 mm], [777.742 mm, -350 mm, 880.918 mm], [790.593 mm, -350 mm, 876.766 mm], [803.445 mm, -350 mm, 867.914 mm], [816.297 mm, -350 mm, 849.452 mm], [829.148 mm, -350 mm, 814.767 mm], [842 mm, -350 mm, 620.1 mm]], [[752.913 mm, -325 mm, 884.415 mm], [765.64 mm, -325 mm, 883.401 mm], [778.367 mm, -325 mm, 881.412 mm], [791.093 mm, -325 mm, 877.102 mm], [803.82 mm, -325 mm, 867.991 mm], [816.547 mm, -325 mm, 849.156 mm], [829.273 mm, -325 mm, 814.301 mm], [842 mm, -325 mm, 620.1 mm]], [[753.729 mm, -300 mm, 885.023 mm], [766.339 mm, -300 mm, 883.978 mm], [778.949 mm, -300 mm, 881.905 mm], [791.559 mm, -300 mm, 877.443 mm], [804.17 mm, -300 mm, 868.084 mm], [816.78 mm, -300 mm, 848.906 mm], [829.39 mm, -300 mm, 813.911 mm], [842 mm, -300 mm, 620.1 mm]]]
+  seating = cut(surface: shoulder_face, toward: [0, 0, -1])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

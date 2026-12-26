@@ -1,0 +1,17 @@
+partdown 3
+part "Exhaust hanger bracket" {
+  material "1018 steel"
+  color "#7d8187"
+  made by stamp then coat
+  or made by laser then bend then weld, material "1018 steel"
+  param h = 60 mm in 30..100 mm "Height to the floor panel"
+  // Rod that passes through the rubber.
+  sketch rod_s on xy(-12 mm) { o = circle(d: 10 mm) }
+  rod = extrude(rod_s, 26 mm)
+  sketch sheet_s on yz(-17 mm) { o = round(stroke([[-9 mm, 13.5 mm], [h - 1.5 mm, 13.5 mm], [h - 1.5 mm, -24 mm]], width: 3 mm), 1.4 mm) }
+  // Bent sheet bolted to the floor above.
+  sheet = extrude(sheet_s, 34 mm)
+  hole_cut = hole(sheet.near([0, h - 3 mm, -10 mm]), at: [[8 mm, h - 3 mm, -10 mm], [-8 mm, h - 3 mm, -10 mm]], d: 6.6 mm)
+  frame bolt = axis(hole_cut, at: sheet.near([0, h - 3 mm, -10 mm]))
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

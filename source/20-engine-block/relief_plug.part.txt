@@ -1,0 +1,16 @@
+partdown 3
+part "Oil relief valve plug" {
+  material "1018 steel"
+  color "#c4ae66"
+  bought
+  designation "M14x1.5 plug"
+  param length = 16.2 mm in 14.3..18.1 mm "Length"
+  param outer_diameter = 14 mm in 12.3..15.7 mm "Outer diameter"
+  sketch outer_s on yz(76.8 mm) { o = circle(d: outer_diameter, center: [-1508 mm, 360 mm]) }
+  outer_part = extrude(outer_s, length)
+  sketch flange_s on yz(92 mm) { o = circle(d: 20 mm, center: [-1508 mm, 360 mm]) }
+  flange_plate = extrude(flange_s, 2 mm)
+  sketch head_s on yz(93.5 mm) { o = ngon(6, across: 14 mm, center: [-1508 mm, 360 mm]) }
+  head = extrude(head_s, 6.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

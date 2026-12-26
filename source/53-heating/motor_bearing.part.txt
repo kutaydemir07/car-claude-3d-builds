@@ -1,0 +1,18 @@
+partdown 3
+part "Motor bearing" {
+  material "52100 steel" (density: 7810 kg/m3)
+  color "#c9ced3"
+  bought
+  designation "686 ball bearing, 6 x 16 x 5 mm (13 mm bore ring shown)"
+  sketch outer_s on xy { o = circle(d: 16 mm) - circle(d: 13.4 mm) }
+  // Outer ring.
+  outer_part = extrude(outer_s, 5 mm)
+  sketch inner_s on xy { o = circle(d: 8.8 mm) - circle(d: 6.02 mm) }
+  inner_part = extrude(inner_s, 5 mm)
+  sketch cage_s on xy(2 mm) { o = circle(d: 13.6 mm) - circle(d: 8.6 mm) }
+  // Cage of the balls.
+  cage = extrude(cage_s, 1 mm)
+  sketch ball_s on xy(1 mm) { o = spin(circle(d: 3 mm, center: [5.55 mm, 0]), count: 7) }
+  balls = extrude(ball_s, 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

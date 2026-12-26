@@ -1,0 +1,14 @@
+partdown 3
+part "Handbrake cable end sleeve" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  param part_thickness = 2.9 mm in 2.32..3.63 mm "Thickness"
+  param round_diameter = 14 mm in 11.2..17.5 mm "Diameter"
+  sleeve = tube(along: [[609.5 mm, 1306.2 mm, 386 mm], [609.5 mm, 1331 mm, 386 mm]], d: 8 mm)
+  sketch circlip_s on xz(-1325 mm) { o = circle(d: round_diameter, center: [609.5 mm, 386 mm]) }
+  circlip = extrude(circlip_s, part_thickness)
+  wire_route = cut(along: [[609.5 mm, 1300 mm, 386 mm], [609.5 mm, 1335 mm, 386 mm]], d: 3.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

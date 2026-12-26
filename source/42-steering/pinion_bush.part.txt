@@ -1,0 +1,11 @@
+partdown 3
+part "Pinion lower bush" {
+  material "Sintered bronze" (density: 6400 kg/m3)
+  color "#b98a4e"
+  made by forge then machine
+  or made by machine, material "360 brass"
+  param inner_part = 8.06 mm in 7.5..9 mm "Inner diameter"
+  sketch b_s on xy(-24.4 mm) { o = circle(d: 10.95 mm) - circle(d: inner_part) }
+  bush = extrude(b_s, 8.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

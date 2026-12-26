@@ -1,0 +1,23 @@
+partdown 3
+part "Climate control board" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#1f5a3a"
+  made by "PCB etching" then solder
+  or made by "PCB etching"
+  use panel = part("heater_panel.part")
+  let u = panel.button_middle
+  sketch board_s on xy(-9 mm) { o = rect(178 mm, 30 mm, corner: 2 mm) - repeat(circle(d: 7 mm), at: [[-u, 0], [0, 0], [u, 0]]) }
+  board = extrude(board_s, 1.6 mm)
+  sketch led_s on xy(-7.4 mm) { o = repeat(rect(3 mm, 1.6 mm), at: [[-86 mm, 10 mm], [-31 mm, 10 mm], [31 mm, 10 mm], [86 mm, 10 mm], [-31 mm, -10 mm], [31 mm, -10 mm]]) }
+  // Lighting.
+  leds = extrude(led_s, 1.2 mm)
+  color leds "#eceae4"
+  sketch switch_s on xy(-8.9 mm) { o = rect(24 mm, 24 mm, center: [u, 0], corner: 2 mm) - circle(d: 6.3 mm, center: [u, 0]) }
+  // Fan step switch.
+  switch = extrude(switch_s, 14 mm, down: true)
+  color switch "#1c1c1e"
+  sketch socket_s on xy(-8.9 mm) { o = rect(18 mm, 7 mm, center: [30 mm, 0], corner: 0.6 mm) }
+  socket = extrude(socket_s, 10 mm, down: true)
+  color socket "#e7e4da"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

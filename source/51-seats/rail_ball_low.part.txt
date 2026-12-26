@@ -1,0 +1,10 @@
+partdown 3
+part "Lower rail ball" {
+  material "52100 steel" (density: 7810 kg/m3)
+  color "#c9ced3"
+  bought
+  designation "9.5 mm steel ball"
+  sketch half_piece on xz { o = path([0, -4.73 mm], arc([0, 4.73 mm], through: [4.73 mm, 0])) }
+  ball_b = revolve(half_piece, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

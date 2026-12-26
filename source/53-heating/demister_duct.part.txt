@@ -1,0 +1,44 @@
+partdown 3
+part "Defroster duct" {
+  material "Polypropylene" (density: 1040 kg/m3)
+  color "#2a2c2f"
+  made by "blow molding" then cut
+  or made by print, material "ABS"
+  sketch vertical_s on xy(592 mm) { o = rect(38 mm, 34 mm, center: [152 mm, -575 mm], corner: 6 mm) }
+  // Arm that rises from the box.
+  vertical = extrude(vertical_s, 246 mm)
+  sketch y1_s on yz(165 mm) { o = rect(33 mm, 30 mm, center: [-575.8 mm, 823 mm], corner: 6 mm) }
+  sketch y2_s on yz(290 mm) { o = rect(33 mm, 28 mm, center: [-568 mm, 824 mm], corner: 6 mm) }
+  sketch y3_s on yz(410 mm) { o = rect(30 mm, 27 mm, center: [-556.5 mm, 824.5 mm], corner: 6 mm) }
+  sketch y4_s on yz(574 mm) { o = rect(28 mm, 24 mm, center: [-556.5 mm, 826 mm], corner: 6 mm) }
+  // Arm along the windscreen that passes in front of the cable loom.
+  horizontal_1 = loft([y1_s, y2_s])
+  horizontal_2 = loft([y2_s, y3_s])
+  horizontal_3 = loft([y3_s, y4_s])
+  sketch neck_s on yz(128 mm) { o = rect(31 mm, 31 mm, center: [-575 mm, 611 mm], corner: 4.5 mm) }
+  neck = extrude(neck_s, 8 mm)
+  sketch nozzle_s on xy(836 mm) { o = slot(from: [306 mm, -559 mm], to: [560 mm, -559 mm], width: 16 mm) }
+  // Mouth that reaches the slot in the dashboard.
+  nozzle = extrude(nozzle_s, 6.4 mm)
+  sketch vertical_inner_upper on xy(836 mm) { o = rect(34 mm, 30 mm, center: [152 mm, -575 mm], corner: 4 mm) }
+  vertical_inner = cut(vertical_inner_upper, depth: 242 mm)
+  sketch i1_s on yz(163 mm) { o = rect(29 mm, 26 mm, center: [-575.8 mm, 823 mm], corner: 4 mm) }
+  sketch i2_s on yz(290 mm) { o = rect(29 mm, 24 mm, center: [-568 mm, 824 mm], corner: 4 mm) }
+  sketch i3_s on yz(410 mm) { o = rect(26 mm, 23 mm, center: [-556.5 mm, 824.5 mm], corner: 4 mm) }
+  sketch i4_s on yz(575 mm) { o = rect(24 mm, 20 mm, center: [-556.5 mm, 826 mm], corner: 4 mm) }
+  // Its end is open to the side vent duct.
+  inner_1 = cut(loft: [i1_s, i2_s])
+  inner_2 = cut(loft: [i2_s, i3_s])
+  inner_3 = cut(loft: [i3_s, i4_s])
+  sketch neck_inner_s on yz(140 mm) { o = rect(27 mm, 27 mm, center: [-575 mm, 611 mm], corner: 3 mm) }
+  neck_inner = cut(neck_inner_s, depth: 14 mm)
+  sketch middle_s on xz(562 mm) { o = rect(28 mm, 22 mm, center: [152 mm, 824.5 mm], corner: 3 mm) }
+  // Outlet to the centre vent duct.
+  middle_b = cut(middle_s, depth: 8 mm)
+  sketch slit_s on xy(846 mm) { o = slot(from: [306 mm, -559 mm], to: [560 mm, -559 mm], width: 12 mm) }
+  slit = cut(slit_s, depth: 20 mm)
+  // Bearings of the flap shaft.
+  shaft = cut(along: [[215 mm, -600 mm, 823.5 mm], [215 mm, -545 mm, 823.5 mm]], d: 4.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame flap = place(origin: [215 mm, -572.7 mm, 823.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

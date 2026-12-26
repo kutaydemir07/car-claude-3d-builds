@@ -1,0 +1,20 @@
+partdown 3
+part "Inner shaft joint housing" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param ball_d = 12.8 mm in 11..14 mm "Ball diameter"
+  param pitch = 21 mm in 19..22 mm "Ball centre radius"
+  // Housing bolted to the flange, with six straight ball grooves inside.
+  sketch body_s on xy { o = polygon([[118 mm, 0], [118 mm, 37 mm], [135 mm, 37 mm], [138 mm, 32 mm], [165 mm, 32 mm], [165 mm, 24.2 mm], [134 mm, 24.2 mm], [130 mm, 20 mm], [126 mm, 20 mm], [126 mm, 0]], corner: [0, 1 mm, 2 mm, 3 mm, 1 mm, 0.8 mm, 1 mm, 1 mm, 1 mm, 0]) }
+  body = revolve(body_s, axis: x)
+  sketch groove_s on yz(166 mm) { o = spin(circle(r: ball_d / 2 + 0.15 mm, center: [pitch, 0]), count: 6) }
+  groove = cut(groove_s, depth: 28 mm)
+  bolt_thread = hole(body.left, at: [[118 mm, 30.6 mm, 0], [118 mm, 15.3 mm, 26.5 mm], [118 mm, -15.3 mm, 26.5 mm], [118 mm, -30.6 mm, 0], [118 mm, -15.3 mm, -26.5 mm], [118 mm, 15.3 mm, -26.5 mm]], thread: "M6", depth: 14 mm)
+  frame axis_b = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, -1300 mm, -316 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame joint_center = place(origin: [160 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  // Fit and position tolerances.
+  tolerance flange_face = flatness(body.left, within: 0.03 mm)
+}

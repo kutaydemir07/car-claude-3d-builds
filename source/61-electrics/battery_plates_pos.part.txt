@@ -1,0 +1,16 @@
+partdown 3
+part "Battery positive plates" {
+  material "1018 steel"
+  color "#6b4a32"
+  bought
+  designation "Lead plate group, 6 plates"
+  mass 1 kg
+  param depth = 118 mm in 94.4..147.5 mm "Depth"
+  sketch p_s on xy(474.2 mm) { o = repeat(rect(158 mm, 1.5 mm), at: [[-537.5 mm, 1808.6 mm], [-537.5 mm, 1813.65 mm], [-537.5 mm, 1818.7 mm], [-537.5 mm, 1823.75 mm], [-537.5 mm, 1828.8 mm], [-537.5 mm, 1833.85 mm]]) }
+  plate_set = extrude(p_s, depth)
+  sketch ends_s on xy(591 mm) { o = repeat(rect(9 mm, 1.5 mm), at: [[-590 mm, 1808.6 mm], [-590 mm, 1813.65 mm], [-590 mm, 1818.7 mm], [-590 mm, 1823.75 mm], [-590 mm, 1828.8 mm], [-590 mm, 1833.85 mm]]) }
+  ends = extrude(ends_s, 11 mm)
+  sketch bridge_s on xy(600 mm) { o = rect(14 mm, 30.4 mm, center: [-590 mm, 1821.2 mm], corner: 2 mm) }
+  bridge = extrude(bridge_s, 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

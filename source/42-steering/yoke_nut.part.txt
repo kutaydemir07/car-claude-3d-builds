@@ -1,0 +1,11 @@
+partdown 3
+part "Adjusting plug lock nut" {
+  material "Steel 10.9" (density: 7850 kg/m3)
+  color "#b9bdc2"
+  bought
+  designation "M29 x 1.5"
+  param switch = 38 mm in 36..41 mm "Width across flats"
+  sketch s_s on xy(36.05 mm) { o = ngon(6, across: switch) - circle(d: 29 mm) }
+  nut = extrude(s_s, 4.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

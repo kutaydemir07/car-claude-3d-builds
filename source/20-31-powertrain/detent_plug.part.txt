@@ -1,0 +1,15 @@
+partdown 3
+part "Detent plug" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#5d6268"
+  bought
+  designation "ISO 4026 M8 x 10"
+  param diameter = 7.9 mm in 7..9 mm "Thread diameter"
+  param length = 10 mm in 8..12 mm "Plug length"
+  sketch body_s on xy { o = circle(d: diameter) }
+  body = extrude(body_s, length, down: true)
+  sketch switch_s on xy { o = ngon(6, across: 4 mm) }
+  switch = cut(switch_s, depth: 4.5 mm)
+  end_piece = chamfer(edges(body.end), 0.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

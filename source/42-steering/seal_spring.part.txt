@@ -1,0 +1,14 @@
+partdown 3
+part "Seal spring" {
+  material "51CrV4 spring steel" (density: 7850 kg/m3)
+  color "#b6babe"
+  bought
+  designation ""
+  param inner_part = 30 mm in 8..80 mm "Shaft diameter"
+  param outer_part = 50 mm in 16..110 mm "Seat diameter"
+  param width = 7 mm in 4..14 mm "Width"
+  let w = (outer_part - inner_part) / 2
+  sketch profile_s on xz { o = circle(r: 0.095 * w, center: [inner_part / 2 + 0.47 * w, 0.5 * width]) }
+  spring = revolve(profile_s, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Horn housing" {
+  material "1018 steel"
+  color "#2f3337"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 0.16 kg
+  param horn_diameter = 82 mm in 65.6..102.5 mm "Horn diameter"
+  param connection_hole = 6.4 mm in 5.1..8 mm "Connection hole diameter"
+  sketch bowl_s on xy(511 mm) { o = polygon([[470 mm, -1974 mm], [492 mm, -1974 mm], [496 mm, -1980 mm], [507 mm, -1987 mm], [470 mm + horn_diameter / 2, -1990 mm], [470 mm + horn_diameter / 2, -1994.9 mm], [506 mm, -1994.9 mm], [506 mm, -1990.4 mm], [505 mm, -1988.4 mm], [494.4 mm, -1981.6 mm], [490.4 mm, -1976 mm], [470 mm, -1976 mm]], corner: [0, 2 mm, 3 mm, 3 mm, 1 mm, 0.3 mm, 0.3 mm, 1 mm, 3 mm, 3 mm, 1 mm, 0]) }
+  bowl = revolve(bowl_s, axis: y, at: 470 mm)
+  sketch bracket_s on xz(1971 mm) { o = round(rect(24 mm, 48 mm, center: [470 mm, 522 mm]), 5 mm) }
+  bracket = extrude(bracket_s, 3.5 mm)
+  sketch foot_s on xz(1960.05 mm) { o = round(rect(24 mm, 12 mm, center: [470 mm, 540 mm]), 4 mm) }
+  foot = extrude(foot_s, 11.45 mm)
+  sketch screw_s on xz(1980 mm) { o = circle(d: connection_hole, center: [470 mm, 540 mm]) }
+  screw = cut(screw_s, depth: 25 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

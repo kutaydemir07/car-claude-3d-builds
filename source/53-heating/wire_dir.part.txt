@@ -1,0 +1,9 @@
+partdown 3
+part "Direction control wire" {
+  material "1095 spring steel" (density: 7850 kg/m3)
+  color "#b9bdc2"
+  bought
+  designation "Control wire, 1.4 mm"
+  wire = tube(along: [[159 mm, -530.5 mm, 631 mm], [159 mm, -530.5 mm, 655 mm], [159 mm, -461 mm, 655 mm], [8 mm, -461 mm, 655 mm], [8 mm, -360 mm, 655 mm], [8 mm, -360 mm, 697 mm]], d: 1.4 mm, bend: 22 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

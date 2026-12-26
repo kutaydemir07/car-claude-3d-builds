@@ -1,0 +1,12 @@
+partdown 3
+part "Rear longitudinal rail front" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 2.4 kg
+  param length_beam = 493.6 mm in 419.56..567.64 mm "Beam length"
+  sketch beam_s on xz(-1395.8 mm) { o = polygon([[436 mm, 424 mm], [478 mm, 424 mm], [478 mm, 446.8 mm], [436 mm, 446.8 mm]], corner: 4 mm) - offset(polygon([[436 mm, 424 mm], [478 mm, 424 mm], [478 mm, 446.8 mm], [436 mm, 446.8 mm]], corner: 4 mm), -2.5 mm) }
+  beam = extrude(beam_s, length_beam)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

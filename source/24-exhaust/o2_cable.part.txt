@@ -1,0 +1,14 @@
+partdown 3
+part "Oxygen sensor cable" {
+  material "Silicone" (density: 1200 kg/m3)
+  color "#23262a"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param diameter = 5.5 mm in 4.5..7 mm "Cable diameter"
+  cable = tube(along: [[-302.4 mm, -770 mm, 224.4 mm], [-318 mm, -770 mm, 240 mm], [-336 mm, -770 mm, 268 mm], [-336 mm, -760 mm, 360 mm], [-336 mm, -744 mm, 470 mm], [-336 mm, -744 mm, 541 mm]], d: diameter, bend: 14 mm)
+  // Rubber round the end of the sensor.
+  mouth = tube(along: [[-295.963 mm, -770 mm, 217.963 mm], [-303.741 mm, -770 mm, 225.741 mm]], d: 18 mm)
+  neck = tube(along: [[-303 mm, -770 mm, 225 mm], [-308.691 mm, -770 mm, 230.691 mm]], d: 9 mm)
+  mouth_inner = cut(along: [[-295.256 mm, -770 mm, 217.256 mm], [-302.362 mm, -770 mm, 224.362 mm]], d: 15.1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Buckle housing" {
+  material "ABS"
+  color "#26282b"
+  made by injection_mold then weld
+  or made by print, material "PETG"
+  // Z axis from below upwards along the arm; the origin is the middle of the housing.
+  sketch body_s on xy(-40 mm) { o = rect(18 mm, 46 mm, center: [-0.5 mm, 0], corner: 6 mm) }
+  body = extrude(body_s, 80 mm)
+  edge_part = fillet(edges(body.start, body.sides) + edges(body.end, body.sides), 3 mm)
+  inner_part = shell(wall: 1.8 mm)
+  sketch upper_s on xy(41 mm) { o = rect(10.2 mm, 36.4 mm, center: [1.5 mm, 0], corner: 1.5 mm) }
+  // Opening for button and tongue.
+  upper = cut(upper_s, depth: 6 mm)
+  sketch lower_s on xy(-36 mm) { o = rect(4 mm, 26 mm, center: [-5.4 mm, 0], corner: 1 mm) }
+  lower = cut(lower_s, depth: 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

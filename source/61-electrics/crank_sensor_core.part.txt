@@ -1,0 +1,19 @@
+partdown 3
+part "Crank sensor magnet and coil" {
+  material "Copper cable" (density: 3500 kg/m3)
+  color "#1f2023"
+  bought
+  designation "Pole piece, coil and magnet"
+  param diameter = 3.6 mm in 2.88..4.5 mm "Diameter"
+  pole = tube(along: [[44.739 mm, -1529 mm, 296.686 mm], [59.138 mm, -1529 mm, 279.528 mm]], d: diameter)
+  flange_front = tube(along: [[46.282 mm, -1529 mm, 294.848 mm], [47.567 mm, -1529 mm, 293.316 mm]], d: 8.8 mm)
+  flange_rear = tube(along: [[56.566 mm, -1529 mm, 282.592 mm], [57.852 mm, -1529 mm, 281.06 mm]], d: 8.8 mm)
+  winding = tube(along: [[47.503 mm, -1529 mm, 293.393 mm], [56.631 mm, -1529 mm, 282.515 mm]], d: 8 mm)
+  magnet = tube(along: [[59.073 mm, -1529 mm, 279.605 mm], [65.566 mm, -1529 mm, 271.868 mm]], d: 8.6 mm)
+  color pole "#9aa0a6"
+  color flange_front "#2a2c2f"
+  color flange_rear "#2a2c2f"
+  color winding "#b5632d"
+  color magnet "#5a5e63"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

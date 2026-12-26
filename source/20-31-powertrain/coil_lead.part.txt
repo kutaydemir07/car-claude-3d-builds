@@ -1,0 +1,18 @@
+partdown 3
+part "Coil lead" {
+  material "NBR rubber" (density: 1200 kg/m3)
+  color "#23262b"
+  made by mold
+  or made by injection_mold
+  param outer_diameter = 7 mm in 6.16..7.84 mm "Outer diameter"
+  cable = tube(along: [[102 mm, -874 mm, 670 mm], [102 mm, -846 mm, 670 mm], [0, -816 mm, 656 mm], [0, -904 mm, 656 mm]], d: outer_diameter, bend: 14 mm)
+  sketch coil_plug_s on xz(870 mm) { o = circle(d: 8 mm, center: [102 mm, 670 mm]) }
+  coil_plug = extrude(coil_plug_s, 13.5 mm)
+  sketch coil_rubber_s on xz(862 mm) { o = circle(d: 18 mm, center: [102 mm, 670 mm]) }
+  coil_rubber = extrude(coil_rubber_s, 9.8 mm)
+  sketch tower_plug_s on xz(894 mm) { o = circle(d: 8 mm, center: [0, 656 mm]) }
+  tower_plug = extrude(tower_plug_s, 13.5 mm)
+  sketch tower_rubber_s on xz(884 mm) { o = circle(d: 18 mm, center: [0, 656 mm]) }
+  tower_rubber = extrude(tower_rubber_s, 11.8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

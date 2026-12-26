@@ -1,0 +1,16 @@
+partdown 3
+part "Air filter element" {
+  material "Filter paper and rubber" (density: 420 kg/m3)
+  color "#e3c98a"
+  bought
+  designation "Panel air filter 150 x 104"
+  param length = 128 mm in 113..143 mm "Length"
+  // Folded paper and the rubber frame clamped between the two halves of the box.
+  sketch paper_s on xz(1733 mm) { o = polygon([[342 mm, 526 mm], [344.8 mm, 552 mm], [347.6 mm, 526 mm], [350.4 mm, 552 mm], [353.2 mm, 526 mm], [356 mm, 552 mm], [358.8 mm, 526 mm], [361.6 mm, 552 mm], [364.4 mm, 526 mm], [367.2 mm, 552 mm], [370 mm, 526 mm], [372.8 mm, 552 mm], [375.6 mm, 526 mm], [378.4 mm, 552 mm], [381.2 mm, 526 mm], [384 mm, 552 mm], [386.8 mm, 526 mm], [389.6 mm, 552 mm], [392.4 mm, 526 mm], [395.2 mm, 552 mm], [398 mm, 526 mm], [400.8 mm, 552 mm], [403.6 mm, 526 mm], [406.4 mm, 552 mm], [409.2 mm, 526 mm], [412 mm, 552 mm], [414.8 mm, 526 mm], [417.6 mm, 552 mm], [420.4 mm, 526 mm], [423.2 mm, 552 mm], [426 mm, 526 mm], [426 mm, 524 mm], [423.2 mm, 550 mm], [420.4 mm, 524 mm], [417.6 mm, 550 mm], [414.8 mm, 524 mm], [412 mm, 550 mm], [409.2 mm, 524 mm], [406.4 mm, 550 mm], [403.6 mm, 524 mm], [400.8 mm, 550 mm], [398 mm, 524 mm], [395.2 mm, 550 mm], [392.4 mm, 524 mm], [389.6 mm, 550 mm], [386.8 mm, 524 mm], [384 mm, 550 mm], [381.2 mm, 524 mm], [378.4 mm, 550 mm], [375.6 mm, 524 mm], [372.8 mm, 550 mm], [370 mm, 524 mm], [367.2 mm, 550 mm], [364.4 mm, 524 mm], [361.6 mm, 550 mm], [358.8 mm, 524 mm], [356 mm, 550 mm], [353.2 mm, 524 mm], [350.4 mm, 550 mm], [347.6 mm, 524 mm], [344.8 mm, 550 mm], [342 mm, 524 mm]]) }
+  paper = extrude(paper_s, length)
+  sketch frame_piece_s on xy(562 mm) { o = rect(104 mm, 150 mm, center: [384 mm, -1797 mm], corner: 12 mm) - rect(80 mm, 126 mm, center: [384 mm, -1797 mm], corner: 5 mm) }
+  frame_piece = extrude(frame_piece_s, 6 mm)
+  sketch frame_piece_inner_s on xy(522 mm) { o = rect(87.2 mm, 133.2 mm, center: [384 mm, -1797 mm], corner: 6 mm) - rect(80 mm, 126 mm, center: [384 mm, -1797 mm], corner: 5 mm) }
+  frame_piece_inner = extrude(frame_piece_inner_s, 41 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

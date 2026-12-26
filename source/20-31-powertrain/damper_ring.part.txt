@@ -1,0 +1,14 @@
+partdown 3
+part "Damper inertia ring with Poly-V grooves" {
+  material "Grey cast iron" (density: 7200 kg/m3)
+  color "#3b3f44"
+  made by cast then machine
+  or made by machine, material "1018 steel"
+  param outer_diameter = 132 mm in 116..148 mm "Outer diameter"
+  sketch ring_s on yz(0) { o = polygon([[-1529.5 mm, 404.5 mm], [-1529.5 mm, 350 mm + outer_diameter / 2], [-1531 mm, 350 mm + outer_diameter / 2], [-1531.5 mm, 412 mm], [-1532.44 mm, 412 mm], [-1533.496 mm, 409.1 mm], [-1534.384 mm, 409.1 mm], [-1535.44 mm, 412 mm], [-1536 mm, 412 mm], [-1537.056 mm, 409.1 mm], [-1537.944 mm, 409.1 mm], [-1539 mm, 412 mm], [-1539.56 mm, 412 mm], [-1540.616 mm, 409.1 mm], [-1541.504 mm, 409.1 mm], [-1542.56 mm, 412 mm], [-1543.5 mm, 412 mm], [-1544 mm, 350 mm + outer_diameter / 2], [-1545.5 mm, 350 mm + outer_diameter / 2], [-1545.5 mm, 404.5 mm]]) }
+  ring_body = revolve(ring_s, axis: x, at: 350 mm)
+  // Timing mark.
+  sketch mark_s on xz(1546 mm) { o = rect(1.6 mm, 3.5 mm, center: [0, 415.25 mm]) }
+  mark = cut(mark_s, depth: 2.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

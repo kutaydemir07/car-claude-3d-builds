@@ -1,0 +1,31 @@
+partdown 3
+part "Third and fourth gear jaw" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  use rod = part("rail_34.part")
+  param hub_d = 18 mm in 16..18.8 mm "Hub diameter"
+  param jaw_width = 7 mm in 6..7.4 mm "Jaw width"
+  // Hub pinned on the rail and the jaw that the gear lever pushes.
+  sketch hub_s on xz(433 mm) { o = circle(d: hub_d, center: [0, 415 mm]) }
+  hub = extrude(hub_s, 10 mm)
+  sketch bridge_s on xz(433 mm) { o = rect(7 mm, 20 mm, center: [0, 400.5 mm], corner: 0.6 mm) }
+  bridge = extrude(bridge_s, 10 mm)
+  sketch jaw_s on xz(396 mm) { o = rect(jaw_width, 16.5 mm, center: [0, 398.75 mm], corner: 0.6 mm) }
+  jaw = extrude(jaw_s, 38 mm)
+  // Notch for the locking segment.
+  sketch lock_s on yz(5 mm) { o = rect(6.4 mm, 20 mm, center: [-420 mm, 403.5 mm]) }
+  lock = cut(lock_s, depth: 10 mm)
+  // Notch for the tip of the gear lever.
+  sketch end_s on yz(5 mm) { o = rect(9.4 mm, 20 mm, center: [-406 mm, 406.8 mm], corner: 0.6 mm) }
+  end_piece = cut(end_s, depth: 10 mm)
+  sketch hole_s on xz(444 mm) { o = circle(d: rod.diameter + 0.1 mm, center: [0, 415 mm]) }
+  hole_cut = cut(hole_s, depth: 12 mm)
+  sketch pin_s on xy(426 mm) { o = circle(d: 3.05 mm, center: [0, -438 mm]) }
+  pin_hole = cut(pin_s, depth: 21 mm)
+  frame pin = place(origin: [0, -438 mm, 415 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // Fit and position tolerances.
+  tolerance rod_hole = size(hole_cut.walls, fit: "H7")
+}

@@ -1,0 +1,43 @@
+partdown 3
+part "Front seat backrest frame" {
+  param pivot_y = 590 mm in 560..620 mm "Pivot place, lengthwise"
+  param pivot_z = 420 mm in 400..440 mm "Pivot height"
+  param slope = 18 deg in 12..25 deg "Backrest angle"
+  param tube_d = 20 mm in 16..25 mm "Frame tube"
+  param sheet_thickness = 1.8 mm in 1.2..2.5 mm "Tube wall"
+  material "1018 steel"
+  color "#3a3e43"
+  made by bend then weld then coat
+  or made by cast, material "Magnesium AM60" (density: 1800 kg/m3)
+  let p = formula(dx, s, t, is: [385 mm + dx * (1 - 0.16 * s / 600 mm), pivot_y + sin(slope) * s - cos(slope) * t, pivot_z + cos(slope) * s + sin(slope) * t])
+  let r = formula(dx, s, t, is: [385 mm + dx, pivot_y + sin(slope) * s - cos(slope) * t, pivot_z + cos(slope) * s + sin(slope) * t])
+  // U tube inside the foam.
+  frame_piece = tube(along: [p(180 mm, 60 mm, -8 mm), p(180 mm, 555 mm, -8 mm), p(-180 mm, 555 mm, -8 mm), p(-180 mm, 60 mm, -8 mm)], d: tube_d, bend: 2 * tube_d)
+  // Lower tube that joins the two side plates.
+  lower_tube = tube(along: [r(-232 mm, 60 mm, -8 mm), r(232 mm, 60 mm, -8 mm)], d: tube_d)
+  let plate = formula(is: slot(from: [pivot_y, pivot_z], to: [pivot_y + 26 mm, pivot_z + 54.6 mm], width: 56 mm, end_width: 40 mm) - circle(d: 16 mm, center: [pivot_y, pivot_z]))
+  sketch outer_plate_s on yz(615 mm) { o = plate() }
+  // Hinge plates.
+  outer_plate = extrude(outer_plate_s, 3.5 mm)
+  sketch inner_plate_s on yz(151.5 mm) { o = plate() }
+  inner_plate = extrude(inner_plate_s, 3.5 mm)
+  sketch nut_s on yz(155 mm) { o = ngon(6, across: 22 mm, center: [pivot_y, pivot_z]) - circle(d: 10 mm, center: [pivot_y, pivot_z]) }
+  // Welded nut of the inner hinge bolt.
+  nut = extrude(nut_s, 8 mm)
+  // Steel sleeves of the headrest guides.
+  sleeve_l = tube(along: [r(55 mm, 535 mm, 10 mm), r(55 mm, 602.5 mm, 10 mm)], d: 20 mm)
+  sleeve_r = tube(along: [r(-55 mm, 535 mm, 10 mm), r(-55 mm, 602.5 mm, 10 mm)], d: 20 mm)
+  sleeve_hole_l = cut(along: [r(55 mm, 500 mm, 10 mm), r(55 mm, 640 mm, 10 mm)], d: 16.4 mm)
+  sleeve_hole_r = cut(along: [r(-55 mm, 500 mm, 10 mm), r(-55 mm, 640 mm, 10 mm)], d: 16.4 mm)
+  // Weld beads.
+  weld = fillet(edges(lower_tube.sides, outer_plate, concave) + edges(lower_tube.sides, inner_plate, concave), 3 mm)
+  // The tubes are hollow; the lower tube opens through both side plates.
+  frame_piece_inside = cut(along: [p(180 mm, 60 mm, -8 mm), p(180 mm, 555 mm, -8 mm), p(-180 mm, 555 mm, -8 mm), p(-180 mm, 60 mm, -8 mm)], d: tube_d - 2 * sheet_thickness, bend: 2 * tube_d)
+  lower_tube_inside = cut(along: [r(-240 mm, 60 mm, -8 mm), r(240 mm, 60 mm, -8 mm)], d: tube_d - 2 * sheet_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame hinge = place(origin: [385 mm, pivot_y, pivot_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame recliner = place(origin: [618.5 mm, pivot_y, pivot_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame headrest = place(origin: [385 mm, 767.3 mm, 1002.8 mm], z: [0, 0.30902, 0.95106], x: [1, 0, 0])
+  frame sleeve_mouth_l = place(origin: r(55 mm, 602.5 mm, 10 mm), z: [0, sin(slope), cos(slope)], x: [1, 0, 0])
+  frame sleeve_mouth_r = place(origin: r(-55 mm, 602.5 mm, 10 mm), z: [0, sin(slope), cos(slope)], x: [1, 0, 0])
+}

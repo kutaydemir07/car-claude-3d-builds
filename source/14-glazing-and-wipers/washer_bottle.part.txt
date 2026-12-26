@@ -1,0 +1,28 @@
+partdown 3
+part "Washer fluid tank" {
+  material "ABS"
+  color "#d9dde0"
+  made by injection_mold
+  or made by print, material "ABS"
+  mass 0.7 kg
+  param length_tank = 174 mm in 147.9..200.1 mm "Tank length"
+  param length_cover = 13.4 mm in 11.39..15.41 mm "Cover length"
+  param length_lug = 38.3 mm in 32.56..44.04 mm "Lug length"
+  param diameter_throat = 34 mm in 28.9..39.1 mm "Throat diameter"
+  param hole_1 = 29 mm in 26.1..33.35 mm "Hole diameter"
+  sketch tank_s on xy(430 mm) { o = polygon([[482 mm, -1936 mm], [586 mm, -1936 mm], [586 mm, -1748 mm], [482 mm, -1748 mm]], corner: 22 mm) }
+  tank = extrude(tank_s, length_tank)
+  r_u = fillet(edges(tank.end, tank.sides), 6 mm)
+  r_a = fillet(edges(tank.start, tank.sides), 6 mm)
+  throat = tube(along: [[520 mm, -1800 mm, 590 mm], [520 mm, -1800 mm, 716 mm]], d: diameter_throat)
+  sketch cover_s on xy(715.6 mm) { o = circle(d: 44 mm, center: [520 mm, -1800 mm]) }
+  cover = extrude(cover_s, length_cover)
+  r_b = fillet(edges(throat, tank, concave), 5 mm)
+  sketch water_volume_s on xy(600 mm) { o = polygon([[485 mm, -1933 mm], [583 mm, -1933 mm], [583 mm, -1751 mm], [485 mm, -1751 mm]], corner: 19 mm) }
+  water_volume = cut(water_volume_s, depth: 167 mm)
+  sketch filling_route_s on xy(718 mm) { o = circle(d: hole_1, center: [520 mm, -1800 mm]) }
+  filling_route = cut(filling_route_s, depth: 122 mm)
+  sketch lug_s on yz(446.2 mm) { o = rect(30 mm, 30 mm, center: [-1885 mm, 535 mm], corner: 5 mm) + rect(30 mm, 30 mm, center: [-1795 mm, 535 mm], corner: 5 mm) }
+  lug = extrude(lug_s, length_lug)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

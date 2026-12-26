@@ -1,0 +1,13 @@
+partdown 3
+part "Injector needle" {
+  material "1018 steel"
+  color "#d2d5d8"
+  made by machine
+  or made by turn, material "304 stainless"
+  param outer_diameter = 7.9 mm in 6.95..8.85 mm "Outer diameter"
+  sketch needle_s on xz { o = polygon([[0, -6.2 mm], [0.6 mm, -6 mm], [1.95 mm, -3.8 mm], [1.95 mm, 14 mm], [outer_diameter / 2, 14.2 mm], [outer_diameter / 2, 24 mm], [1 mm, 24 mm], [1 mm, 4 mm], [0, 4 mm]]) }
+  needle = revolve(needle_s, axis: y)
+  // Side hole where the fuel that passes through the needle comes out.
+  side_hole = cut(along: [[-3 mm, 0, 5 mm], [3 mm, 0, 5 mm]], d: 1.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

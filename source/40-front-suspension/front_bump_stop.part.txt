@@ -1,0 +1,12 @@
+partdown 3
+part "Bump stop" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#c9b458"
+  made by mold
+  or made by print, material "TPU"
+  param outer_diameter = 47 mm in 37.6..58.75 mm "Outer diameter"
+  sketch mount_s on xz(0) { o = polygon([[10.3 mm, -32.4 mm], [12.6 mm, -32.4 mm], [21 mm, -34 mm], [outer_diameter / 2, -46 mm], [19.5 mm, -50 mm], [20.5 mm, -56 mm], [16.5 mm, -60 mm], [14 mm, -73 mm], [10.3 mm, -75 mm]], corner: [0, 0.8 mm, 2 mm, 3 mm, 2 mm, 2 mm, 2 mm, 3 mm, 0]) }
+  mount = revolve(mount_s, axis: y, at: 0)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

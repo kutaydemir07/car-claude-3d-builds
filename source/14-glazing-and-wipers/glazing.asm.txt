@@ -1,0 +1,23 @@
+partdown 3
+assembly "15 Glazing" {
+  use windscreen = part("windscreen.part")
+  use windscreen_seal = part("windscreen_seal.part")
+  use rear_window = part("rear_window.part")
+  use rear_window_seal = part("rear_window_seal.part")
+  use rear_window_heater = part("rear_window_heater.part")
+  use quarter_glass_l = part("quarter_glass.part")
+  use quarter_glass_r = part("quarter_glass.part", mirror: yz)
+  use quarter_glass_seal_l = part("quarter_glass_seal.part")
+  use quarter_glass_seal_r = part("quarter_glass_seal.part", mirror: yz)
+
+  joint hold_windscreen_seal = fixed(windscreen.o, windscreen_seal.o, same_way: true)
+  joint hold_rear_window = fixed(windscreen.o, rear_window.o, same_way: true)
+  joint hold_rear_window_seal = fixed(windscreen.o, rear_window_seal.o, same_way: true)
+  joint hold_rear_window_heater = fixed(windscreen.o, rear_window_heater.o, same_way: true)
+  joint hold_quarter_glass_l = fixed(windscreen.o, quarter_glass_l.o, same_way: true)
+  joint hold_quarter_glass_r = fixed(windscreen.o, quarter_glass_r.o, same_way: true)
+  joint hold_quarter_glass_seal_l = fixed(windscreen.o, quarter_glass_seal_l.o, same_way: true)
+  joint hold_quarter_glass_seal_r = fixed(windscreen.o, quarter_glass_seal_r.o, same_way: true)
+
+  check no_collisions(sweep: [])
+}

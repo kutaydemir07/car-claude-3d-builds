@@ -1,0 +1,12 @@
+partdown 3
+part "Fuel filter cover" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#c7cacd"
+  bought
+  designation ""
+  use body = part("fuel_filter.part")
+  param end_d = 8 mm in 6..10 mm "Pipe end diameter"
+  sketch profile_s on xy(192 mm) { o = polygon([[302.6 mm, 750 mm], [300 mm + end_d / 2, 750 mm], [300 mm + end_d / 2, 734 mm], [312 mm, 730 mm], [298.35 mm + body.d / 2, 727.6 mm], [298.35 mm + body.d / 2, 722 mm], [296.8 mm + body.d / 2, 722 mm], [296.8 mm + body.d / 2, 725.6 mm], [311 mm, 728 mm], [302.6 mm, 731 mm]], corner: [0, 0.6 mm, 0.3 mm, 3 mm, 0.6 mm, 0, 0, 1 mm, 2 mm, 1 mm]) }
+  cover = revolve(profile_s, axis: y, at: 300 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

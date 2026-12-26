@@ -1,0 +1,14 @@
+partdown 3
+part "Fuel feed pipe" {
+  material "1018 steel"
+  color "#b7bbc0"
+  made by stamp
+  or made by laser, material "304 stainless"
+  param sheet_thickness = 1 mm in 0.88..1.12 mm "Material thickness"
+  param outer_diameter = 8 mm in 7.04..8.96 mm "Outer diameter"
+  tube_body = tube(along: [[190 mm, -1118 mm, 673 mm], [190 mm, -1118 mm, 700 mm], [190 mm, -1030 mm, 700 mm]], d: outer_diameter, wall: sheet_thickness, bend: 11 mm)
+  // Union nut.
+  sketch nut_s on xy(685 mm) { o = ngon(6, across: 17 mm, center: [190 mm, -1118 mm]) - circle(d: 7 mm, center: [190 mm, -1118 mm]) }
+  nut = extrude(nut_s, 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

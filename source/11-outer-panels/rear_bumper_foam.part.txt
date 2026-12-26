@@ -1,0 +1,13 @@
+partdown 3
+part "Rear impact foam" {
+  material "Leather over foam" (density: 90 kg/m3)
+  color "#e4e0d6"
+  made by "foam molding"
+  mass 0.35 kg
+  param length_foam = 60 mm in 51..69 mm "Foam length"
+  sketch foam_s on xy(430 mm) { o = polygon([[-420 mm, 2254.4 mm], [420 mm, 2254.4 mm], [400 mm, 2268 mm], [200 mm, 2284 mm], [-200 mm, 2284 mm], [-400 mm, 2268 mm]], corner: 4 mm) }
+  foam = extrude(foam_s, length_foam)
+  sketch towing_eye_share_s on xz(-2240 mm) { o = circle(d: 64 mm, center: [420 mm, 470 mm]) }
+  towing_eye_share = cut(towing_eye_share_s, depth: 60 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

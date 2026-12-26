@@ -1,0 +1,18 @@
+partdown 3
+part "Headlamp LED driver" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  mass 0.15 kg
+  param depth = 21.95 mm in 17.56..27.44 mm "Depth"
+  sketch case_s on xz(1850 mm) { o = rect(54 mm, 42 mm, center: [701 mm, 669 mm], corner: 4 mm) }
+  case = extrude(case_s, depth)
+  sketch inner_s on xz(1869.6 mm) { o = rect(49.2 mm, 37.2 mm, center: [701 mm, 669 mm], corner: 3 mm) }
+  inner_part = cut(inner_s, depth: 21.6 mm)
+  sketch socket_s on xz(1870 mm) { o = rect(28.8 mm, 12.8 mm, center: [701 mm, 669 mm], corner: 1.6 mm) }
+  socket = extrude(socket_s, 13 mm)
+  sketch socket_inside_s on xz(1884 mm) { o = rect(25.2 mm, 9.2 mm, center: [701 mm, 669 mm], corner: 1 mm) }
+  socket_inside = cut(socket_inside_s, depth: 17 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

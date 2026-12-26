@@ -1,0 +1,23 @@
+partdown 3
+part "Fan motor rotor" {
+  material "1018 steel"
+  color "#6a6f75"
+  made by stamp then "winding"
+  or made by laser then bend then weld, material "1018 steel"
+  param shaft_d = 8 mm in 6..10 mm "Shaft diameter"
+  // Shaft, slotted lamination stack, windings and commutator; origin at the fan centre, axis Z.
+  sketch shaft_s on xy(-13.5 mm) { o = circle(d: shaft_d) }
+  shaft = extrude(shaft_s, 82.5 mm)
+  sketch stack_s on xy(23.5 mm) { o = circle(r: 29.6 mm) - spin(slot(from: [18 mm, 0], to: [26 mm, 0], width: 6.4 mm) + rect(8 mm, 2.4 mm, center: [29 mm, 0]), count: 12) }
+  stack = extrude(stack_s, 24 mm)
+  sketch winding_s on xy(20.5 mm) { o = spin(slot(from: [18 mm, 0], to: [26 mm, 0], width: 6.4 mm), count: 12) + circle(r: 16 mm) }
+  winding = extrude(winding_s, 30 mm)
+  sketch arm_s on xy(49.5 mm) { o = circle(r: 11 mm) - spin(rect(5 mm, 0.8 mm, center: [10.5 mm, 0]), count: 12) }
+  commutator = extrude(arm_s, 11 mm)
+  color winding.start "#b5652a"
+  color winding.end "#b5652a"
+  color commutator.sides "#c98a4e"
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Fit and position tolerances.
+  tolerance shaft_diameter = size(shaft.near([shaft_d / 2, 0, 4 mm]), fit: "h7")
+}

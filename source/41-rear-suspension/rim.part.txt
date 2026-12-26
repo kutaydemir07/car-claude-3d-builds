@@ -1,0 +1,54 @@
+partdown 3
+part "Alloy rim 18 inch" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#c4c7cc"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  mass 9.4 kg
+  param eye_d = 64.1 mm in 60..72 mm "Hub hole"
+  param wheel_bolt_round = 110 mm in 100..120 mm "Wheel bolt circle"
+  param wheel_bolt_n: count = 5 in 5..5 "Number of wheel bolts"
+  param wheel_bolt_hole = 13.5 mm in 13..15 mm "Wheel bolt hole"
+  param seating_r = 231.4 mm in 228..232 mm "Bead seat radius"
+  // Bead seats, humps and drop centre of the rim.
+  sketch pulley_s on xy { o = polygon([[-101 mm, 242.4 mm], [-95 mm, 242.4 mm], [-94 mm, seating_r], [-73.5 mm, seating_r], [-71 mm, seating_r + 1.1 mm], [-68.5 mm, seating_r + 1.1 mm], [-65 mm, 228 mm], [-44 mm, 214 mm], [28 mm, 214 mm], [58 mm, 231 mm], [66 mm, seating_r], [68.5 mm, seating_r + 1.1 mm], [71 mm, seating_r + 1.1 mm], [73.5 mm, seating_r], [94 mm, seating_r], [95 mm, 242.4 mm], [101 mm, 242.4 mm], [101 mm, 228 mm], [97 mm, 224 mm], [64 mm, 222 mm], [32 mm, 206 mm], [-46 mm, 206 mm], [-74 mm, 222 mm], [-101 mm, 224 mm]], corner: [2 mm, 1 mm, 0.5 mm, 1 mm, 1 mm, 1 mm, 6 mm, 8 mm, 8 mm, 6 mm, 0.5 mm, 1 mm, 1 mm, 1 mm, 0.5 mm, 1 mm, 2 mm, 2 mm, 2 mm, 6 mm, 8 mm, 8 mm, 6 mm, 2 mm]) }
+  pulley = revolve(pulley_s, axis: x)
+  sketch face_s on xy { o = polygon([[10 mm, eye_d / 2], [10 mm, 74 mm], [14 mm, 82 mm], [26 mm, 94 mm], [46 mm, 148 mm], [62 mm, 200 mm], [76 mm, 224 mm], [94 mm, 224 mm], [88 mm, 210 mm], [74 mm, 166 mm], [52 mm, 104 mm], [40 mm, 82 mm], [31 mm, 72 mm], [31 mm, eye_d / 2]], corner: [0.8 mm, 1.5 mm, 5 mm, 8 mm, 8 mm, 8 mm, 5 mm, 3 mm, 5 mm, 8 mm, 12 mm, 8 mm, 5 mm, 1.5 mm]) }
+  face_part = revolve(face_s, axis: x)
+  // Design with five double spokes: wide and narrow windows.
+  sketch slit_s on yz(130 mm) { o = spin(polygon([[69.361 mm, 190.57 mm], [35.216 mm, 199.719 mm], [0, 202.8 mm], [-35.216 mm, 199.719 mm], [-69.361 mm, 190.57 mm], [-22.045 mm, 95.488 mm], [0, 98 mm], [22.045 mm, 95.488 mm]], corner: 9 mm) + polygon([[-96.768 mm, 178.224 mm], [-119.203 mm, 164.069 mm], [-139.599 mm, 147.106 mm], [-76.704 mm, 99.963 mm], [-71.367 mm, 103.84 mm]], corner: 3 mm), count: 5) }
+  slit = cut(slit_s, depth: 126 mm)
+  sketch wheel_bolt_s on yz(60 mm) { o = turn(spin(circle(d: wheel_bolt_hole, center: [wheel_bolt_round / 2, 0]), count: wheel_bolt_n), 90 deg) }
+  wheel_bolt = cut(wheel_bolt_s, depth: 60 mm)
+  sketch countersink_s on yz(60 mm) { o = turn(spin(circle(d: 25 mm, center: [wheel_bolt_round / 2, 0]), count: wheel_bolt_n), 90 deg) }
+  countersink = cut(countersink_s, depth: 36 mm)
+  // 60 degree cones that seat the wheel bolts.
+  sketch cone_0a on yz(24.05 mm) { o = circle(r: 10.55 mm, center: [0, 55 mm]) }
+  sketch cone_0b on yz(16.4 mm) { o = circle(r: 6.133 mm, center: [0, 55 mm]) }
+  cone_0 = cut(loft: [cone_0a, cone_0b])
+  sketch cone_1a on yz(24.05 mm) { o = circle(r: 10.55 mm, center: [-52.308 mm, 16.996 mm]) }
+  sketch cone_1b on yz(16.4 mm) { o = circle(r: 6.133 mm, center: [-52.308 mm, 16.996 mm]) }
+  cone_1 = cut(loft: [cone_1a, cone_1b])
+  sketch cone_2a on yz(24.05 mm) { o = circle(r: 10.55 mm, center: [-32.328 mm, -44.496 mm]) }
+  sketch cone_2b on yz(16.4 mm) { o = circle(r: 6.133 mm, center: [-32.328 mm, -44.496 mm]) }
+  cone_2 = cut(loft: [cone_2a, cone_2b])
+  sketch cone_3a on yz(24.05 mm) { o = circle(r: 10.55 mm, center: [32.328 mm, -44.496 mm]) }
+  sketch cone_3b on yz(16.4 mm) { o = circle(r: 6.133 mm, center: [32.328 mm, -44.496 mm]) }
+  cone_3 = cut(loft: [cone_3a, cone_3b])
+  sketch cone_4a on yz(24.05 mm) { o = circle(r: 10.55 mm, center: [52.308 mm, 16.996 mm]) }
+  sketch cone_4b on yz(16.4 mm) { o = circle(r: 6.133 mm, center: [52.308 mm, 16.996 mm]) }
+  cone_4 = cut(loft: [cone_4a, cone_4b])
+  // Groove for the tabs of the centre cap.
+  sketch channel_s on xy { o = rect(4 mm, 2.4 mm, center: [20.2 mm, eye_d / 2]) }
+  channel = cut(channel_s, axis: x)
+  valve_hole = cut(along: [[36.098 mm, 0, 234.68 mm], [52.86 mm, 0, 205.1 mm]], d: 11.5 mm)
+  frame wheel_bolts = spin(place(origin: [24 mm, 0, wheel_bolt_round / 2], z: [1, 0, 0], x: [0, 1, 0]), count: wheel_bolt_n, about: x)
+  frame valve = place(origin: [43 mm, 0, 222.5 mm], z: [0.493013, 0, -0.870022], x: [0, 1, 0])
+  frame o = place(origin: [-740 mm, 1300 mm, -316 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  // Fit and position tolerances.
+  datum A = face(face_part.near([10 mm, 60 mm, 0]))
+  tolerance hub_hole = size(face_part.near([15 mm, eye_d / 2, 0]), fit: "H9")
+  tolerance connection_face = flatness(face_part.near([10 mm, 60 mm, 0]), within: 0.05 mm)
+  tolerance bead_seat_runout = position(pulley.near([85 mm, seating_r, 0]), within: 0.3 mm, from: [A])
+}

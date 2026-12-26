@@ -1,0 +1,21 @@
+partdown 3
+part "ABS control unit housing" {
+  material "ABS"
+  color "#2a2c2f"
+  made by injection_mold
+  or made by print, material "ABS"
+  mass 0.12 kg
+  param depth = 21.95 mm in 17.56..27.44 mm "Depth"
+  param round_diameter = 16.4 mm in 13.12..20.5 mm "Diameter"
+  sketch frame_piece_s on yz(402.05 mm) { o = rect(126 mm, 94 mm, center: [-939 mm, 547 mm], corner: 6 mm) - rect(121 mm, 89 mm, center: [-939 mm, 547 mm], corner: 4 mm) }
+  frame_piece = extrude(frame_piece_s, depth)
+  sketch base_s on yz(402.05 mm) { o = rect(122 mm, 90 mm, center: [-939 mm, 547 mm], corner: 4 mm) - (circle(d: round_diameter, center: [-962 mm, 562 mm]) + circle(d: round_diameter, center: [-962 mm, 532 mm]) + circle(d: round_diameter, center: [-945 mm, 562 mm]) + circle(d: round_diameter, center: [-945 mm, 532 mm]) + circle(d: round_diameter, center: [-911 mm, 562 mm]) + circle(d: round_diameter, center: [-911 mm, 532 mm])) }
+  base = extrude(base_s, 1.95 mm)
+  sketch socket_s on xz(1001 mm) { o = rect(20 mm, 56 mm, center: [414 mm, 548 mm], corner: 3 mm) - rect(15 mm, 51 mm, center: [414 mm, 548 mm], corner: 2 mm) }
+  socket = extrude(socket_s, 29 mm)
+  sketch socket_bottom_s on xz(999.4 mm) { o = rect(16.6 mm, 54 mm, center: [413.3 mm, 548 mm]) - rect(11.8 mm, 44 mm, center: [413.5 mm, 548 mm]) }
+  socket_bottom = extrude(socket_bottom_s, 3.6 mm)
+  sketch pin_passage_s on xz(1006 mm) { o = rect(11.8 mm, 44 mm, center: [413.5 mm, 548 mm]) }
+  pin_passage = cut(pin_passage_s, depth: 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

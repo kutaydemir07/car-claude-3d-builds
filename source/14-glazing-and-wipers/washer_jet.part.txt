@@ -1,0 +1,14 @@
+partdown 3
+part "Washer nozzle" {
+  material "ABS"
+  color "#2a2c2f"
+  made by injection_mold
+  or made by print, material "ABS"
+  param length_stem = 23 mm in 19.55..26.45 mm "Stem length"
+  param length_body = 8 mm in 6.8..9.2 mm "Body length"
+  sketch stem_s on xy(852.09 mm) { o = circle(d: 8 mm, center: [230 mm, -769.694 mm]) }
+  stem = extrude(stem_s, length_stem)
+  sketch body_s on xy(869.09 mm) { o = rect(20 mm, 14 mm, center: [230 mm, -769.694 mm], corner: 4 mm) }
+  body = extrude(body_s, length_body)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

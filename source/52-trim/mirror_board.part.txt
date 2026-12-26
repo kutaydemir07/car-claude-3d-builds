@@ -1,0 +1,14 @@
+partdown 3
+part "Mirror dimming board" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#1f5a3a"
+  made by "PCB etching" then solder
+  or made by "PCB etching"
+  // Circuit that dims the glass when light comes from behind.
+  sketch board_s on xy(15.4 mm) { o = rect(150 mm, 34 mm, corner: 4 mm) }
+  board = extrude(board_s, 1.6 mm)
+  sketch chip_s on xy(17 mm) { o = rect(10 mm, 10 mm, center: [-40 mm, 0]) + repeat(rect(4 mm, 2.4 mm), at: grid(center: [36 mm, 0], count: [4, 3], step: [9 mm, 8 mm])) }
+  chips = extrude(chip_s, 1.4 mm)
+  color chips "#1c1c1e"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

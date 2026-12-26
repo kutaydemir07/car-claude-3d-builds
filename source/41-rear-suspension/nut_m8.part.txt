@@ -1,0 +1,17 @@
+partdown 3
+part "Nut M8" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "M8 flange nut"
+  param depth = 8 mm in 6.4..10 mm "Depth"
+  param round_diameter = 17 mm in 13.6..21.25 mm "Diameter"
+  sketch nut_s on xy(0) { o = move(ngon(6, across: 13 mm), by: [0, 0]) }
+  nut = extrude(nut_s, depth)
+  sketch flange_s on xy(0) { o = circle(d: round_diameter, center: [0, 0]) }
+  flange_plate = extrude(flange_s, 1.6 mm)
+  outer_part = cut(along: [[0, 0, -5 mm], [0, 0, 15 mm]], d: 8.1 mm)
+  chamfer_edge = chamfer(edges(nut.end), 0.8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

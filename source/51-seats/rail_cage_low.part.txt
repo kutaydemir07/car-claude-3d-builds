@@ -1,0 +1,13 @@
+partdown 3
+part "Lower ball cage" {
+  material "PA12"
+  color "#e7e4da"
+  made by injection_mold
+  or made by laser, material "1018 steel"
+  param centre = 220 mm in 200..560 mm "Rail axis"
+  sketch plate_s on xy(261.8 mm) { o = rect(31 mm, 232 mm, center: [centre, 335 mm], corner: 3 mm) }
+  plate = extrude(plate_s, 2.8 mm)
+  seats = hole(plate.top, at: [[centre - 9 mm, 235 mm], [centre + 9 mm, 235 mm], [centre - 9 mm, 335 mm], [centre + 9 mm, 335 mm], [centre - 9 mm, 435 mm], [centre + 9 mm, 435 mm]], d: 9.9 mm)
+  frame seat = place(origin: [centre, 335 mm, 297 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame balls = axis(seats, at: plate.top)
+}

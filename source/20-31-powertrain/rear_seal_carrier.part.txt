@@ -1,0 +1,16 @@
+partdown 3
+part "Rear seal carrier" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param seal_diameter = 92 mm in 86..98 mm "Seal bore diameter"
+  sketch plate_s on xz(1000.2 mm) { o = circle(r: 57.8 mm, center: [0, 350 mm]) + rect(115.6 mm, 77.8 mm, center: [0, 311.1 mm]) }
+  plate = extrude(plate_s, 9.6 mm)
+  sketch seal_seat_s on xz(1011 mm) { o = circle(d: seal_diameter, center: [0, 350 mm]) }
+  seal_seat = cut(seal_seat_s, depth: 12 mm)
+  sketch lightening_s on xz(1005 mm) { o = polygon([[-46 mm, 276 mm], [46 mm, 276 mm], [46 mm, 292 mm], [22 mm, 300 mm], [-22 mm, 300 mm], [-46 mm, 292 mm]], corner: 4 mm) }
+  lightening = cut(lightening_s, depth: 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  tolerance seat_t = size(seal_seat.walls, fit: "H8")
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Rear brake main pipe" {
+  material "1018 steel"
+  color "#9aa0a6"
+  made by bend then form
+  param tube_diameter = 5 mm in 4..6.3 mm "Pipe outer diameter"
+  param inner_diameter = 3 mm in 2.4..3.8 mm "Pipe inner diameter"
+  param switch = 11 mm in 8.8..13.8 mm "Union width across flats"
+  stripe = tube(along: [[375 mm, -688 mm, 473 mm], [375 mm, -688 mm, 420 mm], [345 mm, -672 mm, 330 mm], [345 mm, -672 mm, 199 mm], [345 mm, -590 mm, 199 mm], [345 mm, -556 mm, 242 mm], [345 mm, 110 mm, 242 mm], [345 mm, 146 mm, 199.5 mm], [345 mm, 250 mm, 199.5 mm], [345 mm, 286 mm, 242 mm], [345 mm, 772 mm, 242 mm], [345 mm, 784 mm, 254 mm], [345 mm, 784 mm, 377 mm]], d: tube_diameter, bend: 14 mm)
+  sketch nut0_s on xy(455 mm) { o = move(ngon(6, across: switch), by: [375 mm, -688 mm]) }
+  nut0 = extrude(nut0_s, 8.5 mm)
+  sketch nut1_s on xy(358 mm) { o = move(ngon(6, across: switch), by: [345 mm, 784 mm]) }
+  nut1 = extrude(nut1_s, 8.5 mm)
+  sketch outer0_s on xy(463 mm) { o = circle(d: 10 mm, center: [375 mm, -688 mm]) }
+  outer0 = extrude(outer0_s, 9 mm)
+  sketch outer1_s on xy(366 mm) { o = circle(d: 10 mm, center: [345 mm, 784 mm]) }
+  outer1 = extrude(outer1_s, 11 mm)
+  inner_part = cut(along: [[375 mm, -688 mm, 475 mm], [375 mm, -688 mm, 420 mm], [345 mm, -672 mm, 330 mm], [345 mm, -672 mm, 199 mm], [345 mm, -590 mm, 199 mm], [345 mm, -556 mm, 242 mm], [345 mm, 110 mm, 242 mm], [345 mm, 146 mm, 199.5 mm], [345 mm, 250 mm, 199.5 mm], [345 mm, 286 mm, 242 mm], [345 mm, 772 mm, 242 mm], [345 mm, 784 mm, 254 mm], [345 mm, 784 mm, 379 mm]], d: inner_diameter, bend: 14 mm)
+  color nut0 "#b8923f"
+  color nut1 "#b8923f"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

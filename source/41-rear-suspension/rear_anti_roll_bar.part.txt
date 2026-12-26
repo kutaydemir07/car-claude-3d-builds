@@ -1,0 +1,17 @@
+partdown 3
+part "Rear anti-roll bar half" {
+  material "1018 steel"
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine
+  param iron_diameter = 18 mm in 14.4..22.5 mm "Bar diameter"
+  param connection_hole = 10.3 mm in 8.2..12.9 mm "Connection hole diameter"
+  iron = tube(along: [[0.5 mm, 1506 mm, 346 mm], [470 mm, 1506 mm, 346 mm], [497.5 mm, 1410 mm, 355 mm], [497.5 mm, 1258 mm, 370 mm]], d: iron_diameter, bend: 40 mm)
+  r_end = fillet(edges(iron.end), 3 mm)
+  sketch eye_s on yz(490 mm) { o = slot(from: [1232 mm, 372 mm], to: [1266 mm, 369 mm], width: 28 mm, end_width: 22 mm) }
+  eye = extrude(eye_s, 15 mm)
+  hole_cut = cut(along: [[480 mm, 1232 mm, 372 mm], [515 mm, 1232 mm, 372 mm]], d: connection_hole)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame axis_b = place(origin: [262 mm, 1506 mm, 346 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame end_piece = place(origin: [520 mm, 1232 mm, 372 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

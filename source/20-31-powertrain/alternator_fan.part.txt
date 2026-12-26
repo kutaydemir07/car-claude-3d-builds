@@ -1,0 +1,15 @@
+partdown 3
+part "Alternator fan" {
+  material "1018 steel"
+  color "#b7bbc0"
+  made by stamp
+  or made by laser, material "304 stainless"
+  param part_thickness = 1.6 mm in 1.41..1.79 mm "Thickness"
+  param outer_diameter = 80 mm in 70.4..89.6 mm "Outer diameter"
+  // Pressed sheet fan, its blades lean back.
+  sketch disc_s on xy(-9.8 mm) { o = circle(d: outer_diameter) - circle(d: 16.1 mm) }
+  disc = extrude(disc_s, part_thickness)
+  sketch blade_s on xy(-9.8 mm) { o = slot(from: [31 mm, 0], to: [49.485 mm, 12.338 mm], width: 1.6 mm) + slot(from: [25.08 mm, 18.221 mm], to: [32.782 mm, 39.068 mm], width: 1.6 mm) + slot(from: [9.58 mm, 29.483 mm], to: [3.558 mm, 50.876 mm], width: 1.6 mm) + slot(from: [-9.58 mm, 29.483 mm], to: [-27.026 mm, 43.25 mm], width: 1.6 mm) + slot(from: [-25.08 mm, 18.221 mm], to: [-47.286 mm, 19.105 mm], width: 1.6 mm) + slot(from: [-31 mm, 0], to: [-49.485 mm, -12.338 mm], width: 1.6 mm) + slot(from: [-25.08 mm, -18.221 mm], to: [-32.782 mm, -39.068 mm], width: 1.6 mm) + slot(from: [-9.58 mm, -29.483 mm], to: [-3.558 mm, -50.876 mm], width: 1.6 mm) + slot(from: [9.58 mm, -29.483 mm], to: [27.026 mm, -43.25 mm], width: 1.6 mm) + slot(from: [25.08 mm, -18.221 mm], to: [47.286 mm, -19.105 mm], width: 1.6 mm) }
+  blades = extrude(blade_s, 4.4 mm)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

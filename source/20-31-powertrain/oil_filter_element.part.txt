@@ -1,0 +1,21 @@
+partdown 3
+part "Oil filter element" {
+  material "Filter paper" (density: 500 kg/m3)
+  color "#d9c08a"
+  made by cut
+  or made by laser
+  param length = 68 mm in 59.8..76.2 mm "Length"
+  // Pleated paper cylinder with its two end caps.
+  sketch pile_s on yz(-190 mm) {
+    ring_body = spin(rect(17 mm, 3 mm, center: [21.5 mm, 0]), count: 28) + circle(r: 15 mm) - circle(r: 12.5 mm)
+    o = move(ring_body, by: [-1400 mm, 370 mm])
+  }
+  pile = extrude(pile_s, length)
+  sketch cover_outer_s on yz(-199.2 mm) { o = circle(d: 44 mm, center: [-1400 mm, 370 mm]) }
+  cover_outer = extrude(cover_outer_s, 7.2 mm)
+  sketch cover_outer_2_s on yz(-192.5 mm) { o = circle(d: 62 mm, center: [-1400 mm, 370 mm]) }
+  cover_outer_2 = extrude(cover_outer_2_s, 3 mm)
+  sketch cover_inner_s on yz(-122.5 mm) { o = circle(d: 62 mm, center: [-1400 mm, 370 mm]) - circle(d: 20.4 mm, center: [-1400 mm, 370 mm]) }
+  cover_inner = extrude(cover_inner_s, 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

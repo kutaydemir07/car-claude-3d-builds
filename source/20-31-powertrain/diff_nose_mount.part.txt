@@ -1,0 +1,28 @@
+partdown 3
+part "Differential front mount" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#26282a"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param panel_thickness = 4 mm in 3.6..5 mm "Sheet plate thickness"
+  param rubber_d = 28 mm in 24..30 mm "Rubber diameter"
+  sketch panel_s on xy(362 mm) { o = slot(from: [-38 mm, 1200 mm], to: [38 mm, 1200 mm], width: 26 mm) + circle(d: 30 mm, center: [0, 1200 mm]) }
+  // Plate fastened to the nose lugs.
+  panel = extrude(panel_s, panel_thickness)
+  sketch rubber_s on xy(365.5 mm) { o = circle(d: rubber_d, center: [0, 1200 mm]) }
+  rubber = extrude(rubber_s, 4.5 mm)
+  sketch upper_s on xy(369.6 mm) { o = circle(d: 30 mm, center: [0, 1200 mm]) }
+  upper = extrude(upper_s, 2.4 mm)
+  sketch stud_s on xy(371 mm) { o = circle(d: 9.9 mm, center: [0, 1200 mm]) }
+  // Stud that screws to the subframe.
+  stud = extrude(stud_s, 20 mm)
+  color panel.top "#7d8187"
+  color panel.bottom "#7d8187"
+  color panel.sides "#7d8187"
+  color upper.sides "#7d8187"
+  color stud.sides "#b9bdc2"
+  color stud.end "#b9bdc2"
+  hole_cut = hole(panel.top, at: [[38 mm, 1200 mm, 366 mm], [-38 mm, 1200 mm, 366 mm]], d: 8.5 mm)
+  frame bolt = axis(hole_cut, at: panel.top)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

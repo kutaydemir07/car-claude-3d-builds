@@ -1,0 +1,24 @@
+partdown 3
+part "Fan motor housing" {
+  material "1018 steel"
+  color "#8f959b"
+  made by "deep drawing" then coat
+  or made by machine
+  // The Z axis is the shaft; the origin is the base of the scroll.
+  sketch body_s on xy(-37 mm) { o = circle(d: 58 mm) }
+  body = extrude(body_s, 40 mm)
+  edge_part = fillet(edges(body.start), 3 mm)
+  sketch inner_s on xy(4 mm) { o = circle(d: 54.4 mm) }
+  inner_part = cut(inner_s, depth: 39.2 mm)
+  sketch flange_s on xy(3 mm) { o = circle(d: 65 mm) - circle(d: 54.4 mm) }
+  // Flange that sits on the base of the scroll.
+  flange_plate = extrude(flange_s, 2 mm)
+  sketch bearing_s on xy(-35.2 mm) { o = circle(d: 19 mm) }
+  // Bore of the lower bearing.
+  bearing = extrude(bearing_s, 6 mm)
+  sketch bearing_inner_s on xy(-29.2 mm) { o = circle(d: 16.02 mm) }
+  bearing_inner = cut(bearing_inner_s, depth: 5 mm)
+  tolerance bearing_seat = size(bearing_inner.walls, fit: "J7")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame shaft = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

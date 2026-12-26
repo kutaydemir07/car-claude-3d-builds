@@ -1,0 +1,16 @@
+partdown 3
+part "Cam sprocket bolt" {
+  material "1018 steel"
+  color "#b2b7bc"
+  bought
+  designation "M10 x 35 low head bolt"
+  param part_thickness = 2 mm in 1.76..2.24 mm "Thickness"
+  param outer_diameter = 24 mm in 21.1..26.9 mm "Outer diameter"
+  sketch washer_s on xz(1494 mm) { o = circle(d: outer_diameter, center: [0, 656 mm]) }
+  washer = extrude(washer_s, part_thickness)
+  sketch head_s on xz(1495.5 mm) { o = ngon(6, across: 16 mm, center: [0, 656 mm]) }
+  head = extrude(head_s, 3.7 mm)
+  sketch body_s on xz(1460 mm) { o = circle(d: 10 mm, center: [0, 656 mm]) }
+  body = extrude(body_s, 35 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

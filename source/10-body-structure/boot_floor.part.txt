@@ -1,0 +1,32 @@
+partdown 3
+part "Boot floor" {
+  material "1018 steel"
+  color "#8b9096"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 11 kg
+  // The sheet thickness is one value for the whole body, read from the floor panel.
+  use base_sheet = part("floor_front.part")
+  let sheet_thickness = base_sheet.sheet_thickness
+  param length_ring = 5 mm in 4.25..5.75 mm "Ring length"
+  param length_stud = 120 mm in 102..138 mm "Stud length"
+  param length_hub = 6 mm in 5.1..6.9 mm "Hub length"
+  param hole_1 = 16 mm in 14.4..18.4 mm "Hole diameter"
+  param hole_2 = 6.4 mm in 5.76..7.36 mm "Hole diameter 2"
+  param hole_3 = 8.4 mm in 7.56..9.66 mm "Hole diameter 3"
+  sketch base_s on xy(459.5 mm) { o = polygon([[-478 mm, 1444.4 mm], [478 mm, 1444.4 mm], [478 mm, 1712 mm], [690 mm, 1712 mm], [690 mm, 2085 mm], [598 mm, 2195 mm], [-598 mm, 2195 mm], [-690 mm, 2085 mm], [-690 mm, 1712 mm], [-478 mm, 1712 mm]], corner: [2 mm, 2 mm, 14 mm, 8 mm, 20 mm, 20 mm, 20 mm, 20 mm, 8 mm, 14 mm]) }
+  base = extrude(base_s, sheet_thickness)
+  sketch h_s on xy(462 mm) { o = circle(d: 640 mm, center: [0, 1822 mm]) - circle(d: 600 mm, center: [0, 1822 mm]) }
+  // Spare wheel well: low ring and hold-down stud.
+  ring_body = extrude(h_s, length_ring)
+  r_ring = fillet(edges(ring_body.end, ring_body.sides), 3 mm)
+  sketch s_s on xy(462 mm) { o = circle(d: 12 mm, center: [0, 1822 mm]) }
+  stud = extrude(s_s, length_stud)
+  sketch g_s on xy(462 mm) { o = circle(d: 60 mm, center: [0, 1822 mm]) }
+  hub = extrude(g_s, length_hub)
+  sketch battery_cable_s on xy(470 mm) { o = circle(d: hole_1, center: [-418 mm, 1520 mm]) }
+  battery_cable = cut(battery_cable_s, depth: 20 mm)
+  sketch screw_holes_s on xy(470 mm) { o = circle(d: hole_2, center: [-500 mm, 1727 mm]) + circle(d: hole_2, center: [-190 mm, 1727 mm]) + circle(d: hole_2, center: [-500 mm, 2147 mm]) + circle(d: hole_2, center: [-190 mm, 2147 mm]) + circle(d: hole_2, center: [-114 mm, 1822 mm]) + circle(d: hole_2, center: [-114 mm, 1838 mm]) + circle(d: hole_2, center: [-114 mm, 2042 mm]) + circle(d: hole_2, center: [-114 mm, 2058 mm]) + circle(d: hole_2, center: [-20 mm, 1813 mm]) + circle(d: hole_2, center: [40 mm, 1813 mm]) + circle(d: hole_3, center: [200 mm, 1680 mm]) + circle(d: hole_3, center: [452 mm, 1680 mm]) + circle(d: hole_3, center: [200 mm, 2170 mm]) + circle(d: hole_3, center: [452 mm, 2170 mm]) }
+  screw_holes = cut(screw_holes_s, depth: 20 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

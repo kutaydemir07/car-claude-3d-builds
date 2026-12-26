@@ -1,0 +1,19 @@
+partdown 3
+part "Fuel tank lower half" {
+  material "1018 steel"
+  color "#3a3f44"
+  made by stamp then coat
+  or made by laser then bend then weld, material "1018 steel"
+  param sheet_thickness = 2 mm in 1.2..3 mm "Sheet thickness"
+  param corner_part = 22 mm in 16..30 mm "Lower corner radius"
+  let blank = formula(e, is: rect(446 mm + 2 * e, 436 mm + 2 * e, center: [326 mm, 1925 mm], corner: 42 mm + e))
+  sketch body_s on xy(262 mm) { o = blank(0 mm) }
+  body = extrude(body_s, 84 mm)
+  lower_edge = fillet(edges(body.start, body.sides), corner_part)
+  // Pressed half, open at the top.
+  inner_part = shell(open: body.end, wall: sheet_thickness)
+  // Flange welded to the upper half.
+  sketch seam_s on xy(344.4 mm) { o = blank(10 mm) - blank(-1 mm) }
+  seam = extrude(seam_s, 1.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

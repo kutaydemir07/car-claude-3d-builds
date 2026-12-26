@@ -1,0 +1,16 @@
+partdown 3
+part "Damper lower bolt M12" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "M12 × 76 bolt"
+  param depth = 7 mm in 5.6..8.75 mm "Depth"
+  param diameter = 12 mm in 9.6..15 mm "Diameter"
+  sketch head_s on yz(-37 mm) { o = move(ngon(6, across: 19 mm), by: [0, 0]) }
+  head = extrude(head_s, depth)
+  body = tube(along: [[-31 mm, 0, 0], [46 mm, 0, 0]], d: diameter)
+  chamfer_edge = chamfer(edges(body.end), 1.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame eye_center = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame eye = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

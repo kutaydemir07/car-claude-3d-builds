@@ -1,0 +1,12 @@
+partdown 3
+part "Ball" {
+  material "100Cr6 bearing steel" (density: 7810 kg/m3)
+  color "#e2e5e8"
+  bought
+  designation "ISO 3290 {d:mm}"
+  param d = 9 mm in 1..20 mm "Diameter"
+  sketch half_s on xz { o = path([0, -d / 2], arc([0, d / 2], through: [d / 2, 0])) }
+  ball_b = revolve(half_s, axis: y)
+  frame halfshaft = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

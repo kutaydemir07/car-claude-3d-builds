@@ -1,0 +1,19 @@
+partdown 3
+part "Rear floor kick-up box" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 1.9 kg
+  param length_box = 37.8 mm in 32.13..43.47 mm "Box length"
+  param sheet_thickness = 2.4 mm in 1.44..3.84 mm "Material thickness"
+  sketch box_s on yz(440.2 mm) { o = polygon([[752.2 mm, 206 mm], [794 mm, 206 mm], [830 mm, 262 mm], [830 mm, 424.4 mm], [837.8 mm, 424.4 mm], [837.8 mm, 446.7 mm], [760.3 mm, 446.7 mm], [760.3 mm, 247.3 mm], [752.2 mm, 247.3 mm]], corner: [3 mm, 24 mm, 18 mm, 2 mm, 2 mm, 4 mm, 4 mm, 2 mm, 2 mm]) - offset(polygon([[752.2 mm, 206 mm], [794 mm, 206 mm], [830 mm, 262 mm], [830 mm, 424.4 mm], [837.8 mm, 424.4 mm], [837.8 mm, 446.7 mm], [760.3 mm, 446.7 mm], [760.3 mm, 247.3 mm], [752.2 mm, 247.3 mm]], corner: [3 mm, 24 mm, 18 mm, 2 mm, 2 mm, 4 mm, 4 mm, 2 mm, 2 mm]), -2.5 mm) }
+  box = extrude(box_s, length_box)
+  sketch side_1_s on yz(440.2 mm) { o = polygon([[754 mm, 208 mm], [793 mm, 208 mm], [828 mm, 263 mm], [828 mm, 445 mm], [762 mm, 445 mm], [762 mm, 245.5 mm], [754 mm, 245.5 mm]]) - circle(d: 24 mm, center: [796 mm, 340 mm]) - circle(d: 6.6 mm, center: [784 mm, 374 mm]) }
+  side_1 = extrude(side_1_s, sheet_thickness)
+  sketch side_2_s on yz(475.6 mm) { o = polygon([[754 mm, 208 mm], [793 mm, 208 mm], [828 mm, 263 mm], [828 mm, 445 mm], [762 mm, 445 mm], [762 mm, 245.5 mm], [754 mm, 245.5 mm]]) - circle(d: 24 mm, center: [796 mm, 340 mm]) }
+  side_2 = extrude(side_2_s, sheet_thickness)
+  sketch spot_weld_s on yz(439.8 mm) { o = circle(d: 6 mm, center: [772 mm, 280 mm]) + circle(d: 6 mm, center: [772 mm, 330 mm]) + circle(d: 6 mm, center: [772 mm, 380 mm]) + circle(d: 6 mm, center: [772 mm, 430 mm]) + circle(d: 6 mm, center: [820 mm, 290 mm]) + circle(d: 6 mm, center: [820 mm, 336.667 mm]) + circle(d: 6 mm, center: [820 mm, 383.333 mm]) + circle(d: 6 mm, center: [820 mm, 430 mm]) }
+  spot_weld = extrude(spot_weld_s, 0.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

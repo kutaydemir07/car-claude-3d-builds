@@ -1,0 +1,28 @@
+partdown 3
+part "Motor rotor" {
+  material "Electrical steel" (density: 7650 kg/m3)
+  color "#8a9096"
+  made by stamp then "winding" then turn
+  or made by machine
+  sketch sheet_s on xy(-27 mm) { o = circle(d: 43.6 mm) - spin(slot(from: [13.5 mm, 0], to: [18 mm, 0], width: 5.4 mm, end_width: 7 mm) + rect(8 mm, 2 mm, center: [20.6 mm, 0]), count: 12) }
+  // Lamination stack with twelve slots.
+  sheet = extrude(sheet_s, 14.5 mm)
+  sketch winding_s on xy(-28.2 mm) { o = spin(slot(from: [13.9 mm, 0], to: [17.4 mm, 0], width: 4.4 mm, end_width: 5.6 mm), count: 12) }
+  // Copper winding in the slots.
+  winding = extrude(winding_s, 17.5 mm)
+  sketch head_s on xy(-11.5 mm) { o = circle(d: 38 mm) }
+  head = extrude(head_s, 1.6 mm)
+  color winding "#b5652b"
+  sketch commutator_s on xy(-10 mm) { o = circle(d: 18 mm) - spin(rect(3 mm, 0.6 mm, center: [8.4 mm, 0]), count: 12) }
+  // Commutator with segments for the brushes.
+  commutator = extrude(commutator_s, 9.4 mm)
+  color commutator "#c2a14a"
+  sketch shaft_s on xy(-34 mm) { o = circle(d: 6 mm) }
+  shaft = extrude(shaft_s, 74 mm)
+  color shaft "#c9ced3"
+  shaft_end = chamfer(edges(shaft.end), 0.5 mm)
+  tolerance shaft_fit = size(shaft.sides, fit: "g6")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame wheel = place(origin: [0, 0, 14 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut = place(origin: [0, 0, 38.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

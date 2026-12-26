@@ -1,0 +1,74 @@
+partdown 3
+part "Layshaft" {
+  material "20MnCr5 steel" (density: 7850 kg/m3)
+  color "#a3a6aa"
+  made by forge then machine then heat_treat
+  or made by machine, material "20MnCr5 steel" (density: 7850 kg/m3)
+  param gear_module = 2.5 mm in 2..3 mm "Gear module"
+  param sum_of_teeth: count = 60 in 56..64 "Sum of teeth in each forward pair"
+  param helix_angle = 20 deg in 5..25 deg "Helix angle"
+  param clear_gap = 0.12 mm in 0.05..0.3 mm "Backlash between teeth"
+  param z_fixed: count = 36 in 30..42 "Constant mesh, layshaft teeth"
+  param z_1: count = 17 in 16..20 "First gear, layshaft teeth"
+  param z_2: count = 25 in 21..28 "Second gear, layshaft teeth"
+  param z_3: count = 31 in 28..34 "Third gear, layshaft teeth"
+  param z_5: count = 39 in 36..42 "Fifth gear, layshaft teeth"
+  param zr_middle: count = 15 in 13..17 "Reverse gear, layshaft teeth"
+  param zr_idler: count = 16 in 14..18 "Reverse gear, idler teeth"
+  param zr_outlet: count = 38 in 34..40 "Reverse gear, output teeth"
+  param angle_return = 25 deg in 20..28 deg "Reverse gear meshing angle"
+  param bearing_d = 25 mm in 20..30 mm "Bearing seat"
+  // The shaft distance follows from the module and the sum of teeth.
+  let halfshaft_between = gear_module * sum_of_teeth / 2
+  // The place of the idler gear follows from the shaft distances of the two reverse gear pairs.
+  let d_ca = gear_module * (zr_outlet + zr_idler) / 2
+  let d_al = gear_module * (zr_middle + zr_idler) / 2
+  let idler_dz = (d_al * d_al - d_ca * d_ca - halfshaft_between * halfshaft_between) / (2 * halfshaft_between)
+  let idler_dx = sqrt(d_ca * d_ca - idler_dz * idler_dz)
+  let idler_spin = 180 deg - 180 deg / zr_idler + atan2(idler_dz, idler_dx) * (1 + zr_outlet / zr_idler)
+  let return_spin = 180 deg - 180 deg / zr_middle + atan2(-1 * halfshaft_between - idler_dz, -1 * idler_dx) * (1 + zr_idler / zr_middle) - idler_spin * zr_idler / zr_middle
+  sketch shaft_s on xy { o = polygon([[0, -862 mm], [bearing_d / 2, -862 mm], [bearing_d / 2, -849.7 mm], [18 mm, -847.7 mm], [18 mm, -662 mm], [15.5 mm, -660 mm], [15.5 mm, -634 mm], [18 mm, -632 mm], [18 mm, -560.5 mm], [bearing_d / 2, -560.3 mm], [bearing_d / 2, -545 mm], [0, -545 mm]], corner: [0, 1 mm, 0.1 mm, 1 mm, 2 mm, 1 mm, 1 mm, 2 mm, 0.1 mm, 0.1 mm, 1 mm, 0]) }
+  shaft = revolve(shaft_s, axis: y)
+  // Constant mesh gear, 36 teeth.
+  let t_g_fixed = 180 deg - 180 deg / z_fixed - 90 deg * (1 + (sum_of_teeth - z_fixed) / z_fixed)
+  let b_g_fixed = tan(helix_angle) * 20 mm / (gear_module * z_fixed) * 1 rad
+  sketch g_fixed_0 on xz(846 mm) { o = gear(z_fixed, module: gear_module, backlash: clear_gap, turn: t_g_fixed - b_g_fixed) }
+  sketch g_fixed_1 on xz(836 mm) { o = gear(z_fixed, module: gear_module, backlash: clear_gap, turn: t_g_fixed) }
+  sketch g_fixed_2 on xz(826 mm) { o = gear(z_fixed, module: gear_module, backlash: clear_gap, turn: t_g_fixed + b_g_fixed) }
+  g_fixed = loft([g_fixed_0, g_fixed_1, g_fixed_2])
+  // Third gear, 31 teeth.
+  let t_g3 = 180 deg - 180 deg / z_3 - 90 deg * (1 + (sum_of_teeth - z_3) / z_3)
+  let b_g3 = tan(helix_angle) * 20 mm / (gear_module * z_3) * 1 rad
+  sketch g3_0 on xz(780 mm) { o = gear(z_3, module: gear_module, backlash: clear_gap, turn: t_g3 - b_g3) }
+  sketch g3_1 on xz(770 mm) { o = gear(z_3, module: gear_module, backlash: clear_gap, turn: t_g3) }
+  sketch g3_2 on xz(760 mm) { o = gear(z_3, module: gear_module, backlash: clear_gap, turn: t_g3 + b_g3) }
+  g3 = loft([g3_0, g3_1, g3_2])
+  // Second gear, 25 teeth.
+  let t_g2 = 180 deg - 180 deg / z_2 - 90 deg * (1 + (sum_of_teeth - z_2) / z_2)
+  let b_g2 = tan(helix_angle) * 20 mm / (gear_module * z_2) * 1 rad
+  sketch g2_0 on xz(754 mm) { o = gear(z_2, module: gear_module, backlash: clear_gap, turn: t_g2 - b_g2) }
+  sketch g2_1 on xz(744 mm) { o = gear(z_2, module: gear_module, backlash: clear_gap, turn: t_g2) }
+  sketch g2_2 on xz(734 mm) { o = gear(z_2, module: gear_module, backlash: clear_gap, turn: t_g2 + b_g2) }
+  g2 = loft([g2_0, g2_1, g2_2])
+  // First gear, 17 teeth.
+  let t_g1 = 180 deg - 180 deg / z_1 - 90 deg * (1 + (sum_of_teeth - z_1) / z_1)
+  let b_g1 = tan(helix_angle) * 22 mm / (gear_module * z_1) * 1 rad
+  sketch g1_0 on xz(688 mm) { o = gear(z_1, module: gear_module, backlash: clear_gap, turn: t_g1 - b_g1) }
+  sketch g1_1 on xz(677 mm) { o = gear(z_1, module: gear_module, backlash: clear_gap, turn: t_g1) }
+  sketch g1_2 on xz(666 mm) { o = gear(z_1, module: gear_module, backlash: clear_gap, turn: t_g1 + b_g1) }
+  g1 = loft([g1_0, g1_1, g1_2])
+  // Fifth gear, 39 teeth.
+  let t_g5 = 180 deg - 180 deg / z_5 - 90 deg * (1 + (sum_of_teeth - z_5) / z_5)
+  let b_g5 = tan(helix_angle) * 20 mm / (gear_module * z_5) * 1 rad
+  sketch g5_0 on xz(592 mm) { o = gear(z_5, module: gear_module, backlash: clear_gap, turn: t_g5 - b_g5) }
+  sketch g5_1 on xz(582 mm) { o = gear(z_5, module: gear_module, backlash: clear_gap, turn: t_g5) }
+  sketch g5_2 on xz(572 mm) { o = gear(z_5, module: gear_module, backlash: clear_gap, turn: t_g5 + b_g5) }
+  g5 = loft([g5_0, g5_1, g5_2])
+  // Reverse gear, 15 teeth.
+  sketch gr_s on xz(638 mm) { o = gear(zr_middle, module: gear_module, pressure_angle: angle_return, backlash: clear_gap, turn: return_spin) }
+  gr = extrude(gr_s, 18 mm)
+  frame axis_b = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  // Fit and position tolerances.
+  tolerance front_seat = size(shaft.near([bearing_d / 2, -856 mm, 0]), fit: "k6")
+  tolerance rear_seat = size(shaft.near([bearing_d / 2, -552 mm, 0]), fit: "k6")
+}

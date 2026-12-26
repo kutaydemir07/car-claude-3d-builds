@@ -1,0 +1,38 @@
+partdown 3
+part "Front firewall" {
+  material "1018 steel"
+  color "#8b9096"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 6.5 kg
+  // The sheet thickness is one value for the whole body, read from the floor panel.
+  use base_sheet = part("floor_front.part")
+  let sheet_thickness = base_sheet.sheet_thickness
+  param length_side_flange = 13.5 mm in 11.48..15.52 mm "Side flange length"
+  param hole_1 = 9 mm in 8.1..10.35 mm "Hole diameter"
+  param hole_2 = 30 mm in 27..34.5 mm "Hole diameter 2"
+  param hole_3 = 40 mm in 36..46 mm "Hole diameter 3"
+  param hole_4 = 26 mm in 23.4..29.9 mm "Hole diameter 4"
+  param hole_5 = 54 mm in 48.6..62.1 mm "Hole diameter 5"
+  sketch sheet_s on xz(662.5 mm) { o = polygon([[-437.2 mm, 206 mm], [437.2 mm, 206 mm], [437.2 mm, 838 mm], [-437.2 mm, 838 mm]], corner: 6 mm) }
+  sheet = extrude(sheet_s, sheet_thickness)
+  sketch side_flange_s on xz(662.5 mm) { o = rect(2.4 mm, 400 mm, center: [436 mm, 600 mm]) + rect(2.4 mm, 400 mm, center: [-436 mm, 600 mm]) }
+  side_flange = extrude(side_flange_s, length_side_flange)
+  column = cut(along: [[298.6 mm, -708 mm, 564.7 mm], [313.1 mm, -590.6 mm, 618.6 mm]], d: hole_5)
+  sketch servo_s on xz(670 mm) { o = circle(d: 62 mm, center: [330 mm, 735 mm]) + circle(d: hole_1, center: [290 mm, 695 mm]) + circle(d: hole_1, center: [370 mm, 695 mm]) + circle(d: hole_1, center: [290 mm, 775 mm]) + circle(d: hole_1, center: [370 mm, 775 mm]) }
+  servo = cut(servo_s, depth: 15 mm)
+  sketch heater_s on xz(670 mm) { o = circle(d: hole_2, center: [60 mm, 600 mm]) + circle(d: hole_2, center: [90 mm, 560 mm]) }
+  heater = cut(heater_s, depth: 15 mm)
+  sketch harness_s on xz(670 mm) { o = circle(d: hole_3, center: [-200 mm, 720 mm]) + circle(d: hole_3, center: [-300 mm, 720 mm]) }
+  harness = cut(harness_s, depth: 15 mm)
+  sketch pedal_holes_s on xz(670 mm) { o = circle(d: hole_4, center: [420 mm, 612 mm]) + circle(d: 6.6 mm, center: [420 mm, 590 mm]) + circle(d: 6.6 mm, center: [420 mm, 634 mm]) + circle(d: 12 mm, center: [218 mm, 689 mm]) + circle(d: 6.4 mm, center: [348 mm, 500 mm]) + circle(d: 6.4 mm, center: [402 mm, 500 mm]) }
+  pedal_holes = cut(pedal_holes_s, depth: 15 mm)
+  sketch heat_adjust_wire_s on xz(670 mm) { o = circle(d: 12 mm, center: [190 mm, 631 mm]) }
+  heat_adjust_wire = cut(heat_adjust_wire_s, depth: 15 mm)
+  sketch tunnel_s on xz(670 mm) { o = polygon([[-153.422 mm, 200 mm], [-141.422 mm, 501.844 mm], [141.422 mm, 501.844 mm], [153.422 mm, 200 mm]], corner: [0.5 mm, 48 mm, 48 mm, 0.5 mm]) }
+  tunnel = cut(tunnel_s, depth: 15 mm)
+  sketch k_s on xz(662.5 mm) { o = rect(240 mm, 14 mm, center: [-300 mm, 527 mm], corner: 6 mm) + rect(140 mm, 14 mm, center: [190 mm, 527 mm], corner: 6 mm) + rect(300 mm, 14 mm, center: [-270 mm, 647 mm], corner: 6 mm) }
+  // Stiffening ribs.
+  rib = extrude(k_s, 6 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

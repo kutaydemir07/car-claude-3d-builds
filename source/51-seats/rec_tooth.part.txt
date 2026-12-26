@@ -1,0 +1,16 @@
+partdown 3
+part "Recliner tooth plate" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by "fine blanking" then heat_treat then weld
+  or made by machine then heat_treat
+  // Welded to the backrest plate; 72 teeth inside. The Z axis is the hinge axis.
+  sketch disc_s on xy { o = circle(d: 58 mm) - circle(d: 11 mm) }
+  disc = extrude(disc_s, 6 mm)
+  sketch hollow_s on xy(6 mm) { o = gear(72, module: 0.66667 mm, inside: true) }
+  // Inner teeth.
+  hollow = cut(hollow_s, depth: 3.6 mm)
+  edge_part = chamfer(edges(disc.start, disc.sides), 0.8 mm)
+  datum A = face(disc.start)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

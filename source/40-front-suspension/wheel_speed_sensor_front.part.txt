@@ -1,0 +1,21 @@
+partdown 3
+part "Front wheel speed sensor" {
+  material "ABS"
+  color "#2a2c2f"
+  bought
+  designation "Active wheel speed sensor"
+  mass 0.05 kg
+  param end_diameter = 5.8 mm in 4.6..7.3 mm "Sensor tip diameter"
+  param body_diameter = 13 mm in 10.4..16.3 mm "Body diameter"
+  end_piece = tube(along: [[671.6 mm, -1319.516 mm, 335.516 mm], [655 mm, -1319.516 mm, 335.516 mm]], d: end_diameter)
+  body = tube(along: [[659.9 mm, -1321.567 mm, 337.567 mm], [646 mm, -1321.567 mm, 337.567 mm]], d: body_diameter)
+  sketch lug_s on yz(656 mm) { o = round(slot(from: [-1319.799 mm, 335.799 mm], to: [-1328.991 mm, 344.991 mm], width: 12 mm, end_width: body_diameter), 1 mm) }
+  lug = extrude(lug_s, 3.95 mm)
+  cable_outlet = tube(along: [[651.5 mm, -1323.334 mm, 339.334 mm], [651.5 mm, -1336.769 mm, 352.769 mm]], d: 8 mm)
+  screw = tube(along: [[655 mm, -1328.991 mm, 344.991 mm], [669 mm, -1328.991 mm, 344.991 mm]], d: 6 mm)
+  sketch screw_head_s on yz(651.5 mm) { o = move(ngon(6, across: 10 mm), by: [-1328.991 mm, 344.991 mm]) }
+  screw_head = extrude(screw_head_s, 4.6 mm)
+  color screw "#b9bdc2"
+  color screw_head "#b9bdc2"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

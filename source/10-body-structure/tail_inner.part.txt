@@ -1,0 +1,24 @@
+partdown 3
+part "Rear inner panel" {
+  material "1018 steel"
+  color "#8b9096"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 5.8 kg
+  param sheet_thickness = 2.2 mm in 1.32..3.52 mm "Material thickness"
+  param thickness_2 = 2.4 mm in 1.44..3.84 mm "Second thickness"
+  param hole_1 = 5.6 mm in 5.04..6.44 mm "Hole diameter"
+  sketch panel_s on xz(-2197.4 mm) { o = polygon([[-600 mm, 439 mm], [600 mm, 439 mm], [600 mm, 838 mm], [-600 mm, 838 mm]], corner: [10 mm, 10 mm, 4 mm, 4 mm]) }
+  panel = extrude(panel_s, sheet_thickness)
+  sketch rib_s on xz(-2203 mm) { o = rect(1120 mm, 36 mm, center: [0, 518 mm], corner: 10 mm) + rect(1120 mm, 32 mm, center: [0, 656 mm], corner: 10 mm) }
+  rib = extrude(rib_s, 5.7 mm)
+  sketch beam_passage_s on xz(-2190 mm) { o = rect(58 mm, 22 mm, center: [620 mm, 449 mm]) + rect(58 mm, 22 mm, center: [-620 mm, 449 mm]) }
+  beam_passage = cut(beam_passage_s, depth: 20 mm)
+  sketch sill_flange_s on xy(843.6 mm) { o = rect(1080 mm, 16.5 mm, center: [0, 2199.75 mm], corner: 3 mm) - rect(128 mm, 15.2 mm, center: [0, 2187.6 mm]) }
+  sill_flange = extrude(sill_flange_s, thickness_2)
+  sketch sill_s on xz(-2197.4 mm) { o = rect(1120 mm, 9 mm, center: [0, 840.5 mm]) }
+  sill = extrude(sill_s, sheet_thickness)
+  sketch tail_lamp_pocket_s on xz(-2190 mm) { o = rect(295 mm, 46 mm, center: [472.5 mm, 815 mm]) + rect(295 mm, 46 mm, center: [-472.5 mm, 815 mm]) + circle(d: hole_1, center: [-290 mm, 822 mm]) + circle(d: hole_1, center: [-140 mm, 822 mm]) + circle(d: hole_1, center: [140 mm, 822 mm]) + circle(d: hole_1, center: [290 mm, 822 mm]) }
+  tail_lamp_pocket = cut(tail_lamp_pocket_s, depth: 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

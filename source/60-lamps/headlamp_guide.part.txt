@@ -1,0 +1,10 @@
+partdown 3
+part "Daytime and indicator light guide" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#fbfdff"
+  made by injection_mold
+  mass 0.03 kg
+  param guide_diameter = 6 mm in 4.8..7.5 mm "Light guide diameter"
+  guide_piece = tube(along: spline([[463.5 mm, -2043.142 mm, 647.247 mm], [463.5 mm, -2055.142 mm, 647.247 mm], [464.6 mm, -2064.142 mm, 647.398 mm], [471 mm, -2066.871 mm, 648.274 mm], [484 mm, -2062.173 mm, 650.053 mm], [508 mm, -2051.879 mm, 653.337 mm], [532 mm, -2040.518 mm, 656.621 mm], [556 mm, -2028.272 mm, 659.905 mm], [580 mm, -2015.373 mm, 663.189 mm], [604 mm, -2002.061 mm, 666.474 mm], [628 mm, -1988.535 mm, 669.758 mm], [652 mm, -1973.282 mm, 674.567 mm], [676 mm, -1956.057 mm, 680.9 mm], [700 mm, -1938.332 mm, 687.233 mm], [724 mm, -1919.905 mm, 693.567 mm], [748 mm, -1900.377 mm, 699.9 mm], [772 mm, -1877.35 mm, 706.233 mm]]), d: guide_diameter)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

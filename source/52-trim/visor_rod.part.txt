@@ -1,0 +1,16 @@
+partdown 3
+part "Sun visor shaft" {
+  material "1018 steel"
+  color "#cfc7b8"
+  made by bend then coat
+  or made by injection_mold, material "PA12"
+  param shaft_d = 8 mm in 6..10 mm "Shaft diameter"
+  // L shaft, its outer end fixed to the roof.
+  shaft = tube(along: [[119.16 mm, -37.05 mm, 1211.81 mm], [470.84 mm, 17.83 mm, 1204.77 mm], [471.57 mm, 14.31 mm, 1214.01 mm]], d: shaft_d, bend: 6 mm)
+  frame roof = place(origin: [471.48 mm, 14.73 mm, 1212.89 mm], z: [0.07401, -0.35473, 0.93204], x: [-0.13665, 0.92218, 0.36183])
+  sketch base_s on roof { o = slot(from: [-13 mm, 0], to: [13 mm, 0], width: 22 mm) }
+  base = extrude(base_s, 3.6 mm, down: true)
+  base_edge = chamfer(edges(base.end, base.sides), 0.6 mm)
+  tolerance shaft_fit = size(shaft.near([354.57 mm, -1.78 mm, 1210.83 mm]), fit: "h9")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

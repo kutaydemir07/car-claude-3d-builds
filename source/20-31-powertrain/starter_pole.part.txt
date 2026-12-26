@@ -1,0 +1,12 @@
+partdown 3
+part "Starter motor pole shoe" {
+  material "1018 steel"
+  color "#70757b"
+  made by machine
+  or made by turn, material "304 stainless"
+  param length = 64 mm in 56.3..71.7 mm "Length"
+  // Pole screwed to the yoke, four of them.
+  sketch s on xy(338 mm) { o = path([25.034 mm, 10.114 mm], line([31.061 mm, 12.549 mm]), arc([12.549 mm, 31.061 mm], through: [23.688 mm, 23.688 mm]), line([10.114 mm, 25.034 mm]), arc([25.034 mm, 10.114 mm], through: [19.092 mm, 19.092 mm])) }
+  pole = extrude(s, length)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

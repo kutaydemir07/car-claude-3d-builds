@@ -1,0 +1,19 @@
+partdown 3
+part "Needle cage" {
+  material "100Cr6 bearing steel" (density: 7810 kg/m3)
+  color "#cdd0d4"
+  bought
+  designation "K {inner_part:mm} x {outer_part:mm} x {width:mm}"
+  param inner_part = 34 mm in 10..60 mm "Inner diameter"
+  param outer_part = 40 mm in 14..70 mm "Outer diameter"
+  param width = 25 mm in 6..40 mm "Width"
+  param n: count = 18 in 8..30 "Number of needles"
+  let rm = (inner_part + outer_part) / 4
+  let k = (outer_part - inner_part) / 4 - 0.03 mm
+  sketch cage_s on xy { o = circle(r: rm + 0.4 * k) - circle(r: rm - 0.4 * k) }
+  cage = extrude(cage_s, width)
+  sketch needle_s on xy(0.1 * width) { o = spin(circle(r: k, center: [rm, 0]), count: n) }
+  // Needles set in the cage.
+  needles = extrude(needle_s, 0.8 * width)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

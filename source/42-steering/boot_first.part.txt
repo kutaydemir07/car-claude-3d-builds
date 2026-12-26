@@ -1,0 +1,11 @@
+partdown 3
+part "Rack bellows housing mouth" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#1d1f21"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param mouth_d = 38.1 mm in 38..40 mm "Housing mouth diameter"
+  sketch mouth_s on xy(215 mm) { o = polygon([[238 mm, -1415 mm + mouth_d / 2], [251 mm, -1415 mm + mouth_d / 2], [252.2 mm, -1391.17 mm], [269 mm, -1387.3 mm], [269 mm, -1386.1 mm], [251.2 mm, -1390.2 mm], [249.4 mm, -1394.4 mm], [238 mm, -1394.4 mm]], corner: [0.4 mm, 0.5 mm, 1 mm, 0.5 mm, 0.5 mm, 2 mm, 2 mm, 0.4 mm]) }
+  mouth = revolve(mouth_s, axis: x, at: -1415 mm)
+  frame seat = place(origin: [246 mm, -1415 mm, 215 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

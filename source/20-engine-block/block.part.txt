@@ -1,0 +1,133 @@
+partdown 3
+part "Engine block" {
+  material "Grey cast iron" (density: 7200 kg/m3)
+  color "#6f757b"
+  made by cast then machine
+  or made by machine, material "1018 steel"
+  param cylinder_diameter = 88 mm in 80..92 mm "Cylinder diameter"
+  param liner_thickness = 7 mm in 5..9 mm "Liner wall thickness"
+  param water_opening = 11 mm in 8..12 mm "Water jacket width"
+  param main_bearing_diameter = 64 mm in 56..72 mm "Main bearing bore diameter"
+  // One-piece casting: cylinders, crankcase and lower sump flange.
+  sketch body_s on xz(1000 mm) { o = polygon([[-104 mm, 272 mm], [104 mm, 272 mm], [104 mm, 285 mm], [92 mm, 293 mm], [92 mm, 438 mm], [90 mm, 446 mm], [90 mm, 561 mm], [-90 mm, 561 mm], [-90 mm, 446 mm], [-92 mm, 438 mm], [-92 mm, 293 mm], [-104 mm, 285 mm]], corner: [2 mm, 2 mm, 4 mm, 8 mm, 6 mm, 6 mm, 3 mm, 3 mm, 6 mm, 6 mm, 8 mm, 4 mm]) }
+  body = extrude(body_s, 478 mm)
+  // Gearbox flange and starter motor seat.
+  sketch flange_s on xz(1000 mm) { o = round((circle(r: 156 mm, center: [0, 350 mm]) + circle(r: 32 mm, center: [138 mm, 374 mm])) & rect(400 mm, 248 mm, center: [0, 396 mm]), 3 mm) }
+  flange_plate = extrude(flange_s, 14 mm)
+  // Cast webs that join the flange to the block.
+  sketch support_1_s on xy(297 mm) { o = polygon([[86 mm, -1008 mm], [118 mm, -1008 mm], [86 mm, -1050 mm]]) + polygon([[-86 mm, -1008 mm], [-118 mm, -1008 mm], [-86 mm, -1050 mm]]) }
+  support_1 = extrude(support_1_s, 8 mm)
+  sketch support_2_s on xy(426 mm) { o = polygon([[-86 mm, -1008 mm], [-118 mm, -1008 mm], [-86 mm, -1056 mm]]) }
+  support_2 = extrude(support_2_s, 8 mm)
+  // Seats for the engine mount, the oil filter and the pressure switch.
+  sketch mount_left_s on yz(88 mm) { o = rect(102 mm, 38 mm, center: [-1180 mm, 291 mm], corner: 5 mm) }
+  mount_left = extrude(mount_left_s, 16 mm)
+  sketch mount_right_s on yz(-104 mm) { o = rect(102 mm, 38 mm, center: [-1180 mm, 291 mm], corner: 5 mm) }
+  mount_right = extrude(mount_right_s, 16 mm)
+  sketch filter_seat_s on yz(-110 mm) { o = circle(d: 82 mm, center: [-1400 mm, 370 mm]) }
+  filter_seat = extrude(filter_seat_s, 22 mm)
+  // Casting of the oil way from the pump to the filter and from the filter to the main gallery.
+  oil_neck_inlet = tube(along: [[-97 mm, -1469.5 mm, 368 mm], [-97 mm, -1410 mm, 368 mm]], d: 17 mm)
+  oil_neck_outlet = tube(along: [[-97 mm, -1400 mm, 372 mm], [-97 mm, -1400 mm, 450.4 mm]], d: 17 mm)
+  sketch pressure_switch_seat_s on yz(-97 mm) { o = circle(d: 28 mm, center: [-1318 mm, 442 mm]) }
+  pressure_switch_seat = extrude(pressure_switch_seat_s, 11 mm)
+  r_flange = fillet(edges(flange_plate.end, body, concave), 6 mm)
+  // Lightening pockets on the side faces. Vertical ribs remain between them.
+  sketch pocket_left_s on yz(95 mm) { o = repeat(rect(78 mm, 74 mm, corner: 12 mm), at: [[-1410 mm, 508 mm], [-1298 mm, 508 mm], [-1186 mm, 508 mm], [-1074 mm, 508 mm]]) }
+  pocket_left = cut(pocket_left_s, depth: 13 mm)
+  sketch pocket_right_s on yz(-82 mm) { o = repeat(rect(78 mm, 74 mm, corner: 12 mm), at: [[-1410 mm, 508 mm], [-1298 mm, 508 mm], [-1186 mm, 508 mm], [-1074 mm, 508 mm]]) }
+  pocket_right = cut(pocket_right_s, depth: 13 mm)
+  // Crankcase, a separate bay below each cylinder.
+  sketch sump_s on xy(432 mm) { o = repeat(rect(170 mm, 90 mm, corner: 1.5 mm), at: [[0, -1410 mm], [0, -1298 mm], [0, -1186 mm], [0, -1074 mm]]) }
+  sump = cut(sump_s, depth: 161 mm)
+  // Main bearing line and the channel that holds the bearing caps.
+  sketch main_bearing_s on xz(1479 mm) { o = circle(d: main_bearing_diameter, center: [0, 350 mm]) }
+  main_bearing = cut(main_bearing_s, depth: 470 mm)
+  sketch bearing_cap_channel_s on xy(350 mm) { o = rect(112.4 mm, 469 mm, center: [0, -1244.5 mm]) }
+  bearing_cap_channel = cut(bearing_cap_channel_s, depth: 79 mm)
+  sketch rear_open_s on xz(1010 mm) { o = circle(r: 58 mm, center: [0, 350 mm]) + rect(116 mm, 79 mm, center: [0, 310.5 mm]) }
+  rear_open = cut(rear_open_s, depth: 11 mm)
+  // Cylinders.
+  sketch cylinder_s on xy(561 mm) { o = circle(d: cylinder_diameter, center: [0, -1410 mm]) + circle(d: cylinder_diameter, center: [0, -1298 mm]) + circle(d: cylinder_diameter, center: [0, -1186 mm]) + circle(d: cylinder_diameter, center: [0, -1074 mm]) }
+  cylinder = cut(cylinder_s, depth: 130 mm)
+  // Water jacket round the cylinders, open at the top.
+  sketch water_jacket_s on xy(561 mm) { o = (circle(d: cylinder_diameter + 2 * liner_thickness + 2 * water_opening, center: [0, -1410 mm]) + circle(d: cylinder_diameter + 2 * liner_thickness + 2 * water_opening, center: [0, -1298 mm]) + circle(d: cylinder_diameter + 2 * liner_thickness + 2 * water_opening, center: [0, -1186 mm]) + circle(d: cylinder_diameter + 2 * liner_thickness + 2 * water_opening, center: [0, -1074 mm])) - (circle(d: cylinder_diameter + 2 * liner_thickness, center: [0, -1410 mm]) + circle(d: cylinder_diameter + 2 * liner_thickness, center: [0, -1298 mm]) + circle(d: cylinder_diameter + 2 * liner_thickness, center: [0, -1186 mm]) + circle(d: cylinder_diameter + 2 * liner_thickness, center: [0, -1074 mm])) }
+  water_jacket = cut(water_jacket_s, depth: 106 mm)
+  // Inlet from the water pump to the water jacket.
+  water_inlet = cut(along: [[-74 mm, -1479 mm, 482 mm], [-74 mm, -1466 mm, 482 mm]], d: 20 mm)
+  water_inlet_2 = cut(along: [[-76 mm, -1474 mm, 482 mm], [-50.5 mm, -1436.6 mm, 482 mm]], d: 20 mm)
+  // Main oil gallery and oil pickup passage.
+  oil_channel = cut(along: [[-70 mm, -1471.5 mm, 442 mm], [-70 mm, -1015 mm, 442 mm]], d: 9 mm)
+  // Holes from the main gallery down to the five main bearings, and the feed up to the head.
+  bearing_oil_1 = cut(along: [[-70 mm, -1466 mm, 442 mm], [-21 mm, -1466 mm, 372.6 mm]], d: 5 mm)
+  bearing_oil_2 = cut(along: [[-70 mm, -1354 mm, 442 mm], [-21 mm, -1354 mm, 372.6 mm]], d: 5 mm)
+  bearing_oil_3 = cut(along: [[-70 mm, -1242 mm, 442 mm], [-21 mm, -1242 mm, 372.6 mm]], d: 5 mm)
+  bearing_oil_4 = cut(along: [[-70 mm, -1130 mm, 442 mm], [-21 mm, -1130 mm, 372.6 mm]], d: 5 mm)
+  bearing_oil_5 = cut(along: [[-70 mm, -1019 mm, 442 mm], [-21 mm, -1019 mm, 372.6 mm]], d: 5 mm)
+  cover_oil = cut(along: [[-75.5 mm, -1146 mm, 440 mm], [-75.5 mm, -1146 mm, 562 mm]], d: 5 mm)
+  suction_passage = cut(along: [[-76 mm, -1479 mm, 290 mm], [-76 mm, -1454 mm, 290 mm]], d: 11 mm)
+  // Screw holes.
+  frame cover_screws_k = place(origin: [0, 0, 561 mm], z: [0, 0, 1], x: [1, 0, 0])
+  cover_screws = hole(cover_screws_k, at: [[-66 mm, -1460 mm], [66 mm, -1460 mm], [-66 mm, -1354 mm], [66 mm, -1354 mm], [-66 mm, -1242 mm], [66 mm, -1242 mm], [-66 mm, -1130 mm], [66 mm, -1130 mm], [-66 mm, -1023 mm], [66 mm, -1023 mm]], thread: "M12", depth: 62 mm)
+  frame bearing_cap_screws_k = place(origin: [0, 0, 350 mm], z: [0, 0, -1], x: [1, 0, 0])
+  bearing_cap_screws = hole(bearing_cap_screws_k, at: [[-44 mm, 1466 mm], [44 mm, 1466 mm], [-44 mm, 1354 mm], [44 mm, 1354 mm], [-44 mm, 1242 mm], [44 mm, 1242 mm], [-44 mm, 1130 mm], [44 mm, 1130 mm], [-44 mm, 1020.2 mm], [44 mm, 1020.2 mm]], thread: "M10", depth: 39 mm)
+  sketch gearbox_screws_s on xz(1015 mm) { o = circle(d: 10 mm, center: [134.886 mm, 405.872 mm]) + circle(d: 10 mm, center: [55.872 mm, 484.886 mm]) + circle(d: 10 mm, center: [-55.872 mm, 484.886 mm]) + circle(d: 10 mm, center: [-134.886 mm, 405.872 mm]) + circle(d: 10 mm, center: [-134.886 mm, 294.128 mm]) + circle(d: 10 mm, center: [134.886 mm, 294.128 mm]) }
+  gearbox_screws = cut(gearbox_screws_s, depth: 16 mm)
+  sketch pin_holes_s on xz(1015 mm) { o = circle(d: 8 mm, center: [-146 mm, 350 mm]) + circle(d: 8 mm, center: [103.238 mm, 453.238 mm]) }
+  pin_holes = cut(pin_holes_s, depth: 16 mm)
+  sketch starter_nose_s on xz(1015 mm) { o = circle(d: 36 mm, center: [138 mm, 374 mm]) }
+  starter_nose = cut(starter_nose_s, depth: 16 mm)
+  frame starter_screws_k = place(origin: [0, -1014 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  starter_screws = hole(starter_screws_k, at: [[109.3 mm, 415 mm], [120.9 mm, 327 mm]], thread: "M10", depth: 15 mm)
+  frame mount_screws_left_k = place(origin: [104 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  mount_screws_left = hole(mount_screws_left_k, at: [[-1214 mm, 293 mm], [-1180 mm, 293 mm], [-1146 mm, 293 mm]], thread: "M10", depth: 16 mm)
+  frame alternator_screws_k = place(origin: [92 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  alternator_screws = hole(alternator_screws_k, at: [[-1465 mm, 360 mm], [-1465 mm, 412 mm]], thread: "M8", depth: 18 mm)
+  frame mount_screws_right_k = place(origin: [-104 mm, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
+  mount_screws_right = hole(mount_screws_right_k, at: [[1214 mm, 293 mm], [1180 mm, 293 mm], [1146 mm, 293 mm]], thread: "M10", depth: 16 mm)
+  frame sump_screws_k = place(origin: [0, 0, 272 mm], z: [0, 0, -1], x: [1, 0, 0])
+  sump_screws = hole(sump_screws_k, at: [[-97 mm, 1462 mm], [97 mm, 1462 mm], [-97 mm, 1402 mm], [97 mm, 1402 mm], [-97 mm, 1346 mm], [97 mm, 1346 mm], [-97 mm, 1290 mm], [97 mm, 1290 mm], [-97 mm, 1236 mm], [97 mm, 1236 mm], [-97 mm, 1180 mm], [97 mm, 1180 mm], [-97 mm, 1126 mm], [97 mm, 1126 mm], [-97 mm, 1075 mm], [97 mm, 1075 mm]], thread: "M8", depth: 12.4 mm)
+  frame cover_holes_k = place(origin: [0, -1478 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  cover_holes = hole(cover_holes_k, at: [[-81 mm, 330 mm], [81 mm, 330 mm], [-81 mm, 388 mm], [81 mm, 388 mm], [-81 mm, 446 mm], [81 mm, 446 mm], [-81 mm, 520 mm], [81 mm, 520 mm]], thread: "M8", depth: 18 mm)
+  frame filter_hole_k = place(origin: [-110 mm, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
+  filter_hole = hole(filter_hole_k, at: [[1400 mm, 370 mm]], thread: "3/4-16", depth: 12 mm)
+  // Pump outlet, filter ring, filter centre and main oil gallery are joined end to end.
+  oil_inlet_1 = cut(along: [[-79 mm, -1479 mm, 368 mm], [-79 mm, -1461.5 mm, 368 mm]], d: 8 mm)
+  oil_inlet_2 = cut(along: [[-76 mm, -1461.5 mm, 368 mm], [-98 mm, -1461.5 mm, 368 mm]], d: 8 mm)
+  oil_inlet_3 = cut(along: [[-97 mm, -1463 mm, 368 mm], [-97 mm, -1417 mm, 368 mm]], d: 8 mm)
+  oil_inlet_4 = cut(along: [[-94 mm, -1420 mm, 368 mm], [-111 mm, -1420 mm, 368 mm]], d: 8 mm)
+  oil_outlet_1 = cut(along: [[-94 mm, -1400 mm, 370 mm], [-111 mm, -1400 mm, 370 mm]], d: 10 mm)
+  oil_outlet_2 = cut(along: [[-97 mm, -1400 mm, 368 mm], [-97 mm, -1400 mm, 443 mm]], d: 8 mm)
+  oil_outlet_3 = cut(along: [[-99 mm, -1400 mm, 442 mm], [-68 mm, -1400 mm, 442 mm]], d: 8 mm)
+  frame pressure_switch_hole_k = place(origin: [-97 mm, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
+  pressure_switch_hole = hole(pressure_switch_hole_k, at: [[1318 mm, 442 mm]], thread: "M10x1", depth: 27 mm)
+  // Core plug holes that open into the water jacket.
+  sketch plug_left_s on yz(84 mm) { o = circle(d: 34 mm, center: [-1410 mm, 508 mm]) + circle(d: 34 mm, center: [-1298 mm, 508 mm]) + circle(d: 34 mm, center: [-1186 mm, 508 mm]) + circle(d: 34 mm, center: [-1074 mm, 508 mm]) }
+  plug_left = cut(plug_left_s, depth: 29 mm)
+  sketch plug_right_s on yz(-55 mm) { o = circle(d: 34 mm, center: [-1410 mm, 508 mm]) + circle(d: 34 mm, center: [-1298 mm, 508 mm]) + circle(d: 34 mm, center: [-1186 mm, 508 mm]) + circle(d: 34 mm, center: [-1074 mm, 508 mm]) }
+  plug_right = cut(plug_right_s, depth: 29 mm)
+  // Screws of chain guide and tensioner.
+  frame guide_screws_k = place(origin: [0, -1478 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  guide_screws = hole(guide_screws_k, at: [[59 mm, 430 mm]], thread: "M6", depth: 16 mm)
+  frame guide_screw_upper_k = place(origin: [0, -1478 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  guide_screw_upper = hole(guide_screw_upper_k, at: [[60 mm, 540 mm]], thread: "M6", depth: 10 mm)
+  frame tensioner_pin_k = place(origin: [0, -1478 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  tensioner_pin = hole(tensioner_pin_k, at: [[-60.5 mm, 556 mm]], thread: "M8", depth: 10.5 mm)
+  frame tensioner_screws_k = place(origin: [0, -1478 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  tensioner_screws = hole(tensioner_screws_k, at: [[-62.4 mm, 429.5 mm], [-62.4 mm, 456.5 mm]], thread: "M5", depth: 7 mm)
+  // Pressure oil for the chain tensioner.
+  tensioner_oil = cut(along: [[-64 mm, -1479 mm, 443 mm], [-70 mm, -1467 mm, 442 mm]], d: 3 mm)
+  // Flange screw of the oil pickup pipe.
+  frame suction_screw_k = place(origin: [0, -1455 mm, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  suction_screw = hole(suction_screw_k, at: [[76 mm, 312 mm]], thread: "M6", depth: 15 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame crank = place(origin: [0, -1500 mm, 350 mm], z: [0, 1, 0], x: [1, 0, 0])
+  datum A = face(body.top)
+  datum B = face(body.front)
+  tolerance cylinder_t = size(cylinder.walls.near([44 mm, -1410 mm, 500 mm]), fit: "H7")
+  tolerance main_bearing_t = size(main_bearing.walls.near([0, -1466 mm, 382 mm]), fit: "H6")
+  tolerance upper_face_t = flatness(body.top, within: 0.05 mm)
+  tolerance sump_face_t = flatness(body.bottom, within: 0.1 mm)
+  tolerance cylinder_place = position(cylinder.walls.near([44 mm, -1410 mm, 500 mm]), within: 0.05 mm, from: [A, B])
+  tolerance pin_t = size(pin_holes.walls.near([-142 mm, -1007 mm, 350 mm]), fit: "H7")
+}

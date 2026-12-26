@@ -1,0 +1,30 @@
+partdown 3
+part "Thermostat housing" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param part_thickness = 5.9 mm in 5.19..6.61 mm "Thickness"
+  param outer_diameter = 38 mm in 33.4..42.6 mm "Outer diameter"
+  // Flange bolted to the head and the upright chamber.
+  sketch flange_s on yz(104.6 mm) { o = round(circle(d: outer_diameter, center: [-1452 mm, 592 mm]) + circle(d: 16 mm, center: [-1465 mm, 605 mm]) + circle(d: 16 mm, center: [-1439 mm, 579 mm]), 3 mm) }
+  flange_plate = extrude(flange_s, part_thickness)
+  sketch passage_s on yz(108 mm) { o = circle(d: 23 mm, center: [-1452 mm, 592 mm]) }
+  passage = extrude(passage_s, 22 mm)
+  sketch tank_s on xz(1456 mm) { o = polygon([[134 mm, 576 mm], [148 mm, 576 mm], [152.5 mm, 581 mm], [152.5 mm, 662 mm], [147 mm, 668 mm], [134 mm, 668 mm]], corner: [0.5 mm, 4 mm, 4 mm, 5 mm, 4 mm, 0.5 mm]) }
+  tank = revolve(tank_s, axis: y, at: 134 mm)
+  // Spout that takes the radiator hose.
+  mouth = tube(along: [[134 mm, -1456 mm, 650 mm], [134 mm, -1483.2 mm, 650 mm], [100 mm, -1500.8 mm, 650 mm], [100 mm, -1545 mm, 650 mm]], d: 34 mm, bend: 30.6 mm)
+  sketch hose_ring_s on xz(1537 mm) { o = circle(d: 36.6 mm, center: [100 mm, 650 mm]) }
+  hose_ring = extrude(hose_ring_s, 4 mm)
+  // Inner water way.
+  sketch passage_inside_s on yz(130 mm) { o = circle(d: 18 mm, center: [-1452 mm, 592 mm]) }
+  passage_inside = cut(passage_inside_s, depth: 27 mm)
+  sketch tank_inside_s on xy(663 mm) { o = circle(d: 30 mm, center: [134 mm, -1456 mm]) }
+  tank_inside = cut(tank_inside_s, depth: 82 mm)
+  mouth_inside = cut(along: [[134 mm, -1458 mm, 650 mm], [134 mm, -1483.2 mm, 650 mm], [100 mm, -1500.8 mm, 650 mm], [100 mm, -1546 mm, 650 mm]], d: 28 mm, bend: 30.6 mm)
+  sketch screws_s on yz(112 mm) { o = circle(d: 6.4 mm, center: [-1465 mm, 605 mm]) + circle(d: 6.4 mm, center: [-1439 mm, 579 mm]) }
+  screws = cut(screws_s, depth: 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  tolerance face_t = flatness(flange_plate.start, within: 0.1 mm)
+}

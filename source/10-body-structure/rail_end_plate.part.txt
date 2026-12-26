@@ -1,0 +1,12 @@
+partdown 3
+part "Rail end plate" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 0.6 kg
+  param sheet_thickness = 3.4 mm in 2.04..5.44 mm "Material thickness"
+  sketch panel_s on xz(1953.8 mm) { o = rect(72 mm, 174 mm, center: [460 mm, 387 mm], corner: 8 mm) - rect(20 mm, 78 mm, center: [454 mm, 349 mm], corner: 4 mm) - circle(d: 9 mm, center: [431 mm, 312 mm]) - circle(d: 9 mm, center: [489 mm, 312 mm]) - circle(d: 9 mm, center: [431 mm, 462 mm]) - circle(d: 9 mm, center: [489 mm, 462 mm]) }
+  panel = extrude(panel_s, sheet_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

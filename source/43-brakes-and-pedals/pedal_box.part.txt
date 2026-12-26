@@ -1,0 +1,34 @@
+partdown 3
+part "Pedal box" {
+  material "1018 steel"
+  color "#2f3337"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 1.7 kg
+  param part_thickness = 3 mm in 2.4..3.75 mm "Thickness"
+  param hole_diameter = 8.6 mm in 6.88..10.75 mm "Hole diameter"
+  // Base on the firewall and two cheeks that carry the shaft.
+  sketch base_s on xz(609 mm) { o = round(rect(196 mm, 134 mm, center: [366 mm, 739 mm]) + rect(67 mm, 128 mm, center: [430.5 mm, 636 mm]), 8 mm) }
+  base = extrude(base_s, part_thickness)
+  sketch cheek_inner_s on yz(311 mm) { o = polygon([[-611 mm, 678 mm], [-611 mm, 800 mm], [-545 mm, 800 mm], [-541 mm, 775 mm], [-546 mm, 758 mm], [-586 mm, 700 mm]], corner: [0, 0, 6 mm, 10 mm, 10 mm, 20 mm]) }
+  cheek_inner = extrude(cheek_inner_s, 3 mm)
+  sketch cheek_outer_s on yz(452 mm) { o = polygon([[-611 mm, 678 mm], [-611 mm, 800 mm], [-545 mm, 800 mm], [-541 mm, 775 mm], [-546 mm, 758 mm], [-586 mm, 700 mm]], corner: [0, 0, 6 mm, 10 mm, 10 mm, 20 mm]) }
+  cheek_outer = extrude(cheek_outer_s, 3 mm)
+  k_cheek = fillet(edges(cheek_inner + cheek_outer, base, concave), 2 mm)
+  sketch roof_s on xy(797 mm) { o = rect(142 mm, 59 mm, center: [383 mm, -581.5 mm]) }
+  roof = extrude(roof_s, 3 mm)
+  sketch switch_lever_s on xy(797 mm) { o = rect(32 mm, 32 mm, center: [388 mm, -544 mm]) }
+  switch_lever = extrude(switch_lever_s, 3 mm)
+  sketch switch_sheet_s on xz(528 mm) { o = polygon([[372 mm, 684 mm], [404 mm, 684 mm], [404 mm, 800 mm], [372 mm, 800 mm]], corner: [5 mm, 5 mm, 0, 0]) }
+  switch_sheet = extrude(switch_sheet_s, 3 mm)
+  shaft_hole = cut(along: [[300 mm, -560 mm, 775 mm], [470 mm, -560 mm, 775 mm]], d: 14.1 mm)
+  sketch connection_holes_s on xz(620 mm) { o = circle(d: hole_diameter, center: [290 mm, 695 mm]) + circle(d: hole_diameter, center: [370 mm, 695 mm]) + circle(d: hole_diameter, center: [290 mm, 775 mm]) + circle(d: hole_diameter, center: [370 mm, 775 mm]) + circle(d: 40 mm, center: [330 mm, 735 mm]) + circle(d: 26 mm, center: [420 mm, 612 mm]) + circle(d: 6.6 mm, center: [420 mm, 590 mm]) + circle(d: 6.6 mm, center: [420 mm, 634 mm]) }
+  connection_holes = cut(connection_holes_s, depth: 20 mm)
+  sketch switch_hole_s on xz(540 mm) { o = circle(d: 12.2 mm, center: [388 mm, 700 mm]) }
+  switch_hole = cut(switch_hole_s, depth: 20 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame throttle_cable = place(origin: [218 mm, -594 mm, 689 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame shaft = place(origin: [360 mm, -560 mm, 775 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame servo = place(origin: [330 mm, -650 mm, 735 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame clutch_pedal = place(origin: [420 mm, -650 mm, 612 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

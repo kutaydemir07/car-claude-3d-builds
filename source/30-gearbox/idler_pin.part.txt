@@ -1,0 +1,15 @@
+partdown 3
+part "Reverse gear shaft" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#9b9ea3"
+  made by turn then heat_treat
+  or made by forge then machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param diameter = 16 mm in 14..18 mm "Shaft diameter"
+  param length = 52 mm in 48..56 mm "Shaft length"
+  sketch shaft_s on xz(611 mm) { o = circle(d: diameter) }
+  shaft = extrude(shaft_s, length)
+  end_piece = chamfer(edges(shaft.start, shaft.sides), 1 mm)
+  frame axis_b = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  // Fit and position tolerances.
+  tolerance seat = size(shaft.sides, fit: "h6")
+}

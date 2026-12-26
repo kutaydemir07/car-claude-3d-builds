@@ -1,0 +1,15 @@
+partdown 3
+part "Handbrake pivot pin" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "M10 × 42 shoulder bolt"
+  param pin_diameter = 10 mm in 8..12.5 mm "Pin diameter"
+  param switch = 16 mm in 12.8..20 mm "Width across flats"
+  pin = tube(along: [[-21 mm, 30 mm, 30 mm], [21 mm, 30 mm, 30 mm]], d: pin_diameter)
+  sketch head_s on yz(-23 mm) { o = move(ngon(6, across: switch), by: [30 mm, 30 mm]) }
+  head = extrude(head_s, 6 mm)
+  tolerance pin = size(pin.sides.near([10 mm, 30 mm, 35 mm]), fit: "h9")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Vacuum check valve" {
+  material "ABS"
+  color "#2a2c2f"
+  bought
+  designation "In-line vacuum check valve"
+  param diameter = 27 mm in 21.6..33.75 mm "Diameter"
+  body = tube(along: [[275 mm, -820 mm, 778 mm], [275 mm, -846 mm, 778 mm]], d: diameter)
+  neck = tube(along: [[275 mm, -813 mm, 778 mm], [275 mm, -853 mm, 778 mm]], d: 21 mm)
+  hose_seat = cut(along: [[275 mm, -805 mm, 778 mm], [275 mm, -860 mm, 778 mm]], d: 16.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

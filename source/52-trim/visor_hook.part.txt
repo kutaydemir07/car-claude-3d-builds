@@ -1,0 +1,13 @@
+partdown 3
+part "Sun visor holder" {
+  material "ABS"
+  color "#cfc7b8"
+  made by injection_mold
+  or made by print, material "PETG"
+  param load_place = 9.90 mm in 8..40 mm "Distance from shaft to roof"
+  // Z axis along the shaft, Y towards the roof; the inner end of the shaft sits in the slot.
+  sketch hook_s on xy(-4 mm) { o = circle(d: 13 mm) + rect(8 mm, load_place - 2 mm, center: [0, load_place / 2]) + rect(24 mm, 3 mm, center: [0, load_place - 1.5 mm], corner: 1 mm) - circle(d: 8.1 mm) - rect(7.2 mm, 12 mm, center: [0, -6 mm]) }
+  hook = extrude(hook_s, 8 mm)
+  edge_part = chamfer(edges(hook.start) + edges(hook.end), 0.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

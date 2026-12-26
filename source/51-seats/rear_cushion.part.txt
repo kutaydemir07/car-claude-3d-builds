@@ -1,0 +1,32 @@
+partdown 3
+part "Rear seat cushion" {
+  material "Leather over foam" (density: 90 kg/m3)
+  color "#a8794f"
+  made by mold then sew
+  or made by cut then sew then glue
+  // Thin cushion that makes room for the low roof; d rounds the edge, h raises the sides and the middle hump.
+  let k = formula(x, d, h, is: [
+    [x, 1190 mm - d, 444 mm + d * 0.3], [x, 1000 mm, 443 mm + d * 0.3], [x, 806 mm + d / 2, 446 mm + d * 0.3], [x, 784 mm + d, 474 mm], [x, 777 mm + d, 502 mm],
+    [x, 798 mm + d, 528 mm + h * 0.6 - d], [x, 855 mm, 540 mm + h - d], [x, 945 mm, 531 mm + h - d], [x, 1040 mm, 519 mm + h * 0.8 - d],
+    [x, 1130 mm, 507 mm + h * 0.4 - d], [x, 1178 mm - d / 2, 500 mm - d / 2], [x, 1194 mm - d, 478 mm], [x, 1190 mm - d, 444 mm + d * 0.3]
+  ])
+  cushion = sew([[
+    k(-430 mm, 22 mm, 10 mm), k(-426 mm, 12 mm, 14 mm), k(-414 mm, 4 mm, 18 mm), k(-385 mm, 0 mm, 20 mm), k(-345 mm, 0 mm, 6 mm),
+    k(-328 mm, 0 mm, 0 mm), k(-328 mm, 0 mm, 0 mm), k(-215 mm, 0 mm, 0 mm), k(-102 mm, 0 mm, 0 mm), k(-102 mm, 0 mm, 0 mm), k(-80 mm, 0 mm, 8 mm), k(-40 mm, 0 mm, 16 mm),
+    k(0 mm, 0 mm, 18 mm),
+    k(40 mm, 0 mm, 16 mm), k(80 mm, 0 mm, 8 mm), k(102 mm, 0 mm, 0 mm), k(102 mm, 0 mm, 0 mm), k(215 mm, 0 mm, 0 mm), k(328 mm, 0 mm, 0 mm), k(328 mm, 0 mm, 0 mm),
+    k(345 mm, 0 mm, 6 mm), k(385 mm, 0 mm, 20 mm), k(414 mm, 4 mm, 18 mm), k(426 mm, 12 mm, 14 mm), k(430 mm, 22 mm, 10 mm)
+  ]])
+  // Lies flat on the seat panel.
+  base = cut(below: xy(451 mm))
+  let seam = formula(is: repeat(circle(d: 7 mm), at: [[855 mm, 542 mm], [945 mm, 533 mm], [1040 mm, 521 mm]]))
+  sketch left_s on yz(215 mm) { o = seam() }
+  // Cross seams at the seating places.
+  left_seam = cut(left_s, depth: 208 mm, both: true)
+  sketch right_s on yz(-215 mm) { o = seam() }
+  right_seam = cut(right_s, depth: 208 mm, both: true)
+  // Channels of the wire frame.
+  sketch wire_s on xy(459 mm) { o = rect(798 mm, 351 mm, center: [0, 987.5 mm], corner: 23 mm) - rect(786 mm, 339 mm, center: [0, 987.5 mm], corner: 17 mm) + rect(5 mm, 345 mm, center: [130 mm, 987.5 mm]) + rect(5 mm, 345 mm, center: [-130 mm, 987.5 mm]) }
+  wire_channel = cut(wire_s, depth: 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Activated charcoal" {
+  material "Activated carbon" (density: 480 kg/m3)
+  color "#17181a"
+  made by "filling"
+  or made by form, material "Activated carbon" (density: 480 kg/m3)
+  param length = 111.8 mm in 90..111.8 mm "Packing length"
+  use box = part("canister.part")
+  sketch filler_s on xz(-1832.9 mm) { o = circle(d: box.d - 2 * box.sheet_thickness - 0.4 mm, center: [10 mm, 380 mm]) }
+  filler = extrude(filler_s, length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

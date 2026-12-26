@@ -1,0 +1,16 @@
+partdown 3
+part "Boot front side panel" {
+  material "1018 steel"
+  color "#8b9096"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 2 kg
+  param length_side = 264.4 mm in 224.74..304.06 mm "Side length"
+  sketch side_s on xz(-1708.8 mm) { o = round(polygon([[479 mm, 462.2 mm], [482 mm, 462.2 mm], [482 mm, 739 mm], [692 mm, 739 mm], [692 mm, 742 mm], [479 mm, 742 mm]]), 1 mm) }
+  side_part = extrude(side_s, length_side)
+  sketch bead_s on yz(473 mm) { o = slot(from: [1500 mm, 540 mm], to: [1660 mm, 540 mm], width: 26 mm) + slot(from: [1500 mm, 640 mm], to: [1660 mm, 640 mm], width: 26 mm) }
+  bead = extrude(bead_s, 6.2 mm)
+  sketch bead_inside_s on yz(482.5 mm) { o = offset(slot(from: [1500 mm, 540 mm], to: [1660 mm, 540 mm], width: 26 mm) + slot(from: [1500 mm, 640 mm], to: [1660 mm, 640 mm], width: 26 mm), -3 mm) }
+  bead_inside = cut(bead_inside_s, depth: 6.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

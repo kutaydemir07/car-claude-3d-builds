@@ -1,0 +1,15 @@
+partdown 3
+part "Master cylinder secondary piston" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  mass 0.06 kg
+  param piston_diameter = 20.2 mm in 16.2..25.3 mm "Piston diameter"
+  param seal_bottom = 14 mm in 11.2..17.5 mm "Seal bore bottom diameter"
+  sketch piston_s on xy(735 mm) { o = polygon([[330 mm, -890 mm], [335 mm, -890 mm], [335 mm, -888.6 mm], [330 mm + seal_bottom / 2, -888.6 mm], [330 mm + seal_bottom / 2, -884.4 mm], [330 mm + piston_diameter / 2, -884.4 mm], [330 mm + piston_diameter / 2, -873 mm], [338 mm, -873 mm], [338 mm, -868.6 mm], [330 mm + piston_diameter / 2, -868.6 mm], [330 mm + piston_diameter / 2, -864 mm], [330 mm, -864 mm]], corner: [0, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0]) }
+  piston = revolve(piston_s, axis: y, at: 330 mm)
+  tolerance piston_fit = size(piston.sides.near([330 mm, -878 mm, 745.1 mm]), fit: "f7")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame axis_b = place(origin: [330 mm, -890 mm, 735 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

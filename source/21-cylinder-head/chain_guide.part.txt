@@ -1,0 +1,16 @@
+partdown 3
+part "Fixed chain guide" {
+  material "PA66-GF30" (density: 1370 kg/m3)
+  color "#c9b489"
+  made by injection_mold
+  or made by print, material "PA12"
+  param part_thickness = 10 mm in 8.8..11.2 mm "Thickness"
+  sketch rail_s on xz(1484 mm) { o = polygon([[34.655 mm, 398 mm], [51.003 mm, 592 mm], [56.403 mm, 592 mm], [40.055 mm, 398 mm]], corner: 1.5 mm) }
+  rail = extrude(rail_s, part_thickness)
+  // The side cheeks keep the chain in the middle.
+  sketch lug_s on xz(1478 mm) { o = slot(from: [45.251 mm, 430 mm], to: [59 mm, 430 mm], width: 14 mm, end_width: 14 mm) + slot(from: [54.021 mm, 540 mm], to: [60 mm, 540 mm], width: 14 mm, end_width: 14.1 mm) }
+  lug = extrude(lug_s, 12 mm)
+  sketch screws_s on xz(1491 mm) { o = circle(d: 6.4 mm, center: [59 mm, 430 mm]) + circle(d: 6.4 mm, center: [60 mm, 540 mm]) }
+  screws = cut(screws_s, depth: 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

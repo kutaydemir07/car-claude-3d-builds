@@ -1,0 +1,11 @@
+partdown 3
+part "Sump gasket" {
+  material "Gasket fibre" (density: 1500 kg/m3)
+  color "#5b5a52"
+  made by cut
+  or made by laser
+  param part_thickness = 1.5 mm in 1.32..1.68 mm "Thickness"
+  sketch gasket_s on xy(270.5 mm) { o = (rect(208 mm, 479 mm, center: [0, -1239.5 mm], corner: 4 mm) + rect(180 mm, 40 mm, center: [0, -1490 mm], corner: 4 mm)) - (rect(168 mm, 460 mm, center: [0, -1242 mm], corner: 5 mm) + rect(142 mm, 36 mm, center: [0, -1483 mm], corner: 5 mm)) - (circle(d: 8.6 mm, center: [-97 mm, -1462 mm]) + circle(d: 8.6 mm, center: [97 mm, -1462 mm]) + circle(d: 8.6 mm, center: [-97 mm, -1402 mm]) + circle(d: 8.6 mm, center: [97 mm, -1402 mm]) + circle(d: 8.6 mm, center: [-97 mm, -1346 mm]) + circle(d: 8.6 mm, center: [97 mm, -1346 mm]) + circle(d: 8.6 mm, center: [-97 mm, -1290 mm]) + circle(d: 8.6 mm, center: [97 mm, -1290 mm]) + circle(d: 8.6 mm, center: [-97 mm, -1236 mm]) + circle(d: 8.6 mm, center: [97 mm, -1236 mm]) + circle(d: 8.6 mm, center: [-97 mm, -1180 mm]) + circle(d: 8.6 mm, center: [97 mm, -1180 mm]) + circle(d: 8.6 mm, center: [-97 mm, -1126 mm]) + circle(d: 8.6 mm, center: [97 mm, -1126 mm]) + circle(d: 8.6 mm, center: [-97 mm, -1075 mm]) + circle(d: 8.6 mm, center: [97 mm, -1075 mm]) + circle(d: 8.6 mm, center: [-81 mm, -1491 mm]) + circle(d: 8.6 mm, center: [81 mm, -1491 mm])) }
+  gasket = extrude(gasket_s, part_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

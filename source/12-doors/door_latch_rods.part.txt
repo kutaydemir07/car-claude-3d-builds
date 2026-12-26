@@ -1,0 +1,12 @@
+partdown 3
+part "Inner handle rod and electric release cable" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  param diameter_electric_release_cable = 4 mm in 3.4..4.6 mm "Electric release cable diameter"
+  param diameter_inner_arm_rod = 5 mm in 4.25..5.75 mm "Inner handle rod diameter"
+  electric_release_cable = tube(along: spline([[803 mm, 490 mm, 754 mm], [812 mm, 466 mm, 700 mm], [814 mm, 470 mm, 600 mm], [808 mm, 500 mm, 520 mm], [785 mm, 560 mm, 500 mm], [760 mm, 610 mm, 540 mm], [752 mm, 630 mm, 622 mm]]), d: diameter_electric_release_cable)
+  inner_arm_rod = tube(along: [[765 mm, 680 mm, 656 mm], [765 mm, 680 mm, 672 mm], [730 mm, 620 mm, 672 mm], [703.2 mm, 588 mm, 646 mm]], d: diameter_inner_arm_rod, bend: 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

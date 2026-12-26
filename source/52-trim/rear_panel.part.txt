@@ -1,0 +1,13 @@
+partdown 3
+part "Trim below rear window" {
+  material "Felt on board" (density: 420 kg/m3)
+  color "#3a3632"
+  made by thermoform then cut
+  or made by cut then glue
+  param thick = 3 mm in 2..4 mm "Sheet plate thickness"
+  frame plane_face = place(origin: [0 mm, 1554.6 mm, 874 mm], z: [0, -0.98058, 0.19612], x: [1, 0, 0])
+  // Covers the boot wall from the parcel shelf to the lower frame of the rear window; the lower edge of the C-pillar trim passes through the notches.
+  sketch dashboard_s on plane_face { o = polygon([[604.03 mm, 0 mm], [596.05 mm, 12.24 mm], [588.12 mm, 24.48 mm], [579.07 mm, 38.75 mm], [571.27 mm, 51.51 mm], [563.77 mm, 64.49 mm], [556.67 mm, 77.72 mm], [550.16 mm, 91.27 mm], [544.49 mm, 105.19 mm], [539.82 mm, 119.43 mm], [536.16 mm, 133.94 mm], [533.22 mm, 148.57 mm], [529.93 mm, 163.1 mm], [523.98 mm, 176.71 mm], [513.01 mm, 187.12 mm], [498.35 mm, 193.33 mm], [485.19 mm, 197.38 mm], [444.75 mm, 202.47 mm], [404.32 mm, 205.56 mm], [363.89 mm, 208.27 mm], [323.46 mm, 210.7 mm], [283.03 mm, 212.85 mm], [242.59 mm, 214.71 mm], [202.16 mm, 216.28 mm], [161.73 mm, 217.57 mm], [121.3 mm, 218.57 mm], [80.86 mm, 219.28 mm], [40.43 mm, 219.71 mm], [0 mm, 219.85 mm], [-40.43 mm, 219.71 mm], [-80.86 mm, 219.28 mm], [-121.3 mm, 218.57 mm], [-161.73 mm, 217.57 mm], [-202.16 mm, 216.28 mm], [-242.59 mm, 214.71 mm], [-283.03 mm, 212.85 mm], [-323.46 mm, 210.7 mm], [-363.89 mm, 208.27 mm], [-404.32 mm, 205.56 mm], [-444.75 mm, 202.47 mm], [-485.19 mm, 197.38 mm], [-498.35 mm, 193.33 mm], [-513.01 mm, 187.12 mm], [-523.98 mm, 176.71 mm], [-529.93 mm, 163.1 mm], [-533.22 mm, 148.57 mm], [-536.16 mm, 133.94 mm], [-539.82 mm, 119.43 mm], [-544.49 mm, 105.19 mm], [-550.16 mm, 91.27 mm], [-556.67 mm, 77.72 mm], [-563.77 mm, 64.49 mm], [-571.27 mm, 51.51 mm], [-579.07 mm, 38.75 mm], [-588.12 mm, 24.48 mm], [-596.05 mm, 12.24 mm], [-604.03 mm, 0 mm]]) - (rect(27.6 mm, 5.8 mm, center: [577.99 mm, 30.7 mm]) + rect(21 mm, 14.4 mm, center: [581.29 mm, 34.98 mm])) - (rect(27.6 mm, 5.8 mm, center: [-577.99 mm, 30.7 mm]) + rect(21 mm, 14.4 mm, center: [-581.29 mm, 34.98 mm])) }
+  dashboard = extrude(dashboard_s, thick, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

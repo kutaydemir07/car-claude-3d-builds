@@ -1,0 +1,11 @@
+partdown 3
+part "Pressure pad spring" {
+  material "51CrV4 spring steel" (density: 7850 kg/m3)
+  color "#b6babe"
+  bought
+  designation "13.7 x 2.2 x 10.9 mm"
+  param diameter = 11.5 mm in 10..12.5 mm "Spring diameter"
+  param wire_d = 2.2 mm in 1.8..2.6 mm "Wire diameter"
+  spring = tube(along: helix(d: diameter, pitch: 3 mm, turns: 2.9), d: wire_d)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

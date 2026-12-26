@@ -1,0 +1,14 @@
+partdown 3
+part "Window switch" {
+  material "ABS"
+  color "#2a2c2f"
+  made by injection_mold
+  or made by print, material "ABS"
+  param length_body = 18 mm in 15.3..20.7 mm "Body length"
+  param length_buttons = 6 mm in 5.1..6.9 mm "Buttons length"
+  sketch body_s on xy(612 mm) { o = rect(24 mm, 44 mm, center: [650 mm, 52 mm], corner: 5 mm) }
+  body = extrude(body_s, length_body)
+  sketch buttons_s on xy(628 mm) { o = rect(18 mm, 17 mm, center: [650 mm, 41.5 mm], corner: 3 mm) + rect(18 mm, 17 mm, center: [650 mm, 62.5 mm], corner: 3 mm) }
+  buttons = extrude(buttons_s, length_buttons)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

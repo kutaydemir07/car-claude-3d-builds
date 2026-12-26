@@ -1,0 +1,19 @@
+partdown 3
+part "Engine loom" {
+  material "Copper cable" (density: 3500 kg/m3)
+  color "#1f2023"
+  bought
+  designation "Engine loom with main plug"
+  param bundle_diameter = 13 mm in 10.4..16.3 mm "Bundle diameter"
+  // From the firewall to the main connector behind the engine; the ends to the engine are flexible and are not drawn.
+  bundle = tube(along: [[-200 mm, -600 mm, 720 mm], [-200 mm, -700 mm, 720 mm], [-120 mm, -712 mm, 748 mm], [20 mm, -716 mm, 772 mm], [120 mm, -716 mm, 772 mm]], d: bundle_diameter, bend: 16 mm)
+  sketch plug_s on xy(758 mm) { o = rect(34 mm, 28 mm, center: [129 mm, -716 mm], corner: 1.5 mm) }
+  plug = extrude(plug_s, 28 mm)
+  sketch connector_mouth_s on xy(788 mm) { o = rect(30 mm, 24 mm, center: [129 mm, -716 mm], corner: 1 mm) }
+  connector_mouth = cut(connector_mouth_s, depth: 16 mm)
+  sketch plug_pins_s on xy(771 mm) { o = repeat(rect(1.4 mm, 1.4 mm), at: grid(center: [129 mm, -716 mm], count: [7, 5], step: [4 mm, 4.4 mm])) }
+  plug_pins = extrude(plug_pins_s, 12 mm)
+  color plug_pins "#c9a15a"
+  color plug "#8a8f96"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

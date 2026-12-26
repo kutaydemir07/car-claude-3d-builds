@@ -1,0 +1,29 @@
+partdown 3
+part "Boot side panel" {
+  material "1018 steel"
+  color "#8b9096"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 4 kg
+  param length_side = 387.8 mm in 329.63..445.97 mm "Side length"
+  param length_tank_pipe_groove = 283.8 mm in 241.23..326.37 mm "Tank pipe groove length"
+  sketch side_s on xy(462.2 mm) { o = round(polygon([[482 mm, 1709 mm], [692.5 mm, 1709 mm], [692.5 mm, 2086 mm], [601 mm, 2194 mm], [597.8 mm, 2194 mm], [690 mm, 2085 mm], [690 mm, 1711.5 mm], [482 mm, 1711.5 mm]]), 2 mm) }
+  side_part = extrude(side_s, length_side)
+  sketch upper_open_s on xz(-1700 mm) { o = rect(240 mm, 156 mm, center: [680 mm, 822 mm]) }
+  upper_open = cut(upper_open_s, depth: 20 mm)
+  sketch tail_lamp_pocket_s on yz(700 mm) { o = rect(70 mm, 60 mm, center: [2165 mm, 816 mm]) }
+  tail_lamp_pocket = cut(tail_lamp_pocket_s, depth: 140 mm)
+  sketch tank_pipe_passage_s on yz(700 mm) { o = circle(d: 72 mm, center: [1900 mm, 740 mm]) }
+  tank_pipe_passage = cut(tank_pipe_passage_s, depth: 20 mm)
+  sketch bead_s on yz(692.3 mm) { o = slot(from: [1770 mm, 560 mm], to: [1838 mm, 560 mm], width: 28 mm) + slot(from: [1962 mm, 560 mm], to: [2050 mm, 560 mm], width: 28 mm) + slot(from: [1770 mm, 680 mm], to: [1838 mm, 680 mm], width: 28 mm) + slot(from: [1962 mm, 680 mm], to: [2050 mm, 680 mm], width: 28 mm) + slot(from: [1770 mm, 800 mm], to: [2050 mm, 800 mm], width: 28 mm) }
+  bead = extrude(bead_s, 6.2 mm)
+  sketch bead_inside_s on yz(696 mm) { o = offset(slot(from: [1770 mm, 560 mm], to: [1838 mm, 560 mm], width: 28 mm) + slot(from: [1962 mm, 560 mm], to: [2050 mm, 560 mm], width: 28 mm) + slot(from: [1770 mm, 680 mm], to: [1838 mm, 680 mm], width: 28 mm) + slot(from: [1962 mm, 680 mm], to: [2050 mm, 680 mm], width: 28 mm) + slot(from: [1770 mm, 800 mm], to: [2050 mm, 800 mm], width: 28 mm), -2.5 mm) }
+  bead_inside = cut(bead_inside_s, depth: 6.5 mm)
+  sketch tank_pipe_mouth_s on yz(696 mm) { o = rect(28 mm, 283 mm, center: [1900 mm, 602.5 mm]) }
+  tank_pipe_mouth = cut(tank_pipe_mouth_s, depth: 12 mm)
+  sketch tank_pipe_groove_s on xy(462.2 mm) { o = path([691.2 mm, 1881.7 mm], arc([691.2 mm, 1918.3 mm], through: [685.5 mm, 1900 mm]), line([691.2 mm, 1913 mm]), arc([691.2 mm, 1887 mm], through: [688 mm, 1900 mm]), line([691.2 mm, 1881.7 mm])) }
+  tank_pipe_groove = extrude(tank_pipe_groove_s, length_tank_pipe_groove)
+  sketch spot_weld_s on yz(692.4 mm) { o = circle(d: 6 mm, center: [1730 mm, 474 mm]) + circle(d: 6 mm, center: [1798 mm, 474 mm]) + circle(d: 6 mm, center: [1866 mm, 474 mm]) + circle(d: 6 mm, center: [1934 mm, 474 mm]) + circle(d: 6 mm, center: [2002 mm, 474 mm]) + circle(d: 6 mm, center: [2070 mm, 474 mm]) }
+  spot_weld = extrude(spot_weld_s, 0.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Handbrake adjusting nut and spring" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  param wire_diameter = 2 mm in 1.6..2.5 mm "Wire diameter"
+  param spring_diameter = 26 mm in 20.8..32.5 mm "Mean coil diameter"
+  sketch nut_s on xy(316 mm) { o = polygon([[661 mm, 1408.2 mm], [661 mm, 1420 mm], [664 mm, 1420 mm], [664 mm, 1413 mm], [674 mm, 1413 mm], [674 mm, 1408.2 mm]], corner: [0.5 mm, 0.5 mm, 0.5 mm, 0.5 mm, 0.5 mm, 0.5 mm]) }
+  nut = revolve(nut_s, axis: x, at: 1402 mm)
+  spring = tube(along: helix(d: spring_diameter, pitch: 2.6 mm, turns: 3.4, about: place(origin: [664.6 mm, 1402 mm, 316 mm], z: [1, 0, 0], x: [0, 1, 0])), d: wire_diameter)
+  color spring "#d4d7da"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

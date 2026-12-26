@@ -1,0 +1,43 @@
+partdown 3
+part "Rear propshaft" {
+  material "1018 steel"
+  color "#8a8e93"
+  made by saw then bend then weld
+  or made by weld, material "304 stainless"
+  param tube_d = 61.2 mm in 55..63 mm "Pipe outer diameter"
+  param sheet_thickness = 2.3 mm in 1.6..3 mm "Pipe wall thickness"
+  // Tube with a yoke welded to each end.
+  sketch tube_s on xy { o = polygon([[0, 750 mm], [26 mm, 750 mm], [tube_d / 2, 762 mm], [tube_d / 2, 765 mm], [32 mm, 767 mm], [32 mm, 769 mm], [tube_d / 2, 771 mm], [tube_d / 2, 1429 mm], [32 mm, 1431 mm], [32 mm, 1433 mm], [tube_d / 2, 1435 mm], [tube_d / 2, 1438 mm], [26 mm, 1449 mm], [0, 1449 mm]], corner: [0, 1 mm, 3 mm, 0.5 mm, 1 mm, 1 mm, 0.5 mm, 0.5 mm, 1 mm, 1 mm, 0.5 mm, 3 mm, 1 mm, 0]) - polygon([[0, 774 mm], [27.4 mm, 774 mm], [tube_d / 2 - sheet_thickness, 776 mm], [tube_d / 2 - sheet_thickness, 1424 mm], [27.4 mm, 1426 mm], [0, 1426 mm]]) }
+  tube_body = revolve(tube_s, axis: y)
+  sketch front_fork_s on xy(-31 mm) { o = slot(from: [0, 724 mm], to: [0, 742 mm], width: 30 mm) + rect(44 mm, 24 mm, center: [0, 746 mm], corner: 3 mm) }
+  front_fork = extrude(front_fork_s, 62 mm)
+  sketch front_fork_middle_s on yz(24 mm) { o = rect(41 mm, 42 mm, center: [727.5 mm, 0]) }
+  front_fork_middle = cut(front_fork_middle_s, depth: 48 mm)
+  sketch front_fork_hole_s on xy(33 mm) { o = circle(r: 12 mm, center: [0, 724 mm]) }
+  front_fork_hole = cut(front_fork_hole_s, depth: 66 mm)
+  sketch rear_fork_s on yz(-31 mm) { o = slot(from: [1476.35 mm, 0], to: [1458.35 mm, 0], width: 30 mm) + rect(24 mm, 44 mm, center: [1454.35 mm, 0], corner: 3 mm) }
+  rear_fork = extrude(rear_fork_s, 62 mm)
+  sketch rear_fork_middle_s on xy(24 mm) { o = rect(42 mm, 41 mm, center: [0, 1472.85 mm]) }
+  rear_fork_middle = cut(rear_fork_middle_s, depth: 48 mm)
+  sketch rear_fork_hole_s on yz(33 mm) { o = circle(r: 12 mm, center: [1476.35 mm, 0]) }
+  rear_fork_hole = cut(rear_fork_hole_s, depth: 66 mm)
+  sketch outer_s on xz(-600 mm) { o = circle(r: 32.3 mm) }
+  outer_part = cut(outer_s, outside: true)
+  // Balance weights.
+  sketch balance_s on xz(-1412 mm) { o = (circle(r: 32.6 mm) & rect(30 mm, 22 mm, center: [0, 32 mm])) }
+  balance = extrude(balance_s, 16 mm)
+  // Grooves of the circlips that hold the bearing caps.
+  sketch groove_front_a on xy(29.7 mm) { o = circle(r: 13 mm, center: [0, 724 mm]) }
+  groove_front_1 = cut(groove_front_a, depth: 1.2 mm)
+  sketch groove_front_b on xy(-28.5 mm) { o = circle(r: 13 mm, center: [0, 724 mm]) }
+  groove_front_2 = cut(groove_front_b, depth: 1.2 mm)
+  sketch groove_rear_a on yz(29.7 mm) { o = circle(r: 13 mm, center: [1476.35 mm, 0]) }
+  groove_rear_1 = cut(groove_rear_a, depth: 1.2 mm)
+  sketch groove_rear_b on yz(-28.5 mm) { o = circle(r: 13 mm, center: [1476.35 mm, 0]) }
+  groove_rear_2 = cut(groove_rear_b, depth: 1.2 mm)
+  frame axis_b = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 352.159 mm, -342.796 mm], z: [0, -0.020664, 0.999786], x: [0, 0.999786, 0.020664])
+  // Fit and position tolerances.
+  tolerance front_cover_hole = size(front_fork_hole.walls, fit: "H7")
+  tolerance rear_cover_hole = size(rear_fork_hole.walls, fit: "H7")
+}

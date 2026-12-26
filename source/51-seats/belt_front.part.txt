@@ -1,0 +1,18 @@
+partdown 3
+part "Front seat belt webbing" {
+  material "Polyester webbing" (density: 1250 kg/m3)
+  color "#1f2124"
+  made by "weaving" then cut then sew
+  or made by "weaving" then sew, material "Nylon webbing" (density: 1140 kg/m3)
+  // Belt wound on the reel, then up to the upper anchor and down to the floor anchor.
+  sketch route on xz(-751 mm) {
+    o = stroke([677 mm, 337.4 mm], line([677 mm, 341.6 mm]), arc([686.6 mm, 332 mm], center: [677 mm, 332 mm], way: cw), arc([666.6 mm, 332 mm], center: [676.6 mm, 332 mm], way: cw), arc([688.2 mm, 332 mm], center: [677.4 mm, 332 mm], way: cw), arc([665 mm, 332 mm], center: [676.6 mm, 332 mm], way: cw), arc([689.8 mm, 332 mm], center: [677.4 mm, 332 mm], way: cw), arc([663.4 mm, 332 mm], center: [676.6 mm, 332 mm], way: cw), arc([691.4 mm, 332 mm], center: [677.4 mm, 332 mm], way: cw), arc([661.8 mm, 332 mm], center: [676.6 mm, 332 mm], way: cw), arc([693 mm, 332 mm], center: [677.4 mm, 332 mm], way: cw), arc([660.2 mm, 332 mm], center: [676.6 mm, 332 mm], way: cw), arc([694.6 mm, 332 mm], center: [677.4 mm, 332 mm], way: cw), arc([658.6 mm, 332 mm], center: [676.6 mm, 332 mm], way: cw), width: 1.2 mm)
+  }
+  coil = extrude(route, 46 mm)
+  sketch outer_route on xz(-751 mm) {
+    o = stroke([658.6 mm, 331 mm], line([656 mm, 361 mm]), line([640.93 mm, 1068.34 mm]), arc([629.83 mm, 1068.34 mm], through: [635.38 mm, 1073.89 mm]), line([643 mm, 286 mm]), arc([637 mm, 286 mm], through: [640 mm, 283 mm]), line([636.2 mm, 336 mm]), width: 1.2 mm)
+  }
+  belt = extrude(outer_route, 46 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame tongue = place(origin: [637.04 mm, 728 mm, 640 mm], z: [-0.01684, 0, 0.99986], x: [0.99986, 0, 0.01684])
+}

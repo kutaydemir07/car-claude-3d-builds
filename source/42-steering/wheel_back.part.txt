@@ -1,0 +1,22 @@
+partdown 3
+part "Steering wheel hub rear cover" {
+  material "ABS"
+  color "#1d1f22"
+  made by injection_mold
+  or made by print, material "ABS"
+  param sheet_thickness = 2.2 mm in 1.8..3 mm "Material thickness"
+  sketch g_s on xy(-50.5 mm) { o = offset(round(polygon([[-60 mm, 52 mm], [60 mm, 52 mm], [58 mm, -34 mm], [26 mm, -54 mm], [-26 mm, -54 mm], [-58 mm, -34 mm]]), 14 mm), 0) }
+  body = extrude(g_s, 33.3 mm)
+  lower_edge = fillet(edges(body.start), 3 mm)
+  sketch i_s on xy(-17 mm) { o = offset(round(polygon([[-60 mm, 52 mm], [60 mm, 52 mm], [58 mm, -34 mm], [26 mm, -54 mm], [-26 mm, -54 mm], [-58 mm, -34 mm]]), 14 mm), -2.2 mm) }
+  // Bowl that covers the hub from behind.
+  inner_part = cut(i_s, depth: 33.5 mm - sheet_thickness)
+  sketch h_s on xy(-40 mm) { o = circle(r: 22 mm) }
+  hub_place = cut(h_s, depth: 15 mm)
+  // Openings for the cast spokes.
+  sketch k_s on yz(70 mm) { o = rect(36 mm, 32 mm, center: [-8 mm, -23 mm], corner: 4 mm) }
+  arm_mouth = cut(k_s, depth: 140 mm)
+  sketch a_s on xz(70 mm) { o = rect(36 mm, 38 mm, center: [0, -26 mm], corner: 4 mm) }
+  lower_mouth = cut(a_s, depth: 28 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

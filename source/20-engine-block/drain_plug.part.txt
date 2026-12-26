@@ -1,0 +1,17 @@
+partdown 3
+part "Oil drain plug" {
+  material "1018 steel"
+  color "#c4ae66"
+  bought
+  designation "M14x1.5 drain plug"
+  param part_thickness = 8 mm in 7.04..8.96 mm "Thickness"
+  sketch head_s on xz(1342 mm) { o = ngon(6, across: 19 mm, center: [0, 231 mm]) }
+  head = extrude(head_s, part_thickness)
+  sketch flange_s on xz(1341.4 mm) { o = circle(d: 23 mm, center: [0, 231 mm]) }
+  flange_plate = extrude(flange_s, 1.6 mm)
+  sketch body_s on xz(1326 mm) { o = circle(d: 14 mm, center: [0, 231 mm]) }
+  body = extrude(body_s, 16 mm)
+  // The thread is that of the plug itself.
+  end_piece = chamfer(edges(body.start), 1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

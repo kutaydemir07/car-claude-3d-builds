@@ -1,0 +1,18 @@
+partdown 3
+part "Ignition cylinder" {
+  material "360 brass"
+  color "#b9bcc0"
+  made by forge then machine
+  or made by machine, material "360 brass"
+  param diameter = 22 mm in 20..24 mm "Cylinder diameter"
+  sketch s_s on xy(-61.5 mm) { o = circle(d: diameter) }
+  cylinder = extrude(s_s, 30.8 mm)
+  sketch b_s on xy(-64 mm) { o = circle(d: 27 mm) }
+  head = extrude(b_s, 2.6 mm)
+  // Slanted groove that drives the lock bolt back and forth.
+  sketch o_s on place(origin: [0, 0, -38 mm], z: [1, 0, 0], x: [0, 0.92545693, 0.37885284]) { o = rect(7 mm, 4.4 mm, center: [10.6 mm, 0]) }
+  groove = cut(o_s, axis: y)
+  sketch y_s on xy(-42 mm) { o = rect(2.5 mm, 9.2 mm) }
+  slit = cut(y_s, depth: 23 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

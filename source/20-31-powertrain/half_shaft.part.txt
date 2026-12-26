@@ -1,0 +1,18 @@
+partdown 3
+part "Half shaft" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param shaft_d = 25.8 mm in 22..28 mm "Shaft diameter"
+  // Shaft with splines at both ends.
+  sketch shaft_s on xy { o = polygon([[149.5 mm, 0], [149.5 mm, 9.2 mm], [170 mm, 9.2 mm], [184 mm, shaft_d / 2], [600 mm, shaft_d / 2], [614 mm, 10.9 mm], [640 mm, 10.9 mm], [640 mm, 0]], corner: [0, 0.8 mm, 2 mm, 4 mm, 6 mm, 2 mm, 0.8 mm, 0]) }
+  shaft = revolve(shaft_s, axis: x)
+  sketch spline_inner_s on yz(150 mm) { o = spin(rect(2.2 mm, 2.2 mm, center: [9.2 mm, 0]), count: 18) }
+  spline_inner = extrude(spline_inner_s, 19.4 mm)
+  sketch spline_outer_s on yz(617.6 mm) { o = spin(rect(2.2 mm, 2.2 mm, center: [10.9 mm, 0]), count: 18) }
+  spline_outer = extrude(spline_outer_s, 21.9 mm)
+  frame inner = place(origin: [160 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame outer = place(origin: [628 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, -1300 mm, -316 mm], z: [0, 0, 1], x: [0, 1, 0])
+}

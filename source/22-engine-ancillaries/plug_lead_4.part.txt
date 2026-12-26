@@ -1,0 +1,18 @@
+partdown 3
+part "Spark plug lead 4" {
+  material "NBR rubber" (density: 1200 kg/m3)
+  color "#23262b"
+  made by mold
+  or made by injection_mold
+  param sheet_thickness = 2 mm in 1.76..2.24 mm "Material thickness"
+  param outer_diameter = 15.8 mm in 13.9..17.7 mm "Outer diameter"
+  // Spark plug connector, lead and distributor connector. The lead is drawn on its fixed path.
+  plug = tube(along: [[-48.971 mm, -1105 mm, 590.773 mm], [-74.801 mm, -1105 mm, 602.817 mm]], d: outer_diameter, wall: sheet_thickness)
+  plug_end = tube(along: [[-74.167 mm, -1105 mm, 602.521 mm], [-87.942 mm, -1105 mm, 608.945 mm]], d: 17.4 mm)
+  cable = tube(along: [[-82.505 mm, -1105 mm, 606.409 mm], [-122.382 mm, -1105 mm, 625.005 mm], [-110 mm, -1058 mm, 692 mm], [-110 mm, -968 mm, 692 mm], [-11.151 mm, -868 mm, 700 mm], [14.849 mm, -868 mm, 641.151 mm], [14.849 mm, -904 mm, 641.151 mm]], d: 7 mm, bend: 9 mm)
+  sketch tower_plug_s on xz(894 mm) { o = circle(d: 8 mm, center: [14.849 mm, 641.151 mm]) }
+  tower_plug = extrude(tower_plug_s, 13.5 mm)
+  sketch tower_rubber_s on xz(884 mm) { o = circle(d: 18 mm, center: [14.849 mm, 641.151 mm]) }
+  tower_rubber = extrude(tower_rubber_s, 11.8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

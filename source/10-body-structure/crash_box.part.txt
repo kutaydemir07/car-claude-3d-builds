@@ -1,0 +1,17 @@
+partdown 3
+part "Crash box" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 0.8 kg
+  param length_box = 51.8 mm in 44.03..59.57 mm "Box length"
+  param length_flange = 4 mm in 3.4..4.6 mm "Flange length"
+  sketch box_s on xz(1964 mm) { o = rect(48 mm, 136 mm, center: [460 mm, 394 mm], corner: 7 mm) - rect(43.2 mm, 131.2 mm, center: [460 mm, 394 mm], corner: 5 mm) }
+  box = extrude(box_s, length_box)
+  sketch flange_s on xz(1960.2 mm) { o = rect(72 mm, 174 mm, center: [460 mm, 387 mm], corner: 8 mm) - rect(28 mm, 112 mm, center: [460 mm, 396 mm], corner: 6 mm) - circle(d: 9 mm, center: [431 mm, 312 mm]) - circle(d: 9 mm, center: [489 mm, 312 mm]) - circle(d: 9 mm, center: [431 mm, 462 mm]) - circle(d: 9 mm, center: [489 mm, 462 mm]) }
+  flange_plate = extrude(flange_s, length_flange)
+  sketch fold_mark_s on yz(490 mm) { o = rect(6 mm, 70 mm, center: [-2002 mm, 395 mm], corner: 2 mm) + rect(6 mm, 70 mm, center: [-1986 mm, 395 mm], corner: 2 mm) }
+  fold_mark = cut(fold_mark_s, depth: 60 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

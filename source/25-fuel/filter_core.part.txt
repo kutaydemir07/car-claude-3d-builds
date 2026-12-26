@@ -1,0 +1,22 @@
+partdown 3
+part "Filter core" {
+  material "PA12"
+  color "#3c4146"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param diameter = 20 mm in 17..21 mm "Hub diameter"
+  param sheet_thickness = 1.5 mm in 1..2 mm "Core wall thickness"
+  tube_body = tube(along: [[300 mm, 603 mm, 192 mm], [300 mm, 710 mm, 192 mm]], d: diameter, wall: sheet_thickness)
+  sketch hole_s on xy(203 mm) { o = repeat(circle(d: 4 mm), at: [[300 mm, 612 mm], [300 mm, 623 mm], [300 mm, 634 mm], [300 mm, 645 mm], [300 mm, 656 mm], [300 mm, 667 mm], [300 mm, 678 mm], [300 mm, 689 mm], [300 mm, 700 mm]]) }
+  hole_cut = cut(hole_s, depth: 22 mm)
+  sketch hole2_s on yz(311 mm) { o = repeat(circle(d: 4 mm), at: [[617 mm, 192 mm], [627.4 mm, 192 mm], [637.8 mm, 192 mm], [648.2 mm, 192 mm], [658.6 mm, 192 mm], [669 mm, 192 mm], [679.4 mm, 192 mm], [689.8 mm, 192 mm], [700.2 mm, 192 mm]]) }
+  hole2 = cut(hole2_s, depth: 22 mm)
+  // Discs that close the paper at both ends.
+  sketch base_s on xz(-604 mm) { o = circle(r: 24.4 mm, center: [300 mm, 192 mm]) }
+  base = extrude(base_s, 2 mm)
+  sketch roof_s on xz(-710 mm) { o = circle(r: 24.4 mm, center: [300 mm, 192 mm]) - circle(d: diameter - 2 * sheet_thickness, center: [300 mm, 192 mm]) }
+  roof = extrude(roof_s, 2 mm)
+  sketch mouth_s on xz(-727.8 mm) { o = circle(d: diameter, center: [300 mm, 192 mm]) - circle(d: diameter - 2 * sheet_thickness, center: [300 mm, 192 mm]) }
+  mouth = extrude(mouth_s, 18.8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

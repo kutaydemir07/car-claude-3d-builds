@@ -1,0 +1,13 @@
+partdown 3
+part "Starter motor yoke tube" {
+  material "1018 steel"
+  color "#3b4046"
+  made by form then weld then coat
+  or made by machine, material "1018 steel"
+  param length = 134.9 mm in 119..151 mm "Length"
+  param outer_diameter = 74 mm in 65.1..82.9 mm "Outer diameter"
+  sketch tube_s on xz(1052.1 mm) { o = circle(d: outer_diameter, center: [138 mm, 374 mm]) - circle(d: 67.2 mm, center: [138 mm, 374 mm]) }
+  tube_body = extrude(tube_s, length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  tolerance inner_t = size(tube_body.near([171.6 mm, -1120 mm, 374 mm]), fit: "H9")
+}

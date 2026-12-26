@@ -1,0 +1,17 @@
+partdown 3
+part "Rear panel" {
+  material "1018 steel"
+  color "#6e1019"
+  made by stamp then weld then coat
+  or made by stamp then coat, material "6061-T6"
+  param sheet = 2 mm in 1.2..3.0 mm "Material thickness"
+  // Outer face: one B-spline surface of continuous curvature, taken from the master surface shared by the whole car.
+  skin_face = import("surface_tail_panel_outer.step", thick: sheet, side: inside)
+  sketch side_edge_s on xy(700 mm) { o = path([-502.637 mm, 1500 mm], line([502.637 mm, 1500 mm]), arc([505.549 mm, 1502.999 mm], through: [504.727 mm, 1500.884 mm]), spline([[504.035 mm, 1570.567 mm], [503.781 mm, 1638.152 mm], [505.009 mm, 1705.725 mm], [507.824 mm, 1773.251 mm], [512.251 mm, 1840.691 mm], [518.419 mm, 1907.993 mm], [526.85 mm, 1975.046 mm], [538.297 mm, 2041.649 mm], [553.231 mm, 2107.557 mm], [571.075 mm, 2172.742 mm], [590.722 mm, 2237.407 mm], [610.281 mm, 2302.064 mm], [613.6 mm, 2369.414 mm], [613.6 mm, 2437 mm]]), arc([610.6 mm, 2440 mm], through: [612.721 mm, 2439.121 mm]), line([-610.6 mm, 2440 mm]), arc([-613.6 mm, 2437 mm], through: [-612.721 mm, 2439.121 mm]), spline([[-613.6 mm, 2369.414 mm], [-610.281 mm, 2302.064 mm], [-590.722 mm, 2237.407 mm], [-571.075 mm, 2172.742 mm], [-553.231 mm, 2107.557 mm], [-538.297 mm, 2041.649 mm], [-526.85 mm, 1975.046 mm], [-518.419 mm, 1907.993 mm], [-512.251 mm, 1840.691 mm], [-507.824 mm, 1773.251 mm], [-505.009 mm, 1705.725 mm], [-503.781 mm, 1638.152 mm], [-504.035 mm, 1570.567 mm], [-505.549 mm, 1502.999 mm]]), arc([-502.637 mm, 1500 mm], through: [-504.727 mm, 1500.884 mm])) }
+  // The edge is cut along the joint line shared with the next part.
+  side_edge = cut(side_edge_s, outside: true)
+  sketch upper_lower_edge_s on xz { o = rect(1600 mm, 82 mm, center: [0, 601 mm]) + rect(1600 mm, 108 mm, center: [0, 846 mm]) }
+  // The edge is cut along the joint line shared with the next part.
+  upper_lower_edge = cut(upper_lower_edge_s)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

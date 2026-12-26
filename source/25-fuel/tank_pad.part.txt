@@ -1,0 +1,13 @@
+partdown 3
+part "Tank rubber" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#26282a"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param diameter = 34 mm in 28..40 mm "Rubber diameter"
+  param length = 27.5 mm in 24..28 mm "Rubber length"
+  sketch washer_s on xy { o = circle(d: diameter) }
+  washer = extrude(washer_s, length)
+  edge_part = fillet(edges(washer.end) + edges(washer.start), 2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

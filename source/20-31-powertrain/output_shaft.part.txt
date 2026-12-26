@@ -1,0 +1,48 @@
+partdown 3
+part "Gearbox output shaft" {
+  material "20MnCr5 steel" (density: 7850 kg/m3)
+  color "#a3a6aa"
+  made by forge then machine then heat_treat
+  or made by machine, material "20MnCr5 steel" (density: 7850 kg/m3)
+  param bearing_d = 35 mm in 30..40 mm "Middle bearing seat"
+  param rear_bearing_d = 30 mm in 25..32 mm "Rear bearing seat"
+  param shaft_d = 34 mm in 32..36 mm "Gear seat diameter"
+  sketch shaft_s on xy { o = polygon([[0, -841 mm], [7.95 mm, -841 mm], [7.95 mm, -817.9 mm], [shaft_d / 2, -817.9 mm], [shaft_d / 2, -561.6 mm], [bearing_d / 2, -561.4 mm], [bearing_d / 2, -544.5 mm], [rear_bearing_d / 2, -543.5 mm], [rear_bearing_d / 2, -387.3 mm], [12.4 mm, -387.1 mm], [12.4 mm, -359.6 mm], [9.9 mm, -359.3 mm], [9.9 mm, -342 mm], [0, -342 mm]], corner: [0, 1 mm, 1 mm, 0.5 mm, 0, 0, 0.3 mm, 0.5 mm, 0.5 mm, 0.5 mm, 0.5 mm, 0.5 mm, 1.5 mm, 0]) }
+  shaft = revolve(shaft_s, axis: y)
+  // Splines of the output flange.
+  sketch spline_s on xz(359.8 mm) { o = spin(rect(2.6 mm, 2.6 mm, center: [12.4 mm, 0]), count: 16) }
+  spline_teeth = extrude(spline_s, 27 mm)
+  // Thrust collars between the gears.
+  sketch stop_a_s on xz(754.3 mm) { o = circle(r: 26 mm) }
+  stop_a = extrude(stop_a_s, 5.4 mm)
+  let speedometer = formula(t, is: turn(polygon([[16.0085 mm, -3.069 mm], [17.1281 mm, -2.6592 mm], [18.2494 mm, -2.0719 mm], [19.3553 mm, -1.3164 mm], [19.3553 mm, 1.3164 mm], [18.2494 mm, 2.0719 mm], [17.1281 mm, 2.6592 mm], [16.0085 mm, 3.069 mm], [15.3982 mm, 5.3464 mm], [16.163 mm, 6.2611 mm], [16.8404 mm, 7.3304 mm], [17.4204 mm, 8.5376 mm], [16.104 mm, 10.8177 mm], [14.7685 mm, 10.919 mm], [13.5038 mm, 10.867 mm], [12.3292 mm, 10.6621 mm], [10.6621 mm, 12.3292 mm], [10.867 mm, 13.5038 mm], [10.919 mm, 14.7685 mm], [10.8177 mm, 16.104 mm], [8.5376 mm, 17.4204 mm], [7.3304 mm, 16.8404 mm], [6.2611 mm, 16.163 mm], [5.3464 mm, 15.3982 mm], [3.069 mm, 16.0085 mm], [2.6592 mm, 17.1281 mm], [2.0719 mm, 18.2494 mm], [1.3164 mm, 19.3553 mm], [-1.3164 mm, 19.3553 mm], [-2.0719 mm, 18.2494 mm], [-2.6592 mm, 17.1281 mm], [-3.069 mm, 16.0085 mm], [-5.3464 mm, 15.3982 mm], [-6.2611 mm, 16.163 mm], [-7.3304 mm, 16.8404 mm], [-8.5376 mm, 17.4204 mm], [-10.8177 mm, 16.104 mm], [-10.919 mm, 14.7685 mm], [-10.867 mm, 13.5038 mm], [-10.6621 mm, 12.3292 mm], [-12.3292 mm, 10.6621 mm], [-13.5038 mm, 10.867 mm], [-14.7685 mm, 10.919 mm], [-16.104 mm, 10.8177 mm], [-17.4204 mm, 8.5376 mm], [-16.8404 mm, 7.3304 mm], [-16.163 mm, 6.2611 mm], [-15.3982 mm, 5.3464 mm], [-16.0085 mm, 3.069 mm], [-17.1281 mm, 2.6592 mm], [-18.2494 mm, 2.0719 mm], [-19.3553 mm, 1.3164 mm], [-19.3553 mm, -1.3164 mm], [-18.2494 mm, -2.0719 mm], [-17.1281 mm, -2.6592 mm], [-16.0085 mm, -3.069 mm], [-15.3982 mm, -5.3464 mm], [-16.163 mm, -6.2611 mm], [-16.8404 mm, -7.3304 mm], [-17.4204 mm, -8.5376 mm], [-16.104 mm, -10.8177 mm], [-14.7685 mm, -10.919 mm], [-13.5038 mm, -10.867 mm], [-12.3292 mm, -10.6621 mm], [-10.6621 mm, -12.3292 mm], [-10.867 mm, -13.5038 mm], [-10.919 mm, -14.7685 mm], [-10.8177 mm, -16.104 mm], [-8.5376 mm, -17.4204 mm], [-7.3304 mm, -16.8404 mm], [-6.2611 mm, -16.163 mm], [-5.3464 mm, -15.3982 mm], [-3.069 mm, -16.0085 mm], [-2.6592 mm, -17.1281 mm], [-2.0719 mm, -18.2494 mm], [-1.3164 mm, -19.3553 mm], [1.3164 mm, -19.3553 mm], [2.0719 mm, -18.2494 mm], [2.6592 mm, -17.1281 mm], [3.069 mm, -16.0085 mm], [5.3464 mm, -15.3982 mm], [6.2611 mm, -16.163 mm], [7.3304 mm, -16.8404 mm], [8.5376 mm, -17.4204 mm], [10.8177 mm, -16.104 mm], [10.919 mm, -14.7685 mm], [10.867 mm, -13.5038 mm], [10.6621 mm, -12.3292 mm], [12.3292 mm, -10.6621 mm], [13.5038 mm, -10.867 mm], [14.7685 mm, -10.919 mm], [16.104 mm, -10.8177 mm], [17.4204 mm, -8.5376 mm], [16.8404 mm, -7.3304 mm], [16.163 mm, -6.2611 mm], [15.3982 mm, -5.3464 mm]]), t))
+  sketch km_0 on xz(437 mm) { o = speedometer(-38.593 deg) }
+  sketch km_1 on xz(433.5 mm) { o = speedometer(-19.2965 deg) }
+  sketch km_2 on xz(430 mm) { o = speedometer(0 deg) }
+  sketch km_3 on xz(426.5 mm) { o = speedometer(19.2965 deg) }
+  sketch km_4 on xz(423 mm) { o = speedometer(38.593 deg) }
+  // Worm with twelve starts that drives the speedometer.
+  km = loft([km_0, km_1, km_2, km_3, km_4])
+  sketch stop_b_s on xz(656.3 mm) { o = circle(r: 26 mm) }
+  stop_b = extrude(stop_b_s, 9.4 mm)
+  sketch stop_c_s on xz(561.4 mm) { o = circle(r: 20.6 mm) }
+  stop_c = extrude(stop_c_s, 10.3 mm)
+  sketch circlip_34_a_s on xz(815.15 mm) { o = circle(r: 20 mm) - circle(r: 16 mm) }
+  circlip_34_a = cut(circlip_34_a_s, depth: 1.6 mm)
+  sketch circlip_34_b_s on xz(792.45 mm) { o = circle(r: 20 mm) - circle(r: 16 mm) }
+  circlip_34_b = cut(circlip_34_b_s, depth: 1.6 mm)
+  sketch circlip_12_a_s on xz(723.15 mm) { o = circle(r: 20 mm) - circle(r: 16 mm) }
+  circlip_12_a = cut(circlip_12_a_s, depth: 1.6 mm)
+  sketch circlip_12_b_s on xz(700.45 mm) { o = circle(r: 20 mm) - circle(r: 16 mm) }
+  circlip_12_b = cut(circlip_12_b_s, depth: 1.6 mm)
+  sketch circlip_5r_a_s on xz(627.15 mm) { o = circle(r: 20 mm) - circle(r: 16 mm) }
+  circlip_5r_a = cut(circlip_5r_a_s, depth: 1.6 mm)
+  sketch circlip_5r_b_s on xz(604.45 mm) { o = circle(r: 20 mm) - circle(r: 16 mm) }
+  circlip_5r_b = cut(circlip_5r_b_s, depth: 1.6 mm)
+  frame axis_b = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  // Fit and position tolerances.
+  tolerance middle_seat = size(shaft.near([bearing_d / 2, -552 mm, 0]), fit: "k6")
+  tolerance rear_seat = size(shaft.near([rear_bearing_d / 2, -470 mm, 0]), fit: "k6")
+  tolerance needle_route = size(shaft.near([shaft_d / 2, -770 mm, 0]), fit: "h5")
+  tolerance pilot = size(shaft.near([7.95 mm, -830 mm, 0]), fit: "h5")
+}

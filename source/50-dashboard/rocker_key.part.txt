@@ -1,0 +1,15 @@
+partdown 3
+part "Switch button" {
+  material "ABS"
+  color "#33363a"
+  made by injection_mold
+  or made by print, material "ABS"
+  use body = part("interior_rocker.part")
+  // Z axis along the shaft, Y points up.
+  sketch button_s on xy(-15.2 mm) { o = round(polygon([[-9 mm, -1.6 mm], [9 mm, -1.6 mm], [9 mm, 3 mm], [0, 2.2 mm], [-9 mm, 3 mm]]) + polygon([[-3 mm, -1 mm], [3 mm, -1 mm], [0.8 mm, -11 mm], [-0.8 mm, -11 mm]]), 0.4 mm) }
+  button = extrude(button_s, 30.4 mm)
+  sketch shaft_s on xy(-17.6 mm) { o = circle(d: body.shaft_d) }
+  shaft = extrude(shaft_s, 35.2 mm)
+  tolerance shaft_fit = size(shaft.sides, fit: "h11")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

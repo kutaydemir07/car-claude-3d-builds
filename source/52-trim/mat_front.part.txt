@@ -1,0 +1,14 @@
+partdown 3
+part "Front floor mat" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by waterjet
+  sketch plan on xy(257 mm) { o = polygon([[176 mm, -398 mm], [596 mm, -398 mm], [596 mm, 30 mm], [166 mm, 30 mm]], corner: 26 mm) }
+  // Rubber mat with a raised edge.
+  mat = extrude(plan, 6 mm)
+  sketch groove_s on xy(263 mm) { o = repeat(rect(330 mm, 8 mm, corner: 3.9 mm), at: row(from: [382 mm, -340 mm], to: [382 mm, -30 mm], count: 11)) }
+  // Water channels.
+  groove_set = cut(groove_s, depth: 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

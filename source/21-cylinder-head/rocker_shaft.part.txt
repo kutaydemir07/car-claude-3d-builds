@@ -1,0 +1,18 @@
+partdown 3
+part "Rocker shaft" {
+  material "1018 steel"
+  color "#c4c8cc"
+  made by turn
+  or made by machine, material "304 stainless"
+  param shaft_diameter = 16 mm in 14..18 mm "Shaft diameter"
+  sketch shaft_s on xz(1008 mm) { o = circle(d: shaft_diameter, center: [41 mm, 694 mm]) }
+  shaft = extrude(shaft_s, 468 mm)
+  sketch oil_channel_s on xz(1470 mm) { o = circle(d: 7 mm, center: [41 mm, 694 mm]) }
+  oil_channel = cut(oil_channel_s, depth: 463 mm)
+  end_piece = chamfer(edges(shaft.end), 1 mm)
+  // Oil holes from the bearing to the shaft and from the shaft to the rockers.
+  sketch oil_holes_s on xy(694 mm) { o = circle(d: 3.6 mm, center: [39.5 mm, -1466 mm]) + circle(d: 3.6 mm, center: [39.5 mm, -1354 mm]) + circle(d: 3.6 mm, center: [39.5 mm, -1242 mm]) + circle(d: 3.6 mm, center: [39.5 mm, -1130 mm]) + circle(d: 3.6 mm, center: [39.5 mm, -1021 mm]) + circle(d: 3.6 mm, center: [41 mm, -1421 mm]) + circle(d: 3.6 mm, center: [41 mm, -1399 mm]) + circle(d: 3.6 mm, center: [41 mm, -1309 mm]) + circle(d: 3.6 mm, center: [41 mm, -1287 mm]) + circle(d: 3.6 mm, center: [41 mm, -1197 mm]) + circle(d: 3.6 mm, center: [41 mm, -1175 mm]) + circle(d: 3.6 mm, center: [41 mm, -1085 mm]) + circle(d: 3.6 mm, center: [41 mm, -1063 mm]) }
+  oil_holes = cut(oil_holes_s, depth: 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  tolerance shaft_t = size(shaft.sides, fit: "g6")
+}

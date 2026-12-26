@@ -1,0 +1,14 @@
+partdown 3
+part "Dipstick" {
+  material "1018 steel"
+  color "#d9a521"
+  made by stamp
+  or made by laser, material "304 stainless"
+  param outer_diameter = 4 mm in 3.52..4.48 mm "Diameter"
+  rod = tube(along: [[74 mm, -1264 mm, 228 mm], [100 mm, -1264 mm, 247.9 mm], [117 mm, -1264 mm, 262 mm], [117 mm, -1264 mm, 420 mm], [113 mm, -1246 mm, 560 mm], [113 mm, -1243 mm, 716 mm]], d: outer_diameter, bend: 14 mm)
+  sketch plug_s on xy(712.3 mm) { o = circle(d: 12 mm, center: [113 mm, -1243 mm]) }
+  plug = extrude(plug_s, 9.7 mm)
+  // Finger ring.
+  ring_body = tube(along: spline([[113 mm, -1243 mm, 721 mm], [126 mm, -1243 mm, 734 mm], [113 mm, -1243 mm, 747 mm], [100 mm, -1243 mm, 734 mm], [113 mm, -1243 mm, 721 mm]]), d: 3.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

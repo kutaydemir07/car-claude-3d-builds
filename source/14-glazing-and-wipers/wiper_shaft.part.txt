@@ -1,0 +1,14 @@
+partdown 3
+part "Wiper shaft" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  param length_shaft = 46 mm in 39.1..52.9 mm "Shaft length"
+  sketch m_s on xy(-39 mm) { o = circle(d: 10 mm) }
+  shaft = extrude(m_s, length_shaft)
+  end_piece = chamfer(edges(shaft.end), 1.5 mm)
+  tolerance shaft_fit = size(shaft.sides, plus: 0, minus: 0.022 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

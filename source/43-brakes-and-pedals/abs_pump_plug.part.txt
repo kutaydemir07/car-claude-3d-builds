@@ -1,0 +1,12 @@
+partdown 3
+part "ABS pump plug" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  param part_thickness = 5.7 mm in 4.56..7.13 mm "Thickness"
+  param round_diameter = 6.9 mm in 5.52..8.63 mm "Diameter"
+  sketch plug_s on xy(505.3 mm) { o = circle(d: round_diameter, center: [377 mm, -928 mm]) }
+  plug = extrude(plug_s, part_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

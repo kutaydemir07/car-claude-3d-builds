@@ -1,0 +1,23 @@
+partdown 3
+part "Gas strut rod and piston" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "Gas strut 275-470 mm (rod)"
+  param length = 256 mm in 200..320 mm "Shaft length"
+  sketch eye_s on yz(-8 mm) { o = circle(r: 10.5 mm) }
+  eye = extrude(eye_s, 14 mm)
+  sketch m_s on xy(-length) { o = circle(d: 8 mm) }
+  shaft = extrude(m_s, length - 8 mm)
+  sketch p_s on xy(-length) { o = circle(d: 15.2 mm) }
+  piston = extrude(p_s, 9 mm)
+  sketch b_s on xy(-24 mm) { o = circle(d: 13 mm) }
+  neck = extrude(b_s, 18 mm)
+  r_eye = fillet(edges(eye, neck, concave), 1 mm)
+  sketch top_s on xy { o = path([-6.4 mm, 0], arc([6.4 mm, 0], through: [0, 6.4 mm])) }
+  top = cut(top_s, axis: x)
+  sketch mouth_s on yz(20 mm) { o = circle(r: 4.9 mm) }
+  mouth = cut(mouth_s, depth: 20 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

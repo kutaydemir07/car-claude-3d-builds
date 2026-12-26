@@ -1,0 +1,19 @@
+partdown 3
+part "Valve adjusting eccentric" {
+  material "1018 steel"
+  color "#c9cdd1"
+  made by machine
+  or made by turn, material "304 stainless"
+  param part_thickness = 5.2 mm in 4.58..5.82 mm "Thickness"
+  param outer_diameter = 11.6 mm in 10.2..13 mm "Outer diameter"
+  // Hardened roller that presses on the valve tip, held in the fork by its pin. The valve clearance to the valve tip is 0.2 mm.
+  sketch roller_s on xy(-2.6 mm) { o = circle(d: outer_diameter) }
+  roller = extrude(roller_s, part_thickness)
+  sketch pin_s on xy(-6.4 mm) { o = circle(d: 4 mm) }
+  pin = extrude(pin_s, 12.8 mm)
+  // Hole for the adjusting wire.
+  sketch adjust_s on xy { o = circle(d: 1.8 mm, center: [0, -3.9 mm]) }
+  adjust = cut(adjust_s, depth: 8 mm, both: true)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  tolerance pin_t = size(pin.sides, fit: "m6")
+}

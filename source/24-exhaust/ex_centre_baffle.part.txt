@@ -1,0 +1,12 @@
+partdown 3
+part "Middle silencer baffle" {
+  material "304 stainless"
+  color "#b9bbbd"
+  made by stamp
+  or made by laser, material "304 stainless"
+  use body = part("ex_centre.part")
+  param y0 = 0 mm in -200..2200 mm "Position"
+  sketch sheet_s on xz(-y0) { o = rect(body.width - 2 * body.sheet_thickness - 0.2 mm, body.load_place - 2 * body.sheet_thickness - 0.2 mm, center: [-250 mm, 163.2 mm], corner: 33.1 mm) - (circle(r: 25.1 mm, center: [-250 mm, 172 mm]) + rect(24 mm, 12 mm, center: [-250 mm, 196 mm]) + repeat(circle(d: 7 mm), at: [[-298 mm, 172 mm], [-298 mm, 152 mm], [-202 mm, 172 mm], [-202 mm, 152 mm], [-310 mm, 162 mm], [-190 mm, 162 mm]])) }
+  sheet = extrude(sheet_s, 1.5 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

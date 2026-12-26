@@ -1,0 +1,15 @@
+partdown 3
+part "Flow meter flap" {
+  material "6061-T6"
+  color "#b4b8bd"
+  made by stamp
+  param length = 57.6 mm in 50.7..64.5 mm "Length"
+  param outer_diameter = 6 mm in 5.28..6.72 mm "Outer diameter"
+  // Spring-loaded flap that opens as air is drawn in.
+  sketch shaft_s on yz(355.2 mm) { o = circle(d: outer_diameter, center: [-1692 mm, 664 mm]) }
+  shaft = extrude(shaft_s, length)
+  sketch flap_s on yz(355 mm) { o = polygon([[-1693.4 mm, 662 mm], [-1690.6 mm, 662 mm], [-1690.6 mm, 613 mm], [-1693.4 mm, 613 mm]]) }
+  flap = extrude(flap_s, 58 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame axis = place(origin: [384 mm, -1692 mm, 664 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

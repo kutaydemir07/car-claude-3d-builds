@@ -1,0 +1,14 @@
+partdown 3
+part "Hinge bush" {
+  material "360 brass"
+  color "#b8923f"
+  made by turn
+  param length_bush = 19.9 mm in 16.92..22.89 mm "Bush length"
+  param length_collar = 1.4 mm in 1.19..1.61 mm "Collar length"
+  sketch bush_s on xy(429.9 mm) { o = circle(d: 10.9 mm, center: [796 mm, -486.5 mm]) - circle(d: 8.05 mm, center: [796 mm, -486.5 mm]) }
+  bush = extrude(bush_s, length_bush)
+  sketch collar_s on xy(428.6 mm) { o = circle(d: 12.4 mm, center: [796 mm, -486.5 mm]) - circle(d: 8.05 mm, center: [796 mm, -486.5 mm]) }
+  collar = extrude(collar_s, length_collar)
+  tolerance outer_press_fit = size(bush.sides.near([801.45 mm, -486.5 mm, 440 mm]), plus: 0.028 mm, minus: 0)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

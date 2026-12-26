@@ -1,0 +1,19 @@
+partdown 3
+part "ABS bracket" {
+  material "1018 steel"
+  color "#2f3337"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 0.35 kg
+  param depth = 80 mm in 64..100 mm "Depth"
+  param hole_diameter = 16 mm in 12.8..20 mm "Hole diameter"
+  sketch p_s on xz(985 mm) { o = stroke([[366 mm, 495.5 mm], [435.9 mm, 495.5 mm], [435.9 mm, 566 mm]], width: 3 mm) }
+  // Bent sheet: the base and the face that bolts to the inner wing.
+  sheet = extrude(p_s, depth, down: true)
+  bend_radius = fillet(edges(sheet, straight, concave), 5 mm)
+  sketch mount_holes_s on xy(500 mm) { o = circle(d: hole_diameter, center: [387 mm, -978 mm]) + circle(d: hole_diameter, center: [387 mm, -912 mm]) }
+  mount_holes = cut(mount_holes_s, depth: 10 mm)
+  sketch inner_wing_holes_s on yz(440 mm) { o = circle(d: 8.6 mm, center: [-970 mm, 552 mm]) + circle(d: 8.6 mm, center: [-920 mm, 552 mm]) }
+  inner_wing_holes = cut(inner_wing_holes_s, depth: 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

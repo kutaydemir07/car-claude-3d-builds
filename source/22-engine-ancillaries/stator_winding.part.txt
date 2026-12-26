@@ -1,0 +1,16 @@
+partdown 3
+part "Stator winding phase 3" {
+  material "Copper" (density: 8940 kg/m3)
+  color "#b5652b"
+  made by form then solder
+  or made by form
+  param length = 43 mm in 37.8..48.2 mm "Length"
+  // Coil sides in the slots and winding heads on both sides.
+  sketch edge_s on xz(1434 mm) { o = move(spin(rect(8.6 mm, 2.8 mm, center: [46.2 mm, 0]), count: 36), by: [172 mm, 478 mm]) }
+  edge_parts = extrude(edge_s, length)
+  sketch head_front_s on yz(172 mm) { o = polygon([[-1481.5 mm, 521.5 mm], [-1481.5 mm, 528.5 mm], [-1475 mm, 529.5 mm], [-1475 mm, 520.5 mm]], corner: [2.4 mm, 2.4 mm, 0.8 mm, 0.8 mm]) }
+  head_front = revolve(head_front_s, axis: x, at: 478 mm)
+  sketch head_rear_s on yz(172 mm) { o = polygon([[-1436 mm, 520.5 mm], [-1436 mm, 529.5 mm], [-1429.5 mm, 528.5 mm], [-1429.5 mm, 521.5 mm]], corner: [0.8 mm, 0.8 mm, 2.4 mm, 2.4 mm]) }
+  head_rear = revolve(head_rear_s, axis: x, at: 478 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

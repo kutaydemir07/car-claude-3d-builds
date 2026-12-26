@@ -1,0 +1,22 @@
+partdown 3
+part "Handbrake pull rod" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  param part_thickness = 6 mm in 4.8..7.5 mm "Thickness"
+  param round_diameter = 9 mm in 7.2..11.25 mm "Diameter"
+  rod = tube(along: [[0, 33 mm, 12 mm], [0, 88 mm, 12 mm]], d: 6 mm)
+  sketch eye_s on yz(-3 mm) { o = circle(d: 13 mm, center: [30 mm, 12 mm]) }
+  eye = extrude(eye_s, part_thickness)
+  pin = tube(along: [[-10 mm, 30 mm, 12 mm], [10 mm, 30 mm, 12 mm]], d: 6 mm)
+  sketch pin_head_left_s on yz(8.1 mm) { o = circle(d: round_diameter, center: [30 mm, 12 mm]) }
+  pin_head_left = extrude(pin_head_left_s, 1.9 mm)
+  sketch pin_head_right_s on yz(-10 mm) { o = circle(d: round_diameter, center: [30 mm, 12 mm]) }
+  pin_head_right = extrude(pin_head_right_s, 1.9 mm)
+  color pin "#b9bdc2"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame eye_m = place(origin: [0, 30 mm, 12 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame end_piece = place(origin: [0, 68 mm, 12 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

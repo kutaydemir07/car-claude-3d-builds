@@ -1,0 +1,32 @@
+partdown 3
+part "Climate control panel" {
+  material "ABS"
+  color "#1c1c1e"
+  made by injection_mold then "printing"
+  or made by print, material "ABS"
+  param wall_body = 2 mm in 1.5..3 mm "Shell wall thickness"
+  param button_middle = 62 mm in 50..65 mm "Knob spacing"
+  sketch front_s on xy { o = rect(195 mm, 47 mm, corner: 5 mm) }
+  // Front face.
+  front_face = extrude(front_s, 2.5 mm)
+  edge_part = chamfer(edges(front_face.end), 0.8 mm)
+  sketch body_s on xy { o = rect(186 mm, 38 mm, corner: 3 mm) }
+  body = extrude(body_s, 40 mm, down: true)
+  sketch inner_s on xy(-0.5 mm) { o = rect(186 mm - 2 * wall_body, 38 mm - 2 * wall_body, corner: 2 mm) }
+  // Hollow housing with a cover at the back.
+  inner_part = cut(inner_s, depth: 45 mm)
+  sketch lettering_s on xy(2.5 mm) {
+  a = turn(spin(rect(2.6 mm, 0.8 mm, center: [18.4 mm, 0]), count: 7, step: 40 deg), -30 deg)
+  o = repeat(a, at: [[-button_middle, 0], [0, 0], [button_middle, 0]])
+  }
+  // Step marks.
+  lettering = extrude(lettering_s, 0.3 mm)
+  color lettering "#eceae4"
+  sketch hole_s on xy(5 mm) { o = repeat(circle(d: 6.4 mm), at: [[-button_middle, 0], [0, 0], [button_middle, 0]]) }
+  hole_set = cut(hole_s, depth: 8 mm)
+  tolerance bearings = size(hole_set.walls, fit: "D11")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame button_1 = place(origin: [-button_middle, 0, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame button_2 = place(origin: [0, 0, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame button_3 = place(origin: [button_middle, 0, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

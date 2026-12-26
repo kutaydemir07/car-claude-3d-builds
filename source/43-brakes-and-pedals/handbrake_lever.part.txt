@@ -1,0 +1,37 @@
+partdown 3
+part "Handbrake lever" {
+  material "1018 steel"
+  color "#2f3337"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 0.7 kg
+  param tube_diameter = 20 mm in 16..25 mm "Lever tube diameter"
+  param pivot_hole = 10.1 mm in 8.1..12.6 mm "Pivot hole diameter"
+  param pin_hole = 6.1 mm in 4.9..7.6 mm "Pin hole diameter"
+  // Pressed lever of U section.
+  sketch body_s on yz(-8 mm) { o = round(slot(from: [30 mm, 30 mm], to: [-70 mm, 56 mm], width: 30 mm, end_width: 24 mm) + slot(from: [30 mm, 30 mm], to: [30 mm, 12 mm], width: 26 mm, end_width: 15 mm), 4 mm) }
+  body = extrude(body_s, 16 mm)
+  sketch inner_s on yz(8.5 mm) { o = round(slot(from: [30 mm, 30 mm], to: [-74 mm, 57 mm], width: 22 mm, end_width: 17 mm) + slot(from: [30 mm, 30 mm], to: [30 mm, 12 mm], width: 18 mm, end_width: 8.5 mm), 3 mm) }
+  inner_part = cut(inner_s, depth: 13 mm)
+  sketch rod_gap_s on yz(8.5 mm) { o = rect(27 mm, 22 mm, center: [34.5 mm, 12 mm]) }
+  rod_gap = cut(rod_gap_s, depth: 13 mm)
+  tube_body = tube(along: [[0, -62 mm, 54.5 mm], [0, -110 mm, 64 mm], [0, -244 mm, 76 mm]], d: tube_diameter, bend: 60 mm)
+  hub = tube(along: [[-8 mm, 30 mm, 30 mm], [8 mm, 30 mm, 30 mm]], d: tube_diameter)
+  pivot = cut(along: [[-20 mm, 30 mm, 30 mm], [20 mm, 30 mm, 30 mm]], d: pivot_hole)
+  pull_pin = cut(along: [[-20 mm, 30 mm, 12 mm], [20 mm, 30 mm, 12 mm]], d: pin_hole)
+  button_seat = cut(along: [[0, -262 mm, 77.6 mm], [0, -100 mm, 63.3 mm]], d: 9 mm)
+  rod_route = cut(along: [[0, -108 mm, 64 mm], [0, -58 mm, 54 mm]], d: 8 mm)
+  pawl_pin = cut(along: [[-12 mm, -22 mm, 46 mm], [12 mm, -22 mm, 46 mm]], d: pin_hole)
+  sketch rod_outlet_s on yz(12 mm) { o = rect(42 mm, 22 mm, center: [-31 mm, 55 mm]) }
+  rod_outlet = cut(rod_outlet_s, depth: 10 mm)
+  spring_rest = tube(along: [[0, -120 mm, 65.1 mm], [0, -116 mm, 64.75 mm]], d: 9.4 mm)
+  rod_passage = cut(along: [[0, -124 mm, 65.5 mm], [0, -112 mm, 64.4 mm]], d: 4.6 mm)
+  tolerance pivot = size(pivot.walls.near([-6 mm, 30 mm, 35.05 mm]), fit: "H9")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame shaft = place(origin: [0, 30 mm, 30 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame pin = place(origin: [0, 30 mm, 12 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame pawl_b = place(origin: [0, -22 mm, 46 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame button_route = place(origin: [0, -112 mm, 64.4 mm], z: [0, 0.9961, -0.0881], x: [1, 0, 0])
+  frame spring_place = place(origin: [0, -120.2 mm, 65.13 mm], z: [0, -0.9961, 0.0881], x: [1, 0, 0])
+}

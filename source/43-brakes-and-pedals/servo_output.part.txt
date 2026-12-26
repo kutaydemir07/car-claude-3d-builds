@@ -1,0 +1,14 @@
+partdown 3
+part "Servo output rod and reaction rubber" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  param shaft_diameter = 10 mm in 8..12.5 mm "Output rod diameter"
+  sketch shaft_s on xy(735 mm) { o = polygon([[330 mm, -711.4 mm], [339.4 mm, -711.4 mm], [339.4 mm, -715.6 mm], [330 mm + shaft_diameter / 2, -716.6 mm], [330 mm + shaft_diameter / 2, -802 mm], [333.4 mm, -804 mm], [330 mm, -804 mm]], corner: [0, 0.5 mm, 0.8 mm, 2 mm, 0.5 mm, 0.5 mm, 0]) }
+  shaft = revolve(shaft_s, axis: y, at: 330 mm)
+  sketch rubber_s on xy(735 mm) { o = polygon([[330 mm, -709.1 mm], [339.4 mm, -709.1 mm], [339.4 mm, -711.5 mm], [330 mm, -711.5 mm]]) }
+  rubber = revolve(rubber_s, axis: y, at: 330 mm)
+  color rubber "#1c1c1e"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

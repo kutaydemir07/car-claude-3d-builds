@@ -1,0 +1,18 @@
+partdown 3
+part "Dipstick tube" {
+  material "1018 steel"
+  color "#b7bbc0"
+  made by stamp
+  or made by laser, material "304 stainless"
+  param sheet_thickness = 0.8 mm in 0.704..0.896 mm "Material thickness"
+  param outer_diameter = 9.6 mm in 8.45..10.8 mm "Outer diameter"
+  tube_body = tube(along: [[100 mm, -1264 mm, 247.9 mm], [117 mm, -1264 mm, 262 mm], [117 mm, -1264 mm, 420 mm], [113 mm, -1246 mm, 560 mm], [113 mm, -1243 mm, 712 mm]], d: outer_diameter, wall: sheet_thickness, bend: 14 mm)
+  // Lug that fastens it to the block.
+  sketch lug_s on yz(104.6 mm) { o = slot(from: [-1264 mm, 330 mm], to: [-1284 mm, 330 mm], width: 16 mm, end_width: 13 mm) }
+  lug = extrude(lug_s, 3 mm)
+  sketch lug_tie_s on yz(105 mm) { o = rect(12 mm, 12 mm, center: [-1264 mm, 330 mm], corner: 2 mm) }
+  lug_tie = extrude(lug_tie_s, 9 mm)
+  sketch lug_hole_s on yz(108 mm) { o = circle(d: 6.4 mm, center: [-1284 mm, 330 mm]) }
+  lug_hole = cut(lug_hole_s, depth: 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

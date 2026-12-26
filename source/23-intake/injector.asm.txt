@@ -1,0 +1,14 @@
+partdown 3
+assembly "Fuel injector" {
+  use body = part("injector_body.part")
+  use coil = part("injector_coil.part")
+  use needle = part("injector_needle.part")
+  use spring = part("injector_spring.part")
+  use oring = part("engine_oring.part", copies: 2)
+  joint hold_coil = fixed(body.seat, coil.seat, same_way: true)
+  joint hold_needle = fixed(body.seat, needle.seat, same_way: true)
+  joint hold_spring = fixed(body.seat, spring.seat, same_way: true)
+  joint hold_oring_1 = fixed(body.seat, oring[0].seat, same_way: true, offset_a: place(origin: [0, 0, 5 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint hold_oring_2 = fixed(body.seat, oring[1].seat, same_way: true, offset_a: place(origin: [0, 0, 47.84 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  check no_collisions()
+}

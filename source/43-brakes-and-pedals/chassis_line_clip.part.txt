@@ -1,0 +1,15 @@
+partdown 3
+part "Pipe clip" {
+  material "ABS"
+  color "#2a2c2f"
+  made by injection_mold
+  or made by print, material "ABS"
+  param depth = 12 mm in 9.6..15 mm "Depth"
+  param round_diameter = 10 mm in 8..12.5 mm "Diameter"
+  sketch clip_s on xz(-6 mm) { o = round(rect(24 mm, 5.4 mm, center: [3 mm, 2.7 mm]) + circle(d: round_diameter, center: [0, 0]), 1 mm) - circle(d: 5.2 mm, center: [0, 0]) }
+  clip = extrude(clip_s, depth)
+  sketch screw_s on xy(10 mm) { o = circle(d: 5 mm, center: [10.5 mm, 0]) }
+  screw = cut(screw_s, depth: 20 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

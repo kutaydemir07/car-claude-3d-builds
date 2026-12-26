@@ -1,0 +1,26 @@
+partdown 3
+part "Fifth gear" {
+  material "20MnCr5 steel" (density: 7850 kg/m3)
+  color "#a3a6aa"
+  made by forge then machine then heat_treat
+  or made by machine, material "20MnCr5 steel" (density: 7850 kg/m3)
+  use hub = part("synchro_hub.part")
+  param width = 20 mm in 16..24 mm "Face width"
+  param hole_d = 40.1 mm in 38..42 mm "Needle bearing diameter"
+  use data = part("layshaft.part")
+  let z = data.sum_of_teeth - data.z_5
+  let b_gear = tan(data.helix_angle) * width / (data.gear_module * z) * 1 rad
+  sketch gear_0 on xz(572 mm + width) { o = gear(z, module: data.gear_module, backlash: data.clear_gap, turn: b_gear) }
+  sketch gear_1 on xz(572 mm + width / 2) { o = gear(z, module: data.gear_module, backlash: data.clear_gap) }
+  sketch gear_2 on xz(572 mm) { o = gear(z, module: data.gear_module, backlash: data.clear_gap, turn: -b_gear) }
+  gear_body = loft([gear_0, gear_1, gear_2])
+  // Locking teeth over which the synchro sleeve slides.
+  sketch lock_s on xz(592 mm) { o = circle(d: hub.spline_d) + spin(rect(4 mm, 3 mm, center: [32.6 mm, 0]), count: 24) - circle(d: hole_d) }
+  lock = extrude(lock_s, 10 mm)
+  // Hole in which the needle bearing turns.
+  sketch hole_s on xz(603 mm) { o = circle(d: hole_d) }
+  hole_cut = cut(hole_s, depth: 32 mm)
+  frame axis_b = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  // Fit and position tolerances.
+  tolerance needle_seat = size(hole_cut.walls, fit: "G6")
+}

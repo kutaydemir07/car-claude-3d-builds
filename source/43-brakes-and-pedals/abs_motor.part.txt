@@ -1,0 +1,14 @@
+partdown 3
+part "ABS pump motor housing" {
+  material "1018 steel"
+  color "#5d6268"
+  made by machine
+  or made by forge then machine
+  mass 0.35 kg
+  param outer_diameter = 66 mm in 52.8..82.5 mm "Outer diameter"
+  sketch sleeve_s on xy(547 mm) { o = polygon([[306 mm, -921 mm], [306 mm, -904 mm], [309 mm, -900 mm], [366 mm, -900 mm], [366 mm, -928 mm + outer_diameter / 2], [371.9 mm, -928 mm + outer_diameter / 2], [371.9 mm, -901.6 mm], [309.6 mm, -901.6 mm], [307.6 mm, -904.6 mm], [307.6 mm, -921 mm]], corner: [0.3 mm, 4 mm, 3 mm, 1 mm, 1 mm, 1 mm, 0.3 mm, 2 mm, 2 mm, 0.3 mm]) }
+  sleeve = revolve(sleeve_s, axis: x, at: -928 mm)
+  sketch bearing_nose_s on xy(547 mm) { o = polygon([[302 mm, -928 mm], [302 mm, -920 mm], [308 mm, -920 mm], [308 mm, -922 mm], [303.6 mm, -922 mm], [303.6 mm, -928 mm]], corner: [0, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0]) }
+  bearing_nose = revolve(bearing_nose_s, axis: x, at: -928 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

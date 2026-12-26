@@ -1,0 +1,27 @@
+partdown 3
+part "Transmission tunnel" {
+  material "1018 steel"
+  color "#8b9096"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 7.5 kg
+  param hole_1 = 8.6 mm in 7.74..9.89 mm "Hole diameter"
+  param hole_2 = 6.6 mm in 5.94..7.59 mm "Hole diameter 2"
+  param hole_3 = 8.8 mm in 7.92..10.12 mm "Hole diameter 3"
+  sketch a_s on xz(612 mm) { o = polygon([[-151.831 mm, 230 mm], [-139.831 mm, 499.662 mm], [139.831 mm, 499.662 mm], [151.831 mm, 230 mm]], corner: [0.5 mm, 48 mm, 48 mm, 0.5 mm]) }
+  sketch b_s on xz(-757 mm) { o = polygon([[-122.949 mm, 230 mm], [-110.949 mm, 441.899 mm], [110.949 mm, 441.899 mm], [122.949 mm, 230 mm]], corner: [0.5 mm, 44 mm, 44 mm, 0.5 mm]) }
+  tunnel = loft([a_s, b_s])
+  sketch ia_s on xz(612.5 mm) { o = polygon([[-148.831 mm, 229 mm], [-136.831 mm, 496.662 mm], [136.831 mm, 496.662 mm], [148.831 mm, 229 mm]], corner: [0.5 mm, 45 mm, 45 mm, 0.5 mm]) }
+  sketch ib_s on xz(-757.5 mm) { o = polygon([[-119.949 mm, 229 mm], [-107.949 mm, 438.899 mm], [107.949 mm, 438.899 mm], [119.949 mm, 229 mm]], corner: [0.5 mm, 41 mm, 41 mm, 0.5 mm]) }
+  inner_part = cut(loft: [ia_s, ib_s])
+  base_trim_cut = cut(below: xy(247.5 mm))
+  sketch gear_opening_s on xy(520 mm) { o = rect(66 mm, 130 mm, center: [0, -388 mm], corner: 14 mm) }
+  gear_opening = cut(gear_opening_s, depth: 120 mm)
+  sketch handbrake_holes_s on xy(520 mm) { o = circle(d: hole_1, center: [28 mm, 94 mm]) + circle(d: hole_1, center: [28 mm, 142 mm]) + circle(d: hole_1, center: [-28 mm, 94 mm]) + circle(d: hole_1, center: [-28 mm, 142 mm]) + circle(d: hole_2, center: [0, 239 mm]) }
+  handbrake_holes = cut(handbrake_holes_s, depth: 80 mm)
+  sketch wire_slits_s on xy(520 mm) { o = slot(from: [20 mm, 660 mm], to: [20 mm, 684 mm], width: 16 mm) + slot(from: [-20 mm, 660 mm], to: [-20 mm, 684 mm], width: 16 mm) + circle(d: hole_1, center: [60 mm, 300 mm]) + circle(d: hole_1, center: [-60 mm, 300 mm]) }
+  wire_slits = cut(wire_slits_s, depth: 120 mm)
+  sketch dashboard_foot_s on yz(170 mm) { o = circle(d: hole_3, center: [-430 mm, 428 mm]) }
+  dashboard_foot = cut(dashboard_foot_s, depth: 340 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

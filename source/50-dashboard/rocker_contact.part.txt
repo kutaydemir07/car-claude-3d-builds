@@ -1,0 +1,11 @@
+partdown 3
+part "Switch contact" {
+  material "Phosphor bronze" (density: 8800 kg/m3)
+  color "#c2a14a"
+  made by stamp then bend
+  or made by laser then bend
+  // Spring contact that tips over with the end of the button.
+  sketch spring_s on xz(6 mm) { o = stroke([[-8 mm, -25.4 mm], [-8 mm, -21 mm], [-3 mm, -14.4 mm], [0, -13.4 mm], [3 mm, -14.4 mm], [8 mm, -21 mm], [8 mm, -25.4 mm]], width: 0.4 mm) }
+  spring = extrude(spring_s, 12 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

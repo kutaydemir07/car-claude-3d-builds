@@ -1,0 +1,14 @@
+partdown 3
+part "Bleed screw" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#b9bdc2"
+  bought
+  designation "M8 x 1.25"
+  param switch = 9 mm in 7..10 mm "Width across flats"
+  param channel_d = 1.8 mm in 1.2..2 mm "Air channel"
+  sketch profile_s on xz { o = polygon([[0, -10 mm], [2 mm, -9 mm], [3.3 mm, -7.5 mm], [3.3 mm, 0], [3.3 mm, 7 mm], [2.6 mm, 8 mm], [3.4 mm, 11 mm], [2.6 mm, 14 mm], [channel_d / 2, 14 mm], [channel_d / 2, -4 mm], [0, -4 mm]]) }
+  body = revolve(profile_s, axis: y)
+  sketch six_s on xy(0.4 mm) { o = ngon(6, across: switch) - circle(d: 4 mm) }
+  six = extrude(six_s, 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

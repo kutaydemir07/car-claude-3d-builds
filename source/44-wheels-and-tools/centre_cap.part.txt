@@ -1,0 +1,21 @@
+partdown 3
+part "Rim centre cap" {
+  material "ABS"
+  color "#8f9296"
+  made by injection_mold then coat
+  or made by print, material "ABS"
+  param diameter = 68 mm in 66..72 mm "Cap diameter"
+  param sheet_thickness = 2 mm in 1.6..2.6 mm "Material thickness"
+  // Domed face and the skirt that goes into the rim.
+  sketch profile_s on xy { o = path([31.2 mm, 0], line([31.2 mm, 28 mm]), line([17.4 mm, 28 mm]), line([17.4 mm, 30.2 mm]), line([18.4 mm, 31.9 mm]), line([20 mm, 32.8 mm]), line([21.2 mm, 32.8 mm]), line([22 mm, 31.7 mm]), line([31.1 mm, 31.7 mm]), line([31.1 mm, diameter / 2 - 0.4 mm]), line([33 mm, diameter / 2]), arc([41 mm, 0], through: [39.4 mm, 18 mm])) }
+  cover = revolve(profile_s, axis: x)
+  sketch inner_s on xy { o = path([17 mm, 0], line([17 mm, 28.1 mm]), line([33.4 mm, 28.1 mm]), arc([41 mm - sheet_thickness, 0], through: [37.6 mm, 16 mm])) }
+  inner_part = cut(inner_s, axis: x)
+  // Six flexible tabs.
+  sketch slit_s on yz(29 mm) { o = spin(rect(8 mm, 9 mm, center: [31 mm, 0], corner: 1 mm), count: 6) }
+  slit = cut(slit_s, depth: 13 mm)
+  sketch ring_s on xy { o = circle(r: 0.65 mm, center: [36.6 mm, 26 mm]) }
+  ring_body = cut(ring_s, axis: x)
+  frame o = place(origin: [-740 mm, 1300 mm, -316 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

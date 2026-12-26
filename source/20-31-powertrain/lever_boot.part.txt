@@ -1,0 +1,13 @@
+partdown 3
+part "Gear lever boot" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#26282a"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  use arm = part("gear_lever.part")
+  param base_d = 40 mm in 36..44 mm "Boot base diameter"
+  sketch profile on xz(406 mm) { o = polygon([[base_d / 2, 463.5 mm], [base_d / 2, 466 mm], [17.5 mm, 468 mm], [19.5 mm, 471 mm], [15 mm, 474 mm], [17 mm, 477 mm], [12.5 mm, 480 mm], [14 mm, 483 mm], [9 mm, 486 mm], [9 mm, 491 mm], [arm.diameter / 2 + 0.02 mm, 491 mm], [arm.diameter / 2 + 0.02 mm, 485.4 mm], [12 mm, 482.4 mm], [10.5 mm, 479.4 mm], [15 mm, 476.4 mm], [13 mm, 473.4 mm], [17.5 mm, 470.4 mm], [15.5 mm, 467.4 mm], [18 mm, 465.4 mm], [18 mm, 463.5 mm]]) }
+  // Stepped dust boot round the lever.
+  bellows = revolve(profile, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

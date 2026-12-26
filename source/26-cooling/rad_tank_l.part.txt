@@ -1,0 +1,39 @@
+partdown 3
+part "Radiator side tank inlet" {
+  material "PA66 GF30" (density: 1360 kg/m3)
+  color "#2f3337"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param sheet_thickness = 3 mm in 2..4 mm "Material thickness"
+  param mouth_d = 34 mm in 30..40 mm "Hose opening"
+  sketch body_s on yz(284 mm) { o = rect(50 mm, 348 mm, center: [-1908 mm, 426 mm], corner: 9 mm) }
+  body = extrude(body_s, 48 mm)
+  back_part = fillet(edges(body.end, body.sides), 8 mm)
+  // Water tank, open on the side of the header plate.
+  inner_part = shell(open: body.start, wall: sheet_thickness)
+  sketch mouth_s on xz(1846 mm) { o = circle(d: mouth_d, center: [308 mm, 545 mm]) }
+  mouth = extrude(mouth_s, 38.5 mm)
+  sketch lip_s on xz(1849 mm) { o = circle(d: mouth_d + 1.6 mm, center: [308 mm, 545 mm]) }
+  lip = extrude(lip_s, 4 mm)
+  mouth_bottom = fillet(edges(body.back, mouth, concave), 3 mm)
+  mouth_inner = cut(along: [[308 mm, -1900 mm, 545 mm], [308 mm, -1845 mm, 545 mm]], d: mouth_d - 5 mm)
+  // Mount pins.
+  sketch lower_pin_s on xy(241 mm) { o = circle(d: 13.8 mm, center: [306 mm, -1905 mm]) }
+  lower_pin = extrude(lower_pin_s, 13 mm)
+  sketch upper_pin_s on xy(598 mm) { o = circle(d: 13.8 mm, center: [306 mm, -1905 mm]) }
+  upper_pin = extrude(upper_pin_s, 21 mm)
+  // Lugs that hold the fan shroud.
+  sketch lug_s on xy(330 mm) { o = rect(20 mm, 8 mm, center: [294 mm, -1880 mm], corner: 1.5 mm) }
+  lug = extrude(lug_s, 20 mm)
+  lug_upper = repeat(lug, count: 2, by: [0, 0, 172 mm])
+  lug_outer = hole(lug.back, at: [[289 mm, -1876 mm, 340 mm], [289 mm, -1876 mm, 512 mm]], thread: "M6", depth: 6 mm)
+  // Filler neck that seats the radiator cap.
+  sketch fill_s on yz(331 mm) { o = circle(d: 34 mm, center: [-1908 mm, 480 mm]) }
+  filling = extrude(fill_s, 16 mm)
+  sketch fill_lip_s on yz(343 mm) { o = circle(d: 42 mm, center: [-1908 mm, 480 mm]) }
+  fill_lip = extrude(fill_lip_s, 3 mm)
+  fill_inner = cut(along: [[325 mm, -1908 mm, 480 mm], [348 mm, -1908 mm, 480 mm]], d: 29 mm)
+  sketch seat_s on yz(329 mm) { o = circle(d: 30 mm, center: [-1908 mm, 480 mm]) - circle(d: 20 mm, center: [-1908 mm, 480 mm]) }
+  seat = extrude(seat_s, 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

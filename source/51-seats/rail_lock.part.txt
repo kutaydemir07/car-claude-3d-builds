@@ -1,0 +1,16 @@
+partdown 3
+part "Rail lock" {
+  material "1018 steel"
+  color "#c9b458"
+  made by "fine blanking" then bend then heat_treat
+  or made by laser then bend
+  // The origin is the rail axis, X faces the side of the lock; the teeth enter the lip of the lower rail.
+  sketch plate_s on xy { o = rect(23 mm, 40 mm, center: [20.5 mm, 0], corner: 2 mm) + rect(14 mm, 14 mm, center: [27 mm, 0], corner: 2 mm) - repeat(circle(d: 4.3 mm), at: [[16 mm, -13 mm], [16 mm, 13 mm]]) }
+  plate = extrude(plate_s, 1.6 mm)
+  use rail = part("rail_lower.part")
+  sketch outer_s on xy { o = repeat(rect(3 mm, rail.pitch / 2, corner: 0.4 mm), at: [[10.6 mm, -1.5 * rail.pitch], [10.6 mm, -0.5 * rail.pitch], [10.6 mm, 0.5 * rail.pitch], [10.6 mm, 1.5 * rail.pitch]]) }
+  // Four lock teeth.
+  teeth = extrude(outer_s, 2.5 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame spring = place(origin: [30.5 mm, 0, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

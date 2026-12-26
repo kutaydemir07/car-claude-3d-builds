@@ -1,0 +1,24 @@
+partdown 3
+part "Front damper tower" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 2.2 kg
+  param sheet_thickness = 3.3 mm in 1.98..5.28 mm "Material thickness"
+  param diameter_tower = 120.8 mm in 102.68..138.92 mm "Tower diameter"
+  param hole_1 = 9 mm in 8.1..10.35 mm "Hole diameter"
+  // The tower leans with the suspension axis, its top plate is level.
+  tower = tube(along: [[561.4 mm, -1300 mm, 667 mm], [532 mm, -1300 mm, 790 mm]], d: diameter_tower)
+  upper = cut(above: xy(770.188 mm))
+  lower = cut(below: xy(690 mm))
+  inner_part = cut(along: [[562 mm, -1300 mm, 664.7 mm], [532 mm, -1300 mm, 790 mm]], d: 116.4 mm)
+  sketch plate_s on xy(759 mm) { o = circle(d: 119 mm, center: [538.9 mm, -1300 mm]) }
+  plate = extrude(plate_s, sheet_thickness)
+  sketch shaft_hole_s on xy(770 mm) { o = circle(d: 85 mm, center: [539 mm, -1300 mm]) }
+  shaft_hole = cut(shaft_hole_s, depth: 20 mm)
+  frame flat_face = place(origin: [540 mm, -1300 mm, 763 mm], z: [0, 0, 1], x: [0, 1, 0])
+  sketch d_s on flat_face { o = spin(circle(d: hole_1, center: [44 mm, 0]), count: 3) }
+  hole_cut = cut(d_s, depth: 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

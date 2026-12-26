@@ -1,0 +1,14 @@
+partdown 3
+part "Windscreen" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#9fb8c4"
+  made by "float glass" then heat_treat
+  or made by thermoform, material "Polycarbonate" (density: 1200 kg/m3)
+  param sheet = 4.8 mm in 2.9..7.2 mm "Material thickness"
+  // Outer face: one B-spline surface of continuous curvature, taken from the master surface shared by the whole car.
+  skin_face = import("surface_windscreen.step", thick: sheet, side: inside)
+  sketch edge_s on xy(1000 mm) { o = path([-695.456 mm, -580.11 mm], spline([[-564.847 mm, -645.791 mm], [-429.877 mm, -701.753 mm], [-289.65 mm, -742.875 mm], [-145.838 mm, -768.722 mm], [0, -777.553 mm], [145.838 mm, -768.722 mm], [289.65 mm, -742.875 mm], [429.877 mm, -701.753 mm], [564.847 mm, -645.791 mm], [695.456 mm, -580.11 mm]]), arc([705.167 mm, -559.94 mm], through: [703.678 mm, -571.646 mm]), spline([[694.785 mm, -504.175 mm], [685.581 mm, -448.203 mm], [676.869 mm, -392.152 mm], [667.266 mm, -336.248 mm], [656.28 mm, -280.599 mm], [644.144 mm, -225.189 mm], [630.92 mm, -170.029 mm], [616.645 mm, -115.131 mm], [601.626 mm, -60.431 mm], [586.572 mm, -5.741 mm]]), arc([567.14 mm, 5.082 mm], through: [579.151 mm, 3.791 mm]), spline([[456.042 mm, -24.974 mm], [343.443 mm, -48.796 mm], [229.651 mm, -66.041 mm], [115.036 mm, -76.478 mm], [0, -79.974 mm], [-115.036 mm, -76.478 mm], [-229.651 mm, -66.041 mm], [-343.443 mm, -48.796 mm], [-456.042 mm, -24.974 mm], [-567.14 mm, 5.082 mm]]), arc([-586.572 mm, -5.741 mm], through: [-579.151 mm, 3.791 mm]), spline([[-601.626 mm, -60.431 mm], [-616.645 mm, -115.131 mm], [-630.92 mm, -170.029 mm], [-644.144 mm, -225.189 mm], [-656.28 mm, -280.599 mm], [-667.266 mm, -336.248 mm], [-676.869 mm, -392.152 mm], [-685.581 mm, -448.203 mm], [-694.785 mm, -504.175 mm], [-705.167 mm, -559.94 mm]]), arc([-695.456 mm, -580.11 mm], through: [-703.678 mm, -571.646 mm])) }
+  // The edge is cut along the joint line shared with the next part.
+  edge_part = cut(edge_s, outside: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

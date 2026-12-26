@@ -1,0 +1,13 @@
+partdown 3
+assembly "Armature group" {
+  fit stack_press_fit = pressed(stack, shaft)
+  fit commutator_press_fit = pressed(commutator, shaft)
+  check no_collisions()
+  use shaft = part("starter_shaft.part")
+  use stack = part("armature_core.part")
+  use winding = part("armature_winding.part")
+  use commutator = part("commutator.part")
+  joint hold_stack = fixed(shaft.axis, stack.axis, same_way: true)
+  joint hold_winding = fixed(shaft.axis, winding.axis, same_way: true)
+  joint hold_commutator = fixed(shaft.axis, commutator.axis, same_way: true)
+}

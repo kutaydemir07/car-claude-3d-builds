@@ -1,0 +1,16 @@
+partdown 3
+part "Damper body" {
+  material "1018 steel"
+  color "#2f3337"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 2.1 kg
+  param outer_diameter = 49.9 mm in 39.9..62.4 mm "Outer diameter"
+  param cylinder_diameter = 40 mm in 32..50 mm "Cylinder diameter"
+  sketch tube_s on xz(0) { o = polygon([[0, -381 mm], [21 mm, -381 mm], [outer_diameter / 2, -377 mm], [outer_diameter / 2, -152 mm], [cylinder_diameter / 2, -152 mm], [cylinder_diameter / 2, -370 mm], [0, -370 mm]], corner: [0, 0.8 mm, 0.8 mm, 0.5 mm, 0.5 mm, 2 mm, 0]) }
+  tube_body = revolve(tube_s, axis: y, at: 0)
+  tolerance cylinder = size(tube_body.sides.near([20 mm, 0, -250 mm]), fit: "H8")
+  tolerance clamp_fit = size(tube_body.sides.near([24.95 mm, 0, -300 mm]), fit: "h8")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

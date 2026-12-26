@@ -1,0 +1,23 @@
+partdown 3
+assembly "44 Spare wheel" {
+  use rim = part("rim.part")
+  use tyre = part("tyre.part")
+  use belt_ring = part("belt.part")
+  use bead_seat_outer = part("bead.part", spot: 86.6 mm)
+  use bead_seat_inner = part("bead.part", spot: -86.6 mm)
+  joint hold_tyre = fixed(rim.o, tyre.o, same_way: true)
+  joint hold_belt_ring = fixed(rim.o, belt_ring.o, same_way: true)
+  joint hold_bead_seat_outer = fixed(rim.o, bead_seat_outer.o, same_way: true)
+  joint hold_bead_seat_inner = fixed(rim.o, bead_seat_inner.o, same_way: true)
+  use tyre_valve = part("tyre_valve.part")
+  use valve_pipe = part("valve_stem.part")
+  use valve_needle = part("valve_core.part")
+  use valve_cover = part("wheel_valve_cap.part")
+  joint hold_tyre_valve = fixed(rim.valve, tyre_valve.seat, same_way: true)
+  joint hold_valve_pipe = fixed(rim.valve, valve_pipe.seat, same_way: true)
+  joint hold_valve_needle = fixed(rim.valve, valve_needle.seat, same_way: true)
+  joint hold_valve_cover = fixed(rim.valve, valve_cover.seat, same_way: true)
+  use nut = part("spare_nut.part")
+  joint hold_nut = fixed(rim.o, nut.o, same_way: true)
+  check no_collisions()
+}

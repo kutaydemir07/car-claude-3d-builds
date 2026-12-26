@@ -1,0 +1,21 @@
+partdown 3
+part "Steering intermediate shaft" {
+  material "1018 steel"
+  color "#33363a"
+  made by machine then weld then coat
+  or made by weld, material "304 stainless"
+  param tube_d = 22 mm in 20..24 mm "Pipe diameter"
+  use upper = part("mid_upper.part")
+  // Tube in which the splined half slides, and the end that goes into the lower joint.
+  sketch m_s on xz { o = polygon([[0, -704.261 mm], [upper.shaft_d / 2 - 0.5 mm, -704.261 mm], [upper.shaft_d / 2 - 0.5 mm, -681.261 mm], [8.5 mm, -679.261 mm], [8.5 mm, -671.261 mm], [tube_d / 2, -663.261 mm], [tube_d / 2, -330 mm], [0, -330 mm]], corner: [0, 0, 0, 0, 1 mm, 3 mm, 1 mm, 0]) }
+  shaft = revolve(m_s, axis: y)
+  sketch b_s on xy(-329 mm) { o = circle(r: 7.45 mm) + spin(rect(2.8 mm, 2.4 mm, center: [7.6 mm, 0]), count: upper.spline_n) }
+  spline_seat = cut(b_s, depth: 95 mm)
+  sketch h_s on xy(-420 mm) { o = circle(r: 8.9 mm) }
+  lightening = cut(h_s, depth: 230 mm)
+  sketch t_s on xy(-704.261 mm) { o = spin(rect(0.9 mm, 1 mm, center: [upper.shaft_d / 2 - 0.55 mm, 0]), count: 20) }
+  knurl = extrude(t_s, 22 mm)
+  sketch k_s on xz { o = rect(3 mm, 9.2 mm, center: [8.7 mm, -692.261 mm]) }
+  channel = cut(k_s, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

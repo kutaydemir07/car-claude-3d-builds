@@ -1,0 +1,25 @@
+partdown 3
+assembly "13 Door fittings on the body" {
+  use hinge_lower = part("door_hinge_body.part")
+  use hinge_upper = part("door_hinge_body.part")
+  use pin_lower = part("door_hinge_pin.part")
+  use pin_upper = part("door_hinge_pin.part")
+  use door_striker = part("door_striker.part")
+  use door_check_bracket = part("door_check_bracket.part")
+  use door_aperture_seal = part("door_aperture_seal.part")
+  use door_open_switch = part("door_open_switch.part")
+  use door_grommet = part("door_grommet.part")
+  use door_check_strap = part("door_check_strap.part")
+
+  joint hold_hinge_upper = fixed(hinge_lower.o, hinge_upper.o, same_way: true, offset_a: place(origin: [0, 0, 250 mm], z: [0, 0, 1]))
+  joint hold_pin_lower = fixed(hinge_lower.o, pin_lower.o, same_way: true)
+  joint hold_pin_upper = fixed(hinge_lower.o, pin_upper.o, same_way: true, offset_a: place(origin: [0, 0, 250 mm], z: [0, 0, 1]))
+  joint hold_door_striker = fixed(hinge_lower.o, door_striker.o, same_way: true)
+  joint hold_door_check_bracket = fixed(hinge_lower.o, door_check_bracket.o, same_way: true)
+  joint hold_door_aperture_seal = fixed(hinge_lower.o, door_aperture_seal.o, same_way: true)
+  joint hold_door_open_switch = fixed(hinge_lower.o, door_open_switch.o, same_way: true)
+  joint hold_door_grommet = fixed(hinge_lower.o, door_grommet.o, same_way: true)
+  joint check_strap = revolute(door_check_bracket.pivot, door_check_strap.pivot, same_way: true, free: true)
+
+  check no_collisions(sweep: [])
+}

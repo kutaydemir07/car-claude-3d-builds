@@ -1,0 +1,16 @@
+partdown 3
+part "Fuel filler pipe" {
+  material "1018 steel"
+  color "#8a8e93"
+  made by saw then bend then weld
+  or made by weld, material "304 stainless"
+  param tube_d = 46 mm in 40..50 mm "Pipe outer diameter"
+  param sheet_thickness = 2 mm in 1.2..2.5 mm "Pipe wall thickness"
+  param mouth_d = 56 mm in 52..58 mm "Mouth flange diameter"
+  tube_body = tube(along: [[579 mm, 1900 mm, 392 mm], [718 mm, 1900 mm, 392 mm], [718 mm, 1900 mm, 740 mm], [808 mm, 1900 mm, 740 mm]], d: tube_d, bend: 36 mm)
+  // Mouth in which the cap turns.
+  sketch mouth_s on yz(802 mm) { o = circle(d: mouth_d, center: [1900 mm, 740 mm]) }
+  mouth = extrude(mouth_s, 9.9 mm)
+  inner_part = cut(along: [[578 mm, 1900 mm, 392 mm], [718 mm, 1900 mm, 392 mm], [718 mm, 1900 mm, 740 mm], [813 mm, 1900 mm, 740 mm]], d: tube_d - 2 * sheet_thickness, bend: 36 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Horn coil and contact" {
+  material "Copper cable" (density: 3500 kg/m3)
+  color "#1f2023"
+  bought
+  designation "Horn coil and contact"
+  mass 0.09 kg
+  param outer_diameter = 9.2 mm in 7.36..11.5 mm "Outer diameter"
+  sketch hub_s on xy(511 mm) { o = polygon([[470 mm, -1976.1 mm], [470 mm + outer_diameter / 2, -1976.1 mm], [470 mm + outer_diameter / 2, -1987.6 mm], [470 mm, -1987.6 mm]]) }
+  hub = revolve(hub_s, axis: y, at: 470 mm)
+  sketch roller_s on xy(511 mm) { o = polygon([[475.4 mm, -1977 mm], [486 mm, -1977 mm], [486 mm, -1978 mm], [477 mm, -1978 mm], [477 mm, -1985 mm], [486 mm, -1985 mm], [486 mm, -1986 mm], [475.4 mm, -1986 mm]], corner: [0.2 mm, 0.2 mm, 0.2 mm, 0.2 mm, 0.2 mm, 0.2 mm, 0.2 mm, 0.2 mm]) }
+  roller = revolve(roller_s, axis: y, at: 470 mm)
+  sketch winding_s on xy(511 mm) { o = polygon([[476.9 mm, -1978.1 mm], [485 mm, -1978.1 mm], [485 mm, -1984.9 mm], [476.9 mm, -1984.9 mm]], corner: [1 mm, 1 mm, 1 mm, 1 mm]) }
+  winding = revolve(winding_s, axis: y, at: 470 mm)
+  sketch base_s on xy(511 mm) { o = polygon([[474.5 mm, -1976.1 mm], [486 mm, -1976.1 mm], [486 mm, -1977.1 mm], [474.5 mm, -1977.1 mm]]) }
+  base = revolve(base_s, axis: y, at: 470 mm)
+  color hub "#9aa0a6"
+  color roller "#2a2c2f"
+  color winding "#b5632d"
+  color base "#9aa0a6"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

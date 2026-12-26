@@ -1,0 +1,18 @@
+partdown 3
+part "Stator lamination stack" {
+  material "Electrical steel" (density: 7650 kg/m3)
+  color "#6b7077"
+  made by stamp then weld
+  or made by laser
+  param stack_length = 37 mm in 30..45 mm "Lamination stack length"
+  // Laminated stack with 36 slots.
+  sketch stack_s on xz(1437 mm) {
+    groove = spin(rect(10.6 mm, 3.2 mm, center: [45.8 mm, 0]), count: 36)
+    ring_body = circle(r: 57 mm) - circle(r: 40.6 mm) - groove
+    o = move(ring_body, by: [172 mm, 478 mm])
+  }
+  // Lamination stack length
+  stack = extrude(stack_s, stack_length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  tolerance outer_t = size(stack.near([172 mm, -1455 mm, 535 mm]), fit: "h8")
+}

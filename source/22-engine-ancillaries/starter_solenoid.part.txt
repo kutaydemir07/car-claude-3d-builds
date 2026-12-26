@@ -1,0 +1,14 @@
+partdown 3
+part "Starter solenoid housing" {
+  material "1018 steel"
+  color "#aab0b5"
+  made by form then coat
+  or made by machine, material "1018 steel"
+  param length = 87 mm in 76.6..97.4 mm "Length"
+  param outer_diameter = 44 mm in 38.7..49.3 mm "Outer diameter"
+  sketch tube_s on xz(1054 mm) { o = circle(d: outer_diameter, center: [146 mm, 434 mm]) - circle(d: 40 mm, center: [146 mm, 434 mm]) }
+  tube_body = extrude(tube_s, length)
+  sketch front_sheet_s on xz(1052.1 mm) { o = circle(d: 44 mm, center: [146 mm, 434 mm]) - circle(d: 18.4 mm, center: [146 mm, 434 mm]) }
+  front_sheet = extrude(front_sheet_s, 2.9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

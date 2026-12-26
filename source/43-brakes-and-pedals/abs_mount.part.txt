@@ -1,0 +1,19 @@
+partdown 3
+part "ABS rubber mount" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  param part_thickness = 5 mm in 4..6.25 mm "Thickness"
+  param round_diameter = 6 mm in 4.8..7.5 mm "Diameter"
+  sketch mount_s on xz(0) { o = polygon([[3.3 mm, -5.5 mm], [11 mm, -5.5 mm], [11 mm, -1.6 mm], [7.9 mm, -1.6 mm], [7.9 mm, 1.6 mm], [11 mm, 1.6 mm], [11 mm, 7.9 mm], [3.3 mm, 7.9 mm]], corner: [0.4 mm, 0.4 mm, 0.4 mm, 0.4 mm, 0.4 mm, 0.4 mm, 0.4 mm, 0.4 mm]) }
+  mount = revolve(mount_s, axis: y, at: 0)
+  sketch bolt_head_s on xy(-10.5 mm) { o = move(ngon(6, across: 10 mm), by: [0, 0]) }
+  bolt_head = extrude(bolt_head_s, part_thickness)
+  sketch bolt_s on xy(-6 mm) { o = circle(d: round_diameter, center: [0, 0]) }
+  bolt = extrude(bolt_s, 26 mm)
+  color bolt "#b9bdc2"
+  color bolt_head "#b9bdc2"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

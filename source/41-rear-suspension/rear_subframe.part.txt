@@ -1,0 +1,102 @@
+partdown 3
+part "Rear subframe" {
+  material "1018 steel"
+  color "#2f3337"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 15 kg
+  param mount_seat = 56 mm in 44.8..70 mm "Mount bore diameter"
+  param pivot_hole = 14.4 mm in 11.5..18 mm "Pivot bolt hole"
+  // Closed box sections: front and rear crossmember, two side members, middle crossmember for the differential nose.
+  sketch front_crossmember_s on yz(-626 mm) { o = rect(70 mm, 24 mm, center: [870 mm, 384 mm], corner: 6 mm) - rect(63 mm, 17 mm, center: [870 mm, 384 mm], corner: 3 mm) }
+  front_crossmember = extrude(front_crossmember_s, 1252 mm)
+  sketch cover_right_s on yz(-626 mm) { o = rect(70 mm, 24 mm, center: [870 mm, 384 mm], corner: 6 mm) }
+  cover_right = extrude(cover_right_s, 4 mm)
+  sketch cover_left_s on yz(622 mm) { o = rect(70 mm, 24 mm, center: [870 mm, 384 mm], corner: 6 mm) }
+  cover_left = extrude(cover_left_s, 4 mm)
+  sketch rear_crossmember_s on yz(-325 mm) { o = rect(70 mm, 30 mm, center: [1440 mm, 387 mm], corner: 6 mm) - rect(63 mm, 23 mm, center: [1440 mm, 387 mm], corner: 3 mm) }
+  rear_crossmember = extrude(rear_crossmember_s, 650 mm)
+  sketch cover_rear_right_s on yz(-325 mm) { o = rect(70 mm, 30 mm, center: [1440 mm, 387 mm], corner: 6 mm) }
+  cover_rear_right = extrude(cover_rear_right_s, 4 mm)
+  sketch cover_rear_left_s on yz(321 mm) { o = rect(70 mm, 30 mm, center: [1440 mm, 387 mm], corner: 6 mm) }
+  cover_rear_left = extrude(cover_rear_left_s, 4 mm)
+  sketch nose_crossmember_s on yz(-152 mm) { o = rect(48 mm, 18 mm, center: [1200 mm, 384 mm], corner: 6 mm) - rect(42 mm, 12 mm, center: [1200 mm, 384 mm], corner: 3 mm) }
+  nose_crossmember = extrude(nose_crossmember_s, 304 mm)
+  sketch nose_hub_s on xy(372 mm) { o = circle(d: 30 mm, center: [0, 1200 mm]) }
+  nose_hub = extrude(nose_hub_s, 24 mm)
+  sketch length_beam_left_s on xz(-1410 mm) { o = rect(64 mm, 24 mm, center: [182 mm, 384 mm], corner: 6 mm) - rect(57 mm, 17 mm, center: [182 mm, 384 mm], corner: 3 mm) }
+  length_beam_left = extrude(length_beam_left_s, 510 mm)
+  sketch front_mount_ring_left_s on xy(366 mm) { o = circle(d: 66 mm, center: [370 mm, 870 mm]) }
+  front_mount_ring_left = extrude(front_mount_ring_left_s, 36 mm)
+  sketch rear_mount_ring_left_s on xy(366 mm) { o = circle(d: 66 mm, center: [260 mm, 1440 mm]) }
+  rear_mount_ring_left = extrude(rear_mount_ring_left_s, 42 mm)
+  sketch lug_inner_left_s on yz(418 mm) { o = polygon([[846 mm, 374 mm], [894 mm, 374 mm], [894.5 mm, 298 mm], [845.5 mm, 298 mm]]) + circle(d: 52 mm, center: [870 mm, 300 mm]) }
+  lug_inner_left = extrude(lug_inner_left_s, 12 mm)
+  sketch lug_outer_left_s on yz(610 mm) { o = polygon([[846 mm, 374 mm], [894 mm, 374 mm], [894.5 mm, 298 mm], [845.5 mm, 298 mm]]) + circle(d: 52 mm, center: [870 mm, 300 mm]) }
+  lug_outer_left = extrude(lug_outer_left_s, 12 mm)
+  sketch lug_web_left_s on yz(428 mm) { o = polygon([[846.2 mm, 374 mm], [850.2 mm, 374 mm], [850.4 mm, 338 mm], [846.4 mm, 338 mm]]) }
+  lug_web_left = extrude(lug_web_left_s, 184 mm)
+  sketch balance_sheet_left_s on xy(372 mm) { o = rect(80 mm, 80 mm, center: [262 mm, 1510 mm], corner: 8 mm) }
+  balance_sheet_left = extrude(balance_sheet_left_s, 5 mm)
+  sketch balance_edge_inner_left_s on yz(222 mm) { o = polygon([[1473 mm, 374 mm], [1541 mm, 374 mm], [1541 mm, 380 mm], [1473 mm, 398 mm]], corner: [0.5 mm, 3 mm, 3 mm, 0.5 mm]) }
+  balance_edge_inner_left = extrude(balance_edge_inner_left_s, 4 mm)
+  sketch balance_edge_outer_left_s on yz(298 mm) { o = polygon([[1473 mm, 374 mm], [1541 mm, 374 mm], [1541 mm, 380 mm], [1473 mm, 398 mm]], corner: [0.5 mm, 3 mm, 3 mm, 0.5 mm]) }
+  balance_edge_outer_left = extrude(balance_edge_outer_left_s, 4 mm)
+  sketch differential_hub_left_s on xy(372 mm) { o = circle(d: 28 mm, center: [182 mm, 1274 mm]) + circle(d: 28 mm, center: [182 mm, 1326 mm]) }
+  differential_hub_left = extrude(differential_hub_left_s, 24 mm)
+  sketch length_beam_right_s on xz(-1410 mm) { o = rect(64 mm, 24 mm, center: [-182 mm, 384 mm], corner: 6 mm) - rect(57 mm, 17 mm, center: [-182 mm, 384 mm], corner: 3 mm) }
+  length_beam_right = extrude(length_beam_right_s, 510 mm)
+  sketch front_mount_ring_right_s on xy(366 mm) { o = circle(d: 66 mm, center: [-370 mm, 870 mm]) }
+  front_mount_ring_right = extrude(front_mount_ring_right_s, 36 mm)
+  sketch rear_mount_ring_right_s on xy(366 mm) { o = circle(d: 66 mm, center: [-260 mm, 1440 mm]) }
+  rear_mount_ring_right = extrude(rear_mount_ring_right_s, 42 mm)
+  sketch lug_inner_right_s on yz(-430 mm) { o = polygon([[846 mm, 374 mm], [894 mm, 374 mm], [894.5 mm, 298 mm], [845.5 mm, 298 mm]]) + circle(d: 52 mm, center: [870 mm, 300 mm]) }
+  lug_inner_right = extrude(lug_inner_right_s, 12 mm)
+  sketch lug_outer_right_s on yz(-622 mm) { o = polygon([[846 mm, 374 mm], [894 mm, 374 mm], [894.5 mm, 298 mm], [845.5 mm, 298 mm]]) + circle(d: 52 mm, center: [870 mm, 300 mm]) }
+  lug_outer_right = extrude(lug_outer_right_s, 12 mm)
+  sketch lug_web_right_s on yz(-612 mm) { o = polygon([[846.2 mm, 374 mm], [850.2 mm, 374 mm], [850.4 mm, 338 mm], [846.4 mm, 338 mm]]) }
+  lug_web_right = extrude(lug_web_right_s, 184 mm)
+  sketch balance_sheet_right_s on xy(372 mm) { o = rect(80 mm, 80 mm, center: [-262 mm, 1510 mm], corner: 8 mm) }
+  balance_sheet_right = extrude(balance_sheet_right_s, 5 mm)
+  sketch balance_edge_inner_right_s on yz(-226 mm) { o = polygon([[1473 mm, 374 mm], [1541 mm, 374 mm], [1541 mm, 380 mm], [1473 mm, 398 mm]], corner: [0.5 mm, 3 mm, 3 mm, 0.5 mm]) }
+  balance_edge_inner_right = extrude(balance_edge_inner_right_s, 4 mm)
+  sketch balance_edge_outer_right_s on yz(-302 mm) { o = polygon([[1473 mm, 374 mm], [1541 mm, 374 mm], [1541 mm, 380 mm], [1473 mm, 398 mm]], corner: [0.5 mm, 3 mm, 3 mm, 0.5 mm]) }
+  balance_edge_outer_right = extrude(balance_edge_outer_right_s, 4 mm)
+  sketch differential_hub_right_s on xy(372 mm) { o = circle(d: 28 mm, center: [-182 mm, 1274 mm]) + circle(d: 28 mm, center: [-182 mm, 1326 mm]) }
+  differential_hub_right = extrude(differential_hub_right_s, 24 mm)
+  // Weld beads.
+  sketch k_front_s on xz(-903 mm) { o = rect(68 mm, 27 mm, center: [182 mm, 384 mm], corner: 7 mm) + rect(68 mm, 27 mm, center: [-182 mm, 384 mm], corner: 7 mm) }
+  k_front = extrude(k_front_s, 5.5 mm, down: true, draft: 18 deg)
+  sketch k_rear_s on xz(-1407 mm) { o = rect(68 mm, 27 mm, center: [182 mm, 384 mm], corner: 7 mm) + rect(68 mm, 27 mm, center: [-182 mm, 384 mm], corner: 7 mm) }
+  k_rear = extrude(k_rear_s, 5.5 mm, draft: 18 deg)
+  k_lug = fillet(edges(lug_inner_left + lug_outer_left + lug_inner_right + lug_outer_right, front_crossmember, concave), 2 mm)
+  k_nose = fillet(edges(nose_crossmember, length_beam_left + length_beam_right, concave), 2 mm)
+  // Corner gusset plates.
+  sketch corner_front_left_s on xy(391 mm) { o = polygon([[210 mm, 900 mm], [292 mm, 900 mm], [210 mm, 992 mm]], corner: [0.5 mm, 10 mm, 10 mm]) }
+  corner_front_left = extrude(corner_front_left_s, 4.5 mm)
+  sketch corner_rear_left_s on xy(391 mm) { o = polygon([[210 mm, 1410 mm], [292 mm, 1410 mm], [210 mm, 1330 mm]], corner: [0.5 mm, 10 mm, 10 mm]) }
+  corner_rear_left = extrude(corner_rear_left_s, 4.5 mm)
+  sketch corner_front_right_s on xy(391 mm) { o = polygon([[-210 mm, 900 mm], [-292 mm, 900 mm], [-210 mm, 992 mm]], corner: [0.5 mm, 10 mm, 10 mm]) }
+  corner_front_right = extrude(corner_front_right_s, 4.5 mm)
+  sketch corner_rear_right_s on xy(391 mm) { o = polygon([[-210 mm, 1410 mm], [-292 mm, 1410 mm], [-210 mm, 1330 mm]], corner: [0.5 mm, 10 mm, 10 mm]) }
+  corner_rear_right = extrude(corner_rear_right_s, 4.5 mm)
+  // Seats of the rubber mounts and the bolts.
+  sketch mount_seats_s on xy(415 mm) { o = circle(d: mount_seat, center: [370 mm, 870 mm]) + circle(d: mount_seat, center: [-370 mm, 870 mm]) + circle(d: mount_seat, center: [260 mm, 1440 mm]) + circle(d: mount_seat, center: [-260 mm, 1440 mm]) }
+  mount_seats = cut(mount_seats_s, depth: 55 mm)
+  pivot_hole_left = cut(along: [[410 mm, 870 mm, 300 mm], [630 mm, 870 mm, 300 mm]], d: pivot_hole)
+  pivot_hole_right = cut(along: [[-410 mm, 870 mm, 300 mm], [-630 mm, 870 mm, 300 mm]], d: pivot_hole)
+  sketch m10_s on xy(394 mm) { o = repeat(circle(d: 10.1 mm), at: [[182 mm, 1274 mm], [182 mm, 1326 mm], [-182 mm, 1274 mm], [-182 mm, 1326 mm], [0, 1200 mm]]) }
+  m10 = cut(m10_s, depth: 29 mm)
+  sketch water_drain_s on xy(380 mm) { o = circle(d: 9 mm, center: [250 mm, 870 mm]) + circle(d: 9 mm, center: [-250 mm, 870 mm]) + circle(d: 9 mm, center: [560 mm, 870 mm]) + circle(d: 9 mm, center: [-560 mm, 870 mm]) + circle(d: 9 mm, center: [308 mm, 1440 mm]) + circle(d: 9 mm, center: [-308 mm, 1440 mm]) + circle(d: 9 mm, center: [182 mm, 1000 mm]) + circle(d: 9 mm, center: [-182 mm, 1000 mm]) + circle(d: 9 mm, center: [182 mm, 1370 mm]) + circle(d: 9 mm, center: [-182 mm, 1370 mm]) + circle(d: 9 mm, center: [100 mm, 1440 mm]) + circle(d: 9 mm, center: [-100 mm, 1440 mm]) + circle(d: 9 mm, center: [70 mm, 1200 mm]) + circle(d: 9 mm, center: [-70 mm, 1200 mm]) }
+  water_drain = cut(water_drain_s, depth: 15 mm)
+  sketch balance_holes_s on xy(380 mm) { o = circle(d: 8.6 mm, center: [-248 mm, 1536 mm]) + circle(d: 8.6 mm, center: [-276 mm, 1536 mm]) + circle(d: 8.6 mm, center: [248 mm, 1536 mm]) + circle(d: 8.6 mm, center: [276 mm, 1536 mm]) }
+  balance_holes = cut(balance_holes_s, depth: 10 mm)
+  sketch clamp_slit_s on xy(380 mm) { o = rect(38 mm, 7.6 mm, center: [262 mm, 1489.8 mm], corner: 1 mm) + rect(38 mm, 7.6 mm, center: [-262 mm, 1489.8 mm], corner: 1 mm) }
+  clamp_slit = cut(clamp_slit_s, depth: 10 mm)
+  tolerance mount_fit = size(mount_seats.walls.near([398 mm, 870 mm, 385 mm]), fit: "H8")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame arm_left = place(origin: [520 mm, 870 mm, 300 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame arm_right = place(origin: [-520 mm, 870 mm, 300 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame balance_l = place(origin: [262 mm, 1506 mm, 346 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame balance_r = place(origin: [-262 mm, 1506 mm, 346 mm], z: [-1, 0, 0], x: [0, 1, 0])
+}

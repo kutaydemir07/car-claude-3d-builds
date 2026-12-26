@@ -1,0 +1,25 @@
+partdown 3
+part "Steering upper shaft" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#b1b4b8"
+  made by forge then machine then heat_treat
+  or made by machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param bearing_d = 17 mm in 15..20 mm "Bearing seat"
+  param outer_d = 22 mm in 20..24 mm "Tube radius"
+  use lower = part("lower_shaft.part")
+  sketch shaft_s on xz { o = polygon([[0, -372 mm], [outer_d / 2, -372 mm], [outer_d / 2, -112 mm], [10.4 mm, -110 mm], [10.4 mm, -104.1 mm], [bearing_d / 2, -104.1 mm], [bearing_d / 2, -58 mm], [7.9 mm, -57.5 mm], [7.9 mm, -42 mm], [6.95 mm, -42 mm], [6.95 mm, -30 mm], [6 mm, -29 mm], [0, -29 mm]]) }
+  shaft = revolve(shaft_s, axis: y)
+  // Notched ring for the bolt of the ignition lock.
+  sketch lock_s on xy(-174 mm) { o = circle(r: 15.4 mm) - spin(rect(5 mm, 7.4 mm, center: [14 mm, 0]), count: 8) }
+  lock = extrude(lock_s, 18 mm)
+  sketch g_s on xy(-58 mm) { o = spin(rect(0.9 mm, 1 mm, center: [7.95 mm, 0]), count: 24) }
+  // Splines of the steering wheel hub.
+  hub_spline = extrude(g_s, 15.9 mm)
+  sketch b_s on xy(-205 mm) { o = circle(r: 6.35 mm) + spin(rect(2.6 mm, 2.5 mm, center: [6.5 mm, 0]), count: lower.spline_n) }
+  hole_cut = cut(b_s, depth: 170 mm)
+  sketch s_s on xz { o = rect(2 mm, 1.1 mm, center: [bearing_d / 2 + 0.05 mm, -93.35 mm]) }
+  circlip = cut(s_s, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Fit and position tolerances.
+  tolerance bearing_seat = size(shaft.near([bearing_d / 2, 0, -99 mm]), fit: "k6")
+}

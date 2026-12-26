@@ -1,0 +1,21 @@
+partdown 3
+part "Charcoal canister body" {
+  material "PA12"
+  color "#2b2e32"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param d = 100 mm in 90..104 mm "Diameter"
+  param sheet_thickness = 2.5 mm in 1.8..4 mm "Material thickness"
+  sketch body_s on xz(-1851 mm) { o = circle(d: d, center: [10 mm, 380 mm]) }
+  body = extrude(body_s, 146 mm)
+  edge_part = fillet(edges(body.start, body.sides), 6 mm)
+  sketch belt_ring_s on xz(-1750 mm) { o = circle(d: d + 4 mm, center: [10 mm, 380 mm]) - circle(d: d - 1 mm, center: [10 mm, 380 mm]) }
+  belt_ring = extrude(belt_ring_s, 4 mm)
+  sketch end_s on yz(48 mm) { o = circle(d: 10 mm, center: [1780 mm, 402 mm]) }
+  end_piece = extrude(end_s, 26 mm)
+  // Inner volume, open on the side of the cover.
+  sketch inner_s on xz(-1704 mm) { o = circle(d: d - 2 * sheet_thickness, center: [10 mm, 380 mm]) }
+  inner_part = cut(inner_s, depth: 144.5 mm)
+  end_inner = cut(along: [[75 mm, 1780 mm, 402 mm], [48 mm, 1780 mm, 402 mm]], d: 7 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

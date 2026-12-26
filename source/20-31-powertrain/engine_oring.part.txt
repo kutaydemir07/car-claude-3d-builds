@@ -1,0 +1,12 @@
+partdown 3
+part "O-ring" {
+  material "NBR rubber" (density: 1200 kg/m3)
+  color "#1f2022"
+  bought
+  designation "O-ring {ort:mm} x {wire:mm}"
+  param ort = 12.1 mm in 6..80 mm "Mean diameter"
+  param wire = 2.1 mm in 1..5 mm "Cross section"
+  sketch s on xz { o = circle(d: wire, center: [ort / 2, 0]) }
+  ring_body = revolve(s, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

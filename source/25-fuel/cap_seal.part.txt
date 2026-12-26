@@ -1,0 +1,11 @@
+partdown 3
+part "Fuel cap seal" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#26282a"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param part_thickness = 1.6 mm in 1.2..1.6 mm "Gasket thickness"
+  sketch profile_s on xy(740 mm) { o = rect(part_thickness, 5 mm, center: [812.7 mm, 1925.5 mm]) }
+  ring_body = revolve(profile_s, axis: x, at: 1900 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Regulator vacuum hose" {
+  material "NBR rubber" (density: 1200 kg/m3)
+  color "#1f2022"
+  made by mold
+  or made by injection_mold
+  param outer_diameter = 8 mm in 7.04..8.96 mm "Outer diameter"
+  // Carries the plenum pressure to the regulator.
+  hose = tube(along: [[140 mm, -1050 mm, 670 mm], [122 mm, -1050 mm, 670 mm], [122 mm, -1058 mm, 712 mm], [218 mm, -1058 mm, 712 mm]], d: outer_diameter, bend: 8 mm)
+  inner_part = cut(along: [[141 mm, -1050 mm, 670 mm], [122 mm, -1050 mm, 670 mm], [122 mm, -1058 mm, 712 mm], [219 mm, -1058 mm, 712 mm]], d: 5.15 mm, bend: 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

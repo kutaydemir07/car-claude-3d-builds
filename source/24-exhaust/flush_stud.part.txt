@@ -1,0 +1,14 @@
+partdown 3
+part "Flush weld stud" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#b9bdc2"
+  bought
+  designation "M{d:mm}"
+  param d = 6 mm in 5..10 mm "Thread diameter"
+  param length = 5.4 mm in 2.5..8 mm "Nut face to top of base"
+  // Welded into the hole in the floor, it does not stand proud on top.
+  sketch g_s on xy(-length) { o = circle(d: 0.985 * d) }
+  body = extrude(g_s, length + 1.15 * d)
+  end_piece = chamfer(edges(body.end), 0.1 * d)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

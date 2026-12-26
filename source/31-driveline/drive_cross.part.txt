@@ -1,0 +1,22 @@
+partdown 3
+part "Propshaft cross" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param journal_d = 14 mm in 12..16 mm "Journal diameter"
+  param oil_d = 2.5 mm in 2..3 mm "Oil channel"
+  sketch body_s on xz(9 mm) { o = round(circle(r: 14 mm) + rect(31 mm, 18 mm) + rect(18 mm, 31 mm), 3 mm) }
+  // Cross with four journals.
+  body = extrude(body_s, 18 mm, down: true)
+  sketch journal_x_s on yz(-26.4 mm) { o = circle(d: journal_d) }
+  journal_x = extrude(journal_x_s, 52.8 mm)
+  sketch journal_z_s on xy(-26.4 mm) { o = circle(d: journal_d) }
+  journal_z = extrude(journal_z_s, 52.8 mm)
+  oil_x = cut(along: [[-28 mm, 0, 0], [28 mm, 0, 0]], d: oil_d)
+  oil_z = cut(along: [[0, 0, -28 mm], [0, 0, 28 mm]], d: oil_d)
+  frame arm = spin(place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), count: 4, about: y)
+  frame axis_b = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  // Fit and position tolerances.
+  tolerance journal_diameter = size(journal_x.near([20 mm, journal_d / 2, 0]), fit: "h6")
+}

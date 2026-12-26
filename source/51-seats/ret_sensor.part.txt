@@ -1,0 +1,14 @@
+partdown 3
+part "Inertia sensor housing" {
+  material "POM" (density: 1410 kg/m3)
+  color "#e7e4da"
+  made by injection_mold
+  or made by machine, material "PA12"
+  // Bowl in which the ball rolls; it fits on the rear cheek.
+  sketch body_s on xy(300 mm) { o = rect(13 mm, 9 mm, center: [646 mm, 760 mm], corner: 1.5 mm) + rect(8 mm, 2.2 mm, center: [654 mm, 755.6 mm]) }
+  body = extrude(body_s, 5 mm)
+  sketch bowl_s on xz(-760 mm) { o = polygon([[646 mm, 302.4 mm], [650.6 mm, 304.4 mm], [650.6 mm, 306 mm], [646 mm, 306 mm]]) }
+  bowl = cut(bowl_s, axis: y, at: 646 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame ball_b = place(origin: [646 mm, 760 mm, 306.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

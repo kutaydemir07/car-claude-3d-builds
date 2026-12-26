@@ -1,0 +1,12 @@
+partdown 3
+part "Bonnet safety hook" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  param length_hook = 8 mm in 6.8..9.2 mm "Hook length"
+  sketch hook_s on yz(80 mm) { o = round(circle(d: 18 mm, center: [-1925 mm, 714 mm]) + polygon([[-1929 mm, 714 mm], [-1929 mm, 678 mm], [-1951 mm, 678 mm], [-1951 mm, 670 mm], [-1920 mm, 670 mm], [-1920 mm, 714 mm]]) + polygon([[-1925 mm, 718 mm], [-1902 mm, 704 mm], [-1899 mm, 709 mm], [-1922 mm, 722 mm]]), 2 mm) - circle(d: 7.4 mm, center: [-1925 mm, 714 mm]) }
+  hook = extrude(hook_s, length_hook)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame pivot = place(origin: [84 mm, -1925 mm, 714 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

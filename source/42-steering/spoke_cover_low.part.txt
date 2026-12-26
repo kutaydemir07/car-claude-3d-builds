@@ -1,0 +1,18 @@
+partdown 3
+part "Steering wheel lower spoke cover" {
+  material "ABS"
+  color "#a9acb0"
+  made by injection_mold
+  or made by print, material "ABS"
+  param sheet_thickness = 2.4 mm in 2..3 mm "Front face thickness"
+  sketch k_s on xy(-22 mm) { o = round(polygon([[-25 mm, -55 mm], [25 mm, -55 mm], [19 mm, -157 mm], [-19 mm, -157 mm]]) & circle(r: 153.2 mm), 4 mm) }
+  cover = extrude(k_s, 24 mm)
+  edge_part = fillet(edges(cover.end), 2 mm)
+  sketch i_s on xy(2 mm - sheet_thickness) { o = round(polygon([[-22.5 mm, -57.5 mm], [22.5 mm, -57.5 mm], [16.6 mm, -157 mm], [-16.6 mm, -157 mm]]) & circle(r: 150.8 mm), 2 mm) }
+  inner_part = cut(i_s, depth: 22 mm)
+  sketch a_s on xz(154 mm) { o = rect(30 mm, 16 mm, center: [0, -7.5 mm], corner: 4 mm) }
+  mouth_outer = cut(a_s, depth: 5 mm)
+  sketch b_s on xz(62 mm) { o = rect(34 mm, 21 mm, center: [0, -13 mm], corner: 5 mm) }
+  mouth_inner = cut(b_s, depth: 8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

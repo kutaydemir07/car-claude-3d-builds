@@ -1,0 +1,23 @@
+partdown 3
+part "Multimedia board" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#1f5a3a"
+  made by "PCB etching" then solder
+  or made by "PCB etching"
+  sketch board_s on xy(666 mm) { o = rect(164 mm, 76 mm, center: [0, -413 mm], corner: 2 mm) }
+  board = extrude(board_s, 1.6 mm)
+  sketch chip_s on xy(667.6 mm) { o = rect(30 mm, 30 mm, center: [-34 mm, -400 mm]) + rect(24 mm, 24 mm, center: [6 mm, -398 mm]) + repeat(rect(10 mm, 12 mm), at: grid(center: [44 mm, -400 mm], count: [3, 2], step: [14 mm, 18 mm])) + repeat(rect(5 mm, 3 mm), at: grid(center: [-68 mm, -396 mm], count: [2, 5], step: [9 mm, 8 mm])) }
+  // Processor, memory and power chips.
+  chips = extrude(chip_s, 2.2 mm)
+  color chips "#1c1c1e"
+  sketch coil_s on xy(667.6 mm) { o = repeat(circle(d: 9 mm), at: [[20 mm, -432 mm], [34 mm, -432 mm], [48 mm, -432 mm]]) }
+  capacitor = extrude(coil_s, 13 mm)
+  color capacitor "#8f959b"
+  sketch socket_s on xz(446 mm) { o = repeat(rect(30 mm, 17 mm, corner: 1 mm) - rect(26 mm, 11 mm), at: [[-50 mm, 675.3 mm], [0, 675.3 mm], [50 mm, 675.3 mm]]) }
+  // Cable sockets.
+  sockets = extrude(socket_s, 16 mm)
+  color sockets "#e7e4da"
+  sketch base_s on xz(446 mm) { o = repeat(rect(30 mm, 17 mm, corner: 1 mm), at: [[-50 mm, 675.3 mm], [0, 675.3 mm], [50 mm, 675.3 mm]]) }
+  bases = extrude(base_s, 2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

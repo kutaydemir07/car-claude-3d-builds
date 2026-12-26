@@ -1,0 +1,17 @@
+partdown 3
+part "Pivot bush" {
+  material "Sintered bronze" (density: 6800 kg/m3)
+  color "#b08d57"
+  made by "sintering" then machine
+  or made by turn, material "360 brass"
+  sketch flange_s on yz(150 mm) { o = circle(d: 26 mm, center: [590 mm, 420 mm]) }
+  // Flange between the two plates.
+  flange_plate = extrude(flange_s, 1.5 mm)
+  sketch body_s on yz(146 mm) { o = circle(d: 15.9 mm, center: [590 mm, 420 mm]) }
+  body = extrude(body_s, 9 mm)
+  sketch hole_s on yz(140 mm) { o = circle(d: 10 mm, center: [590 mm, 420 mm]) }
+  hole_cut = cut(hole_s)
+  tolerance hole_fit = size(hole_cut.walls, fit: "H8")
+  tolerance outer_fit = size(body.sides, fit: "p7")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

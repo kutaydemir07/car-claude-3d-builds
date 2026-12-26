@@ -1,0 +1,17 @@
+partdown 3
+part "Wheel bolt" {
+  material "Steel 10.9" (density: 7850 kg/m3)
+  color "#c3c6ca"
+  bought
+  designation "M12 x 1.5 x {length:mm} 10.9"
+  param outer_d = 11.8 mm in 11.7..11.9 mm "Thread diameter"
+  param length = 32 mm in 26..36 mm "Length"
+  param switch = 17 mm in 17..19 mm "Width across flats"
+  // Thread, cone that seats in the rim, and collared head.
+  sketch body_s on xz { o = polygon([[0, -length], [outer_d / 2 - 1 mm, -length], [outer_d / 2, -length + 1 mm], [outer_d / 2, -7.95 mm], [10.45 mm, -0.05 mm], [11.2 mm, 0.4 mm], [11.2 mm, 2 mm], [0, 2 mm]]) }
+  body = revolve(body_s, axis: y)
+  sketch head_s on xy(1.9 mm) { o = ngon(6, across: switch) }
+  head = extrude(head_s, 13.1 mm)
+  dome = chamfer(edges(head.end), 1.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

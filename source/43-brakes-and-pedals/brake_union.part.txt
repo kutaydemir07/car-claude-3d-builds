@@ -1,0 +1,21 @@
+partdown 3
+part "Pipe end union" {
+  material "360 brass"
+  color "#b8923f"
+  bought
+  designation "M10 bulkhead union"
+  param depth = 17 mm in 13.6..21.25 mm "Depth"
+  param round_diameter = 10.8 mm in 8.64..13.5 mm "Diameter"
+  sketch body_s on xy(-14 mm) { o = circle(d: round_diameter, center: [0, 0]) }
+  body = extrude(body_s, depth)
+  sketch upper_s on xy(3 mm) { o = move(ngon(6, across: 14 mm), by: [0, 0]) }
+  upper = extrude(upper_s, 4 mm)
+  sketch lower_s on xy(-8 mm) { o = move(ngon(6, across: 17 mm), by: [0, 0]) }
+  lower = extrude(lower_s, 8 mm)
+  sketch seat_s on xy(10 mm) { o = circle(d: 8.2 mm, center: [0, 0]) }
+  seat_b = cut(seat_s, depth: 12 mm)
+  sketch passage_s on xy(8 mm) { o = circle(d: 4 mm, center: [0, 0]) }
+  passage = cut(passage_s, depth: 28 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

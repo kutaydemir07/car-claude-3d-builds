@@ -1,0 +1,17 @@
+partdown 3
+part "Rear belt foot" {
+  material "1018 steel"
+  color "#8f959b"
+  made by laser then bend then coat
+  or made by stamp then coat
+  sketch profile on yz(268 mm) { o = stroke([[1238 mm, 452.5 mm], [1203.5 mm, 452.5 mm], [1203.5 mm, 488 mm]], width: 3 mm) }
+  // Slotted L foot to which the belt is sewn.
+  foot = extrude(profile, 54 mm)
+  bend_radius = fillet(edges(near: [295 mm, 1202 mm, 451 mm]), 4 mm)
+  sketch slit_s on xz(-1200 mm) { o = rect(48 mm, 9 mm, center: [295 mm, 472.5 mm], corner: 2 mm) }
+  slit = cut(slit_s, depth: 12 mm)
+  sketch hole_s on xy(460 mm) { o = circle(d: 10.5 mm, center: [295 mm, 1223 mm]) }
+  hole_cut = cut(hole_s, depth: 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame bolt = place(origin: [295 mm, 1223 mm, 454 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

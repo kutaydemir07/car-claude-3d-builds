@@ -1,0 +1,28 @@
+partdown 3
+part "Front lighting loom" {
+  material "Copper cable" (density: 3500 kg/m3)
+  color "#1f2023"
+  bought
+  designation "Front lamp loom"
+  param bundle_diameter = 11 mm in 8.8..13.8 mm "Bundle diameter"
+  param arm_diameter = 8 mm in 6.4..10 mm "Right branch diameter"
+  bundle = tube(along: [[-404 mm, -744.1 mm, 712 mm], [-404 mm, -772 mm, 712 mm], [-427 mm, -800 mm, 671 mm], [-427 mm, -1870 mm, 671 mm], [-420 mm, -1931 mm, 662 mm], [-396 mm, -1931 mm, 640 mm], [364 mm, -1931 mm, 640 mm], [378 mm, -1931 mm, 628 mm], [378 mm, -1932 mm, 600 mm], [378 mm, -1966 mm, 592 mm]], d: bundle_diameter, bend: 14 mm)
+  right_arm = tube(along: [[-364 mm, -1931 mm, 640 mm], [-378 mm, -1931 mm, 626 mm], [-378 mm, -1932 mm, 600 mm], [-378 mm, -1966 mm, 592 mm]], d: arm_diameter, bend: 10 mm)
+  sketch left_plug_s on xz(1964 mm) { o = rect(20 mm, 20 mm, center: [378 mm, 592 mm], corner: 2 mm) }
+  left_plug = extrude(left_plug_s, 20 mm)
+  sketch left_connector_mouth_s on xz(1986 mm) { o = rect(16 mm, 16 mm, center: [378 mm, 592 mm], corner: 1 mm) }
+  left_connector_mouth = cut(left_connector_mouth_s, depth: 12 mm)
+  sketch left_plug_pins_s on xz(1973 mm) { o = repeat(rect(1.4 mm, 1.4 mm), at: grid(center: [378 mm, 592 mm], count: [3, 3], step: [4.6 mm, 4.6 mm])) }
+  left_plug_pins = extrude(left_plug_pins_s, 9 mm)
+  color left_plug_pins "#c9a15a"
+  sketch right_plug_s on xz(1964 mm) { o = rect(20 mm, 20 mm, center: [-378 mm, 592 mm], corner: 2 mm) }
+  right_plug = extrude(right_plug_s, 20 mm)
+  sketch right_connector_mouth_s on xz(1986 mm) { o = rect(16 mm, 16 mm, center: [-378 mm, 592 mm], corner: 1 mm) }
+  right_connector_mouth = cut(right_connector_mouth_s, depth: 12 mm)
+  sketch right_plug_pins_s on xz(1973 mm) { o = repeat(rect(1.4 mm, 1.4 mm), at: grid(center: [-378 mm, 592 mm], count: [3, 3], step: [4.6 mm, 4.6 mm])) }
+  right_plug_pins = extrude(right_plug_pins_s, 9 mm)
+  color right_plug_pins "#c9a15a"
+  color left_plug "#8a8f96"
+  color right_plug "#8a8f96"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

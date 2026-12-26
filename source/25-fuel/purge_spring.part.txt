@@ -1,0 +1,10 @@
+partdown 3
+part "Vapour valve spring" {
+  material "51CrV4 spring steel" (density: 7850 kg/m3)
+  color "#b6babe"
+  bought
+  designation "4.5 x 0.5 mm"
+  param wire_d = 0.5 mm in 0.4..0.7 mm "Wire diameter"
+  spring = tube(along: helix(d: 4 mm, pitch: 1.5 mm, turns: 6.4), d: wire_d)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

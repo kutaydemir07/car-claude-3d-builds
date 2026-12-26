@@ -1,0 +1,20 @@
+partdown 3
+part "Light guide LED board" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  bought
+  designation "White and amber LED board with heat sink"
+  mass 0.02 kg
+  param part_thickness = 1.6 mm in 1.28..2 mm "Thickness"
+  sketch board_s on xz(2039.742 mm) { o = rect(18 mm, 15.2 mm, center: [469.7 mm, 642.847 mm], corner: 1 mm) }
+  board = extrude(board_s, part_thickness)
+  sketch base_s on xz(2038.142 mm) { o = rect(18 mm, 15.2 mm, center: [469.7 mm, 642.847 mm], corner: 1 mm) }
+  base = extrude(base_s, 1.7 mm)
+  sketch heatsink_s on xz(2029.142 mm) { o = rect(1.8 mm, 15.2 mm, center: [461.6 mm, 642.847 mm]) + rect(1.8 mm, 15.2 mm, center: [465.6 mm, 642.847 mm]) + rect(1.8 mm, 15.2 mm, center: [469.6 mm, 642.847 mm]) + rect(1.8 mm, 15.2 mm, center: [473.6 mm, 642.847 mm]) + rect(1.8 mm, 15.2 mm, center: [477.8 mm, 642.847 mm]) }
+  heatsink = extrude(heatsink_s, 9.1 mm)
+  sketch led_s on xz(2041.242 mm) { o = rect(4.4 mm, 4.4 mm, center: [463.5 mm, 647.247 mm]) }
+  led = extrude(led_s, 1.5 mm)
+  color led "#f6e9a8"
+  color board "#1f5a3a"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

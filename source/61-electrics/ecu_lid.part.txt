@@ -1,0 +1,28 @@
+partdown 3
+part "Control unit cover" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#9aa0a6"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  mass 0.25 kg
+  param part_thickness = 3.95 mm in 3.16..4.94 mm "Thickness"
+  param round_diameter = 7 mm in 5.6..8.75 mm "Diameter"
+  sketch cover_s on yz(-667.95 mm) { o = rect(136 mm, 160 mm, center: [-544 mm, 386 mm], corner: 6 mm) }
+  cover = extrude(cover_s, part_thickness)
+  sketch blade0_s on yz(-664.5 mm) { o = rect(120 mm, 4 mm, center: [-544 mm, 328 mm], corner: 1 mm) }
+  blade0 = extrude(blade0_s, 4.5 mm)
+  sketch blade1_s on yz(-664.5 mm) { o = rect(120 mm, 4 mm, center: [-544 mm, 350 mm], corner: 1 mm) }
+  blade1 = extrude(blade1_s, 4.5 mm)
+  sketch blade2_s on yz(-664.5 mm) { o = rect(120 mm, 4 mm, center: [-544 mm, 372 mm], corner: 1 mm) }
+  blade2 = extrude(blade2_s, 4.5 mm)
+  sketch blade3_s on yz(-664.5 mm) { o = rect(120 mm, 4 mm, center: [-544 mm, 394 mm], corner: 1 mm) }
+  blade3 = extrude(blade3_s, 4.5 mm)
+  sketch blade4_s on yz(-664.5 mm) { o = rect(120 mm, 4 mm, center: [-544 mm, 416 mm], corner: 1 mm) }
+  blade4 = extrude(blade4_s, 4.5 mm)
+  sketch blade5_s on yz(-664.5 mm) { o = rect(120 mm, 4 mm, center: [-544 mm, 438 mm], corner: 1 mm) }
+  blade5 = extrude(blade5_s, 4.5 mm)
+  sketch screw_heads_s on yz(-664.1 mm) { o = circle(d: round_diameter, center: [-606 mm, 312 mm]) + circle(d: round_diameter, center: [-482 mm, 312 mm]) + circle(d: round_diameter, center: [-606 mm, 460 mm]) + circle(d: round_diameter, center: [-482 mm, 460 mm]) }
+  screw_heads = extrude(screw_heads_s, 1.5 mm)
+  color screw_heads "#d4d7da"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

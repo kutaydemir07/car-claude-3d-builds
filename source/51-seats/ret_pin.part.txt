@@ -1,0 +1,13 @@
+partdown 3
+part "Pawl pin" {
+  material "1018 steel"
+  color "#8f959b"
+  bought
+  designation "4 mm rivet pin"
+  sketch pin_s on xy(-2.6 mm) { o = circle(d: 4 mm) }
+  pin = extrude(pin_s, 5.2 mm)
+  tolerance pin_fit = size(pin.sides, fit: "h8")
+  sketch head_s on xy(-2.6 mm) { o = circle(d: 6 mm) }
+  head = extrude(head_s, 0.8 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

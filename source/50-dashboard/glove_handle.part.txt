@@ -1,0 +1,18 @@
+partdown 3
+part "Glovebox release lever" {
+  material "ABS"
+  color "#b9bdc2"
+  made by injection_mold then coat
+  or made by print, material "ABS"
+  // When pulled its hook behind the lid frees itself from the striker.
+  sketch arm_s on yz(-367 mm) { o = round(polygon([[-306 mm, 733.5 mm], [-301 mm, 734 mm], [-300 mm, 750 mm], [-304 mm, 750.5 mm], [-306.5 mm, 741 mm]]) + circle(d: 7 mm, center: [-313.5 mm, 737.5 mm]) + rect(10 mm, 4 mm, center: [-308.5 mm, 737.5 mm]), 0.7 mm) }
+  hold = extrude(arm_s, 54 mm)
+  sketch shaft_s on yz(-371.8 mm) { o = circle(d: 3 mm, center: [-313.5 mm, 737.5 mm]) }
+  shaft = extrude(shaft_s, 63.6 mm)
+  sketch hook_s on yz(-345 mm) { o = round(polygon([[-313 mm, 735.5 mm], [-313 mm, 739.5 mm], [-349 mm, 741.5 mm], [-349 mm, 750.2 mm], [-352.5 mm, 748 mm], [-352.5 mm, 737.5 mm]]), 0.6 mm) }
+  // Hook that goes behind the striker.
+  hook = extrude(hook_s, 10 mm)
+  tolerance shaft_fit = size(shaft.sides, fit: "h11")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame arm = place(origin: [-340 mm, -313.5 mm, 737.5 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

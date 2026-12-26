@@ -1,0 +1,12 @@
+partdown 3
+part "Upper anchor spacer" {
+  material "1018 steel"
+  color "#8f959b"
+  made by turn then coat
+  or made by saw then drill
+  // From the hub to the pillar's sheet; it passes through the hole in the trim.
+  sketch bush_s on xy { o = circle(d: 22 mm) - circle(d: 10.5 mm) }
+  use connection = part("belt_anchor_upper.part")
+  bush = extrude(bush_s, connection.bush_length + connection.plate_place)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

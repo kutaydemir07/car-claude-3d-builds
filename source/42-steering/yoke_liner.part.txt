@@ -1,0 +1,13 @@
+partdown 3
+part "Pressure pad liner" {
+  material "PTFE" (density: 2200 kg/m3)
+  color "#5a5d3c"
+  made by mold
+  or made by cut, material "PTFE" (density: 2200 kg/m3)
+  param sheet_thickness = 0.7 mm in 0.5..0.75 mm "Liner thickness"
+  sketch k_s on yz(-11 mm) { o = (circle(r: 13.05 mm + sheet_thickness) - circle(r: 13.05 mm)) & rect(25 mm, 9 mm, center: [0, 10 mm]) }
+  covering = extrude(k_s, 22 mm)
+  sketch c_s on xy(2 mm) { o = circle(r: 14.2 mm) }
+  limit_stop = cut(c_s, outside: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Air filter shelf" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 0.7 kg
+  param sheet_thickness = 2.8 mm in 1.68..4.48 mm "Material thickness"
+  param thickness_2 = 2.9 mm in 1.74..4.64 mm "Second thickness"
+  sketch shelf_s on xy(427 mm) { o = rect(99.3 mm, 146 mm, center: [387.65 mm, -1795 mm], corner: 10 mm) - circle(d: 8.4 mm, center: [356 mm, -1846 mm]) - circle(d: 8.4 mm, center: [412 mm, -1846 mm]) - circle(d: 8.4 mm, center: [384 mm, -1746 mm]) }
+  shelf = extrude(shelf_s, sheet_thickness)
+  sketch flange_s on yz(434.4 mm) { o = rect(130 mm, 49 mm, center: [-1795 mm, 404.5 mm], corner: 6 mm) }
+  flange_plate = extrude(flange_s, thickness_2)
+  r = fillet(edges(shelf, flange_plate, concave), 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

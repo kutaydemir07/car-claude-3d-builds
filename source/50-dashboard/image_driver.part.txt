@@ -1,0 +1,23 @@
+partdown 3
+part "Instrument display picture" {
+  material "PET film" (density: 1380 kg/m3)
+  color "#dfe9ee"
+  made by "printing"
+  or made by "printing"
+  // Sample picture at start-up: speed, revs, gear and fuel.
+  sketch stripe_s on xy(-0.2 mm) {
+  left_spring = circle(d: 76 mm, center: [-96 mm, 0]) - circle(d: 71 mm, center: [-96 mm, 0]) - polygon([[-96 mm, 0], [-160 mm, -60 mm], [-32 mm, -60 mm]])
+  right_spring = circle(d: 76 mm, center: [96 mm, 0]) - circle(d: 71 mm, center: [96 mm, 0]) - polygon([[96 mm, 0], [32 mm, -60 mm], [160 mm, -60 mm]])
+  left_stripe = move(turn(spin(rect(5 mm, 1 mm, center: [32 mm, 0]), count: 9, step: -33.75 deg), 225 deg), by: [-96 mm, 0])
+  right_stripe = move(turn(spin(rect(5 mm, 1 mm, center: [32 mm, 0]), count: 7, step: -45 deg), 225 deg), by: [96 mm, 0])
+  speed = text("0", height: 26 mm, font: bold, at: [0, -2 mm], align: center)
+  unit_text = text("km/h", height: 6 mm, font: sans, at: [0, -16 mm], align: center)
+  gear_number = text("N", height: 15 mm, font: bold, at: [-96 mm, -7 mm], align: center)
+  revs = text("x1000", height: 4 mm, font: sans, at: [-96 mm, -27 mm], align: center)
+  fuel = text("100 %", height: 9 mm, font: bold, at: [96 mm, -4 mm], align: center)
+  fuel_name = text("FUEL", height: 4 mm, font: sans, at: [96 mm, -27 mm], align: center)
+  stripe = rect(120 mm, 1.6 mm, center: [0, -31 mm], corner: 0.7 mm)
+  }
+  picture = extrude(stripe_s, 0.25 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

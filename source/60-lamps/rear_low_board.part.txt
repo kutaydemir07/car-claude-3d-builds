@@ -1,0 +1,22 @@
+partdown 3
+part "Reversing and fog LED board" {
+  material "Copper cable" (density: 3500 kg/m3)
+  color "#e8ecef"
+  bought
+  designation "LED board, 4 white and 4 red"
+  mass 0.02 kg
+  param wall_thickness = 1.4 mm in 1.12..1.75 mm "Material thickness"
+  param part_thickness = 3.2 mm in 2.56..4 mm "Thickness"
+  param round_diameter = 3.6 mm in 2.88..4.5 mm "Diameter"
+  board = skin([
+    [[474.6 mm, 2254.909 mm, 421.4 mm], [488.45 mm, 2252.799 mm, 421.4 mm], [502.3 mm, 2250.61 mm, 421.4 mm], [516.15 mm, 2248.339 mm, 421.4 mm], [530 mm, 2245.987 mm, 421.4 mm], [543.85 mm, 2243.55 mm, 421.4 mm], [557.7 mm, 2241.028 mm, 421.4 mm], [571.55 mm, 2238.418 mm, 421.4 mm], [585.4 mm, 2235.718 mm, 421.4 mm]],
+    [[474.6 mm, 2256.594 mm, 430 mm], [488.45 mm, 2254.484 mm, 430 mm], [502.3 mm, 2252.295 mm, 430 mm], [516.15 mm, 2250.025 mm, 430 mm], [530 mm, 2247.672 mm, 430 mm], [543.85 mm, 2245.235 mm, 430 mm], [557.7 mm, 2242.713 mm, 430 mm], [571.55 mm, 2240.103 mm, 430 mm], [585.4 mm, 2237.403 mm, 430 mm]],
+    [[474.6 mm, 2258.119 mm, 438.6 mm], [488.45 mm, 2256.009 mm, 438.6 mm], [502.3 mm, 2253.82 mm, 438.6 mm], [516.15 mm, 2251.55 mm, 438.6 mm], [530 mm, 2249.197 mm, 438.6 mm], [543.85 mm, 2246.761 mm, 438.6 mm], [557.7 mm, 2244.238 mm, 438.6 mm], [571.55 mm, 2241.628 mm, 438.6 mm], [585.4 mm, 2238.928 mm, 438.6 mm]]
+  ], thick: wall_thickness, side: both)
+  sketch partition_share_s on xz(-2200 mm) { o = rect(4 mm, 26 mm, center: [530 mm, 437 mm]) }
+  partition_share = cut(partition_share_s, depth: 110 mm)
+  sketch l_s on xy(428.4 mm) { o = repeat(circle(d: round_diameter), at: [[482 mm, 2256.876 mm], [494 mm, 2255.016 mm], [506 mm, 2253.096 mm], [518 mm, 2251.115 mm], [542 mm, 2246.966 mm], [554 mm, 2244.795 mm], [566 mm, 2242.559 mm], [578 mm, 2240.257 mm]]) }
+  leds = extrude(l_s, part_thickness)
+  color leds "#f6e9a8"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

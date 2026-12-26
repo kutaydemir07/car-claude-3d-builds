@@ -1,0 +1,24 @@
+partdown 3
+part "Climate knob" {
+  material "ABS"
+  color "#33363a"
+  made by injection_mold
+  or made by print, material "ABS"
+  param shaft_length = 20 mm in 8..60 mm "Shaft length"
+  param shaft_d = 6 mm in 5..8 mm "Shaft diameter"
+  sketch button_s on xy { o = circle(d: 30 mm) }
+  button = extrude(button_s, 5 mm, draft: 4 deg)
+  sketch hold_s on xy(4 mm) { o = rect(26 mm, 8 mm, corner: 3 mm) }
+  // Bump to hold with the fingers.
+  hold = extrude(hold_s, 11 mm, draft: 4 deg)
+  passage = fillet(edges(button, hold, concave), 0.8 mm)
+  sketch mark_s on xy(14.8 mm) { o = rect(8 mm, 1.4 mm, center: [7 mm, 0]) }
+  mark = extrude(mark_s, 0.5 mm)
+  color mark "#eceae4"
+  sketch shaft_s on xy(0.5 mm) { o = circle(d: shaft_d) }
+  // Shaft that turns the spool or the switch behind it.
+  shaft = extrude(shaft_s, shaft_length + 0.5 mm, down: true)
+  tolerance shaft_fit = size(shaft.sides, fit: "h9")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame roller = place(origin: [0, 0, -49.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,29 @@
+partdown 3
+part "Middle silencer shell" {
+  material "304 stainless"
+  color "#b9bbbd"
+  made by saw then bend then weld
+  or made by form then weld, material "1018 steel"
+  use front_tube = part("ex_downpipe.part")
+  param width = 150 mm in 140..156 mm "Shell width"
+  param load_place = 71.4 mm in 71..76 mm "Shell height"
+  param sheet_thickness = 1.5 mm in 1.2..2 mm "Sheet thickness"
+  sketch body_s on xz(-140 mm) { o = rect(width, load_place, center: [-250 mm, 163.2 mm], corner: 34.7 mm) }
+  body = extrude(body_s, 330 mm)
+  // Rods that pass through the rubber hangers.
+  rod_a = tube(along: [[-315 mm, -160 mm, 150 mm], [-355 mm, -160 mm, 150 mm]], d: 10 mm)
+  rod_b = tube(along: [[-315 mm, 112 mm, 150 mm], [-355 mm, 112 mm, 150 mm]], d: 10 mm)
+  tube_passage = cut(along: [[-250 mm, -200 mm, 172 mm], [-250 mm, 150 mm, 172 mm]], d: front_tube.tube_d + 0.1 mm)
+  sketch inner_s on xz(188.5 mm) { o = rect(width - 2 * sheet_thickness, load_place - 2 * sheet_thickness, center: [-250 mm, 163.2 mm], corner: 33.2 mm) }
+  inner_part = cut(inner_s, depth: 327 mm)
+  // Folded end seams and beads.
+  sketch seam_a_s on xz(181 mm) { o = rect(width + 4.4 mm, load_place + 4.4 mm, center: [-250 mm, 163.2 mm], corner: 36.9 mm) - rect(width - 1 mm, load_place - 1 mm, center: [-250 mm, 163.2 mm], corner: 34.2 mm) }
+  seam_a = extrude(seam_a_s, 7 mm)
+  sketch seam_b_s on xz(-138 mm) { o = rect(width + 4.4 mm, load_place + 4.4 mm, center: [-250 mm, 163.2 mm], corner: 36.9 mm) - rect(width - 1 mm, load_place - 1 mm, center: [-250 mm, 163.2 mm], corner: 34.2 mm) }
+  seam_b = extrude(seam_b_s, 7 mm)
+  sketch channel_a_s on xz(84 mm) { o = rect(width + 3.2 mm, load_place + 3.2 mm, center: [-250 mm, 163.2 mm], corner: 36.3 mm) - rect(width - 1 mm, load_place - 1 mm, center: [-250 mm, 163.2 mm], corner: 34.2 mm) }
+  channel_a = extrude(channel_a_s, 6 mm)
+  sketch channel_b_s on xz(-40 mm) { o = rect(width + 3.2 mm, load_place + 3.2 mm, center: [-250 mm, 163.2 mm], corner: 36.3 mm) - rect(width - 1 mm, load_place - 1 mm, center: [-250 mm, 163.2 mm], corner: 34.2 mm) }
+  channel_b = extrude(channel_b_s, 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

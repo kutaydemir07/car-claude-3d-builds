@@ -1,0 +1,19 @@
+partdown 3
+part "Jack thrust trunnion" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param shaft_d = 10 mm in 9..10.1 mm "Shaft diameter"
+  sketch g_s on yz(-10 mm) { o = rect(20.4 mm, 20 mm, corner: 2 mm) }
+  body = extrude(g_s, 20 mm)
+  shaft = tube(along: [[0, -21 mm, 0], [0, 21 mm, 0]], d: shaft_d)
+  sketch s_s on xz(19.1 mm) { o = circle(d: 14 mm) }
+  head = extrude(s_s, 1.8 mm)
+  sketch s2_s on xz(-20.9 mm) { o = circle(d: 14 mm) }
+  head_2 = extrude(s2_s, 1.8 mm)
+  screw_hole = cut(along: [[-14 mm, 0, 0], [14 mm, 0, 0]], d: 12.2 mm)
+  frame axis_b = place(origin: [0, 0, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  frame axis_reversed = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame screw = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Steering lock bolt" {
+  material "20MnCr5 steel" (density: 7850 kg/m3)
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine, material "20MnCr5 steel" (density: 7850 kg/m3)
+  param width = 10 mm in 8..12 mm "Bolt tongue width"
+  // Bolt that enters the column ring, and the ball-ended pin that runs in the cylinder's groove.
+  sketch d_s on xy(-41 mm) { o = rect(6 mm, width) }
+  tongue = extrude(d_s, 26.65 mm)
+  pin = tube(along: [[-2 mm, 0, -38 mm], [-10.5 mm, 0, -38 mm]], d: 2.4 mm)
+  sketch k_s on xz { o = path([-10.5 mm, -40 mm], arc([-10.5 mm, -36 mm], through: [-8.5 mm, -38 mm])) }
+  sphere = revolve(k_s, axis: y, at: -10.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Clutch push rod" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  param part_thickness = 6 mm in 4.8..7.5 mm "Thickness"
+  param round_diameter = 12 mm in 9.6..15 mm "Diameter"
+  sketch sphere_s on xy(612 mm) { o = path([420 mm, -656 mm], arc([420 mm, -644 mm], through: [426 mm, -650 mm])) }
+  sphere = revolve(sphere_s, axis: y, at: 420 mm)
+  rod = tube(along: [[420 mm, -648 mm, 612 mm], [420 mm, -573 mm, 612 mm]], d: 8 mm)
+  sketch lock_nut_s on xz(573 mm) { o = move(ngon(6, across: 13 mm), by: [420 mm, 612 mm]) }
+  lock_nut = extrude(lock_nut_s, part_thickness)
+  sketch fork_s on xy(605 mm) { o = rect(15.4 mm, 31 mm, center: [420 mm, -558.5 mm], corner: 2 mm) - rect(8.4 mm, 37 mm, center: [420 mm, -550.5 mm]) }
+  fork = extrude(fork_s, 14 mm)
+  pin = tube(along: [[409.8 mm, -552 mm, 612 mm], [430.2 mm, -552 mm, 612 mm]], d: 8 mm)
+  sketch pin_head_s on yz(407.8 mm) { o = circle(d: round_diameter, center: [-552 mm, 612 mm]) }
+  pin_head = extrude(pin_head_s, 4.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame sphere_m = place(origin: [420 mm, -650 mm, 612 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame eye = place(origin: [420 mm, -552 mm, 612 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

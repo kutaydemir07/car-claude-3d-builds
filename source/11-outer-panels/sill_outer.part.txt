@@ -1,0 +1,14 @@
+partdown 3
+part "Outer sill panel" {
+  material "1018 steel"
+  color "#6e1019"
+  made by stamp then weld then coat
+  or made by stamp then coat, material "6061-T6"
+  param sheet = 2 mm in 1.2..3.0 mm "Material thickness"
+  // Outer face: one B-spline surface of continuous curvature, taken from the master surface shared by the whole car.
+  skin_face = import("surface_sill_outer.step", thick: sheet, side: inside)
+  sketch edge_s on yz { o = rect(1228 mm, 67.5 mm, center: [96 mm, 250.25 mm]) }
+  // The edge is cut along the joint line shared with the next part.
+  edge_part = cut(edge_s, outside: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

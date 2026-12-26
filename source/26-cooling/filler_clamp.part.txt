@@ -1,0 +1,15 @@
+partdown 3
+part "Hose clamp" {
+  material "304 stainless"
+  color "#c2c5c9"
+  bought
+  designation "DIN 3017 {diameter:mm}"
+  param diameter = 56 mm in 12..90 mm "Inner diameter"
+  sketch ring_s on xy(-4.5 mm) { o = circle(d: diameter + 1.6 mm) - circle(d: diameter + 0.06 mm) }
+  ring_body = extrude(ring_s, 9 mm)
+  sketch box_s on xy(-5 mm) { o = rect(14 mm, 6 mm, center: [0, diameter / 2 + 3.4 mm], corner: 1 mm) }
+  box = extrude(box_s, 10 mm)
+  sketch screw_s on yz(5 mm) { o = circle(d: 5 mm, center: [diameter / 2 + 3.4 mm, 0]) }
+  screw = extrude(screw_s, 8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

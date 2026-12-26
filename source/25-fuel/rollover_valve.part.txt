@@ -1,0 +1,20 @@
+partdown 3
+part "Rollover valve" {
+  material "PA12"
+  color "#e3e1d8"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param diameter = 30 mm in 26..34 mm "Valve diameter"
+  param length = 36 mm in 34..38 mm "Valve length"
+  sketch body_s on xy(378 mm) { o = circle(d: diameter, center: [131 mm, 1780 mm]) }
+  body = extrude(body_s, length)
+  edge_part = fillet(edges(body.end), 2 mm)
+  sketch neck_s on yz(105.4 mm) { o = circle(d: 6.8 mm, center: [1780 mm, 402 mm]) }
+  neck = extrude(neck_s, 14.6 mm)
+  sketch inner_mouth_s on xy(382 mm) { o = repeat(circle(d: 4 mm), at: [[125 mm, 1780 mm], [137 mm, 1780 mm], [131 mm, 1774 mm], [131 mm, 1786 mm]]) }
+  inner_mouth = cut(inner_mouth_s, depth: 5 mm)
+  channel = cut(along: [[131 mm, 1780 mm, 396 mm], [131 mm, 1780 mm, 402 mm], [104 mm, 1780 mm, 402 mm]], d: 4 mm, bend: 3 mm)
+  sketch inner_s on xy(398 mm) { o = circle(d: 20 mm, center: [131 mm, 1780 mm]) }
+  inner_part = cut(inner_s, depth: 17 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Master cylinder to ABS pipe front circuit" {
+  material "1018 steel"
+  color "#9aa0a6"
+  made by bend then form
+  param tube_diameter = 5 mm in 4..6.3 mm "Pipe outer diameter"
+  param inner_diameter = 3 mm in 2.4..3.8 mm "Pipe inner diameter"
+  param switch = 11 mm in 8.8..13.8 mm "Union width across flats"
+  stripe = tube(along: [[311 mm, -908 mm, 735 mm], [283 mm, -908 mm, 735 mm], [283 mm, -908 mm, 668 mm], [387 mm, -979 mm, 668 mm], [387 mm, -979 mm, 576 mm]], d: tube_diameter, bend: 12 mm)
+  sketch nut0_s on yz(294 mm) { o = move(ngon(6, across: switch), by: [-908 mm, 735 mm]) }
+  nut0 = extrude(nut0_s, 8.5 mm)
+  sketch nut1_s on xy(590.5 mm) { o = move(ngon(6, across: switch), by: [387 mm, -979 mm]) }
+  nut1 = extrude(nut1_s, 8.5 mm)
+  sketch outer0_s on yz(302 mm) { o = circle(d: 10 mm, center: [-908 mm, 735 mm]) }
+  outer0 = extrude(outer0_s, 9 mm)
+  sketch outer1_s on xy(577 mm) { o = circle(d: 10 mm, center: [387 mm, -979 mm]) }
+  outer1 = extrude(outer1_s, 14 mm)
+  inner_part = cut(along: [[313 mm, -908 mm, 735 mm], [283 mm, -908 mm, 735 mm], [283 mm, -908 mm, 668 mm], [387 mm, -979 mm, 668 mm], [387 mm, -979 mm, 574 mm]], d: inner_diameter, bend: 12 mm)
+  color nut0 "#b8923f"
+  color nut1 "#b8923f"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

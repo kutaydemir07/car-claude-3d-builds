@@ -1,0 +1,15 @@
+partdown 3
+part "Trim clip" {
+  material "PA12"
+  color "#e7e4da"
+  made by injection_mold
+  or made by print, material "PETG"
+  param neck = 2.8 mm in 2.1..30 mm "Distance from trim to sheet"
+  param sheet = 3 mm in 1..4 mm "Thickness of the sheet it passes"
+  param hole_cut = 8 mm in 6..10 mm "Hole in the sheet"
+  let r = hole_cut / 2
+  // Z axis towards the sheet; the origin is the back face of the trim.
+  sketch profile on xz { o = polygon([[0, 0], [7 mm, 0], [7 mm, 1.1 mm], [4 mm, 1.1 mm], [4 mm, neck - 0.9 mm], [6.4 mm, neck - 1.2 mm], [6.4 mm, neck - 0.2 mm], [r - 0.4 mm, neck - 0.2 mm], [r - 0.4 mm, neck + sheet + 0.3 mm], [r + 0.5 mm, neck + sheet + 0.8 mm], [r - 0.7 mm, neck + sheet + 3 mm], [r + 0.3 mm, neck + sheet + 3.5 mm], [r - 1.2 mm, neck + sheet + 5.8 mm], [1 mm, neck + sheet + 8 mm], [0, neck + sheet + 8 mm]]) }
+  clip = revolve(profile, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

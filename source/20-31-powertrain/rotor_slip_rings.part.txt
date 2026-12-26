@@ -1,0 +1,16 @@
+partdown 3
+part "Rotor slip rings" {
+  material "Copper" (density: 8940 kg/m3)
+  color "#c07a3c"
+  made by turn
+  or made by machine, material "360 brass"
+  param outer_diameter = 18.4 mm in 16.2..20.6 mm "Outer diameter"
+  // Two copper rings with an insulator between them.
+  sketch bush_s on xz { o = polygon([[8.55 mm, 63 mm], [outer_diameter / 2, 63 mm], [outer_diameter / 2, 78 mm], [8.55 mm, 78 mm]]) }
+  bush = revolve(bush_s, axis: y)
+  sketch ring_1_s on xz { o = polygon([[8.9 mm, 65 mm], [11 mm, 65 mm], [11 mm, 69.5 mm], [8.9 mm, 69.5 mm]], corner: 0.2 mm) }
+  ring_1 = revolve(ring_1_s, axis: y)
+  sketch ring_2_s on xz { o = polygon([[8.9 mm, 72 mm], [11 mm, 72 mm], [11 mm, 76.5 mm], [8.9 mm, 76.5 mm]], corner: 0.2 mm) }
+  ring_2 = revolve(ring_2_s, axis: y)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

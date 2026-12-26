@@ -1,0 +1,10 @@
+partdown 3
+part "Servo air filter" {
+  material "Needle felt" (density: 250 kg/m3)
+  color "#6b675e"
+  made by cut
+  param outer_diameter = 49.8 mm in 39.84..62.25 mm "Outer diameter"
+  sketch seal_s on xy(735 mm) { o = polygon([[345.4 mm, -643.6 mm], [330 mm + outer_diameter / 2, -643.6 mm], [330 mm + outer_diameter / 2, -650 mm], [345.4 mm, -650 mm]], corner: [0.5 mm, 0.5 mm, 0.5 mm, 0.5 mm]) }
+  seal = revolve(seal_s, axis: y, at: 330 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Grab handle foot" {
+  material "PA12"
+  color "#cfc7b8"
+  made by injection_mold
+  or made by cast, material "Zinc alloy" (density: 6600 kg/m3)
+  use arm = part("grab_handle.part")
+  sketch base_s on xy { o = rect(34 mm, 30 mm, corner: 7 mm) - circle(d: 6.6 mm, center: [0, 9.5 mm]) }
+  base = extrude(base_s, 3 mm)
+  sketch lug_s on yz(-10.2 mm) { o = circle(d: 10 mm, center: [0, 10 mm]) + polygon([[-8 mm, 1 mm], [8 mm, 1 mm], [4.6 mm, 11 mm], [-4.6 mm, 11 mm]]) }
+  // Lugs that carry the pin on both sides.
+  lug_1 = extrude(lug_s, 3 mm, down: true)
+  sketch lug2_s on yz(10.2 mm) { o = circle(d: 10 mm, center: [0, 10 mm]) + polygon([[-8 mm, 1 mm], [8 mm, 1 mm], [4.6 mm, 11 mm], [-4.6 mm, 11 mm]]) }
+  lug_2 = extrude(lug2_s, 3 mm)
+  sketch pin_s on yz { o = circle(d: arm.pin_d, center: [0, 10 mm]) }
+  pin = cut(pin_s)
+  tolerance pin_fit = size(pin.walls, fit: "N8")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Side vent duct" {
+  material "Polypropylene" (density: 1040 kg/m3)
+  color "#2a2c2f"
+  made by "blow molding" then cut
+  or made by print, material "ABS"
+  sketch head_s on yz(574.2 mm) { o = rect(28 mm, 24 mm, center: [-556.5 mm, 826 mm], corner: 6 mm) }
+  // Arm that turns from the end of the defroster duct to the side vent.
+  elbow = sweep(head_s, along: [[574.2 mm, -556.5 mm, 826 mm], [598 mm, -556.5 mm, 826 mm], [598 mm, -440 mm, 826 mm]], bend: 15 mm)
+  sketch a on xz(440 mm) { o = rect(28 mm, 24 mm, center: [598 mm, 826 mm], corner: 6 mm) }
+  sketch b on xz(396 mm) { o = rect(56 mm, 28 mm, center: [598 mm, 817 mm], corner: 6 mm) }
+  sketch c on xz(336.2 mm) { o = rect(96 mm, 36 mm, center: [598 mm, 785 mm], corner: 4 mm) }
+  mouth = loft([a, b, c])
+  sketch head_inner on yz(573 mm) { o = rect(24 mm, 20 mm, center: [-556.5 mm, 826 mm], corner: 4 mm) }
+  elbow_inner = cut(head_inner, along: [[573 mm, -556.5 mm, 826 mm], [598 mm, -556.5 mm, 826 mm], [598 mm, -436 mm, 826 mm]], bend: 15 mm)
+  sketch ia on xz(436 mm) { o = rect(24 mm, 20 mm, center: [598 mm, 826 mm], corner: 4 mm) }
+  sketch ib on xz(396 mm) { o = rect(52 mm, 24 mm, center: [598 mm, 817 mm], corner: 4 mm) }
+  sketch inner_part on xz(336 mm) { o = rect(91 mm, 31 mm, center: [598 mm, 785 mm], corner: 3 mm) }
+  mouth_inner = cut(loft: [ia, ib, inner_part])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,32 @@
+partdown 3
+part "Tyre 215-40 R18" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1b1c1e"
+  bought
+  designation "215/40 R18"
+  param outer_r = 316 mm in 312..318 mm "Outer radius"
+  param tread_depth = 7.4 mm in 6..8 mm "Tread depth"
+  param notch: count = 60 in 40..72 "Number of tread blocks round the tyre"
+  // Beads, side walls and tread in one section.
+  sketch rubber_s on xy { o = polygon([[-76 mm, 231.6 mm], [-93.8 mm, 231.6 mm], [-93.8 mm, 243.5 mm], [-97.5 mm, 246 mm], [-98 mm, 250.5 mm], [-102.5 mm, 262 mm], [-102 mm, 288 mm], [-90 mm, 309 mm], [-70 mm, 315 mm], [-35 mm, outer_r], [35 mm, outer_r], [70 mm, 315 mm], [90 mm, 309 mm], [102 mm, 288 mm], [102.5 mm, 262 mm], [98 mm, 250.5 mm], [97.5 mm, 246 mm], [93.8 mm, 243.5 mm], [93.8 mm, 231.6 mm], [76 mm, 231.6 mm], [84 mm, 256 mm], [84 mm, 284 mm], [64 mm, 301 mm], [-64 mm, 301 mm], [-84 mm, 284 mm], [-84 mm, 256 mm]], corner: [1 mm, 1 mm, 1.5 mm, 1 mm, 1.5 mm, 12 mm, 14 mm, 9 mm, 8 mm, 20 mm, 20 mm, 8 mm, 9 mm, 14 mm, 12 mm, 1.5 mm, 1 mm, 1.5 mm, 1 mm, 1 mm, 10 mm, 12 mm, 10 mm, 10 mm, 12 mm, 10 mm]) }
+  rubber = revolve(rubber_s, axis: x)
+  // Four rain grooves.
+  sketch groove_s on xy { o = repeat(polygon([[-3.4 mm, outer_r - tread_depth], [3.4 mm, outer_r - tread_depth], [5 mm, outer_r + 2 mm], [-5 mm, outer_r + 2 mm]], corner: [1 mm, 1 mm, 0, 0]), at: [[-50 mm, 0], [-18 mm, 0], [18 mm, 0], [50 mm, 0]]) }
+  groove = cut(groove_s, axis: x)
+  // Shoulder grooves and fine sipes in the ribs.
+  sketch shoulder_s on yz(104 mm) { o = spin(rect(16 mm, 4.6 mm, center: [outer_r - 0.6 mm, 0]), count: notch) }
+  shoulder_face = cut(shoulder_s, depth: 44 mm)
+  sketch shoulder2_s on yz(-60 mm) { o = turn(spin(rect(16 mm, 4.6 mm, center: [outer_r - 0.6 mm, 0]), count: notch), 3 deg) }
+  shoulder2 = cut(shoulder2_s, depth: 44 mm)
+  sketch middle_s on yz(10 mm) { o = turn(spin(rect(12 mm, 1.4 mm, center: [outer_r + 0.6 mm, 0]), count: notch), 1.5 deg) }
+  middle_b = cut(middle_s, depth: 20 mm)
+  sketch middle_b_s on yz(46 mm) { o = turn(spin(rect(12 mm, 1.8 mm, center: [outer_r + 0.6 mm, 0]), count: notch), 4 deg) }
+  middle = cut(middle_b_s, depth: 24 mm)
+  sketch middle2_s on yz(-22 mm) { o = turn(spin(rect(12 mm, 1.8 mm, center: [outer_r + 0.6 mm, 0]), count: notch), 5.5 deg) }
+  middle2 = cut(middle2_s, depth: 24 mm)
+  // Places of the steel belt and the bead wires inside the rubber.
+  sketch embedded_s on xy { o = rect(128 mm, 1.8 mm, center: [0, 304.4 mm]) + circle(r: 3.2 mm, center: [86.6 mm, 238.4 mm]) + circle(r: 3.2 mm, center: [-86.6 mm, 238.4 mm]) }
+  embedded = cut(embedded_s, axis: x)
+  frame o = place(origin: [-740 mm, 1300 mm, -316 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Top mount stud M8" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "M8 press-in stud"
+  param depth = 30 mm in 24..37.5 mm "Depth"
+  param round_diameter = 8 mm in 6.4..10 mm "Diameter"
+  sketch stud_s on xy(-8 mm) { o = circle(d: round_diameter, center: [0, 0]) }
+  stud = extrude(stud_s, depth)
+  end_piece = chamfer(edges(stud.end), 1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

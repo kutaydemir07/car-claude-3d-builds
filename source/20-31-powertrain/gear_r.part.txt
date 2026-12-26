@@ -1,0 +1,17 @@
+partdown 3
+part "Reverse gear" {
+  material "20MnCr5 steel" (density: 7850 kg/m3)
+  color "#a3a6aa"
+  made by forge then machine then heat_treat
+  or made by machine, material "20MnCr5 steel" (density: 7850 kg/m3)
+  use hub = part("synchro_hub.part")
+  param width = 18 mm in 14..20 mm "Face width"
+  param hole_d = 40.1 mm in 38..42 mm "Needle bearing diameter"
+  use data = part("layshaft.part")
+  sketch gear_s on xz(638 mm) { o = gear(data.zr_outlet, module: data.gear_module, pressure_angle: data.angle_return, backlash: data.clear_gap) - circle(d: hole_d) }
+  gear_body = extrude(gear_s, width)
+  // Locking teeth over which the synchro sleeve slides.
+  sketch lock_s on xz(628 mm) { o = circle(d: hub.spline_d) + spin(rect(4 mm, 3 mm, center: [32.6 mm, 0]), count: 24) - circle(d: hole_d) }
+  lock = extrude(lock_s, 10 mm)
+  frame axis_b = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

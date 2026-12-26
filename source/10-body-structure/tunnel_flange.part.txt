@@ -1,0 +1,18 @@
+partdown 3
+part "Tunnel edge reinforcement" {
+  material "1018 steel"
+  color "#8b9096"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 4 kg
+  param length_reinforcement = 41.4 mm in 35.19..47.61 mm "Reinforcement length"
+  param hole_1 = 10.4 mm in 9.36..11.96 mm "Hole diameter"
+  // The gearbox crossmember bolts to this face.
+  sketch t_s on xy(206 mm) { o = polygon([[136 mm, -606 mm], [161.8 mm, -606 mm], [161.8 mm, 752 mm], [108 mm, 752 mm]]) }
+  reinforcement = extrude(t_s, length_reinforcement)
+  sketch i_s on xy(245 mm) { o = polygon([[139 mm, -560 mm], [158.8 mm, -560 mm], [158.8 mm, 740 mm], [111.5 mm, 740 mm]]) - rect(80 mm, 60 mm, center: [140 mm, -445 mm]) }
+  inner_part = cut(i_s, depth: 36 mm)
+  sketch outer_m10_s on xy(240 mm) { o = circle(d: hole_1, center: [150 mm, -460 mm]) + circle(d: hole_1, center: [150 mm, -430 mm]) }
+  outer_m10 = cut(outer_m10_s, depth: 40 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

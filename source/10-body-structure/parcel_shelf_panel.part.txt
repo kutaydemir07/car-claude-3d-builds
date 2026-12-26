@@ -1,0 +1,16 @@
+partdown 3
+part "Parcel shelf panel" {
+  material "1018 steel"
+  color "#8b9096"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 2.6 kg
+  param length_sheet = 1200 mm in 1020..1380 mm "Sheet length"
+  sketch sheet_s on yz(-600 mm) { o = round(polygon([[1441.2 mm, 862.2 mm], [1562 mm, 862.2 mm], [1562 mm, 880 mm], [1559.8 mm, 880 mm], [1559.8 mm, 864.4 mm], [1441.2 mm, 864.4 mm]]), 1 mm) }
+  sheet = extrude(sheet_s, length_sheet)
+  sketch bead0_s on xy(866 mm) { o = rect(1120 mm, 18 mm, center: [0, 1475 mm], corner: 8 mm) }
+  bead0 = cut(bead0_s, depth: 2.6 mm)
+  sketch bead1_s on xy(866 mm) { o = rect(1120 mm, 18 mm, center: [0, 1525 mm], corner: 8 mm) }
+  bead1 = cut(bead1_s, depth: 2.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

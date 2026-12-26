@@ -1,0 +1,21 @@
+partdown 3
+assembly "51 Seats and belts" {
+  use front_left = assembly("front_seat.asm")
+  use front_right = assembly("front_seat.asm", mirror: yz)
+  use rear_cushion = part("rear_cushion.part")
+  use rear_wire = part("rear_wire.part")
+  use rear_back = part("rear_back.part")
+  use belt_front_left = assembly("belt_front.asm")
+  use belt_front_right = assembly("belt_front.asm", mirror: yz)
+  use belt_rear_left = assembly("belt_rear.asm")
+  use belt_rear_right = assembly("belt_rear.asm", mirror: yz)
+  joint hold_front_right = fixed(front_left.rail_inner.o, front_right.rail_inner.o, same_way: true)
+  joint hold_rear_cushion = fixed(front_left.rail_inner.o, rear_cushion.o, same_way: true)
+  joint hold_rear_wire = fixed(front_left.rail_inner.o, rear_wire.o, same_way: true)
+  joint hold_rear_back = fixed(front_left.rail_inner.o, rear_back.o, same_way: true)
+  joint hold_k1 = fixed(front_left.rail_inner.o, belt_front_left.roller.o, same_way: true)
+  joint hold_k2 = fixed(front_left.rail_inner.o, belt_front_right.roller.o, same_way: true)
+  joint hold_k3 = fixed(front_left.rail_inner.o, belt_rear_left.belt.o, same_way: true)
+  joint hold_k4 = fixed(front_left.rail_inner.o, belt_rear_right.belt.o, same_way: true)
+  check no_collisions(sweep: [])
+}

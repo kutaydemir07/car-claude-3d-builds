@@ -1,0 +1,12 @@
+partdown 3
+part "Reel ratchet wheel" {
+  material "1018 steel"
+  color "#8f959b"
+  made by "fine blanking" then heat_treat
+  or made by laser then heat_treat
+  let outer_part = formula(a, is: polygon([[14 mm * cos(a), 14 mm * sin(a)], [15.4 mm * cos(a), 15.4 mm * sin(a)], [18.6 mm * cos(a + 1 deg), 18.6 mm * sin(a + 1 deg)], [15.4 mm * cos(a + 18.5 deg), 15.4 mm * sin(a + 18.5 deg)], [14 mm * cos(a + 18.5 deg), 14 mm * sin(a + 18.5 deg)]]))
+  sketch gear_s on xy { o = circle(r: 15.4 mm) + spin(outer_part(5 deg), count: 18) - rect(6.1 mm, 6.1 mm) }
+  // Teeth that lock in one direction.
+  gear_body = extrude(gear_s, 2.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

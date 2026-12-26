@@ -1,0 +1,31 @@
+partdown 3
+part "Column sliding tube" {
+  material "1018 steel"
+  color "#a4a8ad"
+  made by saw then weld then machine
+  or made by machine, material "6061-T6"
+  param outer_d = 40 mm in 38..42 mm "Sliding tube diameter"
+  param stroke_length = 20 mm in 10..24 mm "Reach adjustment"
+  sketch tube_s on xy(-440 mm) { o = circle(d: outer_d) }
+  tube_body = extrude(tube_s, 347 mm)
+  // Slotted guide through which the adjusting bolt passes.
+  sketch runner_s on xy(-268.5 mm) { o = rect(27.6 mm, 23 mm, center: [0, 29.5 mm], corner: 1.5 mm) }
+  runner = extrude(runner_s, 36 mm)
+  sketch runner_inner_s on xy(-230 mm) { o = rect(20.4 mm, 23 mm, center: [0, 33.1 mm]) }
+  runner_inner = cut(runner_inner_s, depth: 40 mm)
+  sketch inner_s on xy(-92 mm) { o = circle(d: 34 mm) }
+  inner_part = cut(inner_s, depth: 349 mm)
+  sketch bearing_place_s on xy(-92 mm) { o = circle(d: 35 mm) }
+  bearing_place = cut(bearing_place_s, depth: 12 mm)
+  sketch slit_s on yz(20 mm) { o = slot(from: [28.5 mm, -242 mm - stroke_length], to: [28.5 mm, -242 mm], width: 8.3 mm) }
+  slit = cut(slit_s, depth: 40 mm)
+  // Window for the lock bolt.
+  sketch window_s on yz(-10 mm) { o = rect(7 mm, 11.4 mm, center: [0, -165 mm]) }
+  window = cut(window_s, depth: 14 mm)
+  frame bearing = place(origin: [0, 0, -104 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat_mirror = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Fit and position tolerances.
+  tolerance upper_bearing = size(bearing_place.walls, fit: "M7")
+  tolerance slip_thread = size(tube_body.near([0, -outer_d / 2, -350 mm]), fit: "f8")
+}

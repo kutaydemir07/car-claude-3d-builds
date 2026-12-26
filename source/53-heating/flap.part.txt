@@ -1,0 +1,21 @@
+partdown 3
+part "Air flap" {
+  material "PA66 GF30" (density: 1370 kg/m3)
+  color "#e7e4da"
+  made by injection_mold
+  or made by stamp then weld, material "1018 steel"
+  param length = 25.6 mm in 20..95 mm "Plate along the shaft"
+  param load_place = 21.6 mm in 15..40 mm "Plate height"
+  param rear = 16 mm in 8..60 mm "Rear shaft length"
+  param end_piece = 22 mm in 10..60 mm "Front shaft length"
+  // The Z axis is the shaft; the plate closes the duct when shut.
+  sketch plate_s on xy(-length / 2) { o = rect(1.8 mm, load_place, corner: 0.8 mm) }
+  plate = extrude(plate_s, length)
+  sketch shaft_s on xy(-rear) { o = circle(d: 4 mm) }
+  shaft = extrude(shaft_s, rear + end_piece)
+  tolerance shaft_fit = size(shaft.sides, fit: "h9")
+  sketch square_s on xy(end_piece) { o = rect(2.8 mm, 2.8 mm) }
+  // Square end that goes into the actuator.
+  square = extrude(square_s, 4.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

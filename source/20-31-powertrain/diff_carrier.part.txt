@@ -1,0 +1,27 @@
+partdown 3
+part "Differential carrier" {
+  material "Grey cast iron" (density: 7200 kg/m3)
+  color "#6f7377"
+  made by cast then machine
+  or made by machine, material "1018 steel"
+  param seat_d = 40 mm in 35..45 mm "Side bearing seat"
+  param pin_d = 14 mm in 12..16 mm "Cross pin"
+  // Rotating carrier for the crown wheel and the small gears.
+  sketch body_s on xy { o = polygon([[-73 mm, 12.7 mm], [-73 mm, seat_d / 2 - 0.02 mm], [-57.8 mm, seat_d / 2 - 0.02 mm], [-57 mm, 25 mm], [-47 mm, 27 mm], [-43 mm, 40.4 mm], [33 mm, 40.4 mm], [33 mm, 62 mm], [40.5 mm, 62 mm], [40.5 mm, 41.5 mm], [47 mm, 30 mm], [57 mm, 25 mm], [57.8 mm, seat_d / 2 - 0.02 mm], [73 mm, seat_d / 2 - 0.02 mm], [73 mm, 12.7 mm]], corner: [0.5 mm, 1 mm, 0.1 mm, 1 mm, 4 mm, 5 mm, 0.1 mm, 1 mm, 2 mm, 6 mm, 6 mm, 1 mm, 0.1 mm, 1 mm, 0.5 mm]) }
+  body = revolve(body_s, axis: x)
+  sketch inner_s on xy { o = polygon([[-31 mm, 0], [-31 mm, 24 mm], [-22 mm, 31 mm], [22 mm, 31 mm], [31 mm, 24 mm], [31 mm, 0]], corner: [0, 4 mm, 4 mm, 4 mm, 4 mm, 0]) }
+  inner_part = cut(inner_s, axis: x)
+  sketch window_s on xz(50 mm) { o = rect(38 mm, 40 mm, corner: 8 mm) }
+  // Windows through which the gears are fitted.
+  window = cut(window_s, depth: 100 mm)
+  sketch pin_s on xy(45 mm) { o = circle(d: pin_d + 0.05 mm) }
+  pin = cut(pin_s, depth: 90 mm)
+  hole_cut = hole(body.right.near([40.5 mm, 52 mm, 0]), at: [[40.5 mm, 52 mm, 0], [40.5 mm, 36.77 mm, 36.77 mm], [40.5 mm, 0, 52 mm], [40.5 mm, -36.77 mm, 36.77 mm], [40.5 mm, -52 mm, 0], [40.5 mm, -36.77 mm, -36.77 mm], [40.5 mm, 0, -52 mm], [40.5 mm, 36.77 mm, -36.77 mm]], d: 8.4 mm)
+  frame bolt = axis(hole_cut, at: body.right.near([40.5 mm, 52 mm, 0]))
+  frame axis_b = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, -1300 mm, -316 mm], z: [0, 0, 1], x: [0, 1, 0])
+  // Fit and position tolerances.
+  tolerance left_seat = size(body.near([-65 mm, seat_d / 2 - 0.02 mm, 0]), fit: "m6")
+  tolerance right_seat = size(body.near([65 mm, seat_d / 2 - 0.02 mm, 0]), fit: "m6")
+  tolerance pin_hole = size(pin.walls, fit: "H7")
+}

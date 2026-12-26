@@ -1,0 +1,15 @@
+partdown 3
+part "Exhaust rubber hanger" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#26282a"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param hole_d = 10.4 mm in 10..11 mm "Rod hole"
+  param part_thickness = 16 mm in 12..20 mm "Rubber thickness"
+  sketch body_s on xy(-part_thickness / 2) { o = round(circle(d: 28 mm) + circle(d: 28 mm, center: [0, 36 mm]) + rect(20 mm, 36 mm, center: [0, 18 mm]), 4 mm) - circle(d: hole_d) - circle(d: hole_d, center: [0, 36 mm]) - slot(from: [0, 13 mm], to: [0, 23 mm], width: 8 mm) }
+  // Rubber ring that hangs the silencer on the body.
+  body = extrude(body_s, part_thickness)
+  edge_part = fillet(edges(body.end) + edges(body.start), 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame upper = place(origin: [0, 36 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

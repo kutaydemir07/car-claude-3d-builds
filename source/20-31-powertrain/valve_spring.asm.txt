@@ -1,0 +1,28 @@
+partdown 3
+assembly "Valve spring" {
+  param length = 40 mm in 30..44 mm "Length"
+  use lower = part("valve_spring_end.part")
+  use upper = part("valve_spring_end.part")
+  use coil_1 = part("valve_spring_coil.part")
+  use coil_2 = part("valve_spring_coil.part")
+  use coil_3 = part("valve_spring_coil.part")
+  use coil_4 = part("valve_spring_coil.part")
+  use coil_5 = part("valve_spring_coil.part")
+  use coil_6 = part("valve_spring_coil.part")
+  use coil_7 = part("valve_spring_coil.part")
+  use coil_8 = part("valve_spring_coil.part")
+  use coil_9 = part("valve_spring_coil.part")
+  use coil_10 = part("valve_spring_coil.part")
+  // The length is the place of the upper end. Each coil piece moves by its own share.
+  joint squeeze = prismatic(lower.seat, upper.seat, same_way: true, free: true, at: length - 8.1 mm, offset_b: place(origin: [0, 0, 0], z: [0, 0, 1], x: [0.3090169944, 0.9510565163, 0]))
+  joint share_1 = fixed(lower.seat, coil_1.seat, same_way: true, offset_a: place(origin: [0, 0, 6.1 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint share_2 = prismatic(lower.seat, coil_2.seat, same_way: true, follows: squeeze, ratio: 0.11111, at: 8.88 mm + (length - 40 mm) * 0.11111, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [-0.7289686274, 0.6845471059, 0]))
+  joint share_3 = prismatic(lower.seat, coil_3.seat, same_way: true, follows: squeeze, ratio: 0.22222, at: 11.66 mm + (length - 40 mm) * 0.22222, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [0.0627905195, -0.9980267284, 0]))
+  joint share_4 = prismatic(lower.seat, coil_4.seat, same_way: true, follows: squeeze, ratio: 0.33333, at: 14.44 mm + (length - 40 mm) * 0.33333, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [0.6374239897, 0.7705132428, 0]))
+  joint share_5 = prismatic(lower.seat, coil_5.seat, same_way: true, follows: squeeze, ratio: 0.44444, at: 17.22 mm + (length - 40 mm) * 0.44444, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [-0.9921147013, -0.1253332336, 0]))
+  joint share_6 = prismatic(lower.seat, coil_6.seat, same_way: true, follows: squeeze, ratio: 0.55556, at: 20 mm + (length - 40 mm) * 0.55556, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [0.8090169944, -0.5877852523, 0]))
+  joint share_7 = prismatic(lower.seat, coil_7.seat, same_way: true, follows: squeeze, ratio: 0.66667, at: 22.78 mm + (length - 40 mm) * 0.66667, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [-0.1873813146, 0.9822872507, 0]))
+  joint share_8 = prismatic(lower.seat, coil_8.seat, same_way: true, follows: squeeze, ratio: 0.77778, at: 25.56 mm + (length - 40 mm) * 0.77778, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [-0.535826795, -0.8443279255, 0]))
+  joint share_9 = prismatic(lower.seat, coil_9.seat, same_way: true, follows: squeeze, ratio: 0.88889, at: 28.34 mm + (length - 40 mm) * 0.88889, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [0.9685831611, 0.2486898872, 0]))
+  joint share_10 = prismatic(lower.seat, coil_10.seat, same_way: true, follows: squeeze, ratio: 1.00000, at: 31.12 mm + (length - 40 mm) * 1.00000, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [-0.87630668, 0.4817536741, 0]))
+}

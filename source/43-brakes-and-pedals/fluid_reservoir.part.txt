@@ -1,0 +1,29 @@
+partdown 3
+part "Brake fluid reservoir" {
+  material "ABS"
+  color "#e6e2cf"
+  made by injection_mold
+  or made by print, material "ABS"
+  mass 0.18 kg
+  param depth = 43 mm in 34.4..53.75 mm "Depth"
+  param round_diameter = 10 mm in 8..12.5 mm "Diameter"
+  sketch tank_s on xy(763 mm) { o = round(rect(54 mm, 130 mm, center: [330 mm, -871 mm]), 10 mm) }
+  tank = extrude(tank_s, depth)
+  r_lower = fillet(edges(tank.start, tank.sides), 5 mm)
+  r_upper = fillet(edges(tank.end, tank.sides), 5 mm)
+  sketch ends_s on xy(751 mm) { o = circle(d: round_diameter, center: [330 mm, -826 mm]) + circle(d: round_diameter, center: [330 mm, -892 mm]) }
+  ends = extrude(ends_s, 14 mm)
+  sketch mouth_s on xy(804 mm) { o = circle(d: 38 mm, center: [330 mm, -858 mm]) }
+  mouth = extrude(mouth_s, 10 mm)
+  sketch clutch_end_s on yz(354 mm) { o = circle(d: 9 mm, center: [-870 mm, 774 mm]) }
+  clutch_end = extrude(clutch_end_s, 17 mm)
+  sketch inner_volume_s on xy(802 mm) { o = round(rect(49 mm, 125 mm, center: [330 mm, -871 mm]), 8 mm) }
+  inner_volume = cut(inner_volume_s, depth: 34 mm)
+  sketch clutch_end_hole_s on yz(375 mm) { o = circle(d: 5 mm, center: [-870 mm, 774 mm]) }
+  clutch_end_hole = cut(clutch_end_hole_s, depth: 25 mm)
+  sketch end_holes_s on xy(770 mm) { o = circle(d: 6 mm, center: [330 mm, -826 mm]) + circle(d: 6 mm, center: [330 mm, -892 mm]) }
+  end_holes = cut(end_holes_s, depth: 22 mm)
+  sketch mouth_inside_s on xy(815 mm) { o = circle(d: 32 mm, center: [330 mm, -858 mm]) }
+  mouth_inside = cut(mouth_inside_s, depth: 15 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

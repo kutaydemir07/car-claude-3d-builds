@@ -1,0 +1,18 @@
+partdown 3
+part "Crank chain sprocket 17 teeth" {
+  material "1018 steel"
+  color "#85898f"
+  made by machine
+  or made by turn, material "304 stainless"
+  param hole_diameter = 30 mm in 26..34 mm "Shaft hole"
+  sketch teeth_s on xz(1486.4 mm) { o = circle(r: 28.218 mm, center: [0, 350 mm]) - repeat(circle(r: 3.25 mm), at: [[0, 324.082 mm], [-9.363 mm, 325.832 mm], [-17.461 mm, 330.846 mm], [-23.201 mm, 338.447 mm], [-25.808 mm, 347.609 mm], [-24.929 mm, 357.093 mm], [-20.683 mm, 365.619 mm], [-13.644 mm, 372.036 mm], [-4.763 mm, 375.477 mm], [4.763 mm, 375.477 mm], [13.644 mm, 372.036 mm], [20.683 mm, 365.619 mm], [24.929 mm, 357.093 mm], [25.808 mm, 347.609 mm], [23.201 mm, 338.447 mm], [17.461 mm, 330.846 mm], [9.363 mm, 325.832 mm]]) - (polygon([[3.15 mm, 324.682 mm], [-3.15 mm, 324.682 mm], [-5.05 mm, 320.482 mm], [5.05 mm, 320.482 mm]]) + polygon([[-6.209 mm, 325.253 mm], [-12.083 mm, 327.529 mm], [-15.372 mm, 324.299 mm], [-5.954 mm, 320.651 mm]]) + polygon([[-14.729 mm, 329.167 mm], [-19.385 mm, 333.412 mm], [-23.618 mm, 331.588 mm], [-16.154 mm, 324.783 mm]]) + polygon([[-21.26 mm, 335.895 mm], [-24.068 mm, 341.534 mm], [-28.675 mm, 341.363 mm], [-24.173 mm, 332.322 mm]]) + polygon([[-24.92 mm, 344.527 mm], [-25.501 mm, 350.8 mm], [-29.858 mm, 352.305 mm], [-28.927 mm, 342.248 mm]]) + polygon([[-25.214 mm, 353.899 mm], [-23.49 mm, 359.958 mm], [-27.01 mm, 362.935 mm], [-29.774 mm, 353.221 mm]]) + polygon([[-22.103 mm, 362.744 mm], [-18.306 mm, 367.772 mm], [-20.513 mm, 371.819 mm], [-26.6 mm, 363.759 mm]]) + polygon([[-16.007 mm, 369.868 mm], [-10.65 mm, 373.184 mm], [-11.246 mm, 377.756 mm], [-19.833 mm, 372.439 mm]]) + polygon([[-7.749 mm, 374.309 mm], [-1.556 mm, 375.466 mm], [-0.46 mm, 379.944 mm], [-10.388 mm, 378.088 mm]]) + polygon([[1.556 mm, 375.466 mm], [7.749 mm, 374.309 mm], [10.388 mm, 378.088 mm], [0.46 mm, 379.944 mm]]) + polygon([[10.65 mm, 373.184 mm], [16.007 mm, 369.868 mm], [19.833 mm, 372.439 mm], [11.246 mm, 377.756 mm]]) + polygon([[18.306 mm, 367.772 mm], [22.103 mm, 362.744 mm], [26.6 mm, 363.759 mm], [20.513 mm, 371.819 mm]]) + polygon([[23.49 mm, 359.958 mm], [25.214 mm, 353.899 mm], [29.774 mm, 353.221 mm], [27.01 mm, 362.935 mm]]) + polygon([[25.501 mm, 350.8 mm], [24.92 mm, 344.527 mm], [28.927 mm, 342.248 mm], [29.858 mm, 352.305 mm]]) + polygon([[24.068 mm, 341.534 mm], [21.26 mm, 335.895 mm], [24.173 mm, 332.322 mm], [28.675 mm, 341.363 mm]]) + polygon([[19.385 mm, 333.412 mm], [14.729 mm, 329.167 mm], [16.154 mm, 324.783 mm], [23.618 mm, 331.588 mm]]) + polygon([[12.083 mm, 327.529 mm], [6.209 mm, 325.253 mm], [5.954 mm, 320.651 mm], [15.372 mm, 324.299 mm]])) }
+  teeth = extrude(teeth_s, 5.2 mm)
+  sketch hub_s on xz(1480 mm) { o = circle(d: 41.6 mm, center: [0, 350 mm]) }
+  hub = extrude(hub_s, 18 mm)
+  sketch hole_s on xz(1499 mm) { o = circle(d: hole_diameter, center: [0, 350 mm]) }
+  hole_cut = cut(hole_s, depth: 22 mm)
+  sketch key_seat_s on xz(1499 mm) { o = rect(5.2 mm, 7.5 mm, center: [0, 363.75 mm]) }
+  key_seat = cut(key_seat_s, depth: 22 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  tolerance hole_t = size(hole_cut.walls, fit: "H7")
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Throttle gasket" {
+  material "Gasket fibre" (density: 1500 kg/m3)
+  color "#5b5a52"
+  made by cut
+  or made by laser
+  param part_thickness = 0.8 mm in 0.704..0.896 mm "Thickness"
+  param height = 86 mm in 75.7..96.3 mm "Height"
+  param width = 86 mm in 75.7..96.3 mm "Width"
+  sketch gasket_s on xz(1470 mm) { o = rect(width, height, center: [262 mm, 692 mm], corner: 14 mm) - circle(d: 64.6 mm, center: [262 mm, 692 mm]) - (circle(d: 6.6 mm, center: [228 mm, 658 mm]) + circle(d: 6.6 mm, center: [296 mm, 658 mm]) + circle(d: 6.6 mm, center: [228 mm, 726 mm]) + circle(d: 6.6 mm, center: [296 mm, 726 mm])) }
+  gasket = extrude(gasket_s, part_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

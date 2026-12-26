@@ -1,0 +1,15 @@
+partdown 3
+part "Steering wheel switch set" {
+  material "ABS"
+  color "#141517"
+  made by injection_mold
+  or made by print, material "ABS"
+  param button_n: count = 4 in 3..4 "Number of buttons"
+  sketch t_s on xy(-0.9 mm) { o = rect(39.6 mm, 19.6 mm, corner: 5.8 mm) }
+  base = extrude(t_s, 1.6 mm)
+  // Four separate buttons and the wheel in the middle.
+  sketch d_s on xy(0.6 mm) { o = repeat(rect(8 mm, 7.4 mm, corner: 1.5 mm), at: [[-13 mm, 4.2 mm], [-13 mm, -4.2 mm], [13 mm, 4.2 mm], [13 mm, -4.2 mm]]) + rect(8 mm, 13 mm, corner: 2 mm) }
+  button = extrude(d_s, 3.2 mm)
+  edge_part = fillet(edges(button.end), 0.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

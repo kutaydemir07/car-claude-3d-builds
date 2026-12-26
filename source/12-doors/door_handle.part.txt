@@ -1,0 +1,31 @@
+partdown 3
+part "Flush outer door handle" {
+  material "PA12"
+  color "#7f121b"
+  made by injection_mold then coat
+  or made by print(process: "SLS"), material "PA12"
+  mass 0.16 kg
+  param sheet_thickness = 4 mm in 2.4..6.4 mm "Material thickness"
+  param length_guide = 36.801 mm in 31.28..42.32 mm "Guide length"
+  param length_rod = 4 mm in 3.4..4.6 mm "Rod length"
+  // One surface of continuous curvature, taken from the same master surface as the panels next to it.
+  skin_face = skin([
+    [[841.4939 mm, 494 mm, 777 mm], [841.6111 mm, 494 mm, 767 mm], [841.438 mm, 494 mm, 757 mm], [841.0613 mm, 494 mm, 747 mm], [840.5664 mm, 494 mm, 737 mm]],
+    [[841.8549 mm, 517.5 mm, 777 mm], [841.9491 mm, 517.5 mm, 767 mm], [841.7588 mm, 517.5 mm, 757 mm], [841.3712 mm, 517.5 mm, 747 mm], [840.871 mm, 517.5 mm, 737 mm]],
+    [[842.2292 mm, 541 mm, 777 mm], [842.3002 mm, 541 mm, 767 mm], [842.0927 mm, 541 mm, 757 mm], [841.6942 mm, 541 mm, 747 mm], [841.1889 mm, 541 mm, 737 mm]],
+    [[842.617 mm, 564.5 mm, 777 mm], [842.6645 mm, 564.5 mm, 767 mm], [842.4399 mm, 564.5 mm, 757 mm], [842.0307 mm, 564.5 mm, 747 mm], [841.5204 mm, 564.5 mm, 737 mm]],
+    [[843.0186 mm, 588 mm, 777 mm], [843.0424 mm, 588 mm, 767 mm], [842.8006 mm, 588 mm, 757 mm], [842.3809 mm, 588 mm, 747 mm], [841.8659 mm, 588 mm, 737 mm]],
+    [[843.4342 mm, 611.5 mm, 777 mm], [843.4341 mm, 611.5 mm, 767 mm], [843.1751 mm, 611.5 mm, 757 mm], [842.7452 mm, 611.5 mm, 747 mm], [842.2258 mm, 611.5 mm, 737 mm]],
+    [[843.8641 mm, 635 mm, 777 mm], [843.8399 mm, 635 mm, 767 mm], [843.5639 mm, 635 mm, 757 mm], [843.1239 mm, 635 mm, 747 mm], [842.6003 mm, 635 mm, 737 mm]],
+    [[844.3085 mm, 658.5 mm, 777 mm], [844.26 mm, 658.5 mm, 767 mm], [843.9671 mm, 658.5 mm, 757 mm], [843.5173 mm, 658.5 mm, 747 mm], [842.9898 mm, 658.5 mm, 737 mm]],
+    [[844.7675 mm, 682 mm, 777 mm], [844.6948 mm, 682 mm, 767 mm], [844.3851 mm, 682 mm, 757 mm], [843.9257 mm, 682 mm, 747 mm], [843.3947 mm, 682 mm, 737 mm]]
+  ], thick: sheet_thickness, side: inside)
+  sketch outer_s on yz { o = rect(172.8 mm, 28.8 mm, center: [588 mm, 757 mm], corner: 13.4 mm) }
+  corner_part = cut(outer_s, outside: true)
+  sketch guide_s on yz(804 mm) { o = circle(d: 11 mm, center: [520 mm, 757 mm]) + circle(d: 11 mm, center: [656 mm, 757 mm]) }
+  guide_piece = extrude(guide_s, length_guide)
+  sketch rod_s on yz(806 mm) { o = rect(144 mm, 5.5 mm, center: [588 mm, 761.25 mm], corner: 2 mm) }
+  rod = extrude(rod_s, length_rod)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [810 mm, 588 mm, 757 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

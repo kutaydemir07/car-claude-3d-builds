@@ -1,0 +1,14 @@
+partdown 3
+part "Starter motor field coil" {
+  material "Copper" (density: 8940 kg/m3)
+  color "#b5652b"
+  made by form
+  or made by form
+  param length = 78 mm in 68.6..87.4 mm "Length"
+  // Copper strip wound round the pole.
+  sketch outer_s on xy(331 mm) { o = path([28.244 mm, 2.969 mm], line([32.819 mm, 3.449 mm]), arc([3.449 mm, 32.819 mm], through: [23.335 mm, 23.335 mm]), line([2.969 mm, 28.244 mm]), arc([28.244 mm, 2.969 mm], through: [20.082 mm, 20.082 mm])) }
+  coil = extrude(outer_s, length)
+  sketch inner_s on xy(403 mm) { o = path([18.746 mm, 6.971 mm], line([37.491 mm, 13.943 mm]), arc([13.943 mm, 37.491 mm], through: [28.284 mm, 28.284 mm]), line([6.971 mm, 18.746 mm]), arc([18.746 mm, 6.971 mm], through: [14.142 mm, 14.142 mm])) }
+  window = cut(inner_s, depth: 66 mm)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

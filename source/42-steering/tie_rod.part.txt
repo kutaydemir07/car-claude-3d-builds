@@ -1,0 +1,21 @@
+partdown 3
+part "Tie rod" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  mass 0.62 kg
+  param sphere_d = 24 mm in 22..25 mm "Ball head diameter"
+  param shaft_d = 16 mm in 14..18 mm "Shaft diameter"
+  sketch top_s on xy(215 mm) { o = path([335 mm - sphere_d / 2, -1415 mm], arc([335 mm + sphere_d / 2, -1415 mm], through: [335 mm, -1415 mm + sphere_d / 2])) }
+  top = revolve(top_s, axis: x, at: -1415 mm)
+  sketch shaft_s on xy(215 mm) { o = polygon([[336 mm, -1415 mm], [336 mm, -1408.6 mm], [348 mm, -1408.6 mm], [351.5 mm, -1415 mm + shaft_d / 2], [560 mm, -1415 mm + shaft_d / 2], [562 mm, -1408.05 mm], [638.5 mm, -1408.05 mm], [640 mm, -1409.5 mm], [640 mm, -1415 mm]]) }
+  shaft = revolve(shaft_s, axis: x, at: -1415 mm)
+  soft = fillet(edges(top, shaft, concave), 1.5 mm)
+  // Two spanner flats for the adjustment.
+  sketch flat_s on yz(556 mm) { o = rect(20 mm, 4 mm, center: [-1415 mm, 223.5 mm]) + rect(20 mm, 4 mm, center: [-1415 mm, 206.5 mm]) }
+  flat_face = cut(flat_s, depth: 16 mm)
+  frame inner = place(origin: [335 mm, -1415 mm, 215 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame outer = place(origin: [672 mm, -1415 mm, 215 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

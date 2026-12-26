@@ -1,0 +1,17 @@
+partdown 3
+part "Aerial nut M14" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "M14 nut with washer"
+  param switch = 22 mm in 17.6..27.5 mm "Width across flats"
+  param washer_diameter = 30 mm in 24..37.5 mm "Washer diameter"
+  frame nut_place = place(origin: [0, 810.364 mm, 1279.605 mm], z: [0, 0.15578, 0.98779], x: [1, 0, 0])
+  sketch nut_s on nut_place { o = ngon(6, across: switch) }
+  nut = extrude(nut_s, 7 mm)
+  frame washer_place = place(origin: [0, 811.424 mm, 1286.322 mm], z: [0, 0.15578, 0.98779], x: [1, 0, 0])
+  sketch washer_s on washer_place { o = circle(d: washer_diameter) }
+  washer = extrude(washer_s, 1.6 mm)
+  outer_part = cut(along: [[0, 808.261 mm, 1266.27 mm], [0, 812.623 mm, 1293.928 mm]], d: 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

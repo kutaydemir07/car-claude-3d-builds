@@ -1,0 +1,26 @@
+partdown 3
+part "Injector body" {
+  material "1018 steel"
+  color "#c3c7cb"
+  bought
+  designation "Top-feed fuel injector"
+  param outer_diameter = 20 mm in 17.6..22.4 mm "Outer diameter"
+  // Drawn on its own axis: the nozzle end is below, the rail end above.
+  sketch body_s on xz { o = polygon([[0, -9 mm], [3.4 mm, -9 mm], [3.4 mm, 0.2 mm], [6.2 mm, 0.2 mm], [6.2 mm, 21.5 mm], [outer_diameter / 2, 23 mm], [outer_diameter / 2, 36.84 mm], [6.2 mm, 39.84 mm], [6.2 mm, 52.84 mm], [5.2 mm, 53.84 mm], [0, 53.84 mm]], corner: [0.3 mm, 0.5 mm, 0.5 mm, 0.5 mm, 0.5 mm, 1 mm, 2 mm, 1 mm, 0.5 mm, 0.3 mm, 0.3 mm]) }
+  body = revolve(body_s, axis: y)
+  // Electrical connector.
+  sketch plug_s on yz { o = rect(12 mm, 11.84 mm, center: [0, 29.92 mm], corner: 1.5 mm) }
+  plug = extrude(plug_s, 19 mm, down: true)
+  // Fuel way, needle seat and coil pocket.
+  sketch inner_s on xz { o = polygon([[0, -10 mm], [0.9 mm, -10 mm], [0.9 mm, -6 mm], [2.2 mm, -4 mm], [2.2 mm, 3 mm], [4.1 mm, 3.2 mm], [4.1 mm, 33 mm], [2 mm, 33.2 mm], [2 mm, 54.84 mm], [0, 54.84 mm]]) }
+  inner_part = cut(inner_s, axis: y)
+  sketch coil_seat_s on xz { o = polygon([[5.2 mm, 25 mm], [9 mm, 25 mm], [9 mm, 35 mm], [5.2 mm, 35 mm]]) }
+  coil_seat = cut(coil_seat_s, axis: y)
+  // O-ring grooves.
+  sketch channel_lower_s on xz { o = polygon([[4.95 mm, 3.8 mm], [8 mm, 3.8 mm], [8 mm, 6.2 mm], [4.95 mm, 6.2 mm]]) }
+  channel_lower = cut(channel_lower_s, axis: y)
+  sketch channel_upper_s on xz { o = polygon([[4.95 mm, 46.64 mm], [8 mm, 46.64 mm], [8 mm, 49.04 mm], [4.95 mm, 49.04 mm]]) }
+  channel_upper = cut(channel_upper_s, axis: y)
+  color plug.sides "#23262b"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

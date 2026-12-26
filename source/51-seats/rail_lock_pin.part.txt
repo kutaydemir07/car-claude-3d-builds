@@ -1,0 +1,12 @@
+partdown 3
+part "Lock guide pin" {
+  material "1018 steel"
+  color "#8f959b"
+  bought
+  designation "4 x 10.6 mm dowel pin"
+  sketch pin_s on xy { o = circle(d: 3.98 mm) }
+  pin = extrude(pin_s, 10.6 mm, down: true)
+  end_piece = chamfer(edges(pin.end), 0.4 mm)
+  tolerance pin_fit = size(pin.sides, fit: "h8")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

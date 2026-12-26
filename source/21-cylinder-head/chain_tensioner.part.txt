@@ -1,0 +1,21 @@
+partdown 3
+part "Chain tensioner body" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param piston_diameter = 9.6 mm in 8..11 mm "Piston bore diameter"
+  // Body bolted to the block. Oil pressure enters through the hole at the back.
+  sketch body_s on xz(1478 mm) { o = rect(15.4 mm, 38 mm, center: [-61.7 mm, 443 mm], corner: 3 mm) }
+  body = extrude(body_s, 17 mm)
+  sketch piston_seat_s on yz(-69 mm) { o = circle(d: 15 mm, center: [-1489 mm, 443 mm]) }
+  piston_seat = extrude(piston_seat_s, 16.4 mm)
+  sketch cylinder_s on yz(-52 mm) { o = circle(d: piston_diameter, center: [-1489 mm, 443 mm]) }
+  cylinder = cut(cylinder_s, depth: 14.6 mm)
+  sketch oil_hole_s on xz(1489 mm) { o = circle(d: 2.5 mm, center: [-64 mm, 443 mm]) }
+  oil_hole = cut(oil_hole_s, depth: 12 mm)
+  sketch screws_s on xz(1496 mm) { o = circle(d: 5.4 mm, center: [-62.4 mm, 429.5 mm]) + circle(d: 5.4 mm, center: [-62.4 mm, 456.5 mm]) }
+  screws = cut(screws_s, depth: 19 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  tolerance cylinder_t = size(cylinder.walls, fit: "H8")
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Rivet 6 mm" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "6 mm rivet"
+  param length = 5 mm in 3..12 mm "Clamped thickness"
+  sketch body_s on xy { o = circle(d: 6 mm) }
+  body = extrude(body_s, length, down: true)
+  sketch head_s on xy { o = circle(d: 9 mm) }
+  head = extrude(head_s, 1.4 mm)
+  head_edge = fillet(edges(head.end), 0.8 mm)
+  sketch head2_s on xy(-length) { o = circle(d: 8 mm) }
+  head2 = extrude(head2_s, 0.9 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

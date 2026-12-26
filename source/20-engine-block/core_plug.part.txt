@@ -1,0 +1,16 @@
+partdown 3
+part "Core plug" {
+  material "1018 steel"
+  color "#c4ae66"
+  bought
+  designation "Core plug {d:mm}"
+  param d = 34 mm in 20..40 mm "Diameter"
+  // Pressed cup, its mouth faces out.
+  sketch outer_s on xy { o = circle(d: d) }
+  bowl = extrude(outer_s, 9 mm)
+  sketch inner_s on bowl.end { o = circle(d: d - 3.4 mm) }
+  inner_part = cut(inner_s, depth: 7.4 mm)
+  edge_part = fillet(edges(bowl.start, bowl.sides), 1.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  tolerance outer_t = size(bowl.sides, fit: "s7")
+}

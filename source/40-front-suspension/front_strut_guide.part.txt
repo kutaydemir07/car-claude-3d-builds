@@ -1,0 +1,13 @@
+partdown 3
+part "Rod guide bush" {
+  material "360 brass"
+  color "#b8923f"
+  made by turn
+  param inner_diameter = 20.1 mm in 16.1..25.1 mm "Inner diameter"
+  param outer_diameter = 23.7 mm in 19..29.6 mm "Outer diameter"
+  sketch bush_s on xz(0) { o = polygon([[inner_diameter / 2, -163.9 mm], [outer_diameter / 2, -163.9 mm], [outer_diameter / 2, -148.2 mm], [inner_diameter / 2, -148.2 mm]], corner: [0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm]) }
+  bush = revolve(bush_s, axis: y, at: 0)
+  tolerance shaft_bearing = size(bush.sides.near([10.05 mm, 0, -156 mm]), fit: "H7")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

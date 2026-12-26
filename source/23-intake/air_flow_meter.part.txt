@@ -1,0 +1,26 @@
+partdown 3
+part "Air flow meter" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#8f949a"
+  bought
+  designation "Vane air flow meter"
+  param part_thickness = 7 mm in 6.16..7.84 mm "Thickness"
+  param height = 76 mm in 66.9..85.1 mm "Height"
+  param width = 76 mm in 66.9..85.1 mm "Width"
+  sketch flange_s on xz(1709 mm) { o = rect(width, height, center: [384 mm, 640 mm], corner: 8 mm) }
+  flange_plate = extrude(flange_s, part_thickness)
+  sketch body_s on xz(1656 mm) { o = rect(70 mm, 68 mm, center: [384 mm, 640 mm], corner: 6 mm) }
+  body = extrude(body_s, 54 mm)
+  sketch mouth_s on xz(1642.5 mm) { o = circle(d: 72 mm, center: [384 mm, 640 mm]) }
+  mouth = extrude(mouth_s, 15.5 mm)
+  // Electronics box.
+  sketch electronics_s on xy(672 mm) { o = rect(60 mm, 42 mm, center: [384 mm, -1683 mm], corner: 5 mm) }
+  electronics = extrude(electronics_s, 20 mm)
+  sketch plug_s on yz(340 mm) { o = rect(26 mm, 14 mm, center: [-1685 mm, 683 mm], corner: 2 mm) }
+  plug = extrude(plug_s, 16 mm)
+  sketch inlet_s on xz(1717 mm) { o = rect(60 mm, 58 mm, center: [384 mm, 640 mm], corner: 4 mm) }
+  inlet = cut(inlet_s, depth: 55.5 mm)
+  sketch outlet_s on xz(1670 mm) { o = circle(d: 62 mm, center: [384 mm, 640 mm]) }
+  outlet = cut(outlet_s, depth: 39 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

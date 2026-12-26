@@ -1,0 +1,22 @@
+partdown 3
+part "Starter fork" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#858a90"
+  made by forge then machine
+  or made by machine, material "1018 steel"
+  param part_thickness = 4.8 mm in 4.22..5.38 mm "Thickness"
+  // Its lower end holds the clutch groove from both sides, its upper end pulls the solenoid rod.
+  sketch arm_s on xy(-2.4 mm) { o = round(slot(from: [-9.5 mm, 0], to: [26 mm, 0], width: 10 mm, end_width: 8.6 mm) + circle(d: 14 mm), 3 mm) + slot(from: [26 mm, 0], to: [31 mm, 0], width: 8.6 mm) }
+  arm = extrude(arm_s, part_thickness)
+  sketch bridge_s on xy(-14.4 mm) { o = slot(from: [-13.2 mm, 0], to: [-12.6 mm, 0], width: 5.6 mm) }
+  bridge = extrude(bridge_s, 28.8 mm)
+  sketch side_s on xy(-14.4 mm) { o = slot(from: [-13 mm, 0], to: [-30.7 mm, 0], width: 4 mm) + circle(d: 6 mm, center: [-30.7 mm, 0]) }
+  side_a = extrude(side_s, 3.6 mm)
+  sketch side_b_s on xy(10.8 mm) { o = slot(from: [-13 mm, 0], to: [-30.7 mm, 0], width: 4 mm) + circle(d: 6 mm, center: [-30.7 mm, 0]) }
+  side_b = extrude(side_b_s, 3.6 mm)
+  sketch hub_s on xy(-8 mm) { o = circle(d: 11 mm) }
+  hub = extrude(hub_s, 16 mm)
+  sketch hole_s on xy { o = circle(d: 6.1 mm) + slot(from: [29.9 mm, 0], to: [31.5 mm, 0], width: 4.3 mm) }
+  hole_set = cut(hole_s, both: true, depth: 40 mm)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

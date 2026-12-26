@@ -1,0 +1,15 @@
+partdown 3
+part "USB-C port" {
+  material "ABS"
+  color "#1c1c1e"
+  bought
+  designation "Dual USB-C charging port"
+  sketch frame_piece_s on xy { o = rect(49 mm, 25 mm, corner: 3 mm) }
+  frame_piece = extrude(frame_piece_s, 1.6 mm)
+  sketch body_s on xy { o = rect(42 mm, 18 mm, corner: 2 mm) }
+  body = extrude(body_s, 36 mm, down: true)
+  sketch seat_s on xy(1.6 mm) { o = slot(from: [-13.5 mm, 0], to: [-7.5 mm, 0], width: 3.2 mm) + slot(from: [7.5 mm, 0], to: [13.5 mm, 0], width: 3.2 mm) }
+  // Two charging ports.
+  seat_b = cut(seat_s, depth: 8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Rear bumper cover" {
+  material "PA12"
+  color "#6e1019"
+  made by injection_mold then coat
+  or made by print(process: "SLS"), material "PA12"
+  param sheet = 3 mm in 1.8..4.5 mm "Material thickness"
+  // Outer face: one B-spline surface of continuous curvature, taken from the master surface shared by the whole car.
+  skin_face = import("surface_rear_bumper.step", thick: sheet, side: inside)
+  sketch wing_line_s on yz { o = circle(d: 716 mm, center: [1300 mm, 322 mm]) + path([1480 mm, 533 mm], spline([[1520 mm, 533 mm], [1552.5 mm, 533 mm], [1585 mm, 533 mm], [1617.5 mm, 533.57 mm], [1650 mm, 539.544 mm], [1682.5 mm, 555.949 mm], [1715 mm, 581.252 mm], [1747.5 mm, 607.947 mm], [1780 mm, 627.598 mm], [1812.5 mm, 636.489 mm], [1845 mm, 637.994 mm], [1877.5 mm, 638 mm], [1910 mm, 638 mm]]), line([2460 mm, 638 mm]), line([2460 mm, 1300 mm]), line([1480 mm, 1300 mm]), line([1480 mm, 533 mm])) }
+  // The edge is cut along the joint line shared with the next part.
+  wing_line = cut(wing_line_s)
+  sketch openings_s on xz { o = polygon([[-724 mm, 150 mm], [-650 mm, 348 mm], [-540 mm, 378 mm], [540 mm, 378 mm], [650 mm, 348 mm], [724 mm, 150 mm]], corner: [0.5 mm, 40 mm, 60 mm, 60 mm, 40 mm, 0.5 mm]) + rect(128 mm, 32 mm, center: [530 mm, 430 mm], corner: 10 mm) + rect(128 mm, 32 mm, center: [-530 mm, 430 mm], corner: 10 mm) + rect(2000 mm, 116.5 mm, center: [0, 158.25 mm]) }
+  // The edge is cut along the joint line shared with the next part.
+  openings = cut(openings_s)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Tank rubber" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  param outer_diameter = 26 mm in 20.8..32.5 mm "Outer diameter"
+  sketch rubber_s on xz(0) { o = polygon([[5.2 mm, -11 mm], [8.9 mm, -11 mm], [8.9 mm, 0], [outer_diameter / 2, 0], [outer_diameter / 2, 3 mm], [5.2 mm, 3 mm]], corner: [0.5 mm, 0.5 mm, 0.5 mm, 0.5 mm, 0.5 mm, 0.5 mm]) }
+  rubber = revolve(rubber_s, axis: y, at: 0)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

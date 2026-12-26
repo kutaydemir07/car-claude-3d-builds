@@ -1,0 +1,14 @@
+partdown 3
+part "Cross baffle" {
+  material "1018 steel"
+  color "#7d8187"
+  made by stamp then coat
+  or made by laser then bend then weld, material "1018 steel"
+  param sheet_thickness = 1.5 mm in 1..2 mm "Sheet thickness"
+  sketch sheet_s on xz(-2011.5 mm) { o = rect(317 mm, 163 mm, center: [386.5 mm, 346.5 mm], corner: 23 mm) - repeat(circle(d: 62 mm), at: [[291.4 mm, 352 mm], [386.5 mm, 352 mm], [481.6 mm, 352 mm]]) - repeat(circle(d: 26 mm), at: [[338.95 mm, 265 mm], [434.05 mm, 265 mm]]) }
+  // Perforated sheet that stops the fuel from surging.
+  sheet = extrude(sheet_s, sheet_thickness)
+  sketch base_s on xy(265 mm) { o = rect(60 mm, 12 mm, center: [300 mm, 2016 mm]) + rect(60 mm, 12 mm, center: [470 mm, 2016 mm]) }
+  base = extrude(base_s, 1.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

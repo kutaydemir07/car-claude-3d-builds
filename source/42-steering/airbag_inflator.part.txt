@@ -1,0 +1,19 @@
+partdown 3
+part "Airbag gas generator" {
+  material "1018 steel"
+  color "#c3c6ca"
+  bought
+  designation "60 x 20 mm"
+  mass 0.36 kg
+  param diameter = 60 mm in 54..64 mm "Generator diameter"
+  sketch g_s on xy(-26.6 mm) { o = circle(d: diameter) }
+  body = extrude(g_s, 20 mm)
+  edge_part = fillet(edges(body.end + body.start), 2.5 mm)
+  sketch f_s on xy(-18.7 mm) { o = circle(r: 35 mm) }
+  flange_plate = extrude(f_s, 1.5 mm)
+  // Holes for the gas; the inside is a closed bought part.
+  sketch d_s on place(origin: [31 mm, 0, -12 mm], z: [1, 0, 0], x: [0, 1, 0]) { o = circle(d: 3 mm) }
+  hole_cut = cut(d_s, depth: 3 mm)
+  hole_set = spin(hole_cut, count: 12, about: z)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

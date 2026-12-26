@@ -1,0 +1,11 @@
+partdown 3
+part "Pump brush" {
+  material "Copper graphite" (density: 3500 kg/m3)
+  color "#3a3533"
+  made by form
+  or made by machine, material "Copper graphite" (density: 3500 kg/m3)
+  param length = 7 mm in 5..8 mm "Brush length"
+  sketch k_s on yz(332.05 mm) { o = rect(4 mm, 5 mm, center: [1860 mm, 358.4 mm]) }
+  brush = extrude(k_s, length)
+  frame axis_b = place(origin: [326 mm, 1860 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

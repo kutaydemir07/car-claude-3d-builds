@@ -1,0 +1,12 @@
+partdown 3
+part "Outer shaft boot" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#26282a"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param mouth_d = 86.4 mm in 86.2..92 mm "Boot opening"
+  sketch profile on xy { o = polygon([[617 mm, mouth_d / 2], [598.5 mm, mouth_d / 2], [593.5 mm, 36 mm], [589 mm, 33.5 mm], [585 mm, 36.5 mm], [579 mm, 29.5 mm], [575 mm, 32.5 mm], [568 mm, 25 mm], [564 mm, 28 mm], [557 mm, 19.5 mm], [553 mm, 22 mm], [547 mm, 15.05 mm], [532 mm, 15.05 mm], [532 mm, 13.35 mm], [547 mm, 13.35 mm], [553 mm, 20.3 mm], [557 mm, 17.8 mm], [564 mm, 26.3 mm], [568 mm, 23.3 mm], [575 mm, 30.8 mm], [579 mm, 27.8 mm], [585 mm, 34.8 mm], [589 mm, 31.8 mm], [593.5 mm, 34.3 mm], [598.5 mm, 41.5 mm], [617 mm, 41.5 mm]]) }
+  bellows = revolve(profile, axis: x)
+  frame inner = place(origin: [160 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, -1300 mm, -316 mm], z: [0, 0, 1], x: [0, 1, 0])
+}

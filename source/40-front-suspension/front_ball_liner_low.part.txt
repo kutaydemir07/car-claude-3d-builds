@@ -1,0 +1,11 @@
+partdown 3
+part "Ball joint liner lower half" {
+  material "ABS"
+  color "#d8d4c2"
+  made by injection_mold
+  or made by print, material "ABS"
+  param outer_diameter = 29 mm in 26.1..31.9 mm "Outer diameter"
+  sketch bearing_s on xz(1300 mm) { o = path([672 mm, 191.95 mm], arc([685.05 mm, 204.95 mm], through: [681.21 mm, 195.755 mm]), line([672 mm + outer_diameter / 2, 204.95 mm]), line([672 mm + outer_diameter / 2, 189.95 mm]), line([672 mm, 189.95 mm]), line([672 mm, 191.95 mm])) }
+  bearing = revolve(bearing_s, axis: y, at: 672 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+assembly "60 LED projector module" {
+  use heatsink = part("led_heatsink.part")
+  use board = part("led_board.part")
+  use reflector = part("led_reflector.part")
+  use holder = part("led_holder.part")
+  use lens = part("led_lens.part")
+
+  joint hold_board = fixed(heatsink.o, board.o, same_way: true)
+  joint hold_reflector = fixed(heatsink.o, reflector.o, same_way: true)
+  joint hold_holder = fixed(heatsink.o, holder.o, same_way: true)
+  joint hold_lens = fixed(heatsink.o, lens.o, same_way: true)
+}

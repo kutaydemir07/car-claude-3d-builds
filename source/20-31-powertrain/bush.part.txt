@@ -1,0 +1,16 @@
+partdown 3
+part "Bronze bush" {
+  material "Sintered bronze" (density: 6400 kg/m3)
+  color "#b98a4e"
+  bought
+  designation "{inner_part:mm} x {outer_part:mm} x {width:mm}"
+  param inner_part = 16 mm in 6..40 mm "Inner diameter"
+  param outer_part = 20 mm in 8..50 mm "Outer diameter"
+  param width = 24 mm in 4..40 mm "Length"
+  sketch profile_s on xy { o = circle(d: outer_part) - circle(d: inner_part + 0.08 mm) }
+  bush = extrude(profile_s, width)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Fit and position tolerances.
+  tolerance outer_diameter = size(bush.near([outer_part / 2, 0, width / 2]), fit: "s6")
+  tolerance inner_diameter = size(bush.near([inner_part / 2 + 0.04 mm, 0, width / 2]), fit: "F7")
+}

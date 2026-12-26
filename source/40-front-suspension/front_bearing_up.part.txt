@@ -1,0 +1,14 @@
+partdown 3
+part "Top mount bearing upper ring with spherical seat" {
+  material "1018 steel"
+  color "#d4d7da"
+  bought
+  designation "Strut thrust bearing, upper race with spherical seat"
+  param outer_diameter = 78 mm in 70.2..85.8 mm "Outer diameter"
+  sketch u_s on xz { o = path([19 mm, -28.2 mm], line([27.6 mm, -28.2 mm]), line([28.4 mm, -22.6 mm]), line([outer_diameter / 2, -22.6 mm]), line([outer_diameter / 2, -18.4 mm]), line([28.6 mm, -18.4 mm]), line([27.3 mm, -17.075 mm]), arc([19 mm, -25.997 mm], through: [23.2 mm, -22.329 mm]), line([19 mm, -28.2 mm])) }
+  ring_body = revolve(u_s, axis: y)
+  sketch y_s on xz { o = circle(r: 2.7 mm, center: [33.9 mm, -23.9 mm]) }
+  route = cut(y_s, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

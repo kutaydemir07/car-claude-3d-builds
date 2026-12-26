@@ -1,0 +1,16 @@
+partdown 3
+part "Drop link lug on the arm" {
+  material "1018 steel"
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine
+  param depth = 13 mm in 10.4..16.25 mm "Depth"
+  param hole_diameter = 10.3 mm in 8.24..12.88 mm "Hole diameter"
+  sketch lug_s on yz(418 mm) { o = polygon([[-1362 mm, 220.4 mm], [-1362 mm, 238 mm], [-1354 mm, 250 mm], [-1338 mm, 250 mm], [-1330 mm, 238 mm], [-1330 mm, 220.4 mm]], corner: [0, 6 mm, 8 mm, 8 mm, 6 mm, 0]) }
+  lug = extrude(lug_s, depth)
+  hole_cut = cut(along: [[410 mm, -1346 mm, 236 mm], [440 mm, -1346 mm, 236 mm]], d: hole_diameter)
+  // The lower edge follows the slope of the arm.
+  sketch lower_edge_s on xz(1370 mm) { o = polygon([[400 mm, 200 mm], [450 mm, 200 mm], [450 mm, 219.461 mm], [400 mm, 221.798 mm]]) }
+  lower_edge = cut(lower_edge_s, depth: 50 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

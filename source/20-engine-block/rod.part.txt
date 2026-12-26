@@ -1,0 +1,31 @@
+partdown 3
+part "Connecting rod" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#8d9399"
+  made by forge then machine
+  or made by machine, material "1018 steel"
+  param length = 136 mm in 120..150 mm "Connecting rod length (centre to centre)"
+  param large_head = 52 mm in 46..58 mm "Big end bearing bore"
+  param pin_diameter = 22 mm in 18..25 mm "Piston pin diameter"
+  // Big end, shank and small end, one forging.
+  sketch head_s on xy(-12.5 mm) { o = round(circle(r: 34 mm) + rect(78 mm, 31 mm, center: [0, -3.5 mm]) + polygon([[-17 mm, -20 mm], [17 mm, -20 mm], [10 mm, -62 mm], [-10 mm, -62 mm]]), 4 mm) & rect(120 mm, 80 mm, center: [0, -40 mm]) }
+  head = extrude(head_s, 25 mm)
+  sketch arm_s on xy(-8.5 mm) { o = round(circle(r: 24 mm) + polygon([[-14 mm, -10 mm], [14 mm, -10 mm], [9.5 mm, 8 mm - length], [-9.5 mm, 8 mm - length]]) + circle(d: pin_diameter + 11 mm, center: [0, -length]), 6 mm) & rect(120 mm, 200 mm, center: [0, -100 mm]) }
+  arm = extrude(arm_s, 17 mm)
+  // I-section pockets on both sides of the shank.
+  sketch pocket_a_s on xy(8.5 mm) { o = polygon([[-9.5 mm, -48 mm], [9.5 mm, -48 mm], [5 mm, 24 mm - length], [-5 mm, 24 mm - length]], corner: 3 mm) }
+  pocket_a = cut(pocket_a_s, depth: 5 mm)
+  sketch pocket_b_s on xy(-3.5 mm) { o = polygon([[-9.5 mm, -48 mm], [9.5 mm, -48 mm], [5 mm, 24 mm - length], [-5 mm, 24 mm - length]], corner: 3 mm) }
+  pocket_b = cut(pocket_b_s, depth: 5.5 mm)
+  sketch bearing_s on xy { o = circle(d: large_head) }
+  bearing = cut(bearing_s, depth: 40 mm, both: true)
+  sketch pin_s on xy { o = circle(d: pin_diameter + 3 mm, center: [0, -length]) }
+  pin = cut(pin_s, depth: 40 mm, both: true)
+  // Threads of the connecting rod bolts.
+  frame screw_k = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  screws = hole(screw_k, at: [[31 mm, 0], [-31 mm, 0]], thread: "M8", depth: 32 mm)
+  frame big = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame small = place(origin: [0, -length, 0], z: [0, 0, 1], x: [1, 0, 0])
+  tolerance large_t = size(bearing.walls, fit: "H6")
+  tolerance small_t = size(pin.walls, fit: "H7")
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Rear floor mat" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by waterjet
+  sketch plan on xy(257 mm) { o = rect(430 mm, 112 mm, center: [388 mm, 690 mm], corner: 20 mm) }
+  mat = extrude(plan, 6 mm)
+  sketch groove_s on xy(263 mm) { o = repeat(rect(340 mm, 8 mm, corner: 3.9 mm), at: row(from: [388 mm, 660 mm], to: [388 mm, 720 mm], count: 3)) }
+  groove_set = cut(groove_s, depth: 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

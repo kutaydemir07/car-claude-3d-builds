@@ -1,0 +1,11 @@
+partdown 3
+part "Reel lock pawl" {
+  material "4140 steel" (density: 7850 kg/m3)
+  color "#c9b458"
+  made by "fine blanking" then heat_treat
+  or made by machine then heat_treat
+  // The origin is the shaft; under hard braking it lifts and enters the ratchet.
+  sketch claw_s on xy { o = round(circle(d: 8 mm) + polygon([[-4 mm, 0], [-7.2 mm, -11.5 mm], [-3.4 mm, -16.8 mm], [-2 mm, -15.6 mm], [-4.4 mm, -12.4 mm], [-3.4 mm, -7 mm], [3.8 mm, 0]]), 0.5 mm) - circle(d: 4.2 mm) }
+  claw = extrude(claw_s, 2.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

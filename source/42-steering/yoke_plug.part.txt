@@ -1,0 +1,14 @@
+partdown 3
+part "Pressure adjusting plug" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#b9bdc2"
+  made by turn then heat_treat
+  or made by forge then machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param outer_d = 28.9 mm in 26..29 mm "Thread diameter"
+  sketch g_s on xy(29.6 mm) { o = circle(d: outer_d) }
+  body = extrude(g_s, 12.4 mm)
+  sketch a_s on xy(42.1 mm) { o = ngon(6, across: 14 mm) }
+  switch = cut(a_s, depth: 6 mm)
+  edge_part = chamfer(edges(body.end, body.sides), 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

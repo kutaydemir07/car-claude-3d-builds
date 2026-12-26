@@ -1,0 +1,16 @@
+partdown 3
+part "Top mount ball" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  param hole_diameter = 12.1 mm in 9.7..15.1 mm "Hole diameter"
+  sketch sphere_s on xz { o = path([0, -15 mm], arc([0, 15 mm], through: [15 mm, 0])) }
+  sphere = revolve(sphere_s, axis: y)
+  lower_face = cut(below: xy(-11 mm))
+  upper_face = cut(above: xy(11 mm))
+  hole_cut = cut(along: [[0, 0, -20 mm], [0, 0, 20 mm]], d: hole_diameter)
+  tolerance hole_cut = size(hole_cut.walls.near([6.05 mm, 0, 0]), fit: "H8")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

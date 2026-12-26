@@ -1,0 +1,18 @@
+partdown 3
+part "One-way clutch" {
+  material "1018 steel"
+  color "#858a90"
+  made by machine
+  or made by turn, material "304 stainless"
+  param outer_diameter = 33 mm in 29..37 mm "Outer diameter"
+  // Ring and groove by which the fork moves it.
+  sketch body_s on xz { o = polygon([[6.1 mm, -52.2 mm], [13 mm, -52.2 mm], [13 mm, -50.1 mm], [9.8 mm, -50.1 mm], [9.8 mm, -41.9 mm], [13 mm, -41.9 mm], [13 mm, -39.8 mm], [11 mm, -39.3 mm], [11 mm, -33.5 mm], [outer_diameter / 2, -33 mm], [outer_diameter / 2, -21.2 mm], [10.6 mm, -21.2 mm], [10.6 mm, -31.5 mm], [6.1 mm, -31.5 mm]], corner: [0.3 mm, 0.5 mm, 0.5 mm, 0.4 mm, 0.4 mm, 0.5 mm, 0.5 mm, 0.8 mm, 0.8 mm, 1 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm]) }
+  body = revolve(body_s, axis: y)
+  // Pockets of the five rollers, narrowing to one side.
+  sketch seat_s on xy(-21.2 mm) { o = spin(slot(from: [12.3 mm, -1.2 mm], to: [12.6 mm, 2.6 mm], width: 4.2 mm, end_width: 4.6 mm), count: 5) }
+  seats = cut(seat_s, depth: 10.3 mm)
+  // Hole that fits the keys of the armature shaft.
+  sketch key_s on xy(-31.5 mm) { o = spin(rect(2.6 mm, 1.85 mm, center: [6.25 mm, 0]), count: 10) }
+  key_seats = cut(key_s, depth: 21 mm)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

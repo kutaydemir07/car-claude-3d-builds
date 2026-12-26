@@ -1,0 +1,11 @@
+partdown 3
+part "Alternator spacer" {
+  material "1018 steel"
+  color "#a3a8ad"
+  made by turn
+  or made by machine, material "304 stainless"
+  param length = 10 mm in 4..40 mm "Length"
+  sketch s on xy { o = circle(d: 24 mm) - circle(d: 16.1 mm) }
+  bush = extrude(s, length)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

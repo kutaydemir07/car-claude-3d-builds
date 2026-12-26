@@ -1,0 +1,18 @@
+partdown 3
+part "Rear number plate blank" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#eceae4"
+  made by stamp then coat
+  mass 0.2 kg
+  param part_thickness = 1.1 mm in 0.88..1.38 mm "Thickness"
+  param hole_diameter = 6.6 mm in 5.28..8.25 mm "Hole diameter"
+  frame panel_place = place(origin: [0, 2277.148 mm, 708.013 mm], z: [0, 0.9671, 0.2544], x: [-1, 0, 0])
+  sketch l_s on panel_place { o = rect(524 mm, 112 mm, center: [0, 0], corner: 7 mm) }
+  panel = extrude(l_s, part_thickness)
+  sketch k_s on panel_place { o = rect(524 mm, 112 mm, center: [0, 0], corner: 7 mm) - rect(516 mm, 104 mm, center: [0, 0], corner: 4 mm) }
+  // Pressed edge.
+  edge_part = extrude(k_s, 1.65 mm)
+  sketch d_s on panel_place { o = circle(d: hole_diameter, center: [-200 mm, 42 mm]) + circle(d: hole_diameter, center: [200 mm, 42 mm]) }
+  hole_cut = cut(d_s, both: true, depth: 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

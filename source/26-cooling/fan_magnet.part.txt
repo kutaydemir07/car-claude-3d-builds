@@ -1,0 +1,11 @@
+partdown 3
+part "Fan motor magnet" {
+  material "Ferrite" (density: 4900 kg/m3)
+  color "#33363a"
+  made by form then grind
+  or made by form, material "NdFeB" (density: 7500 kg/m3)
+  param length = 26 mm in 20..32 mm "Magnet length"
+  sketch spring_s on xz(1846 mm) { o = (circle(r: 38 mm, center: [0, 426 mm]) - circle(r: 30.6 mm, center: [0, 426 mm])) & polygon([[0, 426 mm], [60 mm, 382 mm], [60 mm, 470 mm]]) }
+  spring = extrude(spring_s, length, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

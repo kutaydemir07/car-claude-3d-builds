@@ -1,0 +1,19 @@
+partdown 3
+part "Fuel filter clamp" {
+  material "1018 steel"
+  color "#7d8187"
+  made by stamp then coat
+  or made by laser then bend then weld, material "1018 steel"
+  use filter = part("fuel_filter.part")
+  param width = 24 mm in 18..30 mm "Band width"
+  param sheet = 2 mm in 1.5..2 mm "Foot thickness"
+  sketch band_s on xz(-672 mm) { o = round(circle(r: filter.d / 2 + 1.8 mm, center: [300 mm, 192 mm]) + rect(40 mm, 30 mm, center: [300 mm, 232.5 mm]), 1.5 mm) - circle(r: filter.d / 2 + 0.1 mm, center: [300 mm, 192 mm]) - rect(33 mm, 30 mm, center: [300 mm, 230 mm]) }
+  band = extrude(band_s, width)
+  sketch foot_s on xy(245.5 mm) { o = rect(76 mm, 24 mm, center: [300 mm, 660 mm], corner: 5 mm) }
+  // Foot fastened to the floor.
+  foot = extrude(foot_s, sheet)
+  sketch hole_s on xy(250 mm) { o = repeat(circle(d: 6.6 mm), at: [[330 mm, 660 mm], [291 mm, 660 mm]]) }
+  hole_cut = cut(hole_s, depth: 6 mm)
+  frame bolt = place(origin: [330 mm, 660 mm, 245.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

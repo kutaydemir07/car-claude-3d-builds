@@ -1,0 +1,13 @@
+partdown 3
+part "Lock pawl" {
+  material "4140 steel" (density: 7850 kg/m3)
+  color "#c9b458"
+  made by "fine blanking" then heat_treat
+  or made by machine then heat_treat
+  // The X axis faces out; its teeth enter the inner teeth.
+  sketch pawl_s on xy {
+    o = (gear(72, module: 0.66667 mm, backlash: 0.06 mm) & rect(20 mm, 14 mm, center: [24 mm, 0])) + polygon([[12.47 mm, -0.3 mm], [16 mm, -7 mm], [16 mm, 7 mm], [12.47 mm, 0.3 mm]])
+  }
+  pawl_b = extrude(pawl_s, 5.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

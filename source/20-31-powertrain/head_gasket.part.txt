@@ -1,0 +1,13 @@
+partdown 3
+part "Cylinder head gasket" {
+  material "Multi-layer steel gasket" (density: 5000 kg/m3)
+  color "#73777b"
+  made by stamp then coat
+  or made by laser, material "304 stainless"
+  param part_thickness = 1.5 mm in 1.32..1.68 mm "Thickness"
+  param height = 478 mm in 421..535 mm "Height"
+  param width = 176 mm in 155..197 mm "Width"
+  sketch gasket_s on xy(561 mm) { o = rect(width, height, center: [0, -1239 mm], corner: 1.5 mm) - (circle(d: 90 mm, center: [0, -1410 mm]) + circle(d: 90 mm, center: [0, -1298 mm]) + circle(d: 90 mm, center: [0, -1186 mm]) + circle(d: 90 mm, center: [0, -1074 mm])) - (circle(d: 13.4 mm, center: [-66 mm, -1460 mm]) + circle(d: 13.4 mm, center: [66 mm, -1460 mm]) + circle(d: 13.4 mm, center: [-66 mm, -1354 mm]) + circle(d: 13.4 mm, center: [66 mm, -1354 mm]) + circle(d: 13.4 mm, center: [-66 mm, -1242 mm]) + circle(d: 13.4 mm, center: [66 mm, -1242 mm]) + circle(d: 13.4 mm, center: [-66 mm, -1130 mm]) + circle(d: 13.4 mm, center: [66 mm, -1130 mm]) + circle(d: 13.4 mm, center: [-66 mm, -1023 mm]) + circle(d: 13.4 mm, center: [66 mm, -1023 mm])) - (circle(d: 10 mm, center: [-55.8 mm, -1415 mm]) + circle(d: 10 mm, center: [-46 mm, -1378 mm]) + circle(d: 10 mm, center: [46 mm, -1378 mm]) + circle(d: 10 mm, center: [-55.8 mm, -1303 mm]) + circle(d: 10 mm, center: [-46 mm, -1266 mm]) + circle(d: 10 mm, center: [46 mm, -1330 mm]) + circle(d: 10 mm, center: [46 mm, -1266 mm]) + circle(d: 10 mm, center: [-55.8 mm, -1191 mm]) + circle(d: 10 mm, center: [-46 mm, -1154 mm]) + circle(d: 10 mm, center: [46 mm, -1218 mm]) + circle(d: 10 mm, center: [46 mm, -1154 mm]) + circle(d: 10 mm, center: [-55.8 mm, -1079 mm]) + circle(d: 10 mm, center: [-46 mm, -1042 mm]) + circle(d: 10 mm, center: [46 mm, -1106 mm]) + circle(d: 10 mm, center: [46 mm, -1042 mm])) - circle(d: 12 mm, center: [40 mm, -1449 mm]) - circle(d: 6 mm, center: [-75.5 mm, -1146 mm]) }
+  gasket = extrude(gasket_s, part_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

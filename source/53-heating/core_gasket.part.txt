@@ -1,0 +1,11 @@
+partdown 3
+part "Tank gasket" {
+  material "EPDM" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by waterjet
+  param spot = 47 mm in -120..60 mm "X position"
+  sketch gasket_s on yz(spot) { o = rect(40 mm, 116 mm, center: [-536 mm, 574 mm], corner: 3 mm) - rect(36 mm, 112 mm, center: [-536 mm, 574 mm], corner: 2.5 mm) }
+  gasket = extrude(gasket_s, 1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

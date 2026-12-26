@@ -1,0 +1,21 @@
+partdown 3
+part "Steering joint cross" {
+  material "20MnCr5 steel" (density: 7850 kg/m3)
+  color "#9a9da1"
+  made by forge then machine then heat_treat
+  or made by machine, material "20MnCr5 steel" (density: 7850 kg/m3)
+  param journal_d = 8 mm in 7..9 mm "Journal diameter"
+  sketch g_s on xy(-6 mm) { o = round(circle(r: 8 mm) + rect(20 mm, 11 mm) + rect(11 mm, 20 mm), 0.5 mm) }
+  body = extrude(g_s, 12 mm)
+  sketch a_s on yz(-16.6 mm) { o = circle(d: journal_d) }
+  journal_x = extrude(a_s, 33.2 mm)
+  sketch b_s on xz(-16.6 mm) { o = circle(d: journal_d) }
+  journal_y = extrude(b_s, 33.2 mm)
+  frame p = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame q = place(origin: [0, 0, 0], z: [0, 1, 0], x: [0, 0, 1])
+  frame q_reversed = place(origin: [0, 0, 0], z: [0, -1, 0], x: [0, 0, 1])
+  frame cover = spin(place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1]), count: 4, about: z)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Fit and position tolerances.
+  tolerance journal = size(journal_x.near([14 mm, 0, journal_d / 2]), fit: "h6")
+}

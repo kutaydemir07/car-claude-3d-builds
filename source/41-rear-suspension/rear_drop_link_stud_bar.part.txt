@@ -1,0 +1,17 @@
+partdown 3
+part "Drop link stud bar side" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "M10 ball stud"
+  param depth = 38 mm in 30.4..47.5 mm "Depth"
+  param round_diameter = 17 mm in 13.6..21.25 mm "Diameter"
+  sketch top_s on xy { o = path([-7.8 mm, 0], arc([7.8 mm, 0], through: [0, 7.8 mm])) }
+  top = revolve(top_s, axis: x)
+  sketch pin_s on yz(-44 mm) { o = circle(d: 10 mm, center: [0, 0]) }
+  pin = extrude(pin_s, depth)
+  sketch collar_s on yz(-14.9 mm) { o = circle(d: round_diameter, center: [0, 0]) }
+  collar = extrude(collar_s, 3.9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

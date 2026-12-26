@@ -1,0 +1,11 @@
+partdown 3
+part "Grab handle spring" {
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#6f757b"
+  made by "spring winding"
+  or made by "spring winding" then coat
+  use arm = part("grab_handle.part")
+  // Lifts the handle back to the roof when it is let go.
+  spring = tube(along: helix(d: arm.pin_d + 3 mm, pitch: 1.6 mm, turns: 3.6, about: place(origin: [3.4 mm, 0, 10 mm], z: [1, 0, 0], x: [0, 1, 0])), d: 1.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

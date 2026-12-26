@@ -1,0 +1,11 @@
+partdown 3
+part "Tie rod end liner lower half" {
+  material "ABS"
+  color "#d8d4c2"
+  made by injection_mold
+  or made by print, material "ABS"
+  param outer_diameter = 24.6 mm in 22.14..27.06 mm "Outer diameter"
+  sketch bearing_s on xz(1415 mm) { o = path([672 mm, 203.95 mm], arc([683.05 mm, 214.95 mm], through: [679.796 mm, 207.169 mm]), line([672 mm + outer_diameter / 2, 214.95 mm]), line([672 mm + outer_diameter / 2, 202.15 mm]), line([672 mm, 202.15 mm]), line([672 mm, 203.95 mm])) }
+  bearing = revolve(bearing_s, axis: y, at: 672 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

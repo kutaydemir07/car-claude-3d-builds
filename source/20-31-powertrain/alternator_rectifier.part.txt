@@ -1,0 +1,19 @@
+partdown 3
+part "Diode bridge" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param part_thickness = 3 mm in 2.64..3.36 mm "Thickness"
+  // Heat sink plate and six diodes.
+  sketch plate_s on xz(1422 mm) { o = move(path([-22.074 mm, -11.737 mm], line([-35.318 mm, -18.779 mm]), arc([35.318 mm, -18.779 mm], through: [0, -40 mm]), line([22.074 mm, -11.737 mm]), arc([-22.074 mm, -11.737 mm], through: [0, -25 mm])), by: [172 mm, 478 mm]) }
+  plate = extrude(plate_s, part_thickness)
+  sketch diodes_s on xz(1422 mm) { o = circle(d: 8.4 mm, center: [146.39 mm, 457.991 mm]) + circle(d: 8.4 mm, center: [155.261 mm, 450.142 mm]) + circle(d: 8.4 mm, center: [166.356 mm, 445.994 mm]) + circle(d: 8.4 mm, center: [177.644 mm, 445.994 mm]) + circle(d: 8.4 mm, center: [188.739 mm, 450.142 mm]) + circle(d: 8.4 mm, center: [197.61 mm, 457.991 mm]) }
+  diodes = extrude(diodes_s, 6.5 mm)
+  // Insulating feet that rest on the cover.
+  sketch feet_s on xz(1409.9 mm) { o = circle(d: 4 mm, center: [162.697 mm, 452.44 mm]) + circle(d: 4 mm, center: [181.303 mm, 452.44 mm]) }
+  feet = extrude(feet_s, 13.1 mm)
+  sketch ends_s on xz(1428 mm) { o = circle(d: 1.4 mm, center: [146.39 mm, 457.991 mm]) + circle(d: 1.4 mm, center: [155.261 mm, 450.142 mm]) + circle(d: 1.4 mm, center: [166.356 mm, 445.994 mm]) + circle(d: 1.4 mm, center: [177.644 mm, 445.994 mm]) + circle(d: 1.4 mm, center: [188.739 mm, 450.142 mm]) + circle(d: 1.4 mm, center: [197.61 mm, 457.991 mm]) }
+  ends = extrude(ends_s, 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

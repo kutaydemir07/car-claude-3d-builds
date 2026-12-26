@@ -1,0 +1,30 @@
+partdown 3
+part "Rear silencer shell" {
+  material "304 stainless"
+  color "#b9bbbd"
+  made by saw then bend then weld
+  or made by form then weld, material "1018 steel"
+  use front_tube = part("ex_downpipe.part")
+  param width = 440 mm in 420..450 mm "Shell width"
+  param load_place = 172 mm in 160..180 mm "Shell height"
+  param sheet_thickness = 1.5 mm in 1.2..2 mm "Sheet thickness"
+  sketch body_s on xz(-2130 mm) { o = rect(width, load_place, center: [-340 mm, 322 mm], corner: 60 mm) }
+  body = extrude(body_s, 390 mm)
+  rod_a = tube(along: [[-136 mm, 1830 mm, 372 mm], [-92 mm, 1830 mm, 372 mm]], d: 10 mm)
+  rod_b = tube(along: [[-136 mm, 2050 mm, 372 mm], [-92 mm, 2050 mm, 372 mm]], d: 10 mm)
+  edge_part = fillet(edges(body.end, body.sides) + edges(body.start, body.sides), 2.5 mm)
+  inlet_passage = cut(along: [[-250 mm, 1735 mm, 290 mm], [-250 mm, 1760 mm, 290 mm]], d: front_tube.tube_d + 0.1 mm)
+  sketch inner_s on xz(-1741.5 mm) { o = rect(width - 2 * sheet_thickness, load_place - 2 * sheet_thickness, center: [-340 mm, 322 mm], corner: 58.5 mm) }
+  inner_part = cut(inner_s, depth: 387 mm)
+  // Folded end seams and stiffening beads.
+  sketch seam_a_s on xz(-1759 mm) { o = rect(width + 6 mm, load_place + 6 mm, center: [-340 mm, 322 mm], corner: 63 mm) - rect(width - 1 mm, load_place - 1 mm, center: [-340 mm, 322 mm], corner: 59.5 mm) }
+  seam_a = extrude(seam_a_s, 7 mm)
+  sketch seam_b_s on xz(-2118 mm) { o = rect(width + 6 mm, load_place + 6 mm, center: [-340 mm, 322 mm], corner: 63 mm) - rect(width - 1 mm, load_place - 1 mm, center: [-340 mm, 322 mm], corner: 59.5 mm) }
+  seam_b = extrude(seam_b_s, 7 mm)
+  sketch channel_s on xz(-1888 mm) { o = rect(width + 3.2 mm, load_place + 3.2 mm, center: [-340 mm, 322 mm], corner: 61.6 mm) - rect(width - 1 mm, load_place - 1 mm, center: [-340 mm, 322 mm], corner: 59.5 mm) }
+  channel = extrude(channel_s, 8 mm)
+  channels = repeat(channel, count: 3, by: [0, 50 mm, 0])
+  outlet_passage = cut(along: [[-452 mm, 2120 mm, 270 mm], [-452 mm, 2140 mm, 270 mm]], d: 55.4 mm)
+  outlet_passage2 = cut(along: [[-388 mm, 2120 mm, 270 mm], [-388 mm, 2140 mm, 270 mm]], d: 55.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

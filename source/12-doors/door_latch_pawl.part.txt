@@ -1,0 +1,12 @@
+partdown 3
+part "Lock pawl" {
+  material "1018 steel"
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine
+  param length_pawl = 10 mm in 8.5..11.5 mm "Pawl length"
+  sketch pawl_s on xz(-695 mm) { o = round(circle(r: 7.6 mm, center: [768 mm, 667 mm]) + polygon([[761 mm, 667 mm], [769.845 mm, 641.528 mm], [768.982 mm, 639.211 mm], [772.523 mm, 633.824 mm], [775.486 mm, 635.112 mm], [775 mm, 665 mm]]), 0.8 mm) - circle(d: 8.2 mm, center: [768 mm, 667 mm]) }
+  pawl_b = extrude(pawl_s, length_pawl)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [768 mm, 690 mm, 667 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

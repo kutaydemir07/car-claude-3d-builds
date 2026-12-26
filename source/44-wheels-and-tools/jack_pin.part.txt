@@ -1,0 +1,17 @@
+partdown 3
+part "Jack pin" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#a5a8ac"
+  made by turn then heat_treat
+  or made by forge then machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param diameter = 8 mm in 7.5..8.05 mm "Pin diameter"
+  // Rivet closed by crushing its ends.
+  sketch m_s on xy(-23.2 mm) { o = circle(d: diameter) }
+  shaft = extrude(m_s, 46.4 mm)
+  sketch b_s on xy(23.1 mm) { o = circle(d: 13 mm) }
+  head = extrude(b_s, 2.4 mm)
+  sketch c_s on xy(-25.5 mm) { o = circle(d: 13 mm) }
+  head_2 = extrude(c_s, 2.4 mm)
+  edge_part = chamfer(edges(head.end) + edges(head_2.start), 0.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

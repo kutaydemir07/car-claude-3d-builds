@@ -1,0 +1,18 @@
+partdown 3
+part "Rotor claw pole front" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#7d8388"
+  made by forge then machine
+  or made by machine, material "1018 steel"
+  param part_thickness = 8.5 mm in 7.48..9.52 mm "Thickness"
+  param outer_diameter = 54 mm in 47.5..60.5 mm "Outer diameter"
+  // Pole half with six claws.
+  sketch disc_s on xy(28 mm) { o = circle(d: outer_diameter) + path([14.475 mm, -3.933 mm], line([37.732 mm, -10.252 mm]), arc([37.732 mm, 10.252 mm], through: [39.1 mm, 0]), line([14.475 mm, 3.933 mm]), arc([14.475 mm, -3.933 mm], through: [15 mm, 0])) + path([10.644 mm, 10.57 mm], line([27.744 mm, 27.551 mm]), arc([9.988 mm, 37.803 mm], through: [19.55 mm, 33.862 mm]), line([3.832 mm, 14.502 mm]), arc([10.644 mm, 10.57 mm], through: [7.5 mm, 12.99 mm])) + path([-3.832 mm, 14.502 mm], line([-9.988 mm, 37.803 mm]), arc([-27.744 mm, 27.551 mm], through: [-19.55 mm, 33.862 mm]), line([-10.644 mm, 10.57 mm]), arc([-3.832 mm, 14.502 mm], through: [-7.5 mm, 12.99 mm])) + path([-14.475 mm, 3.933 mm], line([-37.732 mm, 10.252 mm]), arc([-37.732 mm, -10.252 mm], through: [-39.1 mm, 0]), line([-14.475 mm, -3.933 mm]), arc([-14.475 mm, 3.933 mm], through: [-15 mm, 0])) + path([-10.644 mm, -10.57 mm], line([-27.744 mm, -27.551 mm]), arc([-9.988 mm, -37.803 mm], through: [-19.55 mm, -33.862 mm]), line([-3.832 mm, -14.502 mm]), arc([-10.644 mm, -10.57 mm], through: [-7.5 mm, -12.99 mm])) + path([3.832 mm, -14.502 mm], line([9.988 mm, -37.803 mm]), arc([27.744 mm, -27.551 mm], through: [19.55 mm, -33.862 mm]), line([10.644 mm, -10.57 mm]), arc([3.832 mm, -14.502 mm], through: [7.5 mm, -12.99 mm])) - circle(d: 17 mm) }
+  disc = extrude(disc_s, part_thickness)
+  sketch claw_a on xy(35 mm) { o = path([29.594 mm, -7.379 mm], line([38.424 mm, -9.58 mm]), arc([38.424 mm, 9.58 mm], through: [39.6 mm, 0]), line([29.594 mm, 7.379 mm]), arc([29.594 mm, -7.379 mm], through: [30.5 mm, 0])) }
+  sketch claw_b on xy(58 mm) { o = path([34.311 mm, -3.606 mm], line([39.383 mm, -4.139 mm]), arc([39.383 mm, 4.139 mm], through: [39.6 mm, 0]), line([34.311 mm, 3.606 mm]), arc([34.311 mm, -3.606 mm], through: [34.5 mm, 0])) }
+  claw = loft([claw_a, claw_b])
+  claw_other = spin(claw, count: 6, about: z)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  tolerance hole_t = size(disc.near([8.5 mm, 0, 32 mm]), fit: "H7")
+}

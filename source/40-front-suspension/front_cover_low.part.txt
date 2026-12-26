@@ -1,0 +1,12 @@
+partdown 3
+part "Dust cover lower tube" {
+  material "ABS"
+  color "#2a2c2f"
+  made by injection_mold
+  or made by print, material "ABS"
+  param outer_diameter = 62.7 mm in 50.16..78.38 mm "Outer diameter"
+  sketch tube_s on xz(0) { o = polygon([[26.05 mm, -151.6 mm], [29.6 mm, -151.6 mm], [29.6 mm, -83.5 mm], [outer_diameter / 2, -83 mm], [outer_diameter / 2, -81 mm], [29.4 mm, -80 mm], [28.1 mm, -80 mm], [28.1 mm, -141.5 mm], [26.05 mm, -142.9 mm]], corner: [0.4 mm, 0.4 mm, 0.4 mm, 0.5 mm, 0.5 mm, 0.4 mm, 0.4 mm, 0.8 mm, 0.4 mm]) }
+  tube_body = revolve(tube_s, axis: y, at: 0)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

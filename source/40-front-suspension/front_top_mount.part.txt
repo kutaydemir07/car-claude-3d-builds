@@ -1,0 +1,24 @@
+partdown 3
+part "Damper top mount" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  mass 0.9 kg
+  param stud_hole = 8 mm in 6.4..10 mm "Stud hole diameter"
+  param flange_diameter = 90 mm in 72..112.5 mm "Flange diameter"
+  // Its lower face is a sphere about the centre of the top joint: the spring load is carried here whatever the lean.
+  sketch g_s on xz { o = path([17.4 mm, -12 mm], line([18.6 mm, -26.039 mm]), arc([27.6 mm, -16.194 mm], through: [23.4 mm, -21.828 mm]), line([28.8 mm, -14.6 mm]), line([31 mm, -13.6 mm]), line([31 mm, 18 mm]), line([26.9 mm, 18 mm]), line([26.9 mm, -12 mm]), line([17.4 mm, -12 mm])) }
+  body = revolve(g_s, axis: y)
+  // The flange lies level and rests on the tower plate from below.
+  frame flat_face = place(origin: [0, 1.407 mm, -5.884 mm], z: [0, -0.2326, 0.9726], x: [1, 0, 0])
+  sketch flange_s on flat_face { o = round(circle(d: flange_diameter) + spin(circle(d: 24 mm, center: [44 mm, 0]), count: 3), 12 mm) - circle(d: 60 mm) }
+  flange_plate = extrude(flange_s, 8 mm)
+  sketch d_s on flat_face { o = spin(circle(d: stud_hole, center: [44 mm, 0]), count: 3) }
+  hole_cut = cut(d_s, both: true, depth: 40 mm)
+  tolerance stud_fit = size(hole_cut.walls, fit: "H7")
+  tolerance rubber_seat = size(body.sides.near([26.9 mm, 0, 4 mm]), fit: "H8")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame plane_face = place(origin: [0, 1.407 mm, -5.884 mm], z: [0, -0.2326, 0.9726], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Clutch roller spring" {
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#5c6167"
+  made by form then heat_treat
+  or made by form
+  param wire_diameter = 0.4 mm in 0.352..0.448 mm "Wire diameter"
+  // Pushes the roller into the narrow end of its pocket.
+  spring = tube(along: helix(d: 2.3 mm, turns: 3.9, pitch: 0.66 mm, about: place(origin: [0, 0, 0.22 mm], z: [0, 0, 1], x: [1, 0, 0])), d: wire_diameter)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

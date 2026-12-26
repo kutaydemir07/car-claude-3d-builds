@@ -1,0 +1,14 @@
+partdown 3
+part "Upper spring seat" {
+  material "1018 steel"
+  color "#2f3337"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  param shaft_hole = 26.4 mm in 21.1..33 mm "Shaft hole diameter"
+  param outer_diameter = 112.8 mm in 90.2..141 mm "Outer diameter"
+  sketch plate_s on xz(0) { o = polygon([[shaft_hole / 2, -32 mm], [24 mm, -32 mm], [30 mm, -37 mm], [38 mm, -37 mm], [40 mm, -33.4 mm], [52.4 mm, -33.4 mm], [54.4 mm, -42 mm], [outer_diameter / 2, -42 mm], [55.4 mm, -31 mm], [41 mm, -29 mm], [shaft_hole / 2, -29 mm]], corner: [0, 3 mm, 4 mm, 2 mm, 2 mm, 3 mm, 0.8 mm, 0.8 mm, 3 mm, 1 mm, 0]) }
+  plate = revolve(plate_s, axis: y, at: 0)
+  tolerance shaft_bearing = size(plate.sides.near([13.2 mm, 0, -30.5 mm]), fit: "H9")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Wiper motor rubber mounts" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  mass 0.03 kg
+  param diameter_mount0 = 9 mm in 7.65..10.35 mm "Mount 1 diameter"
+  mount0 = tube(along: [[446.36 mm, -682.976 mm, 856.122 mm], [446.359 mm, -682.975 mm, 840.6 mm]], d: diameter_mount0)
+  mount1 = tube(along: [[507.637 mm, -682.976 mm, 846.676 mm], [507.636 mm, -682.975 mm, 840.6 mm]], d: diameter_mount0)
+  mount2 = tube(along: [[-130.059 mm, -771.728 mm, 853.519 mm], [-130.06 mm, -771.727 mm, 840.6 mm]], d: diameter_mount0)
+  mount3 = tube(along: [[-68.131 mm, -771.728 mm, 856.519 mm], [-68.132 mm, -771.727 mm, 840.6 mm]], d: 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

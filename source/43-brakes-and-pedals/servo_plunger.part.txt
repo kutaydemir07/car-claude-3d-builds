@@ -1,0 +1,16 @@
+partdown 3
+part "Servo valve plunger" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param piston_diameter = 17.6 mm in 14.1..22 mm "Valve plunger diameter"
+  sketch body_s on xy(735 mm) { o = polygon([[330 mm, -676 mm], [336 mm, -676 mm], [330 mm + piston_diameter / 2, -672 mm], [330 mm + piston_diameter / 2, -647 mm], [337 mm, -645 mm], [330 mm, -645 mm]], corner: [0, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0]) }
+  body = revolve(body_s, axis: y, at: 330 mm)
+  sketch seat_s on xy(735 mm) { o = path([330 mm, -656.3 mm], arc([330 mm, -643.7 mm], through: [336.3 mm, -650 mm])) + polygon([[330 mm, -650 mm], [335.6 mm, -647 mm], [337 mm, -640 mm], [330 mm, -640 mm]]) }
+  seat_b = cut(seat_s, axis: y, at: 330 mm)
+  sketch end_s on xy(735 mm) { o = polygon([[330 mm, -683.8 mm], [334.8 mm, -683.8 mm], [334.8 mm, -675.9 mm], [330 mm, -675.9 mm]], corner: [0, 0.3 mm, 0.3 mm, 0]) }
+  end_piece = revolve(end_s, axis: y, at: 330 mm)
+  tolerance piston_fit = size(body.sides.near([330 mm, -660 mm, 743.8 mm]), fit: "e8")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

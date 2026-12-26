@@ -1,0 +1,21 @@
+partdown 3
+part "Rear quarter panel" {
+  material "1018 steel"
+  color "#6e1019"
+  made by stamp then weld then coat
+  or made by stamp then coat, material "6061-T6"
+  param sheet = 2 mm in 1.2..3.0 mm "Material thickness"
+  // Outer face: one B-spline surface of continuous curvature, taken from the master surface shared by the whole car.
+  skin_face = import("surface_rear_quarter.step", thick: sheet, side: inside)
+  sketch long_stripe_s on xy(700 mm) { o = path([-539.206 mm, 660 mm], line([539.206 mm, 660 mm]), arc([542.227 mm, 663 mm], through: [541.335 mm, 660.877 mm]), spline([[543.387 mm, 790.671 mm], [543.395 mm, 918.34 mm], [536.253 mm, 1045.795 mm], [524.977 mm, 1172.972 mm], [515.604 mm, 1300.302 mm], [508.804 mm, 1427.795 mm], [504.692 mm, 1555.401 mm], [504.831 mm, 1683.069 mm], [510.484 mm, 1810.61 mm], [522.275 mm, 1937.723 mm], [543.362 mm, 2063.595 mm], [575.711 mm, 2187.071 mm], [611.51 mm, 2309.51 mm], [614 mm, 2437 mm]]), arc([611 mm, 2440 mm], through: [613.121 mm, 2439.121 mm]), line([-611 mm, 2440 mm]), arc([-614 mm, 2437 mm], through: [-613.121 mm, 2439.121 mm]), spline([[-611.51 mm, 2309.51 mm], [-575.711 mm, 2187.071 mm], [-543.362 mm, 2063.595 mm], [-522.275 mm, 1937.723 mm], [-510.484 mm, 1810.61 mm], [-504.831 mm, 1683.069 mm], [-504.692 mm, 1555.401 mm], [-508.804 mm, 1427.795 mm], [-515.604 mm, 1300.302 mm], [-524.977 mm, 1172.972 mm], [-536.253 mm, 1045.795 mm], [-543.395 mm, 918.34 mm], [-543.387 mm, 790.671 mm], [-542.227 mm, 663 mm]]), arc([-539.206 mm, 660 mm], through: [-541.335 mm, 660.877 mm])) }
+  // The edge is cut along the joint line shared with the next part.
+  long_stripe = cut(long_stripe_s)
+  sketch outer_edge_s on yz { o = circle(d: 716 mm, center: [1300 mm, 322 mm]) + path([1480 mm, 537 mm], spline([[1520 mm, 537 mm], [1552.5 mm, 537 mm], [1585 mm, 537 mm], [1617.5 mm, 537.57 mm], [1650 mm, 543.544 mm], [1682.5 mm, 559.949 mm], [1715 mm, 585.252 mm], [1747.5 mm, 611.947 mm], [1780 mm, 631.598 mm], [1812.5 mm, 640.489 mm], [1845 mm, 641.994 mm], [1877.5 mm, 642 mm], [1910 mm, 642 mm]]), line([2460 mm, 642 mm]), line([2460 mm, 90 mm]), line([1480 mm, 90 mm]), line([1480 mm, 537 mm])) + rect(214 mm, 1410 mm, center: [607 mm, 795 mm]) + rect(1000 mm, 126 mm, center: [1000 mm, 153 mm]) }
+  // The edge is cut along the joint line shared with the next part.
+  outer_edge = cut(outer_edge_s)
+  sketch side_window_opening_s on yz(960 mm) { o = polygon([[690 mm, 911 mm], [690 mm, 1242.517 mm], [820 mm, 1226.893 mm], [940 mm, 1202.256 mm], [1060 mm, 1173.491 mm], [1196 mm, 1122 mm], [1120 mm, 1060 mm], [1000 mm, 1000 mm], [880 mm, 947 mm], [800 mm, 917 mm]], corner: [0.5 mm, 0.5 mm, 0.5 mm, 0.5 mm, 0.5 mm, 18 mm, 60 mm, 60 mm, 0.5 mm, 0.5 mm]) }
+  side_window_opening = cut(side_window_opening_s, depth: 580 mm)
+  sketch stop_opening_s on xz(-2050 mm) { o = rect(1496 mm, 42 mm, center: [0, 815 mm], corner: 10 mm) }
+  stop_opening = cut(stop_opening_s, depth: 370 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

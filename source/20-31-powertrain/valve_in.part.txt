@@ -1,0 +1,17 @@
+partdown 3
+part "Intake valve" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#a9aeb4"
+  made by forge then machine
+  or made by machine, material "1018 steel"
+  param plate_diameter = 40 mm in 38..41 mm "Valve head diameter"
+  param stem_diameter = 7 mm in 6..8 mm "Valve stem diameter"
+  let tr = plate_diameter / 2
+  let sr = stem_diameter / 2
+  sketch valve_s on xz { o = polygon([[0, 0], [tr - 0.8 mm, 0], [tr, 0.8 mm], [tr, 2 mm], [tr - 3.4 mm, 5.4 mm], [9 mm, 9.5 mm], [4.6 mm, 17 mm], [sr, 26 mm], [sr, 103.4 mm], [sr - 0.75 mm, 103.8 mm], [sr - 0.75 mm, 105.6 mm], [sr, 106 mm], [sr, 111.8 mm], [sr - 0.7 mm, 112.5 mm], [0, 112.5 mm]], corner: [0.1 mm, 0.3 mm, 0.3 mm, 0.3 mm, 1.5 mm, 6 mm, 10 mm, 10 mm, 0.1 mm, 0.2 mm, 0.2 mm, 0.1 mm, 0.1 mm, 0.1 mm, 0.1 mm]) }
+  valve = revolve(valve_s, axis: y)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The centre of the rocker tip is 6 mm above the valve tip.
+  frame slot = place(origin: [0, 0, 118.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  tolerance stem_t = size(valve.near([stem_diameter / 2, 0, 60 mm]), fit: "f7")
+}

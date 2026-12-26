@@ -1,0 +1,38 @@
+partdown 3
+part "Steering joint yoke" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#7f8388"
+  made by forge then machine then heat_treat
+  or made by machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param shaft_d = 16 mm in 14..18 mm "Shaft diameter"
+  param cover_d = 15 mm in 13..16 mm "Bearing cap hole"
+  // Lugs and base in one piece, a U with rounded corners.
+  sketch u_s on xz(-13 mm) { o = polygon([[-18.5 mm, -24 mm], [18.5 mm, -24 mm], [18.5 mm, 11 mm], [11.6 mm, 11 mm], [11.6 mm, -16.5 mm], [-11.6 mm, -16.5 mm], [-11.6 mm, 11 mm], [-18.5 mm, 11 mm]], corner: [4 mm, 4 mm, 0, 0, 4 mm, 4 mm, 0, 0]) }
+  u_body = extrude(u_s, 26 mm)
+  sketch hub_s on xz { o = polygon([[0, -40 mm], [12.2 mm, -40 mm], [12.2 mm, -27.6 mm], [15.4 mm, -23.9 mm], [15.4 mm, -20 mm], [0, -20 mm]], corner: [0, 0.8 mm, 5 mm, 0, 0, 0]) }
+  hub = revolve(hub_s, axis: y)
+  // Lug shape that narrows to its end.
+  sketch shape_s on yz(-20 mm) { o = polygon([[-12.4 mm, -41 mm], [12.4 mm, -41 mm], [12.4 mm, -22 mm], [10 mm, -5 mm], [10 mm, 0], [-10 mm, 0], [-10 mm, -5 mm], [-12.4 mm, -22 mm]], corner: [0, 0, 8 mm, 8 mm, 0, 0, 8 mm, 8 mm]) + circle(r: 10 mm) }
+  shape = cut(shape_s, outside: true)
+  sketch press_s on xy(-39 mm) { o = rect(14 mm, 22 mm, center: [10.5 mm, 0], corner: 3 mm) }
+  // Lug of the pinch bolt.
+  press_fit = extrude(press_s, 16 mm)
+  // Flats for the bolt head and the nut.
+  seating = cut(along: [[11.9 mm, 11 mm, -31 mm], [11.9 mm, 22 mm, -31 mm]], d: 17.4 mm)
+  seating_2 = cut(along: [[11.9 mm, -11 mm, -31 mm], [11.9 mm, -22 mm, -31 mm]], d: 17.4 mm)
+  edge_part = fillet(edges(u_body, shape), 1 mm)
+  sketch seat_s on yz(20 mm) { o = circle(d: cover_d) }
+  seat_b = cut(seat_s, depth: 40 mm)
+  sketch shaft_s on xy(-18 mm) { o = circle(r: shaft_d / 2 - 0.45 mm) + spin(rect(1.05 mm, 1.1 mm, center: [shaft_d / 2 - 0.5 mm, 0]), count: 20) }
+  shaft = cut(shaft_s, depth: 23 mm)
+  sketch slit_s on xy(-22 mm) { o = rect(20 mm, 2.4 mm, center: [15 mm, 0]) }
+  slit = cut(slit_s, depth: 19 mm)
+  bolt = cut(along: [[11.9 mm, -12 mm, -31 mm], [11.9 mm, 12 mm, -31 mm]], d: 8.2 mm)
+  frame lug = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame cover = spin(place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1]), count: 2, about: z)
+  frame bolt_place = place(origin: [11.9 mm, 11 mm, -31 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame nut_place = place(origin: [11.9 mm, -11 mm, -31 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Fit and position tolerances.
+  tolerance cover_hole = size(seat_b.walls, fit: "P7")
+}

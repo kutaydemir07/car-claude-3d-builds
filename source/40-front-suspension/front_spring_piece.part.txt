@@ -1,0 +1,11 @@
+partdown 3
+part "Front coil spring middle coil section" {
+  material "1018 steel"
+  color "#a33a2a"
+  made by "hot coiling" then heat_treat then coat
+  param spring_diameter = 92 mm in 73.6..115 mm "Mean coil diameter"
+  param wire_diameter = 12 mm in 9.6..15 mm "Wire diameter"
+  spring = tube(along: helix(d: spring_diameter, pitch: 23.4 mm, turns: 0.18610), d: wire_diameter)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

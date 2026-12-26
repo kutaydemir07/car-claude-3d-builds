@@ -1,0 +1,14 @@
+partdown 3
+part "Commutator" {
+  material "Copper" (density: 8940 kg/m3)
+  color "#c07a3c"
+  made by turn
+  or made by machine, material "360 brass"
+  param length = 13.5 mm in 11.9..15.1 mm "Length"
+  param outer_diameter = 30 mm in 26.4..33.6 mm "Outer diameter"
+  // Copper commutator with 24 segments, mica grooves between them.
+  sketch s on xy(315.5 mm) { o = circle(d: outer_diameter) - spin(rect(3 mm, 0.7 mm, center: [14.6 mm, 0]), count: 24) - circle(d: 12 mm) }
+  commutator = extrude(s, length)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  tolerance hole_t = size(commutator.near([6 mm, 0, 322 mm]), fit: "H7")
+}

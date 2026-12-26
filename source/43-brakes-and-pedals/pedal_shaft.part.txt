@@ -1,0 +1,14 @@
+partdown 3
+part "Pedal shaft" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "M14 × 152 shoulder bolt"
+  param shaft_diameter = 14 mm in 11.2..17.5 mm "Shaft diameter"
+  param switch = 21 mm in 16.8..26.3 mm "Width across flats"
+  shaft = tube(along: [[307 mm, -560 mm, 775 mm], [459 mm, -560 mm, 775 mm]], d: shaft_diameter)
+  sketch head_s on yz(302 mm) { o = move(ngon(6, across: switch), by: [-560 mm, 775 mm]) }
+  head = extrude(head_s, 9 mm)
+  tolerance shaft = size(shaft.sides.near([380 mm, -560 mm, 782 mm]), fit: "h9")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

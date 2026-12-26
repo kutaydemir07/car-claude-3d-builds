@@ -1,0 +1,24 @@
+partdown 3
+part "Switch housing" {
+  material "ABS"
+  color "#26282b"
+  made by injection_mold
+  or made by print, material "ABS"
+  param wall_body = 1.5 mm in 1.2..2.5 mm "Shell wall thickness"
+  param shaft_d = 2.4 mm in 2..3 mm "Button shaft diameter"
+  sketch body_s on xy { o = rect(36 mm, 22 mm, corner: 2 mm) }
+  body = extrude(body_s, 28 mm, down: true)
+  sketch frame_piece_s on xy { o = rect(40 mm, 26 mm, corner: 3 mm) }
+  frame_piece = extrude(frame_piece_s, 1.6 mm)
+  sketch inner_s on xy(1.6 mm) { o = rect(36 mm - 2 * wall_body, 22 mm - 2 * wall_body, corner: 1.4 mm) }
+  inner_part = cut(inner_s, depth: 27 mm)
+  sketch shaft_s on yz { o = circle(d: shaft_d + 0.2 mm, center: [0, -1 mm]) }
+  shaft = cut(shaft_s)
+  sketch end_s on xy(-27.8 mm) { o = repeat(rect(0.8 mm, 4.8 mm), at: [[-8 mm, 0], [0, 0], [8 mm, 0]]) }
+  // Cable ends.
+  ends = extrude(end_s, 6 mm, down: true)
+  color ends "#c2a14a"
+  tolerance bearing = size(shaft.walls, fit: "D11")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame button = place(origin: [0, 0, -1 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

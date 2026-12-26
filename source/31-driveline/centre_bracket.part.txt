@@ -1,0 +1,23 @@
+partdown 3
+part "Centre bearing hanger" {
+  material "1018 steel"
+  color "#7d8187"
+  made by stamp then coat
+  or made by laser then bend then weld, material "1018 steel"
+  use rubber = part("centre_rubber.part")
+  param sheet = 3 mm in 2..4 mm "Sheet thickness"
+  param width = 20 mm in 18..24 mm "Hanger width"
+  let lug = [[-72 mm, 433 mm], [-40 mm, 433 mm], [-30 mm, 371.672 mm]]
+  sketch ring_s on xz(-309.862 mm) { o = circle(r: rubber.outer_d / 2 + 0.6 mm + sheet, center: [0, 336.672 mm]) - circle(r: rubber.outer_d / 2 + 0.6 mm, center: [0, 336.672 mm]) }
+  // Ring round the rubber.
+  ring_body = extrude(ring_s, width)
+  sketch arm_s on xz(-309.862 mm) {
+    left_b = round(stroke([[-72 mm, 432.7 mm], [-44 mm, 432.7 mm], [-44 mm, 348.672 mm]], width: sheet), 1.4 mm)
+    o = left_b + mirror(left_b, across: y) - circle(r: 45.5 mm, center: [0, 336.672 mm])
+  }
+  // Bent feet that go up to the tunnel roof.
+  arm = extrude(arm_s, width)
+  hole_cut = hole(arm.bottom.near([60 mm, 299.862 mm, 431.2 mm]), at: [[60 mm, 299.862 mm, 431.2 mm], [-60 mm, 299.862 mm, 431.2 mm]], d: 8.6 mm)
+  frame bolt = axis(hole_cut, at: arm.bottom.near([60 mm, 299.862 mm, 431.2 mm]))
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

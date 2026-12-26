@@ -1,0 +1,9 @@
+partdown 3
+assembly "Spark plug" {
+  use body = part("spark_plug_shell.part")
+  use ceramic = part("spark_plug_insulator.part")
+  use electrode = part("spark_plug_core.part")
+  joint hold_ceramic = fixed(body.seat, ceramic.seat, same_way: true)
+  joint hold_electrode = fixed(body.seat, electrode.seat, same_way: true)
+  check no_collisions()
+}

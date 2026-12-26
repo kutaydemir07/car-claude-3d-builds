@@ -1,0 +1,15 @@
+partdown 3
+assembly "60 Reversing and rear fog lamp" {
+  use body = part("rear_low_housing.part")
+  use frame_piece = part("rear_low_flange.part")
+  use reverse_gear_lens = part("reverse_lens.part")
+  use fog_lens = part("rear_fog_lens.part")
+  use led_board = part("rear_low_board.part")
+
+  joint hold_frame_piece = fixed(body.o, frame_piece.o, same_way: true)
+  joint hold_reverse_gear_lens = fixed(body.o, reverse_gear_lens.o, same_way: true)
+  joint hold_fog_lens = fixed(body.o, fog_lens.o, same_way: true)
+  joint hold_led_board = fixed(body.o, led_board.o, same_way: true)
+  // Checks.
+  check no_collisions()
+}

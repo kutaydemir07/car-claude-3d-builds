@@ -1,0 +1,6 @@
+# Too large for a commit (GitHub refuses files over 100 MB).
+# release/modern-sports-coupe-step.zip belongs in a GitHub Release, the two .step files are only its unpacked versions.
+release/
+
+.DS_Store
+Thumbs.db

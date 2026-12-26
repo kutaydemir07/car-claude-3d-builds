@@ -1,0 +1,13 @@
+partdown 3
+part "Rear crank seal" {
+  material "NBR rubber" (density: 1200 kg/m3)
+  color "#6d3b22"
+  bought
+  designation "Radial shaft seal 73x92"
+  param outer_diameter = 92 mm in 81..103 mm "Outer diameter"
+  // Lip seal with a spring groove on its inner side.
+  sketch seal_s on yz(0) { o = polygon([[-1009 mm, 350 mm + outer_diameter / 2], [-1001 mm, 350 mm + outer_diameter / 2], [-1001 mm, 391.5 mm], [-1003 mm, 390.5 mm], [-1004 mm, 386.5 mm], [-1005.5 mm, 386.5 mm], [-1007 mm, 390.5 mm], [-1009 mm, 390.5 mm]]) }
+  seal = revolve(seal_s, axis: x, at: 350 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  tolerance outer_t = size(seal.near([0, -1005 mm, 396 mm]), plus: 0.2 mm, minus: 0)
+}

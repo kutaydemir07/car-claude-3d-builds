@@ -1,0 +1,16 @@
+partdown 3
+part "Pawl pin" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  param pin_diameter = 6 mm in 4.8..7.5 mm "Pin diameter"
+  pin = tube(along: [[-9.6 mm, -22 mm, 46 mm], [16 mm, -22 mm, 46 mm]], d: pin_diameter)
+  sketch head_s on yz(-11 mm) { o = circle(d: 9 mm, center: [-22 mm, 46 mm]) }
+  head = extrude(head_s, 2.9 mm)
+  sketch circlip_s on yz(14.3 mm) { o = circle(d: 9.5 mm, center: [-22 mm, 46 mm]) }
+  circlip = extrude(circlip_s, 1.1 mm)
+  tolerance pin_fit = size(pin.sides.near([0, -22 mm, 49 mm]), fit: "h9")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

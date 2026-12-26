@@ -1,0 +1,15 @@
+partdown 3
+part "Instrument display glass" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#10141a"
+  made by "glass cutting" then grind then coat
+  or made by "glass cutting" then heat_treat
+  use body = part("display_driver_case.part")
+  let w = body.width
+  let h = body.load_place
+  sketch glass_s on xy(-1.5 mm) { o = rect(w - 6.4 mm, h - 6.4 mm, corner: 5.8 mm) }
+  // Front glass with a black printed edge; a gap of 0.2 all round.
+  glass = extrude(glass_s, 1.3 mm)
+  edge_part = chamfer(edges(glass.end), 0.3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

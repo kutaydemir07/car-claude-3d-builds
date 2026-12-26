@@ -1,0 +1,17 @@
+partdown 3
+part "12 V socket" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "12 V socket, 21 mm"
+  sketch body_s on xy { o = circle(d: 21.4 mm) }
+  body = extrude(body_s, 45 mm, down: true)
+  sketch ring_s on xy { o = circle(d: 28 mm) }
+  ring_body = extrude(ring_s, 2 mm)
+  sketch cover_s on xy(2 mm) { o = circle(d: 25 mm) }
+  // Its cover.
+  cover = extrude(cover_s, 2.5 mm)
+  cover_edge = fillet(edges(cover.end), 1 mm)
+  color cover "#1c1c1e"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

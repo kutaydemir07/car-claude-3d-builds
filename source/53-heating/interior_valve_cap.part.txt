@@ -1,0 +1,14 @@
+partdown 3
+part "Valve cover" {
+  material "360 brass"
+  color "#b8923f"
+  made by turn then drill
+  or made by stamp, material "1018 steel"
+  // Holds the plug in its bore.
+  sketch cover_s on xy(15 mm) { o = circle(d: 30 mm) - circle(d: 10.4 mm) }
+  cover = extrude(cover_s, 2.2 mm)
+  sketch screw_s on xy(17.2 mm) { o = repeat(circle(d: 5 mm), at: [[12 mm, 3.2 mm], [3.2 mm, -12 mm]]) }
+  screws = extrude(screw_s, 1.4 mm)
+  color screws "#b9bdc2"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

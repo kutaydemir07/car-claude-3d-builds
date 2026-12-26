@@ -1,0 +1,11 @@
+partdown 3
+part "Rotor field coil" {
+  material "Copper" (density: 8940 kg/m3)
+  color "#b5652b"
+  made by form
+  or made by form
+  param outer_diameter = 57 mm in 50.2..63.8 mm "Outer diameter"
+  sketch coil_s on xz { o = polygon([[9 mm, 37 mm], [outer_diameter / 2, 37 mm], [outer_diameter / 2, 52 mm], [9 mm, 52 mm]], corner: [0.5 mm, 1.5 mm, 1.5 mm, 0.5 mm]) }
+  coil = revolve(coil_s, axis: y)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

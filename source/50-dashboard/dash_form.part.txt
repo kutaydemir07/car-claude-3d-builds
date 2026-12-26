@@ -1,0 +1,19 @@
+partdown 3
+part "Dashboard skin" {
+  material "ABS"
+  color "#33363a"
+  made by injection_mold
+  or made by print, material "ABS"
+  param share = 0 mm in 0..5 mm "Shift inwards"
+  // Shell, hollow, glovebox lid and strips are taken from the same surface; e rounds the ends.
+  let k = formula(x, e, is: [
+  [x, -608 mm - 4.7 * share, 846 mm - share - e], [x, -608 mm - 4.7 * share, 846 mm - share - e], [x, -540 mm, 848 mm - share - e], [x, -450 mm, 847 mm - share - e], [x, -380 mm, 842 mm - share - e], [x, -328 mm - share * 0.53 - e * 0.5, 828 mm - share * 0.85 - e * 0.85],
+  [x, -304 mm - share * 0.95 - e * 0.9, 803 mm - share * 0.3 - e * 0.3], [x, -302 mm - share - e, 765 mm], [x, -312 mm - share * 1.05 - e, 720 mm], [x, -330 mm - share * 1.13 - e, 678 mm], [x, -346 mm - share * 4.25 - e, 652 mm - share * 5], [x, -346 mm - share * 4.25 - e, 652 mm - share * 5], [x, -608 mm - 4.7 * share, 846 mm - share - e], [x, -608 mm - 4.7 * share, 846 mm - share - e]
+  ])
+  let u = 1.2 * share
+  form = sew([[
+  k(-660 mm + u, 13 mm), k(-656 mm + u, 6 mm), k(-646 mm + u, 1.5 mm), k(-625 mm + u, 0 mm), k(-420 mm, 0 mm), k(-210 mm, 0 mm), k(0 mm, 0 mm),
+  k(210 mm, 0 mm), k(420 mm, 0 mm), k(625 mm - u, 0 mm), k(646 mm - u, 1.5 mm), k(656 mm - u, 6 mm), k(660 mm - u, 13 mm)
+  ]])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

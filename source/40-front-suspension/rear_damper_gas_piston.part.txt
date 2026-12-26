@@ -1,0 +1,17 @@
+partdown 3
+part "Gas separating piston" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  mass 0.04 kg
+  param piston_diameter = 39.6 mm in 31.7..49.5 mm "Piston diameter"
+  sketch piston_s on xz(0) { o = polygon([[0, 36.4 mm], [15 mm, 36.4 mm], [15 mm, 38 mm], [piston_diameter / 2, 38 mm], [piston_diameter / 2, 40.4 mm], [17.6 mm, 40.4 mm], [17.6 mm, 44.4 mm], [piston_diameter / 2, 44.4 mm], [piston_diameter / 2, 47.2 mm], [0, 47.2 mm]], corner: [0, 0.4 mm, 0.4 mm, 0.4 mm, 0.4 mm, 0.4 mm, 0.4 mm, 0.4 mm, 0.4 mm, 0]) }
+  piston = revolve(piston_s, axis: y, at: 0)
+  sketch ring_s on xz(0) { o = polygon([[17.5 mm, 40.5 mm], [19.9 mm, 40.5 mm], [19.9 mm, 44.3 mm], [17.5 mm, 44.3 mm]], corner: [0.8 mm, 0.8 mm, 0.8 mm, 0.8 mm]) }
+  ring_body = revolve(ring_s, axis: y, at: 0)
+  color ring_body "#1c1c1e"
+  tolerance piston = size(piston.sides.near([19.8 mm, 0, 39.2 mm]), fit: "f7")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame eye_center = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

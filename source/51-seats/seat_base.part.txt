@@ -1,0 +1,52 @@
+partdown 3
+part "Front seat base frame" {
+  material "1018 steel"
+  color "#3a3e43"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  sketch tray_s on xy(309 mm) { o = rect(485 mm, 456 mm, center: [390.5 mm, 344 mm], corner: 10 mm) - rect(246 mm, 280 mm, center: [385 mm, 330 mm], corner: 12 mm) }
+  // Sheet that carries the cushion; sprung in the middle.
+  tray = extrude(tray_s, 2.5 mm)
+  let side_part = formula(is: polygon([[112 mm, 278 mm], [112 mm, 318 mm], [470 mm, 318 mm], [570 mm, 403.7 mm], [590 mm, 380 mm], [620.6 mm, 375 mm], [604 mm, 278 mm]], corner: [5 mm, 5 mm, 12 mm, 0.5 mm, 0.5 mm, 0.5 mm, 5 mm]) + circle(r: 31 mm, center: [590 mm, 380 mm]))
+  sketch inner_side_s on yz(146 mm) { o = side_part() - circle(d: 16 mm, center: [590 mm, 380 mm]) - circle(d: 8.6 mm, center: [480 mm, 296 mm]) }
+  // Side plate on the tunnel side.
+  inner_side = extrude(inner_side_s, 4 mm)
+  sketch outer_side_s on yz(631 mm) { o = side_part() - circle(d: 24 mm, center: [590 mm, 380 mm]) }
+  // Side plate on the door side; it carries the recliner mechanism.
+  outer_side = extrude(outer_side_s, 4 mm)
+  sketch box_s on xz(-600 mm) { o = repeat(rect(44 mm, 13 mm, corner: 3 mm), at: [[220 mm, 303.5 mm], [550 mm, 303.5 mm]]) }
+  // Lengthwise boxes above the rails.
+  boxes = extrude(box_s, 480 mm)
+  sketch crossmember_s on xy(297 mm) { o = rect(485 mm, 30 mm, center: [390.5 mm, 150 mm]) + rect(485 mm, 34 mm, center: [390.5 mm, 572 mm]) }
+  // Cross reinforcements.
+  crossmembers = extrude(crossmember_s, 12.5 mm)
+  sketch inner_gap_s on xz(-110 mm) { o = repeat(rect(39 mm, 8 mm, corner: 1.5 mm), at: [[220 mm, 303.5 mm], [550 mm, 303.5 mm]]) }
+  box_inside = cut(inner_gap_s, depth: 500 mm)
+  sketch crossmember_inner_s on yz(630 mm) { o = rect(25 mm, 8 mm, center: [150 mm, 303.5 mm]) + rect(29 mm, 8 mm, center: [572 mm, 303.5 mm]) }
+  crossmember_inside = cut(crossmember_inner_s, depth: 480 mm)
+  // Rail bolts and access holes.
+  rail_holes = hole(boxes.bottom, at: [[220 mm, 190 mm, 297 mm], [220 mm, 490 mm, 297 mm], [550 mm, 190 mm, 297 mm], [550 mm, 490 mm, 297 mm]], d: 8.4 mm, depth: 5 mm)
+  sketch switch_s on xy(320 mm) { o = repeat(circle(d: 20 mm), at: [[220 mm, 190 mm], [220 mm, 490 mm], [550 mm, 190 mm], [550 mm, 490 mm]]) }
+  switch_holes = cut(switch_s, depth: 20 mm)
+  sketch spring_hole_s on xy(320 mm) { o = repeat(circle(d: 8 mm), at: [[250.5 mm, 260 mm], [519.5 mm, 260 mm]]) }
+  spring_holes = cut(spring_hole_s, depth: 20 mm)
+  sketch lug_s on yz(248 mm) { o = polygon([[318 mm, 311 mm], [342 mm, 311 mm], [338 mm, 288 mm], [322 mm, 288 mm]], corner: [0.5 mm, 0.5 mm, 6 mm, 6 mm]) - circle(d: 10.3 mm, center: [330 mm, 296 mm]) }
+  sketch lug2_s on yz(518 mm) { o = polygon([[318 mm, 311 mm], [342 mm, 311 mm], [338 mm, 288 mm], [322 mm, 288 mm]], corner: [0.5 mm, 0.5 mm, 6 mm, 6 mm]) - circle(d: 10.3 mm, center: [330 mm, 296 mm]) }
+  // Bearings of the slide lever.
+  lug = extrude(lug_s, 4 mm)
+  lug2 = extrude(lug2_s, 4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame upper = place(origin: [0, 0, -40 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame runner = place(origin: [220 mm, 335 mm, 297 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame hinge = place(origin: [385 mm, 590 mm, 380 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame rail_bolts = axis(rail_holes, at: boxes.bottom)
+  frame belt = place(origin: [146 mm, 480 mm, 296 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame pin = place(origin: [146 mm, 590 mm, 380 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame recliner = place(origin: [618.5 mm, 590 mm, 380 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame arm = place(origin: [385 mm, 330 mm, 296 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame spring_1 = place(origin: [285 mm, 330 mm, 310.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame spring_2 = place(origin: [335 mm, 330 mm, 310.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame spring_3 = place(origin: [385 mm, 330 mm, 310.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame spring_4 = place(origin: [435 mm, 330 mm, 310.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame spring_5 = place(origin: [485 mm, 330 mm, 310.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

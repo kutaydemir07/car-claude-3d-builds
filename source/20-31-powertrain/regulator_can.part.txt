@@ -1,0 +1,12 @@
+partdown 3
+part "Regulator spring chamber" {
+  material "1018 steel"
+  color "#c9cdd1"
+  made by stamp
+  or made by laser, material "304 stainless"
+  param outer_diameter = 33.6 mm in 29.6..37.6 mm "Outer diameter"
+  // Chamber under vacuum and its hose spout.
+  sketch tank_s on xz(1050 mm) { o = polygon([[160.3 mm, 670 mm + outer_diameter / 2], [158.6 mm, 670 mm + outer_diameter / 2], [158.6 mm, 683.6 mm], [145 mm, 683.6 mm], [142 mm, 681 mm], [142 mm, 672.5 mm], [131 mm, 672.5 mm], [131 mm, 671.4 mm], [143.2 mm, 671.4 mm], [143.2 mm, 680.4 mm], [145.6 mm, 682.4 mm], [160.3 mm, 682.4 mm]]) }
+  tank = revolve(tank_s, axis: x, at: 670 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

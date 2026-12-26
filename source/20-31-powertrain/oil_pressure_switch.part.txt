@@ -1,0 +1,18 @@
+partdown 3
+part "Oil pressure switch" {
+  material "CuZn39 brass" (density: 8470 kg/m3)
+  color "#b9994c"
+  bought
+  designation "Oil pressure switch M10x1"
+  param length = 24 mm in 21.1..26.9 mm "Length"
+  param outer_diameter = 10 mm in 8.8..11.2 mm "Outer diameter"
+  sketch outer_s on yz(-98 mm) { o = circle(d: outer_diameter, center: [-1318 mm, 442 mm]) }
+  outer_part = extrude(outer_s, length)
+  sketch hexagon_s on yz(-108 mm) { o = ngon(6, across: 24 mm, center: [-1318 mm, 442 mm]) }
+  hexagon = extrude(hexagon_s, 11 mm)
+  sketch body_s on yz(-126 mm) { o = circle(d: 20 mm, center: [-1318 mm, 442 mm]) }
+  body = extrude(body_s, 19 mm)
+  sketch end_s on yz(-138 mm) { o = rect(6 mm, 1.6 mm, center: [-1318 mm, 442 mm]) }
+  end_piece = extrude(end_s, 13 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

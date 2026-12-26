@@ -1,0 +1,12 @@
+partdown 3
+part "Column slide bush" {
+  material "POM" (density: 1410 kg/m3)
+  color "#e4e1d6"
+  made by injection_mold
+  or made by turn, material "PA66" (density: 1140 kg/m3)
+  param z0 = -430 mm in -480..-210 mm "Position"
+  sketch b_s on xy(z0) { o = circle(d: 41.9 mm) - circle(d: 40.1 mm) - rect(30 mm, 20 mm, center: [0, 22 mm]) }
+  // Plastic bush that carries the sliding tube without play.
+  bush = extrude(b_s, 20 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

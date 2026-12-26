@@ -1,0 +1,16 @@
+partdown 3
+part "Chain tensioner piston" {
+  material "1018 steel"
+  color "#a3a8ad"
+  made by machine
+  or made by turn, material "304 stainless"
+  param piston_diameter = 9.6 mm in 8..11 mm "Piston diameter"
+  // Hollow piston that presses on the shoe with its ball end.
+  sketch piston_s on yz(-62 mm) { o = circle(d: piston_diameter, center: [-1489 mm, 443 mm]) }
+  piston = extrude(piston_s, 16.803 mm)
+  sketch inner_s on yz(-52 mm) { o = circle(d: 6.6 mm, center: [-1489 mm, 443 mm]) }
+  inner_part = cut(inner_s, depth: 11 mm)
+  end_piece = fillet(edges(piston.end), 1.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  tolerance piston_t = size(piston.near([-55 mm, -1489 mm, 447.8 mm]), fit: "f7")
+}

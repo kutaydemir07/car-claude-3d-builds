@@ -1,0 +1,19 @@
+partdown 3
+part "Blade fuse 15 A" {
+  material "Acrylic" (density: 1190 kg/m3)
+  color "#2b6cb0"
+  bought
+  designation "Blade fuse 15 A"
+  mass 0.001 kg
+  param depth = 9.9 mm in 7.92..12.38 mm "Depth"
+  sketch body_s on xy(706.1 mm) { o = rect(3.8 mm, 11 mm, center: [0, 0], corner: 0.8 mm) - rect(1.8 mm, 8.8 mm, center: [0, 0]) }
+  body = extrude(body_s, depth)
+  sketch peak_s on xy(715 mm) { o = rect(3.8 mm, 11 mm, center: [0, 0], corner: 0.8 mm) }
+  peak = extrude(peak_s, 2 mm)
+  sketch blades_s on xy(699 mm) { o = rect(0.8 mm, 2.8 mm, center: [0, -3.6 mm]) + rect(0.8 mm, 2.8 mm, center: [0, 3.6 mm]) }
+  blades = extrude(blades_s, 16.2 mm)
+  wire = tube(along: spline([[0, -2.7 mm, 709 mm], [0, -1.4 mm, 711 mm], [0, 1.4 mm, 711 mm], [0, 2.7 mm, 709 mm]]), d: 0.7 mm)
+  color blades "#c9ccd1"
+  color wire "#c9ccd1"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

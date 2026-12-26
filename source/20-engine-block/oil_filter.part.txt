@@ -1,0 +1,27 @@
+partdown 3
+part "Oil filter" {
+  material "1018 steel"
+  color "#e8e9ea"
+  bought
+  designation "Spin-on oil filter 3/4-16"
+  param outer_diameter = 77.2 mm in 67.9..86.5 mm "Outer diameter"
+  sketch box_s on xz(1400 mm) { o = polygon([[-112 mm, 370 mm], [-112 mm, 407 mm], [-114.5 mm, 370 mm + outer_diameter / 2], [-117 mm, 407 mm], [-195 mm, 407 mm], [-203 mm, 400 mm], [-204 mm, 370 mm]], corner: [0.5 mm, 1 mm, 1 mm, 1 mm, 6 mm, 4 mm, 0.5 mm]) }
+  box = revolve(box_s, axis: x, at: 370 mm)
+  // Gasket that presses on the block.
+  sketch gasket_s on yz(-112.5 mm) { o = circle(d: 70 mm, center: [-1400 mm, 370 mm]) - circle(d: 58 mm, center: [-1400 mm, 370 mm]) }
+  gasket = extrude(gasket_s, 2.5 mm)
+  // Nipple that screws into the block.
+  sketch nipple_s on yz(-120 mm) { o = circle(d: 19.05 mm, center: [-1400 mm, 370 mm]) }
+  nipple = extrude(nipple_s, 21 mm)
+  // Spanner flats.
+  sketch faces_s on yz(-185 mm) { o = repeat(circle(d: 6 mm), at: [[-1363.295 mm, 379.835 mm], [-1373.13 mm, 396.87 mm], [-1390.165 mm, 406.705 mm], [-1409.835 mm, 406.705 mm], [-1426.87 mm, 396.87 mm], [-1436.705 mm, 379.835 mm], [-1436.705 mm, 360.165 mm], [-1426.87 mm, 343.13 mm], [-1409.835 mm, 333.295 mm], [-1390.165 mm, 333.295 mm], [-1373.13 mm, 343.13 mm], [-1363.295 mm, 360.165 mm]]) }
+  faces = cut(faces_s, depth: 21 mm)
+  // Inside the filter: oil enters from the outside, passes the paper and leaves through the nipple in the middle.
+  sketch inner_s on xz(1400 mm) { o = polygon([[-200 mm, 370 mm], [-200 mm, 397 mm], [-193 mm, 403.5 mm], [-115 mm, 403.5 mm], [-115 mm, 379.9 mm], [-121 mm, 379.9 mm], [-121 mm, 370 mm]], corner: [0.5 mm, 4 mm, 5 mm, 1 mm, 0.2 mm, 0.2 mm, 0.5 mm]) }
+  inner_part = cut(inner_s, axis: x, at: 370 mm)
+  sketch inlet_holes_s on yz(-111 mm) { o = circle(d: 7 mm, center: [-1380 mm, 370 mm]) + circle(d: 7 mm, center: [-1390 mm, 387.321 mm]) + circle(d: 7 mm, center: [-1410 mm, 387.321 mm]) + circle(d: 7 mm, center: [-1420 mm, 370 mm]) + circle(d: 7 mm, center: [-1410 mm, 352.679 mm]) + circle(d: 7 mm, center: [-1390 mm, 352.679 mm]) }
+  inlet_holes = cut(inlet_holes_s, depth: 5 mm)
+  sketch nipple_hole_s on yz(-98 mm) { o = circle(d: 13 mm, center: [-1400 mm, 370 mm]) }
+  nipple_hole = cut(nipple_hole_s, depth: 24 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

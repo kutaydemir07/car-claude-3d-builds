@@ -1,0 +1,16 @@
+partdown 3
+part "Boot carpet" {
+  material "Felt on board" (density: 420 kg/m3)
+  color "#3a3632"
+  made by thermoform then cut
+  or made by cut then glue
+  sketch plan on xy(651 mm) { o = round(rect(866 mm, 420 mm, center: [0, 1690 mm]) + polygon([[-656 mm, 1716 mm], [656 mm, 1716 mm], [656 mm, 2114 mm], [636 mm, 2138 mm], [-636 mm, 2138 mm], [-656 mm, 2114 mm]]), 14 mm) }
+  // Cover over the spare wheel and the battery.
+  cover = extrude(plan, 27 mm)
+  edge_part = fillet(edges(cover.top, cover.sides), 8 mm)
+  inner_part = shell(open: cover.bottom, wall: 5 mm)
+  sketch hold_s on xy(682 mm) { o = slot(from: [-45 mm, 1510 mm], to: [45 mm, 1510 mm], width: 26 mm) }
+  // Lifting hole.
+  hold = cut(hold_s, depth: 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

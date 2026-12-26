@@ -1,0 +1,15 @@
+partdown 3
+part "Slave cylinder piston" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bc"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  use cylinder = part("slave_cylinder.part")
+  param groove_d = 16.4 mm in 15..17 mm "Seal groove diameter"
+  sketch piston_s on xy(350 mm) { o = polygon([[150 mm, -862 mm], [153.6 mm, -865 mm], [156 mm, -874 mm], [150 mm + cylinder.cylinder_d / 2 - 0.1 mm, -874 mm], [150 mm + cylinder.cylinder_d / 2 - 0.1 mm, -858 mm], [150 mm + groove_d / 2, -858 mm], [150 mm + groove_d / 2, -853 mm], [150 mm + cylinder.cylinder_d / 2 - 0.1 mm, -853 mm], [150 mm + cylinder.cylinder_d / 2 - 0.1 mm, -850 mm], [150 mm, -850 mm]], corner: [0, 0.5 mm, 0.5 mm, 0.8 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.5 mm, 0]) }
+  piston = revolve(piston_s, axis: y, at: 150 mm)
+  frame push = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // Fit and position tolerances.
+  tolerance piston_diameter = size(piston.near([150 mm + cylinder.cylinder_d / 2 - 0.1 mm, -866 mm, 350 mm]), fit: "f7")
+}

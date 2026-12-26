@@ -1,0 +1,20 @@
+partdown 3
+part "Column switch body" {
+  material "ABS"
+  color "#232528"
+  made by injection_mold
+  or made by print, material "ABS"
+  param width = 24 mm in 22..28 mm "Case width"
+  sketch h_s on xy(-128 mm) { o = round(circle(r: 27 mm) + rect(108 mm, width), 2 mm) - circle(r: 20.05 mm) }
+  body = extrude(h_s, 32 mm)
+  // Two sockets in which the stalks turn.
+  sketch seat_s on xy(-102 mm) { o = rect(28 mm, 17 mm, center: [44 mm, 0]) + rect(28 mm, 17 mm, center: [-44 mm, 0]) }
+  seat_b = cut(seat_s, depth: 20 mm)
+  hole_cut = cut(along: [[37 mm, 0, -130 mm], [37 mm, 0, -94 mm]], d: 4 mm)
+  hole_2 = cut(along: [[-37 mm, 0, -130 mm], [-37 mm, 0, -94 mm]], d: 4 mm)
+  frame arm = place(origin: [37 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame stalk_mirror = place(origin: [-37 mm, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame pin = place(origin: [37 mm, 0, -127 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_mirror = place(origin: [-37 mm, 0, -127 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

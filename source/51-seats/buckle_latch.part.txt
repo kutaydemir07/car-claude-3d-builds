@@ -1,0 +1,15 @@
+partdown 3
+part "Buckle lock pawl" {
+  material "4140 steel" (density: 7850 kg/m3)
+  color "#c9b458"
+  made by "fine blanking" then heat_treat
+  or made by machine then heat_treat
+  // Z axis along the shaft, X up; its end enters the window of the tongue.
+  sketch pawl_s on xy(-7 mm) { o = round(polygon([[-3 mm, -2 mm], [-3 mm, 1.2 mm], [12 mm, 1.2 mm], [13.5 mm, -0.5 mm], [13.5 mm, -3.2 mm], [10.5 mm, -3.2 mm], [10 mm, -0.6 mm], [3 mm, -0.6 mm]]), 0.4 mm) }
+  pawl_b = extrude(pawl_s, 14 mm)
+  sketch shaft_s on xy(-16.4 mm) { o = circle(d: 3 mm) }
+  // Shaft that turns in the holes at the sides.
+  shaft = extrude(shaft_s, 32.8 mm)
+  tolerance shaft_fit = size(shaft.sides, fit: "h9")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Heater core side plate" {
+  material "3003 aluminium" (density: 2730 kg/m3)
+  color "#c9ced3"
+  made by stamp then braze
+  or made by laser then bend then braze
+  param spot = 516.1 mm in 510..640 mm "Z position"
+  sketch sheet_s on xy(spot) { o = rect(152.4 mm, 32 mm, center: [-30.75 mm, -536 mm], corner: 1 mm) }
+  sheet = extrude(sheet_s, 1.25 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

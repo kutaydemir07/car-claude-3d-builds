@@ -1,0 +1,16 @@
+partdown 3
+part "Clutch master cylinder piston" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  mass 0.04 kg
+  param piston_diameter = 18.8 mm in 15..23.5 mm "Piston diameter"
+  sketch body_s on xy(612 mm) { o = polygon([[420 mm, -676 mm], [424.2 mm, -676 mm], [424.2 mm, -674.8 mm], [426.4 mm, -674.8 mm], [426.4 mm, -670.6 mm], [420 mm + piston_diameter / 2, -670.6 mm], [420 mm + piston_diameter / 2, -664 mm], [427.4 mm, -664 mm], [427.4 mm, -660 mm], [420 mm + piston_diameter / 2, -660 mm], [420 mm + piston_diameter / 2, -645 mm], [420 mm, -645 mm]], corner: [0, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0]) }
+  body = revolve(body_s, axis: y, at: 420 mm)
+  sketch seat_s on xy(612 mm) { o = path([420 mm, -656.3 mm], arc([420 mm, -643.7 mm], through: [426.3 mm, -650 mm])) + polygon([[420 mm, -650 mm], [425.6 mm, -647 mm], [427 mm, -640 mm], [420 mm, -640 mm]]) }
+  seat_b = cut(seat_s, axis: y, at: 420 mm)
+  tolerance piston_fit = size(body.sides.near([420 mm, -655 mm, 621.4 mm]), fit: "f7")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame axis_b = place(origin: [420 mm, -650 mm, 612 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

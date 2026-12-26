@@ -1,0 +1,18 @@
+partdown 3
+part "Damper rod" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  mass 1.4 kg
+  param shaft_diameter = 20 mm in 16..25 mm "Shaft diameter"
+  param upper_thread = 12 mm in 9.6..15 mm "Upper thread diameter"
+  param lower_thread = 10 mm in 8..12.5 mm "Piston thread diameter"
+  sketch shaft_s on xz(0) { o = polygon([[0, -279 mm], [lower_thread / 2, -279 mm], [lower_thread / 2, -245.5 mm], [shaft_diameter / 2, -245.5 mm], [shaft_diameter / 2, -32.2 mm], [13 mm, -32.2 mm], [13 mm, -26 mm], [8.6 mm, -26 mm], [8.6 mm, -15.55 mm], [upper_thread / 2, -15.55 mm], [upper_thread / 2, 29.5 mm], [0, 29.5 mm]], corner: [0, 1 mm, 0.3 mm, 0.5 mm, 0.5 mm, 0.5 mm, 0.8 mm, 0.5 mm, 0.3 mm, 0.3 mm, 1 mm, 0]) }
+  shaft = revolve(shaft_s, axis: y, at: 0)
+  sketch piston_nut_s on xy(-278 mm) { o = move(ngon(6, across: 16 mm), by: [0, 0]) }
+  piston_nut = extrude(piston_nut_s, 6.4 mm)
+  tolerance shaft = size(shaft.sides.near([10 mm, 0, -120 mm]), fit: "f7")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

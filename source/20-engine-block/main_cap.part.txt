@@ -1,0 +1,17 @@
+partdown 3
+part "Main bearing cap" {
+  material "Grey cast iron" (density: 7200 kg/m3)
+  color "#6f757b"
+  made by cast then machine
+  or made by machine, material "1018 steel"
+  param bearing_diameter = 64 mm in 56..72 mm "Bearing bore diameter"
+  sketch bearing_cap_s on xz(-11 mm) { o = polygon([[-56 mm, 350 mm], [-56 mm, 308 mm], [-46 mm, 296 mm], [46 mm, 296 mm], [56 mm, 308 mm], [56 mm, 350 mm]], corner: [0.5 mm, 5 mm, 4 mm, 4 mm, 5 mm, 0.5 mm]) }
+  bearing_cap = extrude(bearing_cap_s, 22 mm)
+  sketch bearing_s on xz(12 mm) { o = circle(d: bearing_diameter, center: [0, 350 mm]) }
+  bearing = cut(bearing_s, depth: 24 mm)
+  sketch screws_s on xy(351 mm) { o = circle(d: 10.4 mm, center: [-44 mm, 0]) + circle(d: 10.4 mm, center: [44 mm, 0]) }
+  screws = cut(screws_s, depth: 56 mm)
+  tolerance bearing_t = size(bearing.walls, fit: "H6")
+  tolerance split_t = flatness(bearing_cap.near([50 mm, 0, 350 mm]), within: 0.02 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

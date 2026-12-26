@@ -1,0 +1,23 @@
+partdown 3
+part "Oil pickup pipe and strainer" {
+  material "1018 steel"
+  color "#b7bbc0"
+  made by stamp
+  or made by laser, material "304 stainless"
+  param part_thickness = 3.9 mm in 3.43..4.37 mm "Thickness"
+  // Flange bolted to the block, pipe and strainer.
+  sketch flange_s on xz(1451 mm) { o = slot(from: [-76 mm, 290 mm], to: [-76 mm, 312 mm], width: 14 mm, end_width: 13 mm) }
+  flange_plate = extrude(flange_s, part_thickness)
+  tube_body = tube(along: [[-76 mm, -1453 mm, 290 mm], [-76 mm, -1430 mm, 290 mm], [-70 mm, -1414 mm, 264.4 mm], [-70 mm, -1236 mm, 264.4 mm], [-34 mm, -1184 mm, 236 mm]], d: 13 mm, wall: 1.2 mm, bend: 12 mm)
+  sketch bowl_s on xz(1178 mm) { o = polygon([[-30 mm, 238 mm], [-23 mm, 238 mm], [-3 mm, 230 mm], [-3 mm, 224 mm], [-4.4 mm, 224 mm], [-4.4 mm, 229 mm], [-24 mm, 236.4 mm], [-30 mm, 236.4 mm]]) }
+  bowl = revolve(bowl_s, axis: y, at: -30 mm)
+  // The strainer mesh is drawn as a perforated sheet.
+  sketch wire_s on xy(224.4 mm) { o = circle(r: 26.5 mm, center: [-30 mm, -1178 mm]) - repeat(circle(d: 3.4 mm), at: [[-48 mm, -1184 mm], [-48 mm, -1178 mm], [-48 mm, -1172 mm], [-42 mm, -1190 mm], [-42 mm, -1184 mm], [-42 mm, -1178 mm], [-42 mm, -1172 mm], [-42 mm, -1166 mm], [-36 mm, -1196 mm], [-36 mm, -1190 mm], [-36 mm, -1184 mm], [-36 mm, -1178 mm], [-36 mm, -1172 mm], [-36 mm, -1166 mm], [-36 mm, -1160 mm], [-30 mm, -1196 mm], [-30 mm, -1190 mm], [-30 mm, -1184 mm], [-30 mm, -1178 mm], [-30 mm, -1172 mm], [-30 mm, -1166 mm], [-30 mm, -1160 mm], [-24 mm, -1196 mm], [-24 mm, -1190 mm], [-24 mm, -1184 mm], [-24 mm, -1178 mm], [-24 mm, -1172 mm], [-24 mm, -1166 mm], [-24 mm, -1160 mm], [-18 mm, -1190 mm], [-18 mm, -1184 mm], [-18 mm, -1178 mm], [-18 mm, -1172 mm], [-18 mm, -1166 mm], [-12 mm, -1184 mm], [-12 mm, -1178 mm], [-12 mm, -1172 mm]]) }
+  wire = extrude(wire_s, 1 mm)
+  sketch screw_s on xz(1456 mm) { o = circle(d: 6.4 mm, center: [-76 mm, 312 mm]) }
+  screw = cut(screw_s, depth: 6 mm)
+  // Open oil way from the strainer to the block.
+  tube_mouth = cut(along: [[-76 mm, -1456 mm, 290 mm], [-76 mm, -1448 mm, 290 mm]], d: 10.6 mm)
+  bowl_mouth = cut(along: [[-41 mm, -1194 mm, 241.5 mm], [-30.5 mm, -1179 mm, 233.6 mm]], d: 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

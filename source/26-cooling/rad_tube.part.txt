@@ -1,0 +1,13 @@
+partdown 3
+part "Radiator tube" {
+  material "3003 aluminium" (density: 2730 kg/m3)
+  color "#aeb2b7"
+  made by form then braze
+  or made by form then braze, material "360 brass"
+  use grille = part("radiator.part")
+  param sheet_thickness = 0.35 mm in 0.25..0.5 mm "Pipe wall thickness"
+  sketch profile_s on yz(-284.5 mm) { o = slot(from: [-grille.tube_width / 2, 0], to: [grille.tube_width / 2, 0], width: grille.tube_h) - slot(from: [-grille.tube_width / 2, 0], to: [grille.tube_width / 2, 0], width: grille.tube_h - 2 * sheet_thickness) }
+  // Flat tube that carries the water.
+  tube_body = extrude(profile_s, 569 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

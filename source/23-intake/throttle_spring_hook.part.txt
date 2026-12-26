@@ -1,0 +1,13 @@
+partdown 3
+part "Throttle return spring hook" {
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#5c6167"
+  made by form then heat_treat
+  or made by form
+  param wire_diameter = 1.1 mm in 0.968..1.23 mm "Wire diameter"
+  // Ring that hooks on the pin and the neck to the first coil.
+  hook_wire = tube(along: spline([[0, -0.691 mm, 2.579 mm], [0, -1.618 mm, 2.124 mm], [0, -2.303 mm, 1.35 mm], [0, -2.644 mm, 0.375 mm], [0, -2.588 mm, -0.656 mm], [0, -2.145 mm, -1.59 mm], [0, -1.381 mm, -2.285 mm], [0, -0.411 mm, -2.638 mm], [0, 0.622 mm, -2.597 mm], [0, 1.561 mm, -2.166 mm], [0, 2.266 mm, -1.412 mm], [0, 2.632 mm, -0.446 mm], [0, 2.605 mm, 0.587 mm], [0, 2.187 mm, 1.531 mm], [0, 2.9 mm, 3 mm], [0, 3.25 mm, 4.39 mm]]), d: wire_diameter)
+  frame hook = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Axis of the pin, x looks along the spring.
+  frame pin = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

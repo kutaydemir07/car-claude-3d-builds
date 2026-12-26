@@ -1,0 +1,20 @@
+partdown 3
+part "Control arm bush" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  param outer_diameter = 46 mm in 36.8..57.5 mm "Outer diameter"
+  param bolt_hole = 14.4 mm in 11.5..18 mm "Bolt hole diameter"
+  param sleeve_diameter = 20.4 mm in 16.3..25.5 mm "Inner sleeve diameter"
+  sketch outer_sleeve_s on xy(300 mm) { o = polygon([[434 mm, 891.4 mm], [434 mm, 870 mm + outer_diameter / 2], [478.5 mm, 870 mm + outer_diameter / 2], [478.5 mm, 891.4 mm]]) }
+  outer_sleeve = revolve(outer_sleeve_s, axis: x, at: 870 mm)
+  sketch rubber_s on xy(300 mm) { o = polygon([[432.5 mm, 880 mm], [435.5 mm, 891.5 mm], [477 mm, 891.5 mm], [479 mm, 880 mm]], corner: [0.5 mm, 3 mm, 3 mm, 0.5 mm]) }
+  rubber = revolve(rubber_s, axis: x, at: 870 mm)
+  sketch inner_sleeve_s on xy(300 mm) { o = polygon([[430.05 mm, 870 mm + bolt_hole / 2], [430.05 mm, 870 mm + sleeve_diameter / 2], [520 mm, 870 mm + sleeve_diameter / 2], [520 mm, 870 mm + bolt_hole / 2]]) }
+  inner_sleeve = revolve(inner_sleeve_s, axis: x, at: 870 mm)
+  color inner_sleeve "#b9bdc2"
+  color outer_sleeve "#b9bdc2"
+  tolerance press_fit = size(outer_sleeve.sides.near([456 mm, 870 mm, 323 mm]), fit: "r6")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

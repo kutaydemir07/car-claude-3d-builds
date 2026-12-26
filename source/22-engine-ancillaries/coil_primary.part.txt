@@ -1,0 +1,12 @@
+partdown 3
+part "Coil primary winding" {
+  material "Copper" (density: 8940 kg/m3)
+  color "#b5652b"
+  made by form
+  or made by form
+  param length = 64 mm in 56.3..71.7 mm "Length"
+  param outer_diameter = 48 mm in 42.2..53.8 mm "Outer diameter"
+  sketch winding_s on xz(904 mm) { o = circle(d: outer_diameter, center: [102 mm, 670 mm]) - circle(d: 33 mm, center: [102 mm, 670 mm]) }
+  winding = extrude(winding_s, length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

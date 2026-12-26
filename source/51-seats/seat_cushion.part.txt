@@ -1,0 +1,29 @@
+partdown 3
+part "Front seat cushion" {
+  material "Leather over foam" (density: 90 kg/m3)
+  color "#a8794f"
+  made by mold then sew
+  or made by cut then sew then glue
+  param filler = 30 mm in 10..45 mm "Side bolster height"
+  // Side section of the cushion: d rounds the edge, b raises the side bolster.
+  let profile = formula(dx, d, b, is: [
+    [385 mm + dx, 556 mm - d, 347 mm + d * 0.3], [385 mm + dx, 340 mm, 345 mm + d * 0.3], [385 mm + dx, 140 mm + d / 2, 347 mm + d * 0.3],
+    [385 mm + dx, 96 mm + d, 372 mm + d / 2], [385 mm + dx, 85 mm + d, 412 mm], [385 mm + dx, 108 mm + d, 450 mm + b * 0.6 - d],
+    [385 mm + dx, 170 mm, 465 mm + b - d], [385 mm + dx, 260 mm, 454 mm + b - d], [385 mm + dx, 350 mm, 444 mm + b - d],
+    [385 mm + dx, 440 mm, 434 mm + b * 0.7 - d], [385 mm + dx, 516 mm - d / 2, 421 mm + b * 0.25 - d], [385 mm + dx, 560 mm - d, 392 mm - d / 2],
+    [385 mm + dx, 556 mm - d, 347 mm + d * 0.3]
+  ])
+  // Soft cushion with side bolsters.
+  cushion = sew([[
+    profile(-226 mm, 24 mm, 0.5 * filler), profile(-223 mm, 14 mm, 0.7 * filler), profile(-213 mm, 5 mm, 0.9 * filler), profile(-196 mm, 0 mm, filler),
+    profile(-170 mm, 0 mm, 0.9 * filler), profile(-146 mm, 0 mm, 0.35 * filler), profile(-126 mm, 0 mm, 0 mm), profile(-126 mm, 0 mm, 0 mm), profile(-60 mm, 0 mm, 0 mm),
+    profile(0 mm, 0 mm, 0 mm), profile(60 mm, 0 mm, 0 mm), profile(126 mm, 0 mm, 0 mm), profile(126 mm, 0 mm, 0 mm), profile(146 mm, 0 mm, 0.35 * filler),
+    profile(170 mm, 0 mm, 0.9 * filler), profile(196 mm, 0 mm, filler), profile(213 mm, 5 mm, 0.9 * filler), profile(223 mm, 14 mm, 0.7 * filler), profile(226 mm, 24 mm, 0.5 * filler)
+  ]])
+  // Its bottom lies flat on the sheet.
+  base = cut(below: xy(352 mm))
+  sketch seam_s on yz(385 mm) { o = repeat(circle(d: 7 mm), at: [[170 mm, 467 mm], [260 mm, 456 mm], [350 mm, 446 mm], [440 mm, 436 mm]]) }
+  // Cross seams in the middle section.
+  seams = cut(seam_s, depth: 236 mm, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

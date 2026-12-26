@@ -1,0 +1,19 @@
+partdown 3
+part "Boot floor crossmember" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 3.6 kg
+  param length_crossmember = 1300 mm in 1105..1495 mm "Crossmember length"
+  param hole_1 = 14 mm in 12.6..16.1 mm "Hole diameter"
+  sketch crossmember_s on yz(-650 mm) { o = polygon([[1680 mm, 437 mm], [1739.8 mm, 437 mm], [1739.8 mm, 459.3 mm], [1680 mm, 459.3 mm]], corner: 4 mm) - offset(polygon([[1680 mm, 437 mm], [1739.8 mm, 437 mm], [1739.8 mm, 459.3 mm], [1680 mm, 459.3 mm]], corner: 4 mm), -2.5 mm) }
+  crossmember = extrude(crossmember_s, length_crossmember)
+  sketch connection_passages_s on xy(470 mm) { o = rect(40 mm, 32 mm, center: [200 mm, 1686 mm]) + rect(40 mm, 32 mm, center: [452 mm, 1686 mm]) + circle(d: hole_1, center: [-500 mm, 1727 mm]) + circle(d: hole_1, center: [-190 mm, 1727 mm]) }
+  connection_passages = cut(connection_passages_s, depth: 40 mm)
+  sketch heat_shield_share_s on xy(461 mm) { o = rect(428 mm, 28 mm, center: [-346 mm, 1727 mm]) }
+  heat_shield_share = cut(heat_shield_share_s, depth: 3 mm)
+  sketch fuel_pipe_passage_s on xz(-1676 mm) { o = circle(d: hole_1, center: [314 mm, 447 mm]) + circle(d: hole_1, center: [338 mm, 447 mm]) }
+  fuel_pipe_passage = cut(fuel_pipe_passage_s, depth: 68 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

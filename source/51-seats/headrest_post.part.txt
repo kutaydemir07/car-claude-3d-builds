@@ -1,0 +1,21 @@
+partdown 3
+part "Headrest post" {
+  // Hinge place and backrest angle come from the backrest frame.
+  use frame_tube = part("seat_back_frame.part")
+  param rod_d = 12 mm in 10..14 mm "Rod diameter"
+  material "1018 steel"
+  color "#c9ced3"
+  made by bend then machine then coat
+  or made by bend then machine, material "304 stainless"
+  let r = formula(dx, s, t, is: [385 mm + dx, frame_tube.pivot_y + sin(frame_tube.slope) * s - cos(frame_tube.slope) * t, frame_tube.pivot_z + cos(frame_tube.slope) * s + sin(frame_tube.slope) * t])
+  // Chromed U post; it slides in its guides.
+  rod = tube(along: [r(-55 mm, 475 mm, 10 mm), r(-55 mm, 700 mm, 10 mm), r(55 mm, 700 mm, 10 mm), r(55 mm, 475 mm, 10 mm)], d: rod_d, bend: 18 mm)
+  tolerance rod_fit = size(rod.near(r(-55 mm - rod_d / 2, 560 mm, 10 mm)), fit: "h9")
+  ends = chamfer(edges(rod.start) + edges(rod.end), 1 mm)
+  frame notch_y = place(origin: [440 mm, frame_tube.pivot_y, frame_tube.pivot_z], z: [1, 0, 0], x: [0, sin(frame_tube.slope), cos(frame_tube.slope)])
+  sketch notches_s on notch_y { o = repeat(rect(3 mm, 3 mm), at: [[555 mm, 3.5 mm], [565 mm, 3.5 mm], [575 mm, 3.5 mm], [585 mm, 3.5 mm], [595 mm, 3.5 mm]]) }
+  // Height steps.
+  notches = cut(notches_s, depth: 20 mm, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame headrest = place(origin: [385 mm, 767.3 mm, 1002.8 mm], z: [0, 0.30902, 0.95106], x: [1, 0, 0])
+}

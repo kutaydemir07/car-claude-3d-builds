@@ -1,0 +1,13 @@
+partdown 3
+part "Fuse output terminal" {
+  material "360 brass"
+  color "#b8923f"
+  bought
+  designation "Fuse terminal 2.8 mm"
+  param part_thickness = 2.35 mm in 1.88..2.94 mm "Thickness"
+  sketch contact_s on xy(696.6 mm) { o = rect(2.8 mm, 3.2 mm, center: [0, 3.6 mm], corner: 0.4 mm) }
+  contact = extrude(contact_s, part_thickness)
+  sketch cable_end_s on xy(687 mm) { o = rect(0.8 mm, 2.8 mm, center: [0, 3.6 mm]) }
+  cable_end = extrude(cable_end_s, 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

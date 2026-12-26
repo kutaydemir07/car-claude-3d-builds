@@ -1,0 +1,14 @@
+partdown 3
+part "Float and arm" {
+  material "NBR foam" (density: 180 kg/m3)
+  color "#2b2e32"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param wire_d = 3 mm in 2.5..3 mm "Arm wire diameter"
+  param width = 22 mm in 16..24 mm "Float width"
+  // Wire arm that turns on the shaft and the foam float; the origin is the shaft axis.
+  arm = tube(along: [[0, 6 mm, 0], [0, -14 mm, 0], [86 mm, -14 mm, 10 mm]], d: wire_d, bend: 4 mm)
+  sketch top_s on xz(3 mm) { o = rect(42 mm, 22 mm, center: [92 mm, 10 mm], corner: 9 mm) }
+  float_b = extrude(top_s, width)
+  frame shaft = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

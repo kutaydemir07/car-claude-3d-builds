@@ -1,0 +1,19 @@
+partdown 3
+part "Inner door handle" {
+  material "ABS"
+  color "#8f9296"
+  made by injection_mold
+  or made by print, material "ABS"
+  param length_seat = 24 mm in 20.4..27.6 mm "Housing length"
+  param length_base = 2.8 mm in 2.38..3.22 mm "Base length"
+  param length_arm = 8 mm in 6.8..9.2 mm "Arm length"
+  sketch seat_s on yz(676 mm) { o = rect(138 mm, 58 mm, center: [540 mm, 646 mm], corner: 13 mm) - rect(128 mm, 48 mm, center: [540 mm, 646 mm], corner: 10 mm) }
+  seat_b = extrude(seat_s, length_seat)
+  sketch base_s on yz(697 mm) { o = rect(138 mm, 58 mm, center: [540 mm, 646 mm], corner: 13 mm) }
+  base = extrude(base_s, length_base)
+  sketch arm_s on yz(681 mm) { o = slot(from: [488 mm, 646 mm], to: [588 mm, 646 mm], width: 20 mm) }
+  arm = extrude(arm_s, length_arm)
+  sketch shaft_s on yz(687 mm) { o = circle(d: 14 mm, center: [588 mm, 646 mm]) }
+  shaft = extrude(shaft_s, 11 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

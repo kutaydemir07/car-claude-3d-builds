@@ -1,0 +1,13 @@
+partdown 3
+part "Slave cylinder seal" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#26282a"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  use cylinder = part("slave_cylinder.part")
+  param inner_d = 16.5 mm in 15.2..17.2 mm "Seal inner diameter"
+  sketch seal_s on xy(350 mm) { o = polygon([[150 mm + inner_d / 2, -857.7 mm], [160.6 mm, -857.7 mm], [150 mm + cylinder.cylinder_d / 2 - 0.05 mm, -854.4 mm], [150 mm + cylinder.cylinder_d / 2 - 0.05 mm, -853.3 mm], [159.6 mm, -854.6 mm], [150 mm + inner_d / 2, -854.6 mm]]) }
+  seal = revolve(seal_s, axis: y, at: 150 mm)
+  frame push = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

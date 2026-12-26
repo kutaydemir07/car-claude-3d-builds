@@ -1,0 +1,14 @@
+partdown 3
+part "Seat bolt reinforcement" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 0.2 kg
+  param sheet_thickness = 3 mm in 1.8..4.8 mm "Material thickness"
+  sketch panel_s on xy(244.4 mm) { o = rect(55 mm, 48 mm, center: [552.5 mm, 72 mm], corner: 6 mm) - circle(d: 10.5 mm, center: [550 mm, 72 mm]) }
+  panel = extrude(panel_s, sheet_thickness)
+  sketch panel_2_s on xy(244.4 mm) { o = rect(55 mm, 48 mm, center: [552.5 mm, 588 mm], corner: 6 mm) - circle(d: 10.5 mm, center: [550 mm, 588 mm]) }
+  panel_2 = extrude(panel_2_s, sheet_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

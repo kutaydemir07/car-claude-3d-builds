@@ -1,0 +1,11 @@
+partdown 3
+part "Piston pin" {
+  material "1018 steel"
+  color "#d2d5d8"
+  made by turn
+  or made by machine, material "304 stainless"
+  param diameter = 22 mm in 18..25 mm "Pin diameter"
+  pin = tube(along: [[0, -32.1 mm, 0], [0, 32.1 mm, 0]], d: diameter, wall: 4 mm)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  tolerance pin_t = size(pin.sides, fit: "h5")
+}

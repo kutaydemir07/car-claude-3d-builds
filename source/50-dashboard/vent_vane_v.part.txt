@@ -1,0 +1,18 @@
+partdown 3
+part "Vertical vent vane" {
+  material "ABS"
+  color "#26282b"
+  made by injection_mold
+  or made by print, material "ABS"
+  use body = part("vent_body.part")
+  // Z axis along the shaft, -Y faces forward; the link pin is at the top end.
+  sketch blade_s on xy(-14.4 mm) { o = slot(from: [0, -4.6 mm], to: [0, 4.6 mm], width: 1.4 mm, end_width: 1.1 mm) + circle(d: 2.6 mm) }
+  blade = extrude(blade_s, 26 mm)
+  sketch shaft_s on xy(-16.8 mm) { o = circle(d: body.shaft_d) }
+  shaft = extrude(shaft_s, 33.6 mm)
+  sketch pin_s on xy(11 mm) { o = circle(d: 1.4 mm, center: [0, 4.2 mm]) }
+  pin = extrude(pin_s, 2.9 mm)
+  tolerance shaft_fit = size(shaft.sides, fit: "h11")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_axis = place(origin: [0, 4.2 mm, 13 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

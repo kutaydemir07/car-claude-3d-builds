@@ -1,0 +1,22 @@
+partdown 3
+part "Front rail" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 7 kg
+  param length_arm = 1248.6 mm in 1061.31..1435.89 mm "Arm length"
+  param length_foot_front = 102 mm in 86.7..117.3 mm "Front foot length"
+  param length_foot_rear = 102 mm in 86.7..117.3 mm "Rear foot length"
+  param hole_1 = 12.5 mm in 11.25..14.37 mm "Hole diameter"
+  sketch arm_s on xz(705 mm) { o = polygon([[440 mm, 306 mm], [468 mm, 306 mm], [468 mm, 392 mm], [440 mm, 392 mm]], corner: 5 mm) - offset(polygon([[440 mm, 306 mm], [468 mm, 306 mm], [468 mm, 392 mm], [440 mm, 392 mm]], corner: 5 mm), -3 mm) }
+  arm = extrude(arm_s, length_arm)
+  sketch foot_front_s on xy(206 mm) { o = rect(26 mm, 54 mm, center: [454 mm, -1535 mm], corner: 5 mm) }
+  foot_front = extrude(foot_front_s, length_foot_front)
+  sketch foot_rear_s on xy(206 mm) { o = rect(26 mm, 54 mm, center: [454 mm, -1125 mm], corner: 5 mm) }
+  foot_rear = extrude(foot_rear_s, length_foot_rear)
+  r_foot = fillet(edges(foot_front + foot_rear, arm, concave), 8 mm)
+  sketch subframe_thread_s on xy(260 mm) { o = circle(d: hole_1, center: [456 mm, -1535 mm]) + circle(d: hole_1, center: [456 mm, -1125 mm]) }
+  subframe_thread = cut(subframe_thread_s, depth: 60 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

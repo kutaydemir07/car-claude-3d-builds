@@ -1,0 +1,11 @@
+partdown 3
+part "Drop link boot" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  sketch k_s on xy { o = path([-12.9 mm, 5.05 mm], line([-11.6 mm, 5.05 mm]), line([-11.6 mm, 8.866 mm]), arc([-7.4 mm, 12.586 mm], through: [-9.8 mm, 10.822 mm]), line([-7.4 mm, 14.073 mm]), arc([-12.9 mm, 9.295 mm], through: [-10.4 mm, 12.027 mm]), line([-12.9 mm, 5.05 mm])) }
+  bellows = revolve(k_s, axis: x)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

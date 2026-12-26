@@ -1,0 +1,19 @@
+partdown 3
+part "Mirror housing" {
+  material "PA12"
+  color "#6e1019"
+  made by injection_mold then coat
+  or made by print(process: "SLS"), material "PA12"
+  mass 0.45 kg
+  sketch a_s on xz(356 mm) { o = polygon([[800 mm, 903 mm], [956 mm, 914 mm], [952 mm, 986 mm], [818 mm, 991 mm]], corner: 30 mm) }
+  sketch b_s on xz(388 mm) { o = polygon([[802.224 mm, 904.138 mm], [954.19 mm, 914.853 mm], [950.293 mm, 984.991 mm], [819.759 mm, 989.862 mm]], corner: 29.5 mm) }
+  sketch c_s on xz(420 mm) { o = polygon([[810.379 mm, 908.31 mm], [947.552 mm, 917.983 mm], [944.034 mm, 981.293 mm], [826.207 mm, 985.69 mm]], corner: 27 mm) }
+  sketch d_s on xz(446 mm) { o = polygon([[825.207 mm, 915.897 mm], [935.483 mm, 923.672 mm], [932.655 mm, 974.569 mm], [837.931 mm, 978.103 mm]], corner: 18 mm) }
+  sketch e_s on xz(460 mm) { o = polygon([[841.517 mm, 924.241 mm], [922.207 mm, 929.931 mm], [920.138 mm, 967.172 mm], [850.828 mm, 969.759 mm]], corner: 9 mm) }
+  // Drop-shaped mirror shell that narrows towards the front.
+  shell_body = loft([a_s, b_s, c_s, d_s, e_s])
+  sketch seat_s on xz(398 mm) { o = polygon([[805.19 mm, 905.655 mm], [951.776 mm, 915.991 mm], [948.017 mm, 983.647 mm], [822.103 mm, 988.345 mm]], corner: 26 mm) }
+  seat_b = cut(seat_s, depth: 60 mm)
+  inner_part = cut(import: "door_mirror_base.part")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

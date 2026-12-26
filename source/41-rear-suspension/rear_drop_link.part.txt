@@ -1,0 +1,26 @@
+partdown 3
+part "Rear anti-roll bar drop link" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  param rod_diameter = 10 mm in 8..12.5 mm "Rod diameter"
+  param seat_diameter = 23 mm in 18.4..28.8 mm "Seat diameter"
+  rod = tube(along: [[520 mm, 1232 mm, 364 mm], [520 mm, 1232 mm, 317 mm]], d: rod_diameter)
+  sketch upper_seat_s on yz(511.5 mm) { o = circle(d: seat_diameter, center: [1232 mm, 372 mm]) }
+  upper_seat = extrude(upper_seat_s, 17 mm)
+  sketch lower_seat_s on yz(511.5 mm) { o = circle(d: seat_diameter, center: [1232 mm, 309 mm]) }
+  lower_seat = extrude(lower_seat_s, 17 mm)
+  r_upper = fillet(edges(upper_seat + lower_seat, rod, concave), 3 mm)
+  sketch hollow0_s on xy(372 mm) { o = path([512 mm, 1232 mm], arc([528 mm, 1232 mm], through: [520 mm, 1240 mm])) }
+  hollow0 = cut(hollow0_s, axis: x, at: 1232 mm)
+  sketch hollow1_s on xy(309 mm) { o = path([512 mm, 1232 mm], arc([528 mm, 1232 mm], through: [520 mm, 1240 mm])) }
+  hollow1 = cut(hollow1_s, axis: x, at: 1232 mm)
+  sketch mouth_upper_s on yz(516 mm) { o = circle(d: 13.5 mm, center: [1232 mm, 372 mm]) }
+  mouth_upper = cut(mouth_upper_s, depth: 11 mm)
+  sketch mouth_lower_s on yz(535 mm) { o = circle(d: 13.5 mm, center: [1232 mm, 309 mm]) }
+  mouth_lower = cut(mouth_lower_s, depth: 11 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame upper = place(origin: [520 mm, 1232 mm, 372 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame lower = place(origin: [520 mm, 1232 mm, 309 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

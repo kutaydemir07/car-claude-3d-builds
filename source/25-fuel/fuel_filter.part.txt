@@ -1,0 +1,12 @@
+partdown 3
+part "Fuel filter housing" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#c7cacd"
+  bought
+  designation "54 x 188 mm"
+  param d = 54 mm in 48..62 mm "Body diameter"
+  sketch profile_s on xy(192 mm) { o = polygon([[302.6 mm, 562 mm], [304 mm, 562 mm], [304 mm, 582 mm], [312 mm, 586 mm], [299 mm + d / 2, 592 mm], [300 mm + d / 2, 598 mm], [300 mm + d / 2, 726 mm], [298.4 mm + d / 2, 726 mm], [298.4 mm + d / 2, 599 mm], [311 mm, 588 mm], [302.6 mm, 584 mm]], corner: [0, 0.6 mm, 0.3 mm, 3 mm, 3 mm, 1 mm, 0, 0, 2 mm, 2 mm, 1 mm]) }
+  // Deep-drawn can with a spout at one end.
+  body = revolve(profile_s, axis: y, at: 300 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

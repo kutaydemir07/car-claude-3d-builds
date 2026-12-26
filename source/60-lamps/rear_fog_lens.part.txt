@@ -1,0 +1,20 @@
+partdown 3
+part "Rear fog lamp and reflector lens" {
+  material "Acrylic" (density: 1190 kg/m3)
+  color "#a3131a"
+  made by injection_mold
+  or made by print, material "PETG"
+  mass 0.02 kg
+  param wall_thickness = 3 mm in 2.4..3.75 mm "Material thickness"
+  // One surface of continuous curvature, taken from the same master surface as the panels next to it.
+  skin_face = skin([
+    [[452 mm, 2275.873 mm, 404 mm], [465 mm, 2274.013 mm, 404 mm], [478 mm, 2272.085 mm, 404 mm], [491 mm, 2270.089 mm, 404 mm], [504 mm, 2268.022 mm, 404 mm], [517 mm, 2265.885 mm, 404 mm], [530 mm, 2263.674 mm, 404 mm], [543 mm, 2261.389 mm, 404 mm], [556 mm, 2259.029 mm, 404 mm], [569 mm, 2256.592 mm, 404 mm], [582 mm, 2254.076 mm, 404 mm], [595 mm, 2251.479 mm, 404 mm], [608 mm, 2248.786 mm, 404 mm]],
+    [[452 mm, 2278.861 mm, 417 mm], [465 mm, 2277.001 mm, 417 mm], [478 mm, 2275.073 mm, 417 mm], [491 mm, 2273.077 mm, 417 mm], [504 mm, 2271.01 mm, 417 mm], [517 mm, 2268.872 mm, 417 mm], [530 mm, 2266.662 mm, 417 mm], [543 mm, 2264.377 mm, 417 mm], [556 mm, 2262.017 mm, 417 mm], [569 mm, 2259.58 mm, 417 mm], [582 mm, 2257.064 mm, 417 mm], [595 mm, 2254.468 mm, 417 mm], [608 mm, 2251.775 mm, 417 mm]],
+    [[452 mm, 2281.471 mm, 430 mm], [465 mm, 2279.611 mm, 430 mm], [478 mm, 2277.683 mm, 430 mm], [491 mm, 2275.687 mm, 430 mm], [504 mm, 2273.62 mm, 430 mm], [517 mm, 2271.483 mm, 430 mm], [530 mm, 2269.272 mm, 430 mm], [543 mm, 2266.987 mm, 430 mm], [556 mm, 2264.627 mm, 430 mm], [569 mm, 2262.19 mm, 430 mm], [582 mm, 2259.674 mm, 430 mm], [595 mm, 2257.078 mm, 430 mm], [608 mm, 2254.386 mm, 430 mm]],
+    [[452 mm, 2283.715 mm, 443 mm], [465 mm, 2281.855 mm, 443 mm], [478 mm, 2279.927 mm, 443 mm], [491 mm, 2277.931 mm, 443 mm], [504 mm, 2275.865 mm, 443 mm], [517 mm, 2273.727 mm, 443 mm], [530 mm, 2271.516 mm, 443 mm], [543 mm, 2269.231 mm, 443 mm], [556 mm, 2266.871 mm, 443 mm], [569 mm, 2264.434 mm, 443 mm], [582 mm, 2261.918 mm, 443 mm], [595 mm, 2259.322 mm, 443 mm], [608 mm, 2256.631 mm, 443 mm]],
+    [[452 mm, 2285.595 mm, 456 mm], [465 mm, 2283.735 mm, 456 mm], [478 mm, 2281.808 mm, 456 mm], [491 mm, 2279.811 mm, 456 mm], [504 mm, 2277.745 mm, 456 mm], [517 mm, 2275.607 mm, 456 mm], [530 mm, 2273.397 mm, 456 mm], [543 mm, 2271.112 mm, 456 mm], [556 mm, 2268.752 mm, 456 mm], [569 mm, 2266.315 mm, 456 mm], [582 mm, 2263.799 mm, 456 mm], [595 mm, 2261.203 mm, 456 mm], [608 mm, 2258.513 mm, 456 mm]]
+  ], thick: wall_thickness)
+  sketch outline_s on xz { o = rect(61.5 mm, 28 mm, center: [561.25 mm, 430 mm], corner: 4 mm) }
+  contour = cut(outline_s, outside: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

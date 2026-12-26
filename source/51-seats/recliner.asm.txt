@@ -1,0 +1,18 @@
+partdown 3
+assembly "Recliner mechanism" {
+  use guide_piece = part("rec_guide.part")
+  use pawl_1 = part("rec_pawl.part")
+  use pawl_2 = part("rec_pawl.part")
+  use pawl_3 = part("rec_pawl.part")
+  use cam = part("rec_cam.part")
+  use arm = part("rec_lever.part")
+  use arm_spring = part("rec_spring.part")
+  // Lifting the lever turns the cam, the three pawls move in and leave the teeth.
+  joint arm_turns = revolute(guide_piece.seat, cam.seat, same_way: true, limit: -30..0 deg)
+  joint m1 = prismatic(guide_piece.pawl_1, pawl_1.seat, same_way: true, follows: arm_turns, per_turn: 19.2 mm)
+  joint m2 = prismatic(guide_piece.pawl_2, pawl_2.seat, same_way: true, follows: arm_turns, per_turn: 19.2 mm)
+  joint m3 = prismatic(guide_piece.pawl_3, pawl_3.seat, same_way: true, follows: arm_turns, per_turn: 19.2 mm)
+  joint hold_arm = fixed(cam.seat, arm.seat, same_way: true)
+  joint hold_spring = fixed(guide_piece.seat, arm_spring.seat, same_way: true)
+  check no_collisions()
+}

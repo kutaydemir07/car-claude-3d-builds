@@ -1,0 +1,20 @@
+partdown 3
+part "Handbrake button and rod" {
+  material "ABS"
+  color "#26282b"
+  made by injection_mold
+  or made by print, material "ABS"
+  param diameter = 13 mm in 10.4..16.25 mm "Diameter"
+  button = tube(along: [[0, -245.5 mm, 76.2 mm], [0, -257 mm, 77.2 mm]], d: diameter)
+  rod = tube(along: [[0, -250 mm, 76.6 mm], [0, -112 mm, 64.4 mm], [0, -62 mm, 55.6 mm], [6 mm, -44 mm, 55.6 mm], [6.6 mm, -25 mm, 57 mm]], d: 4 mm, bend: 14 mm)
+  end_piece = tube(along: [[6.6 mm, -25 mm, 57 mm], [15 mm, -25 mm, 57 mm]], d: 3 mm)
+  elbow = tube(along: [[6.6 mm, -26.4 mm, 57 mm], [6.6 mm, -23.6 mm, 57 mm]], d: 4.6 mm)
+  r = fillet(edges(button.end, button.sides), 2 mm)
+  color rod "#b9bdc2"
+  color end_piece "#b9bdc2"
+  color elbow "#b9bdc2"
+  collar = tube(along: [[0, -146 mm, 67.4 mm], [0, -143.6 mm, 67.2 mm]], d: 7.4 mm)
+  color collar "#b9bdc2"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame route = place(origin: [0, -112 mm, 64.4 mm], z: [0, 0.9961, -0.0881], x: [1, 0, 0])
+}

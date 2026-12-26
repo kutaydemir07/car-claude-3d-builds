@@ -1,0 +1,20 @@
+partdown 3
+part "Connecting rod cap" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#8d9399"
+  made by forge then machine
+  or made by machine, material "1018 steel"
+  param length = 25 mm in 22..28 mm "Length"
+  param outer_diameter = 68 mm in 59.8..76.2 mm "Outer diameter"
+  sketch bearing_cap_s on xy(-12.5 mm) { o = round(circle(d: outer_diameter) + rect(78 mm, 27 mm, center: [0, 3.5 mm]), 3.5 mm) & rect(120 mm, 80 mm, center: [0, 40.05 mm]) }
+  bearing_cap = extrude(bearing_cap_s, length)
+  sketch bearing_s on xy { o = circle(d: 52 mm) }
+  bearing = cut(bearing_s, depth: 40 mm, both: true)
+  screw_a = cut(along: [[31 mm, -1 mm, 0], [31 mm, 18 mm, 0]], d: 8.3 mm)
+  screw_b = cut(along: [[-31 mm, -1 mm, 0], [-31 mm, 18 mm, 0]], d: 8.3 mm)
+  // Flat faces for the bolt heads.
+  seat_a = cut(along: [[31 mm, 17 mm, 0], [31 mm, 40 mm, 0]], d: 13.6 mm)
+  seat_b = cut(along: [[-31 mm, 17 mm, 0], [-31 mm, 40 mm, 0]], d: 13.6 mm)
+  frame big = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  tolerance bearing_t = size(bearing.walls, fit: "H6")
+}

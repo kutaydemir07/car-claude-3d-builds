@@ -1,0 +1,27 @@
+partdown 3
+part "Side indicator" {
+  material "Acrylic" (density: 1190 kg/m3)
+  color "#e08a1e"
+  made by injection_mold
+  or made by print, material "PETG"
+  mass 0.01 kg
+  param wall_thickness = 2.45 mm in 1.96..3.06 mm "Material thickness"
+  param diameter = 9.4 mm in 7.52..11.75 mm "Diameter"
+  // One surface of continuous curvature, taken from the same master surface as the panels next to it.
+  skin_face = skin([
+    [[839.592 mm, -679.972 mm, 679.857 mm], [839.959 mm, -679.972 mm, 686.524 mm], [840.325 mm, -679.972 mm, 693.191 mm], [840.692 mm, -679.972 mm, 699.857 mm]],
+    [[839.486 mm, -669.973 mm, 679.857 mm], [839.853 mm, -669.973 mm, 686.524 mm], [840.219 mm, -669.973 mm, 693.191 mm], [840.586 mm, -669.973 mm, 699.857 mm]],
+    [[839.381 mm, -659.973 mm, 679.857 mm], [839.748 mm, -659.973 mm, 686.524 mm], [840.114 mm, -659.973 mm, 693.191 mm], [840.481 mm, -659.973 mm, 699.857 mm]],
+    [[839.277 mm, -649.973 mm, 679.857 mm], [839.644 mm, -649.973 mm, 686.524 mm], [840.01 mm, -649.973 mm, 693.191 mm], [840.377 mm, -649.973 mm, 699.857 mm]],
+    [[839.174 mm, -639.973 mm, 679.857 mm], [839.541 mm, -639.973 mm, 686.524 mm], [839.907 mm, -639.973 mm, 693.191 mm], [840.274 mm, -639.973 mm, 699.857 mm]],
+    [[839.072 mm, -629.974 mm, 679.857 mm], [839.439 mm, -629.974 mm, 686.524 mm], [839.806 mm, -629.974 mm, 693.191 mm], [840.172 mm, -629.974 mm, 699.857 mm]],
+    [[838.972 mm, -619.974 mm, 679.857 mm], [839.339 mm, -619.974 mm, 686.524 mm], [839.705 mm, -619.974 mm, 693.191 mm], [840.072 mm, -619.974 mm, 699.857 mm]],
+    [[838.873 mm, -609.974 mm, 679.857 mm], [839.24 mm, -609.974 mm, 686.524 mm], [839.606 mm, -609.974 mm, 693.191 mm], [839.973 mm, -609.974 mm, 699.857 mm]],
+    [[838.775 mm, -599.975 mm, 679.857 mm], [839.142 mm, -599.975 mm, 686.524 mm], [839.508 mm, -599.975 mm, 693.191 mm], [839.875 mm, -599.975 mm, 699.857 mm]]
+  ], thick: wall_thickness)
+  sketch outline_s on yz { o = slot(from: [-668 mm, 690 mm], to: [-612 mm, 690 mm], width: 12 mm) }
+  contour = cut(outline_s, outside: true)
+  cable_neck = tube(along: [[823.128 mm, -640 mm, 690 mm], [837.928 mm, -640 mm, 690 mm]], d: diameter)
+  color cable_neck "#1b1d20"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

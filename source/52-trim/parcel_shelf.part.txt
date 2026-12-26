@@ -1,0 +1,26 @@
+partdown 3
+part "Parcel shelf" {
+  material "Felt on board" (density: 420 kg/m3)
+  color "#3a3632"
+  made by thermoform then cut
+  or made by cut then glue
+  param thick = 3 mm in 2..5 mm "Sheet plate thickness"
+  param sound_d = 5 mm in 3..7 mm "Speaker hole"
+  sketch plan on xy(865 mm) { o = polygon([[619.96 mm, 1446 mm], [617.81 mm, 1472.75 mm], [615.61 mm, 1499.5 mm], [613.36 mm, 1526.25 mm], [611.05 mm, 1553 mm], [-611.05 mm, 1553 mm], [-613.36 mm, 1526.25 mm], [-615.61 mm, 1499.5 mm], [-617.81 mm, 1472.75 mm], [-619.96 mm, 1446 mm]]) }
+  // Flat shelf whose side edges follow the rear inner sheet.
+  shelf = extrude(plan, thick)
+  // Side strips that rise along the sheet.
+  strip = skin([
+  [[622.53 mm, 1447.2 mm, 865.8 mm], [615.45 mm, 1447.2 mm, 878 mm], [608.42 mm, 1447.2 mm, 890 mm], [601.8 mm, 1447.2 mm, 901.3 mm]],
+  [[620.46 mm, 1473.35 mm, 865.8 mm], [613.18 mm, 1473.35 mm, 878 mm], [605.97 mm, 1473.35 mm, 890 mm], [599.2 mm, 1473.35 mm, 901.3 mm]],
+  [[618.35 mm, 1499.5 mm, 865.8 mm], [610.87 mm, 1499.5 mm, 878 mm], [603.48 mm, 1499.5 mm, 890 mm], [596.57 mm, 1499.5 mm, 901.3 mm]],
+  [[616.19 mm, 1525.65 mm, 865.8 mm], [608.51 mm, 1525.65 mm, 878 mm], [600.95 mm, 1525.65 mm, 890 mm], [593.9 mm, 1525.65 mm, 901.3 mm]],
+  [[613.97 mm, 1551.8 mm, 865.8 mm], [606.1 mm, 1551.8 mm, 878 mm], [598.38 mm, 1551.8 mm, 890 mm], [591.22 mm, 1551.8 mm, 901.3 mm]]
+  ], thick: thick)
+  strip_r = mirror(strip, across: yz)
+  sketch sound_s on xy(880 mm) { o = repeat(circle(d: sound_d), at: [[421 mm, 1467.08 mm], [430.5 mm, 1467.08 mm], [440 mm, 1467.08 mm], [449.5 mm, 1467.08 mm], [459 mm, 1467.08 mm], [416.25 mm, 1475.31 mm], [425.75 mm, 1475.31 mm], [435.25 mm, 1475.31 mm], [444.75 mm, 1475.31 mm], [454.25 mm, 1475.31 mm], [463.75 mm, 1475.31 mm], [411.5 mm, 1483.54 mm], [421 mm, 1483.54 mm], [430.5 mm, 1483.54 mm], [440 mm, 1483.54 mm], [449.5 mm, 1483.54 mm], [459 mm, 1483.54 mm], [468.5 mm, 1483.54 mm], [406.75 mm, 1491.77 mm], [416.25 mm, 1491.77 mm], [425.75 mm, 1491.77 mm], [435.25 mm, 1491.77 mm], [444.75 mm, 1491.77 mm], [454.25 mm, 1491.77 mm], [463.75 mm, 1491.77 mm], [473.25 mm, 1491.77 mm], [402 mm, 1500 mm], [411.5 mm, 1500 mm], [421 mm, 1500 mm], [430.5 mm, 1500 mm], [440 mm, 1500 mm], [449.5 mm, 1500 mm], [459 mm, 1500 mm], [468.5 mm, 1500 mm], [478 mm, 1500 mm], [406.75 mm, 1508.23 mm], [416.25 mm, 1508.23 mm], [425.75 mm, 1508.23 mm], [435.25 mm, 1508.23 mm], [444.75 mm, 1508.23 mm], [454.25 mm, 1508.23 mm], [463.75 mm, 1508.23 mm], [473.25 mm, 1508.23 mm], [411.5 mm, 1516.46 mm], [421 mm, 1516.46 mm], [430.5 mm, 1516.46 mm], [440 mm, 1516.46 mm], [449.5 mm, 1516.46 mm], [459 mm, 1516.46 mm], [468.5 mm, 1516.46 mm], [416.25 mm, 1524.69 mm], [425.75 mm, 1524.69 mm], [435.25 mm, 1524.69 mm], [444.75 mm, 1524.69 mm], [454.25 mm, 1524.69 mm], [463.75 mm, 1524.69 mm], [421 mm, 1532.92 mm], [430.5 mm, 1532.92 mm], [440 mm, 1532.92 mm], [449.5 mm, 1532.92 mm], [459 mm, 1532.92 mm]]) }
+  // Speaker grilles.
+  sound = cut(sound_s, depth: 18 mm)
+  sound_r = mirror(sound, across: yz)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

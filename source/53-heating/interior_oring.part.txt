@@ -1,0 +1,14 @@
+partdown 3
+part "O-ring" {
+  material "EPDM" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  bought
+  designation "O-ring {diameter:mm} x {thick_b:mm} mm"
+  param diameter = 18.3 mm in 6..40 mm "Mean diameter"
+  param thick_b = 1.5 mm in 1..4 mm "Thickness"
+  param crushed = 1.33 mm in 0.8..4 mm "Fitted thickness"
+  // Drawn as fitted: squeezed across its diameter with the same cross section.
+  sketch profile on xz { o = rect(crushed, thick_b * thick_b / crushed, center: [diameter / 2, 0], corner: crushed * 0.45) }
+  ring_body = revolve(profile, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

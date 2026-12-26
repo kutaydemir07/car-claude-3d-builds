@@ -1,0 +1,15 @@
+partdown 3
+part "Small end bush" {
+  material "Bearing bronze" (density: 8800 kg/m3)
+  color "#b08a4f"
+  made by turn
+  or made by machine, material "360 brass"
+  param inner_diameter = 22 mm in 18..25 mm "Inner diameter"
+  param sheet_thickness = 1.5 mm in 1..2.5 mm "Material thickness"
+  param width = 17 mm in 12..22 mm "Width"
+  sketch ring_body on xy(-width / 2) { o = circle(d: inner_diameter + 2 * sheet_thickness) - circle(d: inner_diameter) }
+  bush = extrude(ring_body, width)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  tolerance inner_t = size(bush.near([inner_diameter / 2, 0, 0]), fit: "G6")
+  tolerance outer_t = size(bush.near([inner_diameter / 2 + sheet_thickness, 0, 0]), fit: "s6")
+}

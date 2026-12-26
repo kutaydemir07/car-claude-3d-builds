@@ -1,0 +1,19 @@
+partdown 3
+part "Inner joint star" {
+  material "20MnCr5 steel" (density: 7850 kg/m3)
+  color "#a3a6aa"
+  made by forge then machine then heat_treat
+  or made by machine, material "20MnCr5 steel" (density: 7850 kg/m3)
+  param diameter = 35 mm in 34..35.2 mm "Star diameter"
+  param width = 18 mm in 15..20 mm "Star width"
+  use bearing = part("inner_joint.part")
+  sketch profile_s on xy { o = circle(d: diameter, center: [160 mm, 0]) & rect(width, 18.5 mm, center: [160 mm, 9.25 mm]) }
+  // Spherical star splined to the shaft.
+  star = revolve(profile_s, axis: x)
+  sketch groove_s on yz(170 mm) { o = spin(circle(r: bearing.ball_d / 2 + 0.2 mm, center: [bearing.pitch, 0]), count: 6) }
+  groove = cut(groove_s, depth: 20 mm)
+  sketch hole_s on yz(170 mm) { o = circle(r: 9.3 mm) + spin(rect(2.4 mm, 2.4 mm, center: [9.3 mm, 0]), count: 18) }
+  hole_cut = cut(hole_s, depth: 20 mm)
+  frame inner = place(origin: [160 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, -1300 mm, -316 mm], z: [0, 0, 1], x: [0, 1, 0])
+}

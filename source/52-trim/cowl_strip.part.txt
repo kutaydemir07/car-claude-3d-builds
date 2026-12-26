@@ -1,0 +1,16 @@
+partdown 3
+part "Cover below windscreen" {
+  material "ABS"
+  color "#33363a"
+  made by injection_mold
+  or made by thermoform
+  param wall_body = 2 mm in 1.5..3 mm "Shell wall thickness"
+  param half_width = 567 mm in 400..684 mm "Half width"
+  // Reaches from the front edge of the dashboard to the lower frame of the windscreen; it rests on the upper panel of the plenum.
+  sketch profile on yz(-half_width) { o = stroke([-790 mm, 871.6 mm], line([-612 mm, 871.6 mm]), arc([-604 mm, 863.6 mm], through: [-606.34 mm, 869.26 mm]), line([-604 mm, 856.2 mm]), arc([-597 mm, 849.2 mm], through: [-601.95 mm, 851.25 mm]), line([-584 mm, 849.2 mm]), width: wall_body) }
+  cover = extrude(profile, 2 * half_width)
+  sketch plan on xy(890 mm) { o = path([-half_width, -560 mm], line([half_width, -560 mm]), line([half_width, -624.29 mm]), spline([[504 mm, -653.29 mm], [441 mm, -679.03 mm], [378 mm, -701.43 mm], [315 mm, -716 mm], [252 mm, -716 mm], [189 mm, -716 mm], [126 mm, -716 mm], [63 mm, -716 mm], [0 mm, -716 mm], [-63 mm, -716 mm], [-126 mm, -716 mm], [-189 mm, -716 mm], [-252 mm, -716 mm], [-315 mm, -716 mm], [-378 mm, -701.43 mm], [-441 mm, -679.03 mm], [-504 mm, -653.29 mm], [-567 mm, -624.29 mm]]), line([-half_width, -560 mm])) }
+  // The front edge follows the lower line of the glass.
+  front_edge = cut(plan, outside: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

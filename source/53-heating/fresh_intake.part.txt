@@ -1,0 +1,28 @@
+partdown 3
+part "Fresh air inlet" {
+  material "Polypropylene" (density: 1040 kg/m3)
+  color "#2a2c2f"
+  made by injection_mold then weld
+  or made by print, material "ABS"
+  sketch chamber_s on xy(752.2 mm) { o = rect(116 mm, 114 mm, center: [0, -537 mm], corner: 34 mm) }
+  // Chamber above the blower.
+  chamber = extrude(chamber_s, 59.6 mm)
+  chamber_edge = fillet(edges(chamber.end, chamber.sides), 8 mm)
+  sketch channel_s on xz(560 mm) { o = rect(94 mm, 34 mm, center: [-54 mm, 794.6 mm], corner: 5 mm) }
+  // Duct through the front wall.
+  channel = extrude(channel_s, 95 mm)
+  sketch chimney_s on xy(780 mm) { o = rect(94 mm, 36 mm, center: [-54 mm, -637 mm], corner: 5 mm) }
+  // Chimney that opens into the plenum in front of the windscreen.
+  chimney = extrude(chimney_s, 60 mm)
+  sketch chamber_inner_s on xy(808.8 mm) { o = rect(110 mm, 108 mm, center: [0, -537 mm], corner: 31 mm) }
+  chamber_inner = cut(chamber_inner_s, depth: 52 mm)
+  sketch inlet_s on xy(760 mm) { o = circle(d: 104 mm, center: [0, -536 mm]) }
+  inlet = cut(inlet_s, depth: 10 mm)
+  sketch channel_inner_s on xz(652 mm) { o = rect(88 mm, 28 mm, center: [-54 mm, 794.6 mm], corner: 3 mm) }
+  channel_inner = cut(channel_inner_s, depth: 100 mm)
+  sketch chimney_inner_s on xy(842 mm) { o = rect(88 mm, 30 mm, center: [-54 mm, -637 mm], corner: 3 mm) }
+  chimney_inner = cut(chimney_inner_s, depth: 58 mm)
+  // Holes for the shaft of the fresh air flap; H11.
+  flap_shaft = cut(along: [[-112 mm, -602 mm, 794.6 mm], [2 mm, -602 mm, 794.6 mm]], d: 4.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

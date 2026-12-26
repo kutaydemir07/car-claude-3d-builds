@@ -1,0 +1,16 @@
+partdown 3
+part "Side impact bar" {
+  material "1018 steel"
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine
+  mass 2.4 kg
+  param length_foot = 3 mm in 2.55..3.45 mm "Foot length"
+  param diameter_rod = 32 mm in 27.2..36.8 mm "Rod diameter"
+  param hole_1 = 26 mm in 23.4..29.9 mm "Hole diameter"
+  rod = tube(along: [[764 mm, -466 mm, 438 mm], [764 mm, 698 mm, 368 mm]], d: diameter_rod)
+  inner_gap = cut(along: [[764 mm, -475 mm, 438.6 mm], [764 mm, 705 mm, 367.5 mm]], d: hole_1)
+  sketch foot_s on yz(779 mm) { o = rect(48 mm, 56 mm, center: [-444 mm, 438 mm], corner: 6 mm) + rect(50 mm, 56 mm, center: [675 mm, 370 mm], corner: 6 mm) }
+  foot = extrude(foot_s, length_foot)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

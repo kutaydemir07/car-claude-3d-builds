@@ -1,0 +1,17 @@
+partdown 3
+part "Damper top nut M12" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "M12 nyloc nut with washer"
+  param part_thickness = 2.1 mm in 1.68..2.63 mm "Thickness"
+  param round_diameter = 22 mm in 17.6..27.5 mm "Diameter"
+  sketch washer_s on xy(11.1 mm) { o = circle(d: round_diameter, center: [0, 0]) }
+  washer = extrude(washer_s, part_thickness)
+  sketch nut_s on xy(13 mm) { o = move(ngon(6, across: 18 mm), by: [0, 0]) }
+  nut = extrude(nut_s, 10 mm)
+  outer_part = cut(along: [[0, 0, 5 mm], [0, 0, 30 mm]], d: 12.1 mm)
+  chamfer_edge = chamfer(edges(nut.end), 1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

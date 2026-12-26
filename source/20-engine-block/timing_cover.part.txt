@@ -1,0 +1,71 @@
+partdown 3
+part "Front chain cover" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param rotor_diameter = 94 mm in 90..98 mm "Oil pump rotor bore"
+  param seal_diameter = 68 mm in 62..72 mm "Front seal bore"
+  // Body of the cover.
+  sketch body_s on xz(1478.5 mm) { o = polygon([[-90 mm, 272 mm], [90 mm, 272 mm], [90 mm, 606 mm], [78 mm, 640 mm], [78 mm, 668 mm], [-78 mm, 668 mm], [-78 mm, 640 mm], [-90 mm, 606 mm]], corner: [6 mm, 6 mm, 14 mm, 14 mm, 3 mm, 3 mm, 14 mm, 14 mm]) }
+  body = extrude(body_s, 26.5 mm)
+  // Oil pump body and front seal bore.
+  sketch pump_body_s on xz(1503 mm) { o = circle(d: 122 mm, center: [3.5 mm, 350 mm]) }
+  pump_body = extrude(pump_body_s, 13.5 mm)
+  sketch seal_neck_s on xz(1515 mm) { o = circle(d: 88 mm, center: [0, 350 mm]) }
+  seal_neck = extrude(seal_neck_s, 10 mm)
+  sketch suction_head_s on xz(1503 mm) { o = circle(d: 18 mm, center: [-77.4 mm, 292.6 mm]) }
+  suction_head = extrude(suction_head_s, 14.4 mm)
+  sketch press_head_s on xz(1503 mm) { o = circle(d: 16 mm, center: [-79 mm, 368 mm]) }
+  press_head = extrude(press_head_s, 13 mm)
+  suction_thread = tube(along: [[-77 mm, -1508.5 mm, 293 mm], [-34 mm, -1508 mm, 326 mm]], d: 17.6 mm)
+  press_thread = tube(along: [[-76 mm, -1508 mm, 368.7 mm], [-20 mm, -1508 mm, 388 mm]], d: 15.8 mm)
+  relief_neck = tube(along: [[46 mm, -1508 mm, 360 mm], [92 mm, -1508 mm, 360 mm]], d: 20 mm)
+  r_pump = fillet(edges(pump_body, body, concave), 2 mm)
+  // Cast ribs on the outer face.
+  sketch rib_s on xz(1503 mm) { o = slot(from: [-46 mm, 430 mm], to: [-62 mm, 596 mm], width: 7 mm) + slot(from: [46 mm, 430 mm], to: [62 mm, 596 mm], width: 7 mm) + slot(from: [0, 430 mm], to: [0, 620 mm], width: 7 mm) }
+  rib = extrude(rib_s, 7 mm)
+  // Space in which the chain runs, open to the sump below.
+  sketch chain_gap_s on xz(1500 mm) { o = polygon([[-70 mm, 260 mm], [70 mm, 260 mm], [70 mm, 602 mm], [65.5 mm, 638 mm], [65.5 mm, 680 mm], [-65.5 mm, 680 mm], [-65.5 mm, 638 mm], [-70 mm, 602 mm]], corner: [1 mm, 1 mm, 10 mm, 10 mm, 1 mm, 1 mm, 10 mm, 10 mm]) }
+  chain_gap = cut(chain_gap_s, depth: 23 mm)
+  // Water passage from the water pump to the block.
+  sketch water_neck_s on xz(1478.5 mm) { o = circle(d: 32 mm, center: [-74 mm, 482 mm]) }
+  water_neck = extrude(water_neck_s, 23.5 mm)
+  sketch water_passage_s on xz(1506 mm) { o = circle(d: 20 mm, center: [-74 mm, 482 mm]) }
+  water_passage = cut(water_passage_s, depth: 29 mm)
+  // Pocket for the pump rotors.
+  sketch rotor_seat_s on xz(1511.2 mm) { o = circle(d: rotor_diameter, center: [3.5 mm, 350 mm]) }
+  rotor_seat = cut(rotor_seat_s, depth: 12.2 mm)
+  sketch crank_passage_s on xz(1530 mm) { o = circle(d: 52 mm, center: [0, 350 mm]) }
+  crank_passage = cut(crank_passage_s, depth: 31 mm)
+  sketch seal_seat_s on xz(1526 mm) { o = circle(d: seal_diameter, center: [0, 350 mm]) }
+  seal_seat = cut(seal_seat_s, depth: 10.5 mm)
+  suction_channel = cut(along: [[-77.4 mm, -1477 mm, 292.6 mm], [-77.4 mm, -1513.4 mm, 292.6 mm]], d: 10 mm)
+  suction_channel_2 = cut(along: [[-78 mm, -1508.5 mm, 292.4 mm], [-34 mm, -1508 mm, 326 mm]], d: 9.8 mm)
+  // Bore of the oil pressure relief valve. Surplus oil returns to the chain space.
+  relief_inlet = cut(along: [[44 mm, -1508 mm, 360 mm], [53 mm, -1508 mm, 360 mm]], d: 8.4 mm)
+  relief_seat = cut(along: [[52 mm, -1508 mm, 360 mm], [93 mm, -1508 mm, 360 mm]], d: 12 mm)
+  frame relief_thread_k = place(origin: [92 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  relief_thread = hole(relief_thread_k, at: [[-1508 mm, 360 mm]], thread: "M14x1.5", depth: 15.5 mm)
+  relief_spin = cut(along: [[60 mm, -1508 mm, 360 mm], [60 mm, -1498 mm, 360 mm]], d: 5 mm)
+  // Channel that returns pressure oil to the block.
+  press_channel = cut(along: [[-79 mm, -1477 mm, 368 mm], [-79 mm, -1512 mm, 368 mm]], d: 8 mm)
+  press_channel_2 = cut(along: [[-80 mm, -1508 mm, 367.6 mm], [-20 mm, -1508 mm, 388 mm]], d: 7.8 mm)
+  // Screw of the crank sensor bracket.
+  sketch sensor_screw_s on xz(1506 mm) { o = circle(d: 6.1 mm, center: [82 mm, 298 mm]) }
+  sensor_screw = cut(sensor_screw_s, depth: 13 mm)
+  // Screw holes.
+  sketch screws_s on xz(1506 mm) { o = circle(d: 8.4 mm, center: [-81 mm, 330 mm]) + circle(d: 8.4 mm, center: [81 mm, 330 mm]) + circle(d: 8.4 mm, center: [-81 mm, 388 mm]) + circle(d: 8.4 mm, center: [81 mm, 388 mm]) + circle(d: 8.4 mm, center: [-81 mm, 446 mm]) + circle(d: 8.4 mm, center: [81 mm, 446 mm]) + circle(d: 8.4 mm, center: [-81 mm, 520 mm]) + circle(d: 8.4 mm, center: [81 mm, 520 mm]) + circle(d: 8.4 mm, center: [-81 mm, 588 mm]) + circle(d: 8.4 mm, center: [81 mm, 588 mm]) }
+  screws = cut(screws_s, depth: 29 mm)
+  frame upper_screws_k = place(origin: [0, 0, 668 mm], z: [0, 0, 1], x: [1, 0, 0])
+  upper_screws = hole(upper_screws_k, at: [[-72 mm, -1491 mm], [72 mm, -1491 mm]], thread: "M6", depth: 18 mm)
+  frame lower_screws_k = place(origin: [0, 0, 272 mm], z: [0, 0, -1], x: [1, 0, 0])
+  lower_screws = hole(lower_screws_k, at: [[-81 mm, 1491 mm], [81 mm, 1491 mm]], thread: "M8", depth: 12.4 mm)
+  frame pump_screws_k = place(origin: [0, -1500 mm, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  pump_screws = hole(pump_screws_k, at: [[-48.871 mm, 378.351 mm], [-3.5 mm, 403.5 mm], [46.774 mm, 368.298 mm], [46.774 mm, 331.702 mm], [-3.5 mm, 296.5 mm], [-53.774 mm, 331.702 mm]], thread: "M5", depth: 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  tolerance rotor_t = size(rotor_seat.walls, fit: "H8")
+  tolerance seal_t = size(seal_seat.walls, fit: "H8")
+  tolerance face_t = flatness(body.back, within: 0.1 mm)
+  tolerance relief_t = size(relief_seat.walls, fit: "H8")
+}

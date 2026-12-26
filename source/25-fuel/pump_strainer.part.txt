@@ -1,0 +1,19 @@
+partdown 3
+part "Pump strainer" {
+  material "PA12"
+  color "#efeee8"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param eye_d = 2.6 mm in 1.5..3 mm "Strainer mesh"
+  param pitch = 4 mm in 3.5..6 mm "Mesh spacing"
+  sketch frame_piece_s on xy(270 mm) { o = rect(40 mm, 38 mm, center: [318 mm, 1860 mm], corner: 9 mm) }
+  frame_piece = extrude(frame_piece_s, 15 mm)
+  throat = cut(along: [[326 mm, 1860 mm, 282 mm], [326 mm, 1860 mm, 287 mm]], d: 18.2 mm)
+  sketch inner_s on xy(283.5 mm) { o = rect(37 mm, 35 mm, center: [318 mm, 1860 mm], corner: 7.5 mm) }
+  inner_part = cut(inner_s, depth: 12.5 mm)
+  // Strainer pores.
+  sketch eye_s on xy(272 mm) { area_size = rect(37 mm, 35 mm, center: [318 mm, 1860 mm], corner: 7.5 mm)
+    o = repeat(circle(d: eye_d), at: spread(area_size, step: pitch, margin: 2 mm)) }
+  eye = cut(eye_s, depth: 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

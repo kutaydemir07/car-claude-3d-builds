@@ -1,0 +1,31 @@
+partdown 3
+assembly "14 Boot lid" {
+  use boot_lid_frame = part("boot_lid_frame.part")
+  use boot_lid_skin = part("boot_lid_skin.part")
+  use boot_hinge_lid_l = part("boot_hinge_lid.part")
+  use boot_hinge_lid_r = part("boot_hinge_lid.part", mirror: yz)
+  use boot_striker = part("boot_striker.part")
+  use boot_strut_ear_l = part("boot_strut_ear.part")
+  use boot_strut_ear_r = part("boot_strut_ear.part", mirror: yz)
+  use bush_l = part("hinge_bush.part")
+  use bush_r = part("hinge_bush.part")
+  use shaft_l = part("gas_strut_rod.part", length: 286 mm)
+  use gas_l = part("gas_strut_tube.part", length: 280 mm)
+  use shaft_r = part("gas_strut_rod.part", mirror: yz, length: 286 mm)
+  use gas_r = part("gas_strut_tube.part", mirror: yz, length: 280 mm)
+
+  joint hold_boot_lid_skin = fixed(boot_lid_frame.o, boot_lid_skin.o, same_way: true)
+  joint hold_boot_hinge_lid_l = fixed(boot_lid_frame.o, boot_hinge_lid_l.o, same_way: true)
+  joint hold_boot_hinge_lid_r = fixed(boot_lid_frame.o, boot_hinge_lid_r.o, same_way: true)
+  joint hold_boot_striker = fixed(boot_lid_frame.o, boot_striker.o, same_way: true)
+  joint hold_boot_strut_ear_l = fixed(boot_lid_frame.o, boot_strut_ear_l.o, same_way: true)
+  joint hold_boot_strut_ear_r = fixed(boot_lid_frame.o, boot_strut_ear_r.o, same_way: true)
+  joint hold_bush_l = fixed(boot_lid_frame.o, bush_l.seat, same_way: true, offset_a: place(origin: [1640 mm, -400 mm, 1025 mm], z: [0, 0, 1], x: [0, -1, 0]))
+  joint hold_bush_r = fixed(boot_lid_frame.o, bush_r.seat, same_way: true, offset_a: place(origin: [1640 mm, 400 mm, 1025 mm], z: [0, 0, 1], x: [0, -1, 0]))
+  joint shaft_eye_l = ball(boot_strut_ear_l.gas_strut, shaft_l.seat, same_way: true, twist: false)
+  joint stroke_l = prismatic(shaft_l.seat, gas_l.seat, same_way: true, free: true, at: -306.139 mm)
+  joint shaft_eye_r = ball(boot_strut_ear_r.gas_strut, shaft_r.seat, same_way: true, twist: false)
+  joint stroke_r = prismatic(shaft_r.seat, gas_r.seat, same_way: true, free: true, at: -306.139 mm)
+
+  check no_collisions(sweep: [])
+}

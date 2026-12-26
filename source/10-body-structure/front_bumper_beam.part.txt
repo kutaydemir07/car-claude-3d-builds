@@ -1,0 +1,12 @@
+partdown 3
+part "Front bumper beam" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 4.6 kg
+  param length_crossmember = 72 mm in 61.2..82.8 mm "Crossmember length"
+  sketch crossmember_s on xy(396 mm) { o = polygon([[-520 mm, -2016 mm], [520 mm, -2016 mm], [500 mm, -2038 mm], [250 mm, -2060 mm], [-250 mm, -2060 mm], [-500 mm, -2038 mm]], corner: 6 mm) - polygon([[-512 mm, -2019 mm], [512 mm, -2019 mm], [496 mm, -2035.4 mm], [249 mm, -2057 mm], [-249 mm, -2057 mm], [-496 mm, -2035.4 mm]], corner: 4 mm) }
+  crossmember = extrude(crossmember_s, length_crossmember)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

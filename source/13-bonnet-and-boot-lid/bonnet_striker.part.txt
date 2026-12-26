@@ -1,0 +1,18 @@
+partdown 3
+part "Bonnet striker" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  param length_base = 31.547 mm in 26.81..36.28 mm "Base length"
+  param diameter_ring = 8.6 mm in 7.31..9.89 mm "Ring diameter"
+  ring_body = tube(along: [[-19.6 mm, -1885 mm, 737.453 mm], [-19.6 mm, -1885 mm, 700 mm], [19.6 mm, -1885 mm, 700 mm], [19.6 mm, -1885 mm, 737.453 mm]], d: diameter_ring, bend: 6 mm)
+  sketch base_s on xy(733.453 mm) { o = rect(64 mm, 46 mm, center: [0, -1885 mm], corner: 6 mm) }
+  base = extrude(base_s, length_base)
+  let seating_y = [[[-40 mm, -1930 mm, 728.34 mm], [-30 mm, -1930 mm, 728.37 mm], [-20 mm, -1930 mm, 728.391 mm], [-10 mm, -1930 mm, 728.404 mm], [0, -1930 mm, 728.408 mm], [10 mm, -1930 mm, 728.404 mm], [20 mm, -1930 mm, 728.391 mm], [30 mm, -1930 mm, 728.37 mm], [40 mm, -1930 mm, 728.34 mm]], [[-40 mm, -1918.75 mm, 731.313 mm], [-30 mm, -1918.75 mm, 731.348 mm], [-20 mm, -1918.75 mm, 731.264 mm], [-10 mm, -1918.75 mm, 731.083 mm], [0, -1918.75 mm, 731.07 mm], [10 mm, -1918.75 mm, 731.083 mm], [20 mm, -1918.75 mm, 731.264 mm], [30 mm, -1918.75 mm, 731.348 mm], [40 mm, -1918.75 mm, 731.313 mm]], [[-40 mm, -1907.5 mm, 734.703 mm], [-30 mm, -1907.5 mm, 734.324 mm], [-20 mm, -1907.5 mm, 733.83 mm], [-10 mm, -1907.5 mm, 733.649 mm], [0, -1907.5 mm, 733.636 mm], [10 mm, -1907.5 mm, 733.649 mm], [20 mm, -1907.5 mm, 733.83 mm], [30 mm, -1907.5 mm, 734.324 mm], [40 mm, -1907.5 mm, 734.703 mm]], [[-40 mm, -1896.25 mm, 737.614 mm], [-30 mm, -1896.25 mm, 736.782 mm], [-20 mm, -1896.25 mm, 736.288 mm], [-10 mm, -1896.25 mm, 736.107 mm], [0, -1896.25 mm, 736.095 mm], [10 mm, -1896.25 mm, 736.107 mm], [20 mm, -1896.25 mm, 736.288 mm], [30 mm, -1896.25 mm, 736.782 mm], [40 mm, -1896.25 mm, 737.614 mm]], [[-40 mm, -1885 mm, 739.97 mm], [-30 mm, -1885 mm, 739.139 mm], [-20 mm, -1885 mm, 738.647 mm], [-10 mm, -1885 mm, 738.466 mm], [0, -1885 mm, 738.453 mm], [10 mm, -1885 mm, 738.466 mm], [20 mm, -1885 mm, 738.647 mm], [30 mm, -1885 mm, 739.139 mm], [40 mm, -1885 mm, 739.97 mm]], [[-40 mm, -1873.75 mm, 742.234 mm], [-30 mm, -1873.75 mm, 741.405 mm], [-20 mm, -1873.75 mm, 740.913 mm], [-10 mm, -1873.75 mm, 740.733 mm], [0, -1873.75 mm, 740.72 mm], [10 mm, -1873.75 mm, 740.733 mm], [20 mm, -1873.75 mm, 740.913 mm], [30 mm, -1873.75 mm, 741.405 mm], [40 mm, -1873.75 mm, 742.234 mm]], [[-40 mm, -1862.5 mm, 744.413 mm], [-30 mm, -1862.5 mm, 743.585 mm], [-20 mm, -1862.5 mm, 743.094 mm], [-10 mm, -1862.5 mm, 742.914 mm], [0, -1862.5 mm, 742.901 mm], [10 mm, -1862.5 mm, 742.914 mm], [20 mm, -1862.5 mm, 743.094 mm], [30 mm, -1862.5 mm, 743.585 mm], [40 mm, -1862.5 mm, 744.413 mm]], [[-40 mm, -1851.25 mm, 746.515 mm], [-30 mm, -1851.25 mm, 745.688 mm], [-20 mm, -1851.25 mm, 745.197 mm], [-10 mm, -1851.25 mm, 745.017 mm], [0, -1851.25 mm, 745.005 mm], [10 mm, -1851.25 mm, 745.017 mm], [20 mm, -1851.25 mm, 745.197 mm], [30 mm, -1851.25 mm, 745.688 mm], [40 mm, -1851.25 mm, 746.515 mm]], [[-40 mm, -1840 mm, 748.546 mm], [-30 mm, -1840 mm, 747.72 mm], [-20 mm, -1840 mm, 747.23 mm], [-10 mm, -1840 mm, 747.051 mm], [0, -1840 mm, 747.038 mm], [10 mm, -1840 mm, 747.051 mm], [20 mm, -1840 mm, 747.23 mm], [30 mm, -1840 mm, 747.72 mm], [40 mm, -1840 mm, 748.546 mm]]]
+  // Sits flush on the lower face of the frame.
+  seating = cut(surface: seating_y, toward: [0, 0, 1])
+  tolerance rod_diameter = size(ring_body.sides.near([0, -1885 mm, 700 mm - diameter_ring / 2]), plus: 0, minus: 0.09 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame rod = place(origin: [0, -1885 mm, 700 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

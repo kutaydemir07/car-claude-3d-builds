@@ -1,0 +1,11 @@
+partdown 3
+part "Clutch piston rear seal" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  param outer_diameter = 19.3 mm in 15.44..24.13 mm "Outer diameter"
+  sketch seal_s on xy(612 mm) { o = polygon([[427.45 mm, -660.2 mm], [420 mm + outer_diameter / 2, -660.2 mm], [420 mm + outer_diameter / 2, -663.8 mm], [427.45 mm, -663.8 mm]], corner: [0.6 mm, 0.6 mm, 0.6 mm, 0.6 mm]) }
+  seal = revolve(seal_s, axis: y, at: 420 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

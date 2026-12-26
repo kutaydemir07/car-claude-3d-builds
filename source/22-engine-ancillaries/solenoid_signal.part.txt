@@ -1,0 +1,14 @@
+partdown 3
+part "Solenoid trigger terminal" {
+  material "Copper" (density: 8940 kg/m3)
+  color "#c07a3c"
+  made by turn
+  or made by machine, material "360 brass"
+  param part_thickness = 7 mm in 6.16..7.84 mm "Thickness"
+  param outer_diameter = 3.9 mm in 3.43..4.37 mm "Outer diameter"
+  sketch s on xy(-2 mm) { o = circle(d: outer_diameter) }
+  body = extrude(s, part_thickness)
+  sketch f on xy(4.75 mm) { o = rect(6.3 mm, 0.8 mm) }
+  plug = extrude(f, 7.6 mm)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,26 @@
+partdown 3
+part "Seat rail lower" {
+  material "1018 steel"
+  color "#8f959b"
+  made by form then stamp then weld then coat
+  or made by laser then bend then weld
+  param centre = 220 mm in 200..560 mm "Rail axis"
+  param pitch = 10 mm in 8..12 mm "Lock pitch"
+  sketch profile on xz(-610 mm) {
+    o = move(polygon([[-22 mm, 256 mm], [22 mm, 256 mm], [22 mm, 286 mm], [9 mm, 286 mm], [9 mm, 283.5 mm], [19.5 mm, 283.5 mm], [19.5 mm, 258.5 mm], [-19.5 mm, 258.5 mm], [-19.5 mm, 283.5 mm], [-9 mm, 283.5 mm], [-9 mm, 286 mm], [-22 mm, 286 mm]], corner: [4 mm, 4 mm, 4 mm, 0.8 mm, 0.8 mm, 1.5 mm, 1.5 mm, 1.5 mm, 1.5 mm, 0.8 mm, 0.8 mm, 4 mm]), by: [centre, 0])
+  }
+  // C rail with lips; it holds the upper rail inside.
+  rail = extrude(profile, 560 mm)
+  sketch foot_s on xy(250 mm) { o = repeat(rect(60 mm, 48 mm, corner: 8 mm), at: [[centre, 72 mm], [centre, 588 mm]]) }
+  // Feet on the floor.
+  feet = extrude(foot_s, 7 mm)
+  sketch hole_s on xy(275 mm) { o = repeat(circle(d: 10.5 mm), at: [[centre, 72 mm], [centre, 588 mm]]) }
+  hole_set = cut(hole_s, depth: 30 mm)
+  sketch outer_s on xy(290 mm) { o = repeat(rect(8 mm, 5.6 mm, corner: 0.5 mm), at: row(from: [centre + 8.6 mm, 335 mm - 20 * pitch], to: [centre + 8.6 mm, 335 mm + 22 * pitch], count: 43)) + repeat(rect(8 mm, 5.6 mm, corner: 0.5 mm), at: row(from: [centre - 8.6 mm, 335 mm - 20 * pitch], to: [centre - 8.6 mm, 335 mm + 22 * pitch], count: 43)) }
+  // Teeth in which the seat locks in steps of 10 mm.
+  teeth = cut(outer_s, depth: 6.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame runner = place(origin: [centre, 335 mm, 297 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame bolt_front = place(origin: [centre, 72 mm, 258.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolt_rear = place(origin: [centre, 588 mm, 258.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

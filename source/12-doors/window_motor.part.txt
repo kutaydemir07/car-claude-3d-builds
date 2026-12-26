@@ -1,0 +1,17 @@
+partdown 3
+part "Window motor" {
+  material "1018 steel"
+  color "#5a6067"
+  bought
+  designation "Window lift motor 12 V"
+  param length_gear_box = 31 mm in 26.35..35.65 mm "Gear case length"
+  param length_drum = 8 mm in 6.8..9.2 mm "Drum length"
+  param diameter_motor = 38 mm in 32.3..43.7 mm "Motor diameter"
+  sketch gear_box_s on yz(703 mm) { o = circle(d: 72 mm, center: [140 mm, 560 mm]) }
+  gear_box = extrude(gear_box_s, length_gear_box)
+  motor = tube(along: [[723 mm, 150 mm, 556 mm], [723 mm, 262 mm, 520 mm]], d: diameter_motor)
+  passage = fillet(edges(motor, gear_box, concave), 1.5 mm)
+  sketch drum_s on yz(734 mm) { o = circle(d: 44 mm, center: [140 mm, 560 mm]) }
+  drum = extrude(drum_s, length_drum)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

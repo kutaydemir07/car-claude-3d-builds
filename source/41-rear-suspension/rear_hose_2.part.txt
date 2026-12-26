@@ -1,0 +1,12 @@
+partdown 3
+part "Rear brake hose section 2" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  bought
+  designation "Brake hose 3.2 × 10.4"
+  param outer_diameter = 10.4 mm in 8.32..13 mm "Outer diameter"
+  param wall_thickness = 3.5 mm in 2.8..4.38 mm "Material thickness"
+  hose = tube(along: spline([[419.353 mm, 791.355 mm, 306.188 mm], [416.619 mm, 795.094 mm, 302.779 mm], [413.745 mm, 799.232 mm, 299.996 mm], [411.029 mm, 803.653 mm, 297.501 mm], [408.608 mm, 808.287 mm, 295.092 mm], [406.34 mm, 813.067 mm, 292.822 mm], [404.194 mm, 817.95 mm, 290.653 mm]]), d: outer_diameter, wall: wall_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame pivot = place(origin: [520 mm, 870 mm, 300 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

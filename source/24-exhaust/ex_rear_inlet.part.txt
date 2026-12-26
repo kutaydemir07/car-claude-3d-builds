@@ -1,0 +1,20 @@
+partdown 3
+part "Rear silencer inlet pipe" {
+  material "304 stainless"
+  color "#b9bbbd"
+  made by saw then bend then weld
+  or made by form then weld, material "1018 steel"
+  param hole_d = 3.4 mm in 2.5..4.5 mm "Sound hole"
+  use front_tube = part("ex_downpipe.part")
+  // Rises from below the axle and reaches the last chamber.
+  tube_body = tube(along: [[-250 mm, 1462 mm, 172 mm], [-250 mm, 1590 mm, 172 mm], [-250 mm, 1690 mm, 290 mm], [-250 mm, 2030 mm, 290 mm]], d: front_tube.tube_d, bend: 70 mm, wall: front_tube.sheet_thickness)
+  sketch hole_0_s on place(origin: [-250 mm, 0, 290 mm], z: [0, 0, 1], x: [0, 1, 0]) { o = repeat(circle(d: hole_d), at: [[1880 mm, 0], [1889 mm, 0], [1898 mm, 0], [1907 mm, 0], [1916 mm, 0], [1925 mm, 0], [1934 mm, 0], [1943 mm, 0], [1952 mm, 0], [1961 mm, 0], [1970 mm, 0], [1979 mm, 0], [1988 mm, 0]]) }
+  hole_0 = cut(hole_0_s, depth: 62 mm, both: true)
+  sketch hole_1_s on place(origin: [-250 mm, 0, 290 mm], z: [0.70711, 0, 0.70711], x: [0, 1, 0]) { o = repeat(circle(d: hole_d), at: [[1884.5 mm, 0], [1893.5 mm, 0], [1902.5 mm, 0], [1911.5 mm, 0], [1920.5 mm, 0], [1929.5 mm, 0], [1938.5 mm, 0], [1947.5 mm, 0], [1956.5 mm, 0], [1965.5 mm, 0], [1974.5 mm, 0], [1983.5 mm, 0]]) }
+  hole_1 = cut(hole_1_s, depth: 62 mm, both: true)
+  sketch hole_2_s on place(origin: [-250 mm, 0, 290 mm], z: [1, 0, 0], x: [0, 1, 0]) { o = repeat(circle(d: hole_d), at: [[1880 mm, 0], [1889 mm, 0], [1898 mm, 0], [1907 mm, 0], [1916 mm, 0], [1925 mm, 0], [1934 mm, 0], [1943 mm, 0], [1952 mm, 0], [1961 mm, 0], [1970 mm, 0], [1979 mm, 0], [1988 mm, 0]]) }
+  hole_2 = cut(hole_2_s, depth: 62 mm, both: true)
+  sketch hole_3_s on place(origin: [-250 mm, 0, 290 mm], z: [0.70711, 0, -0.70711], x: [0, 1, 0]) { o = repeat(circle(d: hole_d), at: [[1884.5 mm, 0], [1893.5 mm, 0], [1902.5 mm, 0], [1911.5 mm, 0], [1920.5 mm, 0], [1929.5 mm, 0], [1938.5 mm, 0], [1947.5 mm, 0], [1956.5 mm, 0], [1965.5 mm, 0], [1974.5 mm, 0], [1983.5 mm, 0]]) }
+  hole_3 = cut(hole_3_s, depth: 62 mm, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

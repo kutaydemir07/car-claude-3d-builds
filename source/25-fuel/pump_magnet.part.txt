@@ -1,0 +1,11 @@
+partdown 3
+part "Pump magnet" {
+  material "Ferrite" (density: 4900 kg/m3)
+  color "#33363a"
+  made by form then grind
+  or made by form, material "NdFeB" (density: 7500 kg/m3)
+  param length = 38 mm in 30..42 mm "Magnet length"
+  sketch m_s on xy(311 mm) { o = (circle(r: 17.85 mm, center: [326 mm, 1860 mm]) - circle(r: 12.2 mm, center: [326 mm, 1860 mm])) & polygon([[326 mm, 1860 mm], [356 mm, 1836 mm], [356 mm, 1884 mm]]) }
+  magnet = extrude(m_s, length)
+  frame axis_b = place(origin: [326 mm, 1860 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

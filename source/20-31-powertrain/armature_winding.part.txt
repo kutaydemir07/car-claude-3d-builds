@@ -1,0 +1,15 @@
+partdown 3
+part "Armature winding" {
+  material "Copper" (density: 8940 kg/m3)
+  color "#b5652b"
+  made by form then solder
+  or made by form
+  param length = 81 mm in 71.3..90.7 mm "Length"
+  sketch s on xy(331 mm) { o = spin(rect(7 mm, 2.8 mm, center: [21.4 mm, 0]), count: 16) }
+  edge_parts = extrude(s, length)
+  sketch head_rear_s on xz { o = polygon([[12.5 mm, 330.4 mm], [23 mm, 330.4 mm], [24.6 mm, 334.8 mm], [12.5 mm, 334.8 mm]], corner: [0.8 mm, 1.6 mm, 0.4 mm, 0.4 mm]) }
+  head_rear = revolve(head_rear_s, axis: y)
+  sketch head_front_s on xz { o = polygon([[12.5 mm, 408.2 mm], [24.6 mm, 408.2 mm], [23 mm, 412.6 mm], [12.5 mm, 412.6 mm]], corner: [0.4 mm, 0.4 mm, 1.6 mm, 0.8 mm]) }
+  head_front = revolve(head_front_s, axis: y)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

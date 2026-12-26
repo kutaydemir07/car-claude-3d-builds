@@ -1,0 +1,20 @@
+partdown 3
+part "Front wheel hub" {
+  material "1018 steel"
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine
+  mass 1.9 kg
+  param bearing_diameter = 40 mm in 32..50 mm "Bearing seat diameter"
+  param flange_diameter = 132 mm in 105.6..165 mm "Flange diameter"
+  param centring_diameter = 64 mm in 51.2..80 mm "Wheel locating diameter"
+  param wheel_bolt_thread = 12 mm in 9.6..15 mm "Wheel bolt thread"
+  sketch hub_s on xy(316 mm) { o = polygon([[656 mm, -1300 mm], [656 mm, -1286.1 mm], [672 mm, -1286.1 mm], [672 mm, -1300 mm + bearing_diameter / 2], [710 mm, -1300 mm + bearing_diameter / 2], [710 mm, -1275 mm], [716 mm, -1270 mm], [728 mm, -1266 mm], [732 mm, -1260 mm], [732 mm, -1300 mm + flange_diameter / 2], [742 mm, -1300 mm + flange_diameter / 2], [742 mm, -1300 mm + centring_diameter / 2], [752 mm, -1300 mm + centring_diameter / 2], [754 mm, -1270 mm], [754 mm, -1300 mm + bearing_diameter / 2], [744 mm, -1284 mm], [744 mm, -1300 mm]], corner: [0, 1 mm, 0, 0.6 mm, 0, 1 mm, 1 mm, 1 mm, 4 mm, 1 mm, 1 mm, 0, 1 mm, 1 mm, 1 mm, 1 mm, 0]) }
+  hub = revolve(hub_s, axis: x, at: -1300 mm)
+  sketch wheel_bolt_threads_s on yz(760 mm) { o = repeat(circle(d: wheel_bolt_thread), at: [[-1300 mm, 371 mm], [-1352.308 mm, 332.996 mm], [-1332.328 mm, 271.504 mm], [-1267.672 mm, 271.504 mm], [-1247.692 mm, 332.996 mm]]) }
+  wheel_bolt_threads = cut(wheel_bolt_threads_s, depth: 40 mm)
+  tolerance bearing_fit = size(hub.sides.near([690 mm, -1300 mm, 336 mm]), fit: "k6")
+  tolerance rim_centring = size(hub.sides.near([746 mm, -1300 mm, 348 mm]), fit: "h8")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [740 mm, -1300 mm, 316 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

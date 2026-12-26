@@ -1,0 +1,20 @@
+partdown 3
+part "Footwell flap" {
+  material "PA66 GF30" (density: 1370 kg/m3)
+  color "#e7e4da"
+  made by injection_mold
+  or made by stamp then weld, material "1018 steel"
+  // The Z axis is the shaft; the plate closes the duct when shut, the lever is at the front.
+  sketch plate_s on xy(-18.5 mm) { o = rect(1.8 mm, 32.6 mm, corner: 0.8 mm) }
+  plate = extrude(plate_s, 37 mm)
+  sketch shaft_s on xy(-21.4 mm) { o = circle(d: 5 mm) }
+  shaft = extrude(shaft_s, 48.4 mm)
+  tolerance shaft_fit = size(shaft.sides, fit: "h9")
+  sketch arm_s on xy(23.6 mm) { o = slot(from: [0, 0], to: [22 mm, 0], width: 11 mm, end_width: 8 mm) }
+  arm = extrude(arm_s, 3 mm)
+  sketch pin_s on xy(26 mm) { o = circle(d: 4 mm, center: [22 mm, 0]) }
+  // The clevis of the control wire fits on this pin.
+  pin = extrude(pin_s, 5.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_axis = place(origin: [22 mm, 0, 29.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

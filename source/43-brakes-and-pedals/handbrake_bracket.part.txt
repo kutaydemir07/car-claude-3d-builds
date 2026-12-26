@@ -1,0 +1,30 @@
+partdown 3
+part "Handbrake bracket" {
+  material "1018 steel"
+  color "#2f3337"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 0.6 kg
+  param pivot_hole = 10.1 mm in 8.1..12.6 mm "Pivot hole diameter"
+  param bolt_hole = 8.6 mm in 6.9..10.8 mm "Bolt hole diameter"
+  sketch base_s on xy(0) { o = round(rect(76 mm, 84 mm, center: [0, 6 mm]), 8 mm) }
+  base = extrude(base_s, 3 mm)
+  sketch cheek_left_s on yz(14 mm) { o = polygon([[-24 mm, 0], [46 mm, 0], [44 mm, 34 mm], [36 mm, 44 mm], [24 mm, 44 mm], [-14 mm, 20 mm]], corner: [0, 0, 6 mm, 6 mm, 6 mm, 6 mm]) }
+  cheek_left = extrude(cheek_left_s, 3 mm)
+  sketch cheek_right_s on yz(-17 mm) { o = polygon([[-24 mm, 0], [46 mm, 0], [44 mm, 34 mm], [36 mm, 44 mm], [24 mm, 44 mm], [-14 mm, 20 mm]], corner: [0, 0, 6 mm, 6 mm, 6 mm, 6 mm]) }
+  cheek_right = extrude(cheek_right_s, 3 mm)
+  k = fillet(edges(cheek_left + cheek_right, base, concave), 1.5 mm)
+  sketch gear_s on yz(9 mm) { o = (circle(r: 34 mm, center: [30 mm, 30 mm]) & polygon([[30 mm, 30 mm], [-10 mm, 14 mm], [-10 mm, 62 mm], [16 mm, 74 mm]])) - circle(r: 24 mm, center: [30 mm, 30 mm]) - move(spin(polygon([[34.5 mm, -1.2 mm], [31.5 mm, 1.2 mm], [34.5 mm, 1.2 mm]]), count: 72), by: [30 mm, 30 mm]) }
+  // Pawl ratchet.
+  gear_body = extrude(gear_s, 5.5 mm)
+  sketch gear_foot_s on yz(9 mm) { o = rect(12 mm, 21 mm, center: [0, 13.5 mm]) }
+  gear_foot = extrude(gear_foot_s, 6 mm)
+  pivot = cut(along: [[-25 mm, 30 mm, 30 mm], [25 mm, 30 mm, 30 mm]], d: pivot_hole)
+  sketch screw_s on xy(10 mm) { o = circle(d: bolt_hole, center: [28 mm, -26 mm]) + circle(d: bolt_hole, center: [-28 mm, -26 mm]) + circle(d: bolt_hole, center: [28 mm, 22 mm]) + circle(d: bolt_hole, center: [-28 mm, 22 mm]) }
+  screw = cut(screw_s, depth: 15 mm)
+  tolerance pivot = size(pivot.walls.near([15.5 mm, 30 mm, 35.05 mm]), fit: "H9")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame shaft = place(origin: [0, 30 mm, 30 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame slip = place(origin: [0, 68 mm, 12 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

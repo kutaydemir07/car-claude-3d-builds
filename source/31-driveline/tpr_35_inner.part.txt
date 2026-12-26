@@ -1,0 +1,12 @@
+partdown 3
+part "Taper bearing inner ring" {
+  material "100Cr6 bearing steel" (density: 7810 kg/m3)
+  color "#d3d6d9"
+  bought
+  designation ""
+  param inner_d = 35 mm in 32..37 mm "Bearing inner diameter"
+  sketch profile_s on xz { o = polygon([[inner_d / 2, 0], [21.47 mm, 0], [21.47 mm, 2.234 mm], [20.55 mm, 2.234 mm], [23.106 mm, 14.786 mm], [25.026 mm, 14.786 mm], [25.026 mm, 17 mm], [inner_d / 2, 17 mm]], corner: 0.25 mm) }
+  // Inner ring with two collars that hold the rollers.
+  ring_body = revolve(profile_s, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

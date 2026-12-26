@@ -1,0 +1,17 @@
+partdown 3
+part "Right wiper arm" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 0.24 kg
+  param diameter_hub = 21 mm in 17.85..24.15 mm "Hub diameter"
+  param diameter_arm = 7.4 mm in 6.29..8.51 mm "Arm diameter"
+  param hole_1 = 10.05 mm in 9.05..11.56 mm "Hole diameter"
+  hub = tube(along: [[-100.039 mm, -786.048 mm, 874.505 mm], [-100.351 mm, -790.782 mm, 880.947 mm]], d: diameter_hub)
+  arm = tube(along: [[-100.234 mm, -789.007 mm, 878.531 mm], [-160 mm, -777.984 mm, 880.336 mm], [-369.216 mm, -735.01 mm, 905.466 mm]], d: diameter_arm, bend: 40 mm)
+  shaft = cut(along: [[-99.922 mm, -784.273 mm, 872.089 mm], [-100.289 mm, -789.835 mm, 879.658 mm]], d: hole_1)
+  tolerance shaft_bearing = size(shaft.walls, plus: 0.015 mm, minus: 0)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [-100 mm, -785.456 mm, 873.7 mm], z: [-0.039009, -0.591717, 0.805201], x: [0.998829, 0.000000, 0.048389])
+}

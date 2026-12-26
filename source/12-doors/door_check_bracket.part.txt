@@ -1,0 +1,21 @@
+partdown 3
+part "Door check bracket" {
+  material "1018 steel"
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine
+  param length_lug0 = 7.4 mm in 6.29..8.51 mm "Lug 1 length"
+  param length_lug1 = 7.4 mm in 6.29..8.51 mm "Lug 2 length"
+  param length_base = 2 mm in 1.7..2.3 mm "Base length"
+  param diameter_pin = 6 mm in 5.1..6.9 mm "Pin diameter"
+  sketch lug0_s on xy(546 mm) { o = round(circle(d: 14 mm, center: [758 mm, -537 mm]) + rect(14 mm, 8.8 mm, center: [758 mm, -541.4 mm]), 1 mm) }
+  lug0 = extrude(lug0_s, length_lug0)
+  sketch lug1_s on xy(572.6 mm) { o = round(circle(d: 14 mm, center: [758 mm, -537 mm]) + rect(14 mm, 8.8 mm, center: [758 mm, -541.4 mm]), 1 mm) }
+  lug1 = extrude(lug1_s, length_lug1)
+  sketch base_s on xz(543.8 mm) { o = rect(32 mm, 46 mm, center: [758 mm, 563 mm], corner: 2 mm) }
+  base = extrude(base_s, length_base)
+  pin = tube(along: [[758 mm, -537 mm, 545 mm], [758 mm, -537 mm, 581 mm]], d: diameter_pin)
+  tolerance pin_fit = size(pin.sides, plus: 0, minus: 0.03 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame pivot = place(origin: [758 mm, -537 mm, 563 mm], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Rear seat belt webbing" {
+  material "Polyester webbing" (density: 1250 kg/m3)
+  color "#1f2124"
+  made by "weaving" then cut then sew
+  or made by "weaving" then sew, material "Nylon webbing" (density: 1140 kg/m3)
+  // Belt that comes out between cushion and backrest and lies on the cushion.
+  sketch route on yz(272 mm) {
+    o = stroke([1200.6 mm, 497 mm], line([1200.6 mm, 473 mm]), arc([1206.4 mm, 473 mm], through: [1203.5 mm, 470.1 mm]), line([1206.4 mm, 500 mm]), spline([[1202 mm, 512 mm], [1180 mm, 517 mm], [1130 mm, 515 mm], [1040 mm, 526 mm], [950 mm, 539 mm], [890 mm, 550 mm]], smooth: start), width: 1.2 mm)
+  }
+  belt = extrude(route, 46 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

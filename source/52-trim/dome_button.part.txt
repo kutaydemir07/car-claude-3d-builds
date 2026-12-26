@@ -1,0 +1,12 @@
+partdown 3
+part "Roof lamp button" {
+  material "ABS"
+  color "#26282b"
+  made by injection_mold
+  or made by print, material "ABS"
+  sketch button_s on xy(-3 mm) { o = rect(20.4 mm, 49.2 mm, center: [-31 mm, 0], corner: 4.6 mm) }
+  button = extrude(button_s, 2.4 mm)
+  sketch pusher_s on xy(-0.8 mm) { o = circle(d: 5 mm, center: [-32 mm, 0]) }
+  pusher = extrude(pusher_s, 4.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

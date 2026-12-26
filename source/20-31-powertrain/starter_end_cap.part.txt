@@ -1,0 +1,15 @@
+partdown 3
+part "Starter motor rear cover" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param outer_diameter = 74 mm in 65.1..82.9 mm "Outer diameter"
+  sketch cover_s on yz(138 mm) { o = polygon([[-1197.6 mm, 374 mm], [-1197.6 mm, 386 mm], [-1192 mm, 407 mm], [-1187 mm, 374 mm + outer_diameter / 2], [-1187 mm, 407.4 mm], [-1189 mm, 405 mm], [-1191.5 mm, 385 mm], [-1188 mm, 384 mm], [-1188 mm, 380.5 mm], [-1194.6 mm, 380.5 mm], [-1194.6 mm, 374 mm]], corner: [0.1 mm, 3 mm, 4 mm, 0.5 mm, 0.5 mm, 0.5 mm, 0.5 mm, 1 mm, 0.3 mm, 0.3 mm, 0.1 mm]) }
+  cover = revolve(cover_s, axis: x, at: 374 mm)
+  sketch tie_bolt_holes_s on xz(1197 mm) { o = circle(d: 5.3 mm, center: [168.6 mm, 374 mm]) + circle(d: 5.3 mm, center: [107.4 mm, 374 mm]) }
+  tie_bolt_holes = cut(tie_bolt_holes_s, depth: 11 mm)
+  sketch tie_bolt_faces_s on xz(1198 mm) { o = circle(d: 11.5 mm, center: [168.6 mm, 374 mm]) + circle(d: 11.5 mm, center: [107.4 mm, 374 mm]) }
+  tie_bolt_faces = cut(tie_bolt_faces_s, depth: 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

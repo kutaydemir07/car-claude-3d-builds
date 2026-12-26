@@ -1,0 +1,17 @@
+partdown 3
+part "Wheel bearing" {
+  material "1018 steel"
+  color "#d4d7da"
+  bought
+  designation "40 × 72 × 38 double-row hub bearing"
+  mass 0.6 kg
+  sketch outer_ring_s on xy(316 mm) { o = polygon([[672 mm, -1269 mm], [672 mm, -1264 mm], [710 mm, -1264 mm], [710 mm, -1269 mm]]) }
+  outer_ring = revolve(outer_ring_s, axis: x, at: -1300 mm)
+  sketch inner_ring_s on xy(316 mm) { o = polygon([[672 mm, -1279.7 mm], [672 mm, -1275 mm], [709.9 mm, -1275 mm], [709.9 mm, -1279.7 mm]]) }
+  inner_ring = revolve(inner_ring_s, axis: x, at: -1300 mm)
+  sketch seal_inner_s on xy(316 mm) { o = polygon([[673 mm, -1275.4 mm], [673 mm, -1268.6 mm], [674.5 mm, -1268.6 mm], [674.5 mm, -1275.4 mm]]) }
+  seal_inner = revolve(seal_inner_s, axis: x, at: -1300 mm)
+  sketch seal_outer_s on xy(316 mm) { o = polygon([[707.5 mm, -1275.4 mm], [707.5 mm, -1268.6 mm], [709 mm, -1268.6 mm], [709 mm, -1275.4 mm]]) }
+  seal_outer = revolve(seal_outer_s, axis: x, at: -1300 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

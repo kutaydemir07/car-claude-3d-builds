@@ -1,0 +1,22 @@
+partdown 3
+part "Servo push rod" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  param part_thickness = 6 mm in 4.8..7.5 mm "Thickness"
+  param round_diameter = 12 mm in 9.6..15 mm "Diameter"
+  sketch sphere_s on xy(735 mm) { o = path([330 mm, -656 mm], arc([330 mm, -644 mm], through: [336 mm, -650 mm])) }
+  sphere = revolve(sphere_s, axis: y, at: 330 mm)
+  rod = tube(along: [[330 mm, -648 mm, 735 mm], [330 mm, -581 mm, 735 mm]], d: 8 mm)
+  sketch lock_nut_s on xz(581 mm) { o = move(ngon(6, across: 13 mm), by: [330 mm, 735 mm]) }
+  lock_nut = extrude(lock_nut_s, part_thickness)
+  sketch fork_s on xy(728 mm) { o = rect(16 mm, 31 mm, center: [330 mm, -566.5 mm], corner: 2 mm) - rect(9 mm, 37 mm, center: [330 mm, -558.5 mm]) }
+  fork = extrude(fork_s, 14 mm)
+  pin = tube(along: [[319.5 mm, -560 mm, 735 mm], [340.5 mm, -560 mm, 735 mm]], d: 8 mm)
+  sketch pin_head_s on yz(317.5 mm) { o = circle(d: round_diameter, center: [-560 mm, 735 mm]) }
+  pin_head = extrude(pin_head_s, 4.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame sphere_m = place(origin: [330 mm, -650 mm, 735 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame eye = place(origin: [330 mm, -560 mm, 735 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

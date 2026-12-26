@@ -1,0 +1,10 @@
+partdown 3
+part "Ball joint boot" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  sketch bellows_s on xz(1300 mm) { o = path([678.55 mm, 219.3 mm], line([678.55 mm, 221.2 mm]), line([682.673 mm, 221.2 mm]), arc([690.449 mm, 211 mm], through: [687.428 mm, 216.761 mm]), line([688.811 mm, 211 mm]), arc([682.683 mm, 219.3 mm], through: [686.36 mm, 215.602 mm]), line([678.55 mm, 219.3 mm])) }
+  bellows = revolve(bellows_s, axis: y, at: 672 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

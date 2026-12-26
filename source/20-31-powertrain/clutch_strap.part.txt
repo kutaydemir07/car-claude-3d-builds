@@ -1,0 +1,17 @@
+partdown 3
+part "Pressure plate leaf spring" {
+  material "51CrV4 spring steel" (density: 7850 kg/m3)
+  color "#4d5258"
+  made by stamp then heat_treat
+  or made by laser then form then heat_treat, material "51CrV4 spring steel" (density: 7850 kg/m3)
+  param part_thickness = 1 mm in 0.6..1.2 mm "Leaf thickness"
+  param width = 8 mm in 6..9 mm "Leaf width"
+  sketch leaf_s on xz(961 mm) { o = slot(from: [115.5 mm, 0], to: [109.408 mm, 44.204 mm], width: width) }
+  leaf = extrude(leaf_s, part_thickness)
+  // Its foot on the cover and the rivet heads.
+  sketch foot_s on xz(961.5 mm) { o = circle(r: 4 mm, center: [109.408 mm, 44.204 mm]) }
+  foot = extrude(foot_s, 11.5 mm)
+  sketch rivet_s on xz(961.5 mm) { o = circle(r: 3 mm, center: [109.408 mm, 44.204 mm]) + circle(r: 3 mm, center: [115.5 mm, 0]) }
+  rivet = extrude(rivet_s, 2.1 mm)
+  frame axis_b = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

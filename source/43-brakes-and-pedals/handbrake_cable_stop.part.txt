@@ -1,0 +1,20 @@
+partdown 3
+part "Handbrake cable stop" {
+  material "1018 steel"
+  color "#2f3337"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  param part_thickness = 3 mm in 2.4..3.75 mm "Thickness"
+  param hole_diameter = 6.2 mm in 4.96..7.75 mm "Hole diameter"
+  sketch base_s on xy(0) { o = rect(84 mm, 30 mm, center: [0, 115 mm], corner: 6 mm) }
+  base = extrude(base_s, part_thickness)
+  sketch rest_s on xz(-107 mm) { o = polygon([[-38 mm, 1 mm], [38 mm, 1 mm], [38 mm, 22 mm], [-38 mm, 22 mm]], corner: [0, 0, 6 mm, 6 mm]) }
+  rest = extrude(rest_s, 3 mm)
+  k = fillet(edges(rest, base, concave), 1.5 mm)
+  sketch cable_s on xz(-100 mm) { o = circle(d: hole_diameter, center: [26 mm, 12 mm]) + circle(d: hole_diameter, center: [-26 mm, 12 mm]) }
+  cable = cut(cable_s, depth: 12 mm)
+  sketch screw_s on xy(10 mm) { o = circle(d: 6.6 mm, center: [0, 119 mm]) }
+  screw = cut(screw_s, depth: 15 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

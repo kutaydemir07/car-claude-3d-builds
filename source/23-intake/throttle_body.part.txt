@@ -1,0 +1,28 @@
+partdown 3
+part "Throttle body" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param throat_diameter = 64 mm in 58..66 mm "Throat diameter"
+  param shaft_diameter = 8 mm in 7..10 mm "Throttle shaft diameter"
+  sketch flange_s on xz(1470.8 mm) { o = rect(86 mm, 86 mm, center: [262 mm, 692 mm], corner: 14 mm) }
+  flange_plate = extrude(flange_s, 8 mm)
+  sketch body_s on yz(262 mm) { o = polygon([[-1516 mm, 692 mm], [-1516 mm, 726.6 mm], [-1512 mm, 728 mm], [-1508 mm, 726.6 mm], [-1502 mm, 726.6 mm], [-1500 mm, 729.5 mm], [-1476 mm, 729.5 mm], [-1476 mm, 692 mm]], corner: [0.5 mm, 1 mm, 1 mm, 0.5 mm, 1 mm, 1 mm, 0.5 mm, 0.5 mm]) }
+  body = revolve(body_s, axis: x, at: 692 mm)
+  sketch shaft_neck_s on yz(216 mm) { o = circle(d: 15 mm, center: [-1488 mm, 692 mm]) }
+  shaft_neck = extrude(shaft_neck_s, 92 mm)
+  r_flange = fillet(edges(body, flange_plate, concave), 1.5 mm)
+  sketch throat_s on xz(1517 mm) { o = circle(d: throat_diameter, center: [262 mm, 692 mm]) }
+  throat = cut(throat_s, depth: 47 mm)
+  sketch shaft_bearing_s on yz(309 mm) { o = circle(d: shaft_diameter, center: [-1488 mm, 692 mm]) }
+  shaft_bearing = cut(shaft_bearing_s, depth: 94 mm)
+  sketch screws_s on xz(1500 mm) { o = circle(d: 6.4 mm, center: [228 mm, 658 mm]) + circle(d: 6.4 mm, center: [296 mm, 658 mm]) + circle(d: 6.4 mm, center: [228 mm, 726 mm]) + circle(d: 6.4 mm, center: [296 mm, 726 mm]) }
+  screws = cut(screws_s, depth: 30 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // Axis of the throttle shaft, in the opening direction.
+  frame shaft = place(origin: [262 mm, -1488 mm, 692 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  tolerance shaft_t = size(shaft_bearing.walls, fit: "H8")
+  tolerance throat_t = size(throat.walls, fit: "H8")
+  tolerance face_t = flatness(flange_plate.start, within: 0.1 mm)
+}

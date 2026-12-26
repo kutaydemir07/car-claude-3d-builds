@@ -1,0 +1,28 @@
+partdown 3
+part "Poly-V belt" {
+  material "NBR rubber" (density: 1200 kg/m3)
+  color "#1c1c1e"
+  bought
+  designation "Poly-V belt 3PK"
+  param back_part = 2.3 mm in 2..2.8 mm "Belt back height"
+  // Belt with three ribs that sit in the pulley grooves.
+  frame flat_1_k = place(origin: [44.0236686 mm, -1537.5 mm, 306.3431953 mm], z: [0.704142012, 0, 0.710059172], x: [0, -1, 0])
+  sketch flat_1_s on flat_1_k { o = polygon([[5.39 mm, back_part], [5.39 mm, 0.15 mm], [4.94 mm, 0.15 mm], [4.1028685 mm, -2.15 mm], [3.0171315 mm, -2.15 mm], [2.18 mm, 0.15 mm], [1.38 mm, 0.15 mm], [0.5428685 mm, -2.15 mm], [-0.5428685 mm, -2.15 mm], [-1.38 mm, 0.15 mm], [-2.18 mm, 0.15 mm], [-3.0171315 mm, -2.15 mm], [-4.1028685 mm, -2.15 mm], [-4.94 mm, 0.15 mm], [-5.39 mm, 0.15 mm], [-5.39 mm, back_part]]) }
+  flat_1 = extrude(flat_1_s, 212 mm)
+  frame coil_1_k = place(origin: [193.3017751 mm, -1537.5 mm, 456.8757396 mm], z: [0.704142012, 0, 0.710059172], x: [0, -1, 0])
+  sketch coil_1_s on coil_1_k { o = polygon([[5.39 mm, back_part], [5.39 mm, 0.15 mm], [4.94 mm, 0.15 mm], [4.1028685 mm, -2.15 mm], [3.0171315 mm, -2.15 mm], [2.18 mm, 0.15 mm], [1.38 mm, 0.15 mm], [0.5428685 mm, -2.15 mm], [-0.5428685 mm, -2.15 mm], [-1.38 mm, 0.15 mm], [-2.18 mm, 0.15 mm], [-3.0171315 mm, -2.15 mm], [-4.1028685 mm, -2.15 mm], [-4.94 mm, 0.15 mm], [-5.39 mm, 0.15 mm], [-5.39 mm, back_part]]) }
+  coil_1 = revolve(coil_1_s, axis: x, at: -30 mm, angle: 131.12559854 deg)
+  frame flat_2_k = place(origin: [173.9018334 mm, -1537.5 mm, 507.9396565 mm], z: [-0.997988549, 0, 0.063394447], x: [0, -1, 0])
+  sketch flat_2_s on flat_2_k { o = polygon([[5.39 mm, back_part], [5.39 mm, 0.15 mm], [4.94 mm, 0.15 mm], [4.1028685 mm, -2.15 mm], [3.0171315 mm, -2.15 mm], [2.18 mm, 0.15 mm], [1.38 mm, 0.15 mm], [0.5428685 mm, -2.15 mm], [-0.5428685 mm, -2.15 mm], [-1.38 mm, 0.15 mm], [-2.18 mm, 0.15 mm], [-3.0171315 mm, -2.15 mm], [-4.1028685 mm, -2.15 mm], [-4.94 mm, 0.15 mm], [-5.39 mm, 0.15 mm], [-5.39 mm, back_part]]) }
+  flat_2 = extrude(flat_2_s, 283.301959 mm)
+  frame coil_2_k = place(origin: [-108.8302777 mm, -1537.5 mm, 525.8994275 mm], z: [-0.997988549, 0, 0.063394447], x: [0, -1, 0])
+  sketch coil_2_s on coil_2_k { o = polygon([[5.39 mm, back_part], [5.39 mm, 0.15 mm], [4.94 mm, 0.15 mm], [4.1028685 mm, -2.15 mm], [3.0171315 mm, -2.15 mm], [2.18 mm, 0.15 mm], [1.38 mm, 0.15 mm], [0.5428685 mm, -2.15 mm], [-0.5428685 mm, -2.15 mm], [-1.38 mm, 0.15 mm], [-2.18 mm, 0.15 mm], [-3.0171315 mm, -2.15 mm], [-4.1028685 mm, -2.15 mm], [-4.94 mm, 0.15 mm], [-5.39 mm, 0.15 mm], [-5.39 mm, back_part]]) }
+  coil_2 = revolve(coil_2_s, axis: x, at: -50 mm, angle: 131.18633989 deg)
+  frame flat_3_k = place(origin: [-151.6402024 mm, -1537.5 mm, 445.5261693 mm], z: [0.609476614, 0, -0.792804047], x: [0, -1, 0])
+  sketch flat_3_s on flat_3_k { o = polygon([[5.39 mm, back_part], [5.39 mm, 0.15 mm], [4.94 mm, 0.15 mm], [4.1028685 mm, -2.15 mm], [3.0171315 mm, -2.15 mm], [2.18 mm, 0.15 mm], [1.38 mm, 0.15 mm], [0.5428685 mm, -2.15 mm], [-0.5428685 mm, -2.15 mm], [-1.38 mm, 0.15 mm], [-2.18 mm, 0.15 mm], [-3.0171315 mm, -2.15 mm], [-4.1028685 mm, -2.15 mm], [-4.94 mm, 0.15 mm], [-5.39 mm, 0.15 mm], [-5.39 mm, back_part]]) }
+  flat_3 = extrude(flat_3_s, 168.1546907 mm)
+  frame coil_3_k = place(origin: [-49.1538509 mm, -1537.5 mm, 312.21245 mm], z: [0.609476614, 0, -0.792804047], x: [0, -1, 0])
+  sketch coil_3_s on coil_3_k { o = polygon([[5.39 mm, back_part], [5.39 mm, 0.15 mm], [4.94 mm, 0.15 mm], [4.1028685 mm, -2.15 mm], [3.0171315 mm, -2.15 mm], [2.18 mm, 0.15 mm], [1.38 mm, 0.15 mm], [0.5428685 mm, -2.15 mm], [-0.5428685 mm, -2.15 mm], [-1.38 mm, 0.15 mm], [-2.18 mm, 0.15 mm], [-3.0171315 mm, -2.15 mm], [-4.1028685 mm, -2.15 mm], [-4.94 mm, 0.15 mm], [-5.39 mm, 0.15 mm], [-5.39 mm, back_part]]) }
+  coil_3 = revolve(coil_3_s, axis: x, at: -62 mm, angle: 97.68806156 deg)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

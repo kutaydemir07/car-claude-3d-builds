@@ -1,0 +1,17 @@
+partdown 3
+part "Bearing outer ring" {
+  material "100Cr6 bearing steel" (density: 7810 kg/m3)
+  color "#c4c8cc"
+  bought
+  designation "{inner_part:mm} x {outer_part:mm} x {width:mm}"
+  param inner_part = 30 mm in 8..60 mm "Inner diameter"
+  param outer_part = 62 mm in 16..110 mm "Outer diameter"
+  param width = 16 mm in 4..30 mm "Width"
+  let bd = 0.3 * (outer_part - inner_part)
+  let pit = (outer_part + inner_part) / 4
+  let a = pit + 0.17 * bd
+  sketch profile_s on xz { o = rect(outer_part / 2 - a, width, center: [(a + outer_part / 2) / 2, width / 2], corner: 0.05 * width) - circle(r: 0.515 * bd, center: [pit, width / 2]) }
+  // Outer ring with the groove in which the balls run.
+  ring_body = revolve(profile_s, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

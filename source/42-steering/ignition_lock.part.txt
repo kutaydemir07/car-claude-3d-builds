@@ -1,0 +1,26 @@
+partdown 3
+part "Ignition lock" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#9a9ea3"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param sleeve_d = 34 mm in 32..38 mm "Sleeve diameter"
+  param cylinder_d = 22.2 mm in 20..24 mm "Cylinder bore"
+  sketch block_s on xy(-183 mm) { o = polygon([[-46 mm, -36 mm], [-6 mm, -36 mm], [-6 mm, 36 mm], [-46 mm, 36 mm]], corner: [17 mm, 1.5 mm, 1.5 mm, 17 mm]) }
+  block = extrude(block_s, 36 mm)
+  sketch sleeve_s on yz(-61 mm) { o = circle(d: sleeve_d, center: [-20 mm, -165 mm]) }
+  sleeve = extrude(sleeve_s, 31 mm)
+  sketch tube_place_s on xy(-145 mm) { o = circle(d: 40.1 mm) }
+  tube_place = cut(tube_place_s, depth: 40 mm)
+  // Bores of the key cylinder and the lock bolt.
+  sketch cylinder_place_s on yz(-30.4 mm) { o = circle(d: cylinder_d, center: [-20 mm, -165 mm]) }
+  cylinder_place = cut(cylinder_place_s, depth: 31.6 mm)
+  sketch tongue_route_s on yz(-10 mm) { o = rect(6.3 mm, 10.3 mm, center: [0, -165 mm]) }
+  tongue_route = cut(tongue_route_s, depth: 34.2 mm)
+  sketch pin_route_s on xz(10.5 mm) { o = rect(9.6 mm, 3.4 mm, center: [-38 mm, -165 mm]) }
+  pin_route = cut(pin_route_s, depth: 10 mm)
+  outer_part = hole(block.near([-6 mm, 30 mm, -165 mm]), at: [[-6 mm, 30 mm, -165 mm], [-6 mm, -30 mm, -165 mm]], thread: "M6", depth: 16 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame cylinder = place(origin: [0, -20 mm, -165 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame tongue = place(origin: [0, 0, -165 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

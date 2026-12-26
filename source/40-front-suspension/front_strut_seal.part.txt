@@ -1,0 +1,12 @@
+partdown 3
+part "Damper rod seal" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  param outer_diameter = 29.1 mm in 23.28..36.38 mm "Outer diameter"
+  sketch seal_s on xz(0) { o = polygon([[outer_diameter / 2, -147.9 mm], [outer_diameter / 2, -141.4 mm], [11.4 mm, -141.4 mm], [10.03 mm, -142.4 mm], [12 mm, -143.8 mm], [12 mm, -145.6 mm], [10.03 mm, -147 mm], [12 mm, -147.9 mm]], corner: [0.2 mm, 0.2 mm, 0.2 mm, 0.2 mm, 0.2 mm, 0.2 mm, 0.2 mm, 0.2 mm]) }
+  seal = revolve(seal_s, axis: y, at: 0)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

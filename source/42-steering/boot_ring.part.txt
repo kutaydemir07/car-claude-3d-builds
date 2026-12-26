@@ -1,0 +1,12 @@
+partdown 3
+part "Rack bellows ring" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#1d1f21"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param inner_r = 20.9 mm in 20.8..21 mm "Inner radius"
+  // Ring round the inner joint, its mouth centred on the ball.
+  sketch ring_s on xy(215 mm) { o = path([318 mm, -1415 mm + inner_r], line([335 mm, -1415 mm + inner_r]), arc([351.469 mm, -1402.133 mm], through: [344.162 mm, -1396.215 mm]), line([352.336 mm, -1401.455 mm]), arc([335 mm, -1393 mm], through: [344.644 mm, -1395.227 mm]), line([318 mm, -1393 mm])) }
+  ring_body = revolve(ring_s, axis: x, at: -1415 mm)
+  frame center = place(origin: [335 mm, -1415 mm, 215 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

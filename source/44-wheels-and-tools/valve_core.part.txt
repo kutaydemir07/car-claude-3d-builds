@@ -1,0 +1,12 @@
+partdown 3
+part "Valve core" {
+  material "360 brass"
+  color "#c9a35a"
+  bought
+  designation ""
+  param needle_d = 1.4 mm in 1.2..1.8 mm "Needle diameter"
+  // Threaded stem, seal and the needle that holds the air, one unit.
+  sketch profile_s on xz { o = polygon([[0, 14 mm], [1.5 mm, 14 mm], [1.5 mm, 15.5 mm], [needle_d / 2, 15.5 mm], [needle_d / 2, 24.8 mm], [2.35 mm, 26 mm], [2.55 mm, 30 mm], [2.55 mm, 39 mm], [1.4 mm, 39 mm], [needle_d / 2, 39.6 mm], [needle_d / 2, 42 mm], [0, 42 mm]]) }
+  needle = revolve(profile_s, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

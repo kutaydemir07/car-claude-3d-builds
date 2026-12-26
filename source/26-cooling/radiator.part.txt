@@ -1,0 +1,23 @@
+partdown 3
+part "Radiator core" {
+  material "3003 aluminium" (density: 2730 kg/m3)
+  color "#9da1a6"
+  made by stamp then braze
+  or made by stamp then braze, material "360 brass"
+  param tube_width = 28 mm in 20..32 mm "Tube width"
+  param tube_h = 2.2 mm in 1.6..3 mm "Tube height"
+  param pitch = 12.4 mm in 10..14 mm "Tube pitch"
+  // Two header plates into which the tubes are brazed, and side profiles.
+  sketch mirror_s on yz(281 mm) { o = rect(50 mm, 348 mm, center: [-1908 mm, 426 mm], corner: 9 mm) }
+  ring_plate = extrude(mirror_s, 2 mm)
+  sketch mirror2_s on yz(-283 mm) { o = rect(50 mm, 348 mm, center: [-1908 mm, 426 mm], corner: 9 mm) }
+  mirror2 = extrude(mirror2_s, 2 mm)
+  sketch lower_s on xz(1891 mm) { o = rect(566 mm, 6 mm, center: [0, 262.9 mm], corner: 1 mm) }
+  lower = extrude(lower_s, 34 mm)
+  sketch upper_s on xz(1891 mm) { o = rect(566 mm, 6 mm, center: [0, 589.1 mm], corner: 1 mm) }
+  upper = extrude(upper_s, 34 mm)
+  sketch slit_s on yz(284 mm) { o = repeat(slot(from: [-1908 mm - tube_width / 2, 0], to: [-1908 mm + tube_width / 2, 0], width: tube_h + 0.06 mm), at: row(from: [0, 426 mm - pitch * 12], to: [0, 426 mm + pitch * 12], count: 25)) }
+  // Tube slots.
+  slit = cut(slit_s)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

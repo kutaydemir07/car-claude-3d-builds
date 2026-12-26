@@ -1,0 +1,18 @@
+partdown 3
+part "Fuel tank cap" {
+  material "PA12"
+  color "#26282b"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param diameter = 62 mm in 58..66 mm "Cap diameter"
+  param blade_width = 9 mm in 7..12 mm "Grip wing"
+  sketch body_s on yz(813.6 mm) { o = circle(d: diameter, center: [1900 mm, 740 mm]) }
+  body = extrude(body_s, 6.4 mm)
+  edge_part = fillet(edges(body.end), 2 mm)
+  // Wing to hold by hand.
+  sketch blade_s on yz(819 mm) { o = rect(blade_width, 44 mm, center: [1900 mm, 740 mm], corner: 4 mm) }
+  blade = extrude(blade_s, 6 mm)
+  sketch outer_s on yz(798 mm) { o = circle(d: 41 mm, center: [1900 mm, 740 mm]) }
+  outer_part = extrude(outer_s, 16 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

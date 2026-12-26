@@ -1,0 +1,20 @@
+partdown 3
+part "Spare wheel hold-down nut" {
+  material "PA12"
+  color "#24272a"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param stud_d = 12 mm in 10..14 mm "Stud diameter"
+  param plate_d = 92 mm in 80..110 mm "Plate disc diameter"
+  // Neck that centres in the hub hole, plate that presses on the rim face, and two wings.
+  sketch plate_s on yz(31.05 mm) { o = circle(d: plate_d) }
+  plate = extrude(plate_s, 5 mm)
+  sketch throat_s on yz(12 mm) { o = circle(d: 40 mm) }
+  throat = extrude(throat_s, 20 mm)
+  sketch blade_s on yz(35 mm) { o = round(rect(76 mm, 15 mm) + circle(d: 34 mm), 6 mm) }
+  blade = extrude(blade_s, 24 mm)
+  blade_edge = fillet(edges(blade.end), 4 mm)
+  hole_cut = cut(along: [[11 mm, 0, 0], [50 mm, 0, 0]], d: stud_d + 0.3 mm)
+  frame o = place(origin: [-740 mm, 1300 mm, -316 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

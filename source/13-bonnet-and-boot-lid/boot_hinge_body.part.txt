@@ -1,0 +1,25 @@
+partdown 3
+part "Boot hinge body side" {
+  material "1018 steel"
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine
+  param length_lug0 = 5 mm in 4.25..5.75 mm "Lug 1 length"
+  param length_lug1 = 5 mm in 4.25..5.75 mm "Lug 2 length"
+  param length_pin = 26 mm in 22.1..29.9 mm "Pin length"
+  sketch lug0_s on yz(388.5 mm) { o = round(circle(d: 24 mm, center: [1640 mm, 1025 mm]) + polygon([[1630 mm, 1025 mm], [1646 mm, 1100 mm], [1674 mm, 1100 mm], [1668 mm, 1046 mm], [1650 mm, 1027 mm]]), 2 mm) }
+  lug0 = extrude(lug0_s, length_lug0)
+  sketch lug1_s on yz(406.5 mm) { o = round(circle(d: 24 mm, center: [1640 mm, 1025 mm]) + polygon([[1630 mm, 1025 mm], [1646 mm, 1100 mm], [1674 mm, 1100 mm], [1668 mm, 1046 mm], [1650 mm, 1027 mm]]), 2 mm) }
+  lug1 = extrude(lug1_s, length_lug1)
+  sketch pin_s on yz(387 mm) { o = circle(d: 9 mm, center: [1640 mm, 1025 mm]) }
+  pin = extrude(pin_s, length_pin)
+  sketch pin_head_s on yz(411 mm) { o = circle(d: 13 mm, center: [1640 mm, 1025 mm]) }
+  pin_head = extrude(pin_head_s, 4 mm)
+  sketch base_s on xy(1040 mm) { o = rect(48 mm, 28 mm, center: [400 mm, 1660 mm], corner: 5 mm) }
+  base = extrude(base_s, 60 mm)
+  let seating_y = [[[360 mm, 1600 mm, 1097.739 mm], [370 mm, 1600 mm, 1097.084 mm], [380 mm, 1600 mm, 1096.412 mm], [390 mm, 1600 mm, 1095.721 mm], [400 mm, 1600 mm, 1095.013 mm], [410 mm, 1600 mm, 1094.287 mm], [420 mm, 1600 mm, 1093.543 mm], [430 mm, 1600 mm, 1092.781 mm], [440 mm, 1600 mm, 1092.001 mm]], [[360 mm, 1615 mm, 1094.129 mm], [370 mm, 1615 mm, 1093.475 mm], [380 mm, 1615 mm, 1092.803 mm], [390 mm, 1615 mm, 1092.113 mm], [400 mm, 1615 mm, 1091.405 mm], [410 mm, 1615 mm, 1090.68 mm], [420 mm, 1615 mm, 1089.936 mm], [430 mm, 1615 mm, 1089.175 mm], [440 mm, 1615 mm, 1088.396 mm]], [[360 mm, 1630 mm, 1090.526 mm], [370 mm, 1630 mm, 1089.872 mm], [380 mm, 1630 mm, 1089.2 mm], [390 mm, 1630 mm, 1088.511 mm], [400 mm, 1630 mm, 1087.804 mm], [410 mm, 1630 mm, 1087.079 mm], [420 mm, 1630 mm, 1086.336 mm], [430 mm, 1630 mm, 1085.576 mm], [440 mm, 1630 mm, 1084.797 mm]], [[360 mm, 1645 mm, 1086.93 mm], [370 mm, 1645 mm, 1086.277 mm], [380 mm, 1645 mm, 1085.607 mm], [390 mm, 1645 mm, 1084.918 mm], [400 mm, 1645 mm, 1084.212 mm], [410 mm, 1645 mm, 1083.488 mm], [420 mm, 1645 mm, 1082.746 mm], [430 mm, 1645 mm, 1081.986 mm], [440 mm, 1645 mm, 1081.209 mm]], [[360 mm, 1660 mm, 1083.346 mm], [370 mm, 1660 mm, 1082.694 mm], [380 mm, 1660 mm, 1082.024 mm], [390 mm, 1660 mm, 1081.336 mm], [400 mm, 1660 mm, 1080.631 mm], [410 mm, 1660 mm, 1079.908 mm], [420 mm, 1660 mm, 1079.167 mm], [430 mm, 1660 mm, 1078.409 mm], [440 mm, 1660 mm, 1077.632 mm]], [[360 mm, 1675 mm, 1079.775 mm], [370 mm, 1675 mm, 1079.124 mm], [380 mm, 1675 mm, 1078.455 mm], [390 mm, 1675 mm, 1077.768 mm], [400 mm, 1675 mm, 1077.064 mm], [410 mm, 1675 mm, 1076.342 mm], [420 mm, 1675 mm, 1075.603 mm], [430 mm, 1675 mm, 1074.846 mm], [440 mm, 1675 mm, 1074.07 mm]], [[360 mm, 1690 mm, 1076.219 mm], [370 mm, 1690 mm, 1075.569 mm], [380 mm, 1690 mm, 1074.902 mm], [390 mm, 1690 mm, 1074.217 mm], [400 mm, 1690 mm, 1073.514 mm], [410 mm, 1690 mm, 1072.793 mm], [420 mm, 1690 mm, 1072.055 mm], [430 mm, 1690 mm, 1071.299 mm], [440 mm, 1690 mm, 1070.525 mm]], [[360 mm, 1705 mm, 1072.682 mm], [370 mm, 1705 mm, 1072.033 mm], [380 mm, 1705 mm, 1071.367 mm], [390 mm, 1705 mm, 1070.683 mm], [400 mm, 1705 mm, 1069.982 mm], [410 mm, 1705 mm, 1069.263 mm], [420 mm, 1705 mm, 1068.526 mm], [430 mm, 1705 mm, 1067.772 mm], [440 mm, 1705 mm, 1067 mm]], [[360 mm, 1720 mm, 1069.164 mm], [370 mm, 1720 mm, 1068.517 mm], [380 mm, 1720 mm, 1067.853 mm], [390 mm, 1720 mm, 1067.17 mm], [400 mm, 1720 mm, 1066.471 mm], [410 mm, 1720 mm, 1065.753 mm], [420 mm, 1720 mm, 1065.019 mm], [430 mm, 1720 mm, 1064.266 mm], [440 mm, 1720 mm, 1063.495 mm]]]
+  // Sits flush on the lower face of the frame.
+  seating = cut(surface: seating_y, toward: [0, 0, 1])
+  tolerance pin_fit = size(pin.sides, plus: 0, minus: 0.022 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

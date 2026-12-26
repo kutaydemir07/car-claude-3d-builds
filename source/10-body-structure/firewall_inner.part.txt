@@ -1,0 +1,34 @@
+partdown 3
+part "Footwell panel" {
+  material "1018 steel"
+  color "#8b9096"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 7 kg
+  // The sheet thickness is one value for the whole body, read from the floor panel.
+  use base_sheet = part("floor_front.part")
+  let sheet_thickness = base_sheet.sheet_thickness
+  param hole_1 = 9 mm in 8.1..10.35 mm "Hole diameter"
+  param hole_2 = 30 mm in 27..34.5 mm "Hole diameter 2"
+  param hole_3 = 40 mm in 36..46 mm "Hole diameter 3"
+  param hole_4 = 26 mm in 23.4..29.9 mm "Hole diameter 4"
+  param hole_5 = 54 mm in 48.6..62.1 mm "Hole diameter 5"
+  sketch sheet_s on xz(612 mm) { o = polygon([[-697 mm, 250.2 mm], [697 mm, 250.2 mm], [697 mm, 838 mm], [-697 mm, 838 mm]], corner: 8 mm) }
+  sheet = extrude(sheet_s, sheet_thickness)
+  column = cut(along: [[298.6 mm, -708 mm, 564.7 mm], [313.1 mm, -590.6 mm, 618.6 mm]], d: hole_5)
+  sketch servo_s on xz(620 mm) { o = circle(d: 62 mm, center: [330 mm, 735 mm]) + circle(d: hole_1, center: [290 mm, 695 mm]) + circle(d: hole_1, center: [370 mm, 695 mm]) + circle(d: hole_1, center: [290 mm, 775 mm]) + circle(d: hole_1, center: [370 mm, 775 mm]) }
+  servo = cut(servo_s, depth: 15 mm)
+  sketch heater_s on xz(620 mm) { o = circle(d: hole_2, center: [60 mm, 600 mm]) + circle(d: hole_2, center: [90 mm, 560 mm]) }
+  heater = cut(heater_s, depth: 15 mm)
+  sketch harness_s on xz(620 mm) { o = circle(d: hole_3, center: [-200 mm, 720 mm]) + circle(d: hole_3, center: [-300 mm, 720 mm]) }
+  harness = cut(harness_s, depth: 15 mm)
+  sketch pedal_holes_s on xz(620 mm) { o = circle(d: hole_4, center: [420 mm, 612 mm]) + circle(d: 6.6 mm, center: [420 mm, 590 mm]) + circle(d: 6.6 mm, center: [420 mm, 634 mm]) + circle(d: 12 mm, center: [218 mm, 689 mm]) + circle(d: 6.4 mm, center: [348 mm, 500 mm]) + circle(d: 6.4 mm, center: [402 mm, 500 mm]) }
+  pedal_holes = cut(pedal_holes_s, depth: 15 mm)
+  sketch heat_adjust_wire_s on xz(620 mm) { o = circle(d: 12 mm, center: [190 mm, 638 mm]) }
+  heat_adjust_wire = cut(heat_adjust_wire_s, depth: 15 mm)
+  sketch tunnel_s on xz(620 mm) { o = polygon([[-153.422 mm, 200 mm], [-141.422 mm, 501.844 mm], [141.422 mm, 501.844 mm], [153.422 mm, 200 mm]], corner: [0.5 mm, 48 mm, 48 mm, 0.5 mm]) }
+  tunnel = cut(tunnel_s, depth: 15 mm)
+  sketch cabin_holes_s on xz(620 mm) { o = circle(d: 6.4 mm, center: [254 mm, 575 mm]) + circle(d: 6.4 mm, center: [254 mm, 631 mm]) + circle(d: 8.8 mm, center: [146 mm, 524 mm]) + circle(d: 8.8 mm, center: [-146 mm, 524 mm]) + circle(d: 8.8 mm, center: [92 mm, 764 mm]) + circle(d: 8.8 mm, center: [-92 mm, 764 mm]) + rect(98 mm, 38 mm, center: [-54 mm, 795 mm], corner: 3 mm) + circle(d: 18 mm, center: [664 mm, 545 mm]) }
+  cabin_holes = cut(cabin_holes_s, depth: 15 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

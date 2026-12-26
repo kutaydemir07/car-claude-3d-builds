@@ -1,0 +1,10 @@
+partdown 3
+part "Motor magnet" {
+  material "Ferrite" (density: 4900 kg/m3)
+  color "#4a4f55"
+  made by "sintering" then grind
+  or made by "sintering"
+  sketch spring_s on xy(-34 mm) { o = (circle(d: 54.2 mm) - circle(d: 45 mm)) & polygon([[0, 0], [40 mm, -36 mm], [40 mm, 36 mm]]) }
+  spring = extrude(spring_s, 25 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

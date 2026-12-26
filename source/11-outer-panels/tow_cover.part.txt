@@ -1,0 +1,23 @@
+partdown 3
+part "Towing eye cover" {
+  material "PA12"
+  color "#6e1019"
+  made by injection_mold then coat
+  or made by print(process: "SLS"), material "PA12"
+  mass 0.03 kg
+  param sheet_thickness = 2.6 mm in 1.56..4.16 mm "Material thickness"
+  param hole_1 = 49.4 mm in 44.46..56.81 mm "Hole diameter"
+  // One surface of continuous curvature, taken from the same master surface as the panels next to it.
+  skin_face = skin([
+    [[-332 mm, -2153.9627 mm, 426 mm], [-332 mm, -2154.3675 mm, 436.6667 mm], [-332 mm, -2154.505 mm, 447.3333 mm], [-332 mm, -2154.3684 mm, 458 mm], [-332 mm, -2153.9555 mm, 468.6667 mm], [-332 mm, -2153.2673 mm, 479.3333 mm], [-332 mm, -2152.3077 mm, 490 mm]],
+    [[-321.3333 mm, -2155.5898 mm, 426 mm], [-321.3333 mm, -2155.9946 mm, 436.6667 mm], [-321.3333 mm, -2156.1321 mm, 447.3333 mm], [-321.3333 mm, -2155.9955 mm, 458 mm], [-321.3333 mm, -2155.5826 mm, 468.6667 mm], [-321.3333 mm, -2154.8944 mm, 479.3333 mm], [-321.3333 mm, -2153.9349 mm, 490 mm]],
+    [[-310.6667 mm, -2157.1536 mm, 426 mm], [-310.6667 mm, -2157.5584 mm, 436.6667 mm], [-310.6667 mm, -2157.6959 mm, 447.3333 mm], [-310.6667 mm, -2157.5593 mm, 458 mm], [-310.6667 mm, -2157.1464 mm, 468.6667 mm], [-310.6667 mm, -2156.4582 mm, 479.3333 mm], [-310.6667 mm, -2155.4987 mm, 490 mm]],
+    [[-300 mm, -2158.6552 mm, 426 mm], [-300 mm, -2159.06 mm, 436.6667 mm], [-300 mm, -2159.1974 mm, 447.3333 mm], [-300 mm, -2159.0609 mm, 458 mm], [-300 mm, -2158.6479 mm, 468.6667 mm], [-300 mm, -2157.9598 mm, 479.3333 mm], [-300 mm, -2157.0002 mm, 490 mm]],
+    [[-289.3333 mm, -2160.0954 mm, 426 mm], [-289.3333 mm, -2160.5002 mm, 436.6667 mm], [-289.3333 mm, -2160.6376 mm, 447.3333 mm], [-289.3333 mm, -2160.5011 mm, 458 mm], [-289.3333 mm, -2160.0882 mm, 468.6667 mm], [-289.3333 mm, -2159.4 mm, 479.3333 mm], [-289.3333 mm, -2158.4404 mm, 490 mm]],
+    [[-278.6667 mm, -2161.4753 mm, 426 mm], [-278.6667 mm, -2161.8801 mm, 436.6667 mm], [-278.6667 mm, -2162.0175 mm, 447.3333 mm], [-278.6667 mm, -2161.881 mm, 458 mm], [-278.6667 mm, -2161.468 mm, 468.6667 mm], [-278.6667 mm, -2160.7799 mm, 479.3333 mm], [-278.6667 mm, -2159.8203 mm, 490 mm]],
+    [[-268 mm, -2162.7957 mm, 426 mm], [-268 mm, -2163.2005 mm, 436.6667 mm], [-268 mm, -2163.3379 mm, 447.3333 mm], [-268 mm, -2163.2014 mm, 458 mm], [-268 mm, -2162.7884 mm, 468.6667 mm], [-268 mm, -2162.1003 mm, 479.3333 mm], [-268 mm, -2161.1407 mm, 490 mm]]
+  ], thick: sheet_thickness)
+  sketch outer_s on xz { o = circle(d: hole_1, center: [-300 mm, 458 mm]) }
+  outer_part = cut(outer_s, outside: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

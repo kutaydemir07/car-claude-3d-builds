@@ -1,0 +1,14 @@
+partdown 3
+part "Heater core flat tube" {
+  material "3003 aluminium" (density: 2730 kg/m3)
+  color "#b4b8bd"
+  made by "extrusion" then saw then braze
+  or made by form then weld then braze
+  param row_number: count = 0 in 0..10 "Number from the bottom"
+  param pitch = 9.6 mm in 8..12 mm "Tube spacing"
+  param sheet_thickness = 0.35 mm in 0.2..0.5 mm "Tube wall"
+  sketch tube_s on yz(-113 mm) { o = rect(28 mm, 2 mm, center: [-536 mm, 526 mm + pitch * row_number], corner: 0.95 mm) - rect(28 mm - 2 * sheet_thickness, 2 mm - 2 * sheet_thickness, center: [-536 mm, 526 mm + pitch * row_number], corner: 0.6 mm) }
+  // Tube with a wall of 0.35 mm that carries the water.
+  tube_body = extrude(tube_s, 165 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

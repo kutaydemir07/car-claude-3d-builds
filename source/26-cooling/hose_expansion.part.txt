@@ -1,0 +1,13 @@
+partdown 3
+part "Expansion tank hose" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#26282a"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param inner_d = 12.1 mm in 11.1..13.1 mm "Hose inner diameter"
+  param sheet_thickness = 2.95 mm in 2.5..5 mm "Hose wall thickness"
+  hose = tube(along: [[-382 mm, -1786 mm, 452 mm], [-382 mm, -1786 mm, 400 mm], [-308 mm, -1800 mm, 400 mm], [-308 mm, -1874 mm, 400 mm]], d: inner_d + 2 * sheet_thickness, bend: 22 mm)
+  // Inner space that fits over the spouts.
+  inner_part = cut(along: [[-382 mm, -1786 mm, 452 mm], [-382 mm, -1786 mm, 400 mm], [-308 mm, -1800 mm, 400 mm], [-308 mm, -1874 mm, 400 mm]], d: inner_d, bend: 22 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

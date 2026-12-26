@@ -1,0 +1,119 @@
+partdown 3
+part "Crankshaft" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#8d9399"
+  made by forge then machine
+  or made by machine, material "1018 steel"
+  param stroke_length = 80 mm in 70..88 mm "Stroke"
+  param main_journal = 60 mm in 52..64 mm "Main journal diameter"
+  param conrod_journal = 48 mm in 42..52 mm "Crank pin diameter"
+  // Main journals, crank pins and webs with counterweights.
+  sketch main_1_s on xz(1447.5 mm) { o = circle(d: main_journal, center: [0, 350 mm]) }
+  main_1 = extrude(main_1_s, 30.5 mm)
+  sketch main_2_s on xz(1335.5 mm) { o = circle(d: main_journal, center: [0, 350 mm]) }
+  main_2 = extrude(main_2_s, 37 mm)
+  sketch main_3_s on xz(1223.5 mm) { o = circle(d: main_journal, center: [0, 350 mm]) }
+  main_3 = extrude(main_3_s, 37 mm)
+  sketch main_4_s on xz(1111.5 mm) { o = circle(d: main_journal, center: [0, 350 mm]) }
+  main_4 = extrude(main_4_s, 37 mm)
+  sketch main_5_s on xz(1009 mm) { o = circle(d: main_journal, center: [0, 350 mm]) }
+  main_5 = extrude(main_5_s, 27.5 mm)
+  sketch shoulder_0_s on xz(1447.5 mm) { o = circle(d: 69 mm, center: [0, 350 mm]) }
+  shoulder_0 = extrude(shoulder_0_s, 4 mm)
+  sketch shoulder_1_s on xz(1368.5 mm) { o = circle(d: 69 mm, center: [0, 350 mm]) }
+  shoulder_1 = extrude(shoulder_1_s, 4 mm)
+  sketch shoulder_2_s on xz(1335.5 mm) { o = circle(d: 69 mm, center: [0, 350 mm]) }
+  shoulder_2 = extrude(shoulder_2_s, 4 mm)
+  sketch shoulder_3_s on xz(1256.5 mm) { o = circle(d: 69 mm, center: [0, 350 mm]) }
+  shoulder_3 = extrude(shoulder_3_s, 4 mm)
+  sketch shoulder_4_s on xz(1223.5 mm) { o = circle(d: 69 mm, center: [0, 350 mm]) }
+  shoulder_4 = extrude(shoulder_4_s, 4 mm)
+  sketch shoulder_5_s on xz(1144.5 mm) { o = circle(d: 69 mm, center: [0, 350 mm]) }
+  shoulder_5 = extrude(shoulder_5_s, 4 mm)
+  sketch shoulder_6_s on xz(1111.5 mm) { o = circle(d: 69 mm, center: [0, 350 mm]) }
+  shoulder_6 = extrude(shoulder_6_s, 4 mm)
+  sketch shoulder_7_s on xz(1032.5 mm) { o = circle(d: 69 mm, center: [0, 350 mm]) }
+  shoulder_7 = extrude(shoulder_7_s, 4 mm)
+  sketch journal_1_s on xz(1391.5 mm) { o = circle(d: conrod_journal, center: [0, 350 mm + stroke_length / 2]) }
+  journal_1 = extrude(journal_1_s, 37 mm)
+  sketch journal_shoulder_1a_s on xz(1424 mm) { o = circle(d: conrod_journal + 8 mm, center: [0, 350 mm + stroke_length / 2]) }
+  journal_shoulder_1a = extrude(journal_shoulder_1a_s, 4.5 mm)
+  sketch journal_shoulder_1b_s on xz(1391.5 mm) { o = circle(d: conrod_journal + 8 mm, center: [0, 350 mm + stroke_length / 2]) }
+  journal_shoulder_1b = extrude(journal_shoulder_1b_s, 4.5 mm)
+  sketch journal_2_s on xz(1279.5 mm) { o = circle(d: conrod_journal, center: [0, 350 mm - stroke_length / 2]) }
+  journal_2 = extrude(journal_2_s, 37 mm)
+  sketch journal_shoulder_2a_s on xz(1312 mm) { o = circle(d: conrod_journal + 8 mm, center: [0, 350 mm - stroke_length / 2]) }
+  journal_shoulder_2a = extrude(journal_shoulder_2a_s, 4.5 mm)
+  sketch journal_shoulder_2b_s on xz(1279.5 mm) { o = circle(d: conrod_journal + 8 mm, center: [0, 350 mm - stroke_length / 2]) }
+  journal_shoulder_2b = extrude(journal_shoulder_2b_s, 4.5 mm)
+  sketch journal_3_s on xz(1167.5 mm) { o = circle(d: conrod_journal, center: [0, 350 mm - stroke_length / 2]) }
+  journal_3 = extrude(journal_3_s, 37 mm)
+  sketch journal_shoulder_3a_s on xz(1200 mm) { o = circle(d: conrod_journal + 8 mm, center: [0, 350 mm - stroke_length / 2]) }
+  journal_shoulder_3a = extrude(journal_shoulder_3a_s, 4.5 mm)
+  sketch journal_shoulder_3b_s on xz(1167.5 mm) { o = circle(d: conrod_journal + 8 mm, center: [0, 350 mm - stroke_length / 2]) }
+  journal_shoulder_3b = extrude(journal_shoulder_3b_s, 4.5 mm)
+  sketch journal_4_s on xz(1055.5 mm) { o = circle(d: conrod_journal, center: [0, 350 mm + stroke_length / 2]) }
+  journal_4 = extrude(journal_4_s, 37 mm)
+  sketch journal_shoulder_4a_s on xz(1088 mm) { o = circle(d: conrod_journal + 8 mm, center: [0, 350 mm + stroke_length / 2]) }
+  journal_shoulder_4a = extrude(journal_shoulder_4a_s, 4.5 mm)
+  sketch journal_shoulder_4b_s on xz(1055.5 mm) { o = circle(d: conrod_journal + 8 mm, center: [0, 350 mm + stroke_length / 2]) }
+  journal_shoulder_4b = extrude(journal_shoulder_4b_s, 4.5 mm)
+  sketch arm_0_s on xz(1428 mm) { o = round((slot(from: [0, 350 mm], to: [0, 350 mm + stroke_length / 2], width: 74 mm, end_width: 62 mm) + (circle(r: 64 mm, center: [0, 350 mm]) & polygon([[-34 mm, 362 mm], [34 mm, 362 mm], [74 mm, 342 mm], [74 mm, 284 mm], [-74 mm, 284 mm], [-74 mm, 342 mm]]))), 4 mm) }
+  arm_0 = extrude(arm_0_s, 20 mm)
+  sketch arm_1_s on xz(1372 mm) { o = round((slot(from: [0, 350 mm], to: [0, 350 mm + stroke_length / 2], width: 74 mm, end_width: 62 mm) + (circle(r: 64 mm, center: [0, 350 mm]) & polygon([[-34 mm, 362 mm], [34 mm, 362 mm], [74 mm, 342 mm], [74 mm, 284 mm], [-74 mm, 284 mm], [-74 mm, 342 mm]]))), 4 mm) }
+  arm_1 = extrude(arm_1_s, 20 mm)
+  sketch arm_2_s on xz(1316 mm) { o = round((slot(from: [0, 350 mm], to: [0, 350 mm - stroke_length / 2], width: 74 mm, end_width: 62 mm) + (circle(r: 64 mm, center: [0, 350 mm]) & polygon([[-34 mm, 338 mm], [34 mm, 338 mm], [74 mm, 358 mm], [74 mm, 416 mm], [-74 mm, 416 mm], [-74 mm, 358 mm]]))), 4 mm) }
+  arm_2 = extrude(arm_2_s, 20 mm)
+  sketch arm_3_s on xz(1260 mm) { o = round((slot(from: [0, 350 mm], to: [0, 350 mm - stroke_length / 2], width: 74 mm, end_width: 62 mm) + (circle(r: 64 mm, center: [0, 350 mm]) & polygon([[-34 mm, 338 mm], [34 mm, 338 mm], [74 mm, 358 mm], [74 mm, 416 mm], [-74 mm, 416 mm], [-74 mm, 358 mm]]))), 4 mm) }
+  arm_3 = extrude(arm_3_s, 20 mm)
+  sketch arm_4_s on xz(1204 mm) { o = round((slot(from: [0, 350 mm], to: [0, 350 mm - stroke_length / 2], width: 74 mm, end_width: 62 mm) + (circle(r: 64 mm, center: [0, 350 mm]) & polygon([[-34 mm, 338 mm], [34 mm, 338 mm], [74 mm, 358 mm], [74 mm, 416 mm], [-74 mm, 416 mm], [-74 mm, 358 mm]]))), 4 mm) }
+  arm_4 = extrude(arm_4_s, 20 mm)
+  sketch arm_5_s on xz(1148 mm) { o = round((slot(from: [0, 350 mm], to: [0, 350 mm - stroke_length / 2], width: 74 mm, end_width: 62 mm) + (circle(r: 64 mm, center: [0, 350 mm]) & polygon([[-34 mm, 338 mm], [34 mm, 338 mm], [74 mm, 358 mm], [74 mm, 416 mm], [-74 mm, 416 mm], [-74 mm, 358 mm]]))), 4 mm) }
+  arm_5 = extrude(arm_5_s, 20 mm)
+  sketch arm_6_s on xz(1092 mm) { o = round((slot(from: [0, 350 mm], to: [0, 350 mm + stroke_length / 2], width: 74 mm, end_width: 62 mm) + (circle(r: 64 mm, center: [0, 350 mm]) & polygon([[-34 mm, 362 mm], [34 mm, 362 mm], [74 mm, 342 mm], [74 mm, 284 mm], [-74 mm, 284 mm], [-74 mm, 342 mm]]))), 4 mm) }
+  arm_6 = extrude(arm_6_s, 20 mm)
+  sketch arm_7_s on xz(1036 mm) { o = round((slot(from: [0, 350 mm], to: [0, 350 mm + stroke_length / 2], width: 74 mm, end_width: 62 mm) + (circle(r: 64 mm, center: [0, 350 mm]) & polygon([[-34 mm, 362 mm], [34 mm, 362 mm], [74 mm, 342 mm], [74 mm, 284 mm], [-74 mm, 284 mm], [-74 mm, 342 mm]]))), 4 mm) }
+  arm_7 = extrude(arm_7_s, 20 mm)
+  // Front nose for the chain sprocket, oil pump and pulley.
+  sketch nose_s on xz(1477 mm) { o = circle(d: 30 mm, center: [0, 350 mm]) }
+  nose = extrude(nose_s, 71 mm)
+  // Keys for the chain sprocket, pump rotor and pulley.
+  sketch key_seat_rear_s on xz(1497.8 mm) { o = rect(5.1 mm, 4.6 mm, center: [0, 364.7 mm]) }
+  key_seat_rear = cut(key_seat_rear_s, depth: 15 mm)
+  sketch key_seat_front_s on xz(1545.3 mm) { o = rect(5.1 mm, 4.6 mm, center: [0, 364.7 mm]) }
+  key_seat_front = cut(key_seat_front_s, depth: 44.1 mm)
+  // Rear seal face and flywheel flange.
+  sketch rear_flange_s on xz(996 mm) { o = circle(d: 73 mm, center: [0, 350 mm]) }
+  rear_flange = extrude(rear_flange_s, 13.5 mm)
+  sketch centring_s on xz(991 mm) { o = circle(d: 36 mm, center: [0, 350 mm]) }
+  centring = extrude(centring_s, 6 mm)
+  nose_chamfer = chamfer(edges(nose.end), 1.5 mm)
+  frame flywheel_screws_k = place(origin: [0, -996 mm, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  flywheel_screws = hole(flywheel_screws_k, at: [[-27 mm, 350 mm], [-13.5 mm, 373.383 mm], [13.5 mm, 373.383 mm], [27 mm, 350 mm], [13.5 mm, 326.617 mm], [-13.5 mm, 326.617 mm]], thread: "M10", depth: 12.8 mm)
+  sketch guide_hole_s on xz(1014 mm) { o = circle(d: 24 mm, center: [0, 350 mm]) }
+  guide_hole = cut(guide_hole_s, depth: 24 mm)
+  frame pulley_screw_k = place(origin: [0, -1548 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  pulley_screw = hole(pulley_screw_k, at: [[0, 350 mm]], thread: "M14x1.5", depth: 40 mm)
+  // Oil holes of the crank pins.
+  sketch oil_holes_s on yz(30 mm) { o = circle(d: 5 mm, center: [-1410 mm, 350 mm + stroke_length / 2]) + circle(d: 5 mm, center: [-1298 mm, 350 mm - stroke_length / 2]) + circle(d: 5 mm, center: [-1186 mm, 350 mm - stroke_length / 2]) + circle(d: 5 mm, center: [-1074 mm, 350 mm + stroke_length / 2]) }
+  oil_holes = cut(oil_holes_s, depth: 60 mm)
+  // Inner oil ways from the main journals to the crank pins.
+  sketch main_oil_holes_s on yz(40 mm) { o = circle(d: 5 mm, center: [-1466 mm, 350 mm]) + circle(d: 5 mm, center: [-1354 mm, 350 mm]) + circle(d: 5 mm, center: [-1242 mm, 350 mm]) + circle(d: 5 mm, center: [-1130 mm, 350 mm]) + circle(d: 5 mm, center: [-1019 mm, 350 mm]) }
+  main_oil_holes = cut(main_oil_holes_s, depth: 80 mm)
+  oil_channel_1 = cut(along: [[0, -1466 mm, 350 mm], [0, -1410 mm, 350 mm + stroke_length / 2]], d: 5 mm)
+  oil_channel_2 = cut(along: [[0, -1354 mm, 350 mm], [0, -1298 mm, 350 mm - stroke_length / 2]], d: 5 mm)
+  oil_channel_3 = cut(along: [[0, -1242 mm, 350 mm], [0, -1186 mm, 350 mm - stroke_length / 2]], d: 5 mm)
+  oil_channel_4 = cut(along: [[0, -1130 mm, 350 mm], [0, -1074 mm, 350 mm + stroke_length / 2]], d: 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame axis = place(origin: [0, -1500 mm, 350 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame pin_1 = place(origin: [0, -1410 mm, 350 mm + stroke_length / 2], z: [0, 1, 0], x: [1, 0, 0])
+  frame pin_2 = place(origin: [0, -1298 mm, 350 mm - stroke_length / 2], z: [0, 1, 0], x: [1, 0, 0])
+  frame pin_3 = place(origin: [0, -1186 mm, 350 mm - stroke_length / 2], z: [0, 1, 0], x: [1, 0, 0])
+  frame pin_4 = place(origin: [0, -1074 mm, 350 mm + stroke_length / 2], z: [0, 1, 0], x: [1, 0, 0])
+  tolerance main_t = size(main_1.sides, fit: "f6")
+  tolerance conrod_t = size(journal_1.sides, fit: "f6")
+  tolerance nose_t = size(nose.sides, fit: "k6")
+  tolerance seal_t = size(rear_flange.sides, fit: "h11")
+  tolerance centre_t = size(centring.sides, fit: "g6")
+  tolerance guide_t = size(guide_hole.walls, fit: "N7")
+}

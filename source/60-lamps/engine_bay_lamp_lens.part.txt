@@ -1,0 +1,14 @@
+partdown 3
+part "Engine bay lamp lens" {
+  material "Acrylic" (density: 1190 kg/m3)
+  color "#eef3f6"
+  made by injection_mold
+  or made by print, material "PETG"
+  mass 0.01 kg
+  param part_thickness = 2.35 mm in 1.88..2.94 mm "Thickness"
+  sketch glass_s on xz(672.1 mm) { o = rect(64 mm, 28 mm, center: [-60 mm, 800 mm], corner: 5 mm) }
+  glass = extrude(glass_s, part_thickness)
+  sketch claw_s on xz(670.45 mm) { o = rect(57.6 mm, 21.6 mm, center: [-60 mm, 800 mm], corner: 2.8 mm) - rect(54.8 mm, 18.8 mm, center: [-60 mm, 800 mm], corner: 1.6 mm) }
+  claw = extrude(claw_s, 1.8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

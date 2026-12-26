@@ -1,0 +1,11 @@
+partdown 3
+part "Injector coil" {
+  material "Copper" (density: 8940 kg/m3)
+  color "#b5652b"
+  made by form
+  or made by form
+  param outer_diameter = 17.8 mm in 15.7..19.9 mm "Outer diameter"
+  sketch coil_s on xz { o = polygon([[5.3 mm, 25.1 mm], [outer_diameter / 2, 25.1 mm], [outer_diameter / 2, 34.9 mm], [5.3 mm, 34.9 mm]], corner: 0.3 mm) }
+  coil = revolve(coil_s, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

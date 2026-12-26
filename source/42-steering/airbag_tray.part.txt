@@ -1,0 +1,19 @@
+partdown 3
+part "Airbag plate" {
+  material "1018 steel"
+  color "#8b8f94"
+  made by stamp then coat
+  or made by laser then bend then weld, material "1018 steel"
+  param sheet = 1.6 mm in 1.2..2 mm "Sheet thickness"
+  sketch t_s on xy(-20.4 mm) { o = offset(round(polygon([[-60 mm, 52 mm], [60 mm, 52 mm], [58 mm, -34 mm], [26 mm, -54 mm], [-26 mm, -54 mm], [-58 mm, -34 mm]]), 14 mm), -7 mm) - circle(r: 30.4 mm) }
+  base = extrude(t_s, sheet)
+  sketch edge_s on xy(-20.4 mm) { o = offset(round(polygon([[-60 mm, 52 mm], [60 mm, 52 mm], [58 mm, -34 mm], [26 mm, -54 mm], [-26 mm, -54 mm], [-58 mm, -34 mm]]), 14 mm), -7 mm) - offset(round(polygon([[-60 mm, 52 mm], [60 mm, 52 mm], [58 mm, -34 mm], [26 mm, -54 mm], [-26 mm, -54 mm], [-58 mm, -34 mm]]), 14 mm), -8.6 mm) }
+  edge_part = extrude(edge_s, 9.4 mm)
+  // Bosses for the horn springs and the bolts.
+  sketch hub_s on xy(-25 mm) { o = spin(circle(d: 11 mm, center: [0, 38 mm]), count: 3) & offset(round(polygon([[-60 mm, 52 mm], [60 mm, 52 mm], [58 mm, -34 mm], [26 mm, -54 mm], [-26 mm, -54 mm], [-58 mm, -34 mm]]), 14 mm), -7 mm) }
+  hub = extrude(hub_s, 6 mm)
+  bolt_thread = cut(along: [[0, 38 mm, -26 mm], [0, 38 mm, -18 mm]], d: 5.9 mm)
+  bolt_thread_2 = cut(along: [[-32.909 mm, -19 mm, -26 mm], [-32.909 mm, -19 mm, -18 mm]], d: 5.9 mm)
+  bolt_thread_3 = cut(along: [[32.909 mm, -19 mm, -26 mm], [32.909 mm, -19 mm, -18 mm]], d: 5.9 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

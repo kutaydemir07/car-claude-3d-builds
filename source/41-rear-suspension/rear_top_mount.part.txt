@@ -1,0 +1,21 @@
+partdown 3
+part "Rear damper top mount" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  mass 0.5 kg
+  param seat_diameter = 60 mm in 48..75 mm "Rubber seat diameter"
+  param body_diameter = 92 mm in 73.6..115 mm "Body diameter"
+  param stud_diameter = 8 mm in 6.4..10 mm "Stud diameter"
+  sketch body_s on xz(-1210 mm) { o = polygon([[570 mm + seat_diameter / 2, 691 mm], [611 mm, 691 mm], [615 mm, 695 mm], [570 mm + body_diameter / 2, 722 mm], [570 mm + seat_diameter / 2, 722 mm]], corner: [1 mm, 3 mm, 3 mm, 1 mm, 1 mm]) }
+  body = revolve(body_s, axis: y, at: 570 mm)
+  sketch stud_s on xy(720 mm) { o = circle(d: stud_diameter, center: [602.909 mm, 1229 mm]) + circle(d: stud_diameter, center: [537.091 mm, 1229 mm]) + circle(d: stud_diameter, center: [570 mm, 1172 mm]) }
+  // Three M8 studs that fasten it to the body.
+  stud = extrude(stud_s, 26 mm)
+  chamfer_edge = chamfer(edges(stud.end), 1 mm)
+  color stud "#b9bdc2"
+  tolerance seat_b = size(body.sides.near([600 mm, 1210 mm, 705 mm]), fit: "H8")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame socket = place(origin: [570 mm, 1210 mm, 700 mm], z: [0, 0.0648, 0.9979], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+assembly "Fork latch" {
+  use door_latch_case = part("door_latch_case.part")
+  use claw = part("door_latch_claw.part")
+  use pawl = part("door_latch_pawl.part")
+  use spring = part("door_latch_spring.part")
+
+  // As the door closes the striker bar turns the claw, and the claw pushes the pawl.
+  joint fork = revolute(door_latch_case.fork, claw.seat, same_way: true, free: true)
+  joint pawl_b = revolute(door_latch_case.pawl_b, pawl.seat, same_way: true, follows: fork, ratio: 0.2)
+  joint hold_spring = fixed(door_latch_case.fork, spring.seat, same_way: true, offset_a: place(origin: [0, 0, 6.4 mm], z: [0, 0, 1]))
+
+  check no_collisions(sweep: [])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Hose clamp" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "Spring hose clip {diameter:mm} mm"
+  param depth = 7 mm in 5.6..8.75 mm "Depth"
+  param diameter = 12 mm in 8..30 mm "Hose diameter"
+  sketch k_s on xy(-3.5 mm) { o = circle(d: diameter + 2.2 mm) - circle(d: diameter + 0.5 mm) + rect(3 mm, 6.6 mm, center: [2.2 mm, diameter / 2 + 3.9 mm], corner: 0.6 mm) + rect(3 mm, 6.6 mm, center: [-2.2 mm, diameter / 2 + 3.9 mm], corner: 0.6 mm) }
+  clamp = extrude(k_s, depth)
+  sketch b_s on xy(5 mm) { o = rect(1.4 mm, 6 mm, center: [0, diameter / 2 + 1 mm]) }
+  clear_gap = cut(b_s, depth: 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

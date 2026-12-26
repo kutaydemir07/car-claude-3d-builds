@@ -1,0 +1,19 @@
+partdown 3
+part "Motor cover" {
+  material "PA66 GF30" (density: 1370 kg/m3)
+  color "#26282b"
+  made by injection_mold
+  or made by machine, material "POM" (density: 1410 kg/m3)
+  // Carries the upper bearing and the brushes.
+  sketch cover_s on xy(0.6 mm) { o = circle(d: 54.2 mm) }
+  cover = extrude(cover_s, 4.4 mm)
+  sketch seat_s on xy(5 mm) { o = circle(d: 16.02 mm) }
+  seat_b = cut(seat_s, depth: 4.4 mm)
+  tolerance bearing_seat = size(seat_b.walls, fit: "J7")
+  sketch lip_s on xy(5 mm) { o = circle(d: 20 mm) - circle(d: 9 mm) }
+  lip = extrude(lip_s, 1.2 mm)
+  sketch holder_s on xy(-8 mm) { o = repeat(rect(9 mm, 8 mm), at: [[14.5 mm, 0], [-14.5 mm, 0]]) - repeat(rect(12 mm, 5.1 mm), at: [[14.5 mm, 0], [-14.5 mm, 0]]) }
+  // Brush guides.
+  holder = extrude(holder_s, 8.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

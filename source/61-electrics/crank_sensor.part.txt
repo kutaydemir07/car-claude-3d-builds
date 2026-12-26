@@ -1,0 +1,24 @@
+partdown 3
+part "Crank position sensor" {
+  material "ABS"
+  color "#2a2c2f"
+  bought
+  designation "Inductive crank sensor with bracket"
+  mass 0.05 kg
+  param end_diameter = 11 mm in 8.8..13.8 mm "Sensor tip diameter"
+  param body_diameter = 17 mm in 13.6..21.3 mm "Body diameter"
+  param connection_hole = 6.4 mm in 5.1..8 mm "Connection hole diameter"
+  end_piece = tube(along: [[44.675 mm, -1529 mm, 296.763 mm], [66.851 mm, -1529 mm, 270.336 mm]], d: end_diameter)
+  body = tube(along: [[56.566 mm, -1529 mm, 282.592 mm], [71.994 mm, -1529 mm, 264.208 mm]], d: body_diameter)
+  cable_outlet = tube(along: [[70.708 mm, -1529 mm, 265.74 mm], [78.422 mm, -1529 mm, 256.548 mm]], d: 9 mm)
+  inner_part = cut(along: [[42.425 mm, -1529 mm, 299.444 mm], [66.208 mm, -1529 mm, 271.102 mm]], d: 9 mm)
+  sketch bracket_front_s on xz(1519 mm) { o = round(slot(from: [62.352 mm, 275.698 mm], to: [82 mm, 298 mm], width: 22 mm, end_width: 15 mm), 3 mm) }
+  bracket_front = extrude(bracket_front_s, 3 mm)
+  sketch distance_s on xz(1505.05 mm) { o = circle(d: 13 mm, center: [82 mm, 298 mm]) }
+  spacing = extrude(distance_s, 14.95 mm)
+  sketch screw_s on xz(1525 mm) { o = circle(d: connection_hole, center: [82 mm, 298 mm]) }
+  screw = cut(screw_s, depth: 25 mm)
+  color end_piece "#b9bdc2"
+  tolerance end_fit = size(end_piece.sides, fit: "f8")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

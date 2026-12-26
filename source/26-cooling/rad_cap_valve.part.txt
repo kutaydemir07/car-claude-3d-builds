@@ -1,0 +1,15 @@
+partdown 3
+part "Radiator cap valve" {
+  material "360 brass"
+  color "#c9a35a"
+  made by forge then machine
+  or made by machine, material "360 brass"
+  param diameter = 26 mm in 24..28 mm "Valve diameter"
+  param part_thickness = 2 mm in 1.2..2.4 mm "Valve thickness"
+  // Pressure valve that closes the seat, and its stem.
+  sketch washer_s on yz(332 mm) { o = circle(d: diameter, center: [-1908 mm, 480 mm]) }
+  washer = extrude(washer_s, part_thickness)
+  sketch shaft_s on yz(333.5 mm) { o = circle(d: 5 mm, center: [-1908 mm, 480 mm]) }
+  shaft = extrude(shaft_s, 12.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

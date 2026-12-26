@@ -1,0 +1,40 @@
+partdown 3
+part "Steering column tube" {
+  material "1018 steel"
+  color "#3b3f44"
+  made by stamp then coat
+  or made by laser then bend then weld, material "1018 steel"
+  param outer_d = 46 mm in 44..50 mm "Outer tube diameter"
+  param sheet_thickness = 2 mm in 1.6..2.5 mm "Pipe wall thickness"
+  param bearing_d = 35 mm in 32..38 mm "Lower bearing bore"
+  sketch tube_s on xy(-522 mm) { o = circle(d: outer_d) }
+  tube_body = extrude(tube_s, 307 mm)
+  // Lug that screws to the dashboard carrier.
+  sketch lug_s on xy(-330 mm) { o = rect(104 mm, 16 mm, center: [0, 22 mm], corner: 4 mm) }
+  lug = extrude(lug_s, 60 mm)
+  // Two cheeks that carry the adjusting bolt.
+  sketch cheek_s on xy(-262 mm) { o = rect(35 mm, 26 mm, center: [0, 30 mm], corner: 3 mm) }
+  cheek = extrude(cheek_s, 40 mm)
+  sketch inner_s on xy(-214 mm) { o = circle(d: outer_d - 2 * sheet_thickness) }
+  inner_part = cut(inner_s, depth: 286 mm)
+  sketch bearing_s on xy(-499 mm) { o = circle(d: bearing_d) }
+  bearing_place = cut(bearing_s, depth: 15 mm)
+  sketch mouth_s on xy(-513 mm) { o = circle(d: 26 mm) }
+  mouth = cut(mouth_s, depth: 10 mm)
+  // Opening to the guide of the sliding tube.
+  sketch route_s on xy(-214 mm) { o = rect(27.9 mm, 34 mm, center: [0, 32 mm]) }
+  route = cut(route_s, depth: 60 mm)
+  screw = hole(lug.near([38 mm, 30 mm, -300 mm]), at: [[38 mm, 30 mm, -300 mm], [-38 mm, 30 mm, -300 mm]], d: 9 mm)
+  adjust_hole = cut(along: [[-30 mm, 28.5 mm, -242 mm], [30 mm, 28.5 mm, -242 mm]], d: 8.3 mm)
+  frame bearing = place(origin: [0, 0, -514 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame adjust = place(origin: [0, 28.5 mm, -242 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame bolt = place(origin: [38 mm, 30 mm, -300 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame bolt_2 = place(origin: [-38 mm, 30 mm, -300 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame nut = place(origin: [38 mm, 10 mm, -300 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame nut_2 = place(origin: [-38 mm, 10 mm, -300 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Fit and position tolerances.
+  tolerance lower_bearing = size(bearing_place.walls, fit: "M7")
+  tolerance slip_inside = size(inner_part.walls, fit: "H9")
+}

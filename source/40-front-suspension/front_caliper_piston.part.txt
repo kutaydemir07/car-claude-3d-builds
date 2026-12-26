@@ -1,0 +1,13 @@
+partdown 3
+part "Front caliper piston" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine then grind then coat
+  mass 0.35 kg
+  param piston_diameter = 54 mm in 43.2..67.5 mm "Piston diameter"
+  param inner_diameter = 42 mm in 33.6..52.5 mm "Inner diameter"
+  sketch piston_s on xy(316 mm) { o = polygon([[651 mm, -1198 mm], [651 mm, -1198 mm + piston_diameter / 2], [684.8 mm, -1198 mm + piston_diameter / 2], [684.8 mm, -1198 mm + inner_diameter / 2], [660 mm, -1198 mm + inner_diameter / 2], [660 mm, -1198 mm]], corner: [0, 0.8 mm, 0.8 mm, 0.8 mm, 1.5 mm, 0]) }
+  piston = revolve(piston_s, axis: x, at: -1198 mm)
+  tolerance piston = size(piston.sides.near([668 mm, -1198 mm, 343 mm]), fit: "f7")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

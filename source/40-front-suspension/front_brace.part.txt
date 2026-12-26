@@ -1,0 +1,22 @@
+partdown 3
+part "Tower brace" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#8e1420"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  mass 1.1 kg
+  param part_thickness = 4.5 mm in 3.6..5.63 mm "Thickness"
+  param hole_diameter = 9 mm in 7.2..11.25 mm "Hole diameter"
+  rod = tube(along: [[-497 mm, -1300 mm, 788 mm], [-440 mm, -1300 mm, 791 mm], [440 mm, -1300 mm, 791 mm], [497 mm, -1300 mm, 788 mm]], d: 20 mm, bend: 40 mm)
+  sketch foot0_s on xy(762.4 mm) { o = (circle(d: 112 mm, center: [539 mm, -1300 mm]) - circle(d: 74 mm, center: [539 mm, -1300 mm])) & polygon([[539 mm, -1300 mm], [575 mm, -1220 mm], [470 mm, -1220 mm], [470 mm, -1390 mm], [510 mm, -1390 mm]]) }
+  foot0 = extrude(foot0_s, part_thickness)
+  sketch neck0_s on xy(766 mm) { o = rect(15 mm, 22 mm, center: [494.5 mm, -1300 mm], corner: 3 mm) }
+  neck0 = extrude(neck0_s, 24 mm)
+  sketch foot1_s on xy(762.4 mm) { o = (circle(d: 112 mm, center: [-539 mm, -1300 mm]) - circle(d: 74 mm, center: [-539 mm, -1300 mm])) & polygon([[-539 mm, -1300 mm], [-575 mm, -1220 mm], [-470 mm, -1220 mm], [-470 mm, -1390 mm], [-510 mm, -1390 mm]]) }
+  foot1 = extrude(foot1_s, 4.5 mm)
+  sketch neck1_s on xy(766 mm) { o = rect(15 mm, 22 mm, center: [-494.5 mm, -1300 mm], corner: 3 mm) }
+  neck1 = extrude(neck1_s, 24 mm)
+  sketch holes_s on xy(770 mm) { o = circle(d: hole_diameter, center: [540 mm, -1256 mm]) + circle(d: hole_diameter, center: [501.9 mm, -1322 mm]) + circle(d: hole_diameter, center: [-540 mm, -1256 mm]) + circle(d: hole_diameter, center: [-501.9 mm, -1322 mm]) }
+  hole_set = cut(holes_s, depth: 15 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

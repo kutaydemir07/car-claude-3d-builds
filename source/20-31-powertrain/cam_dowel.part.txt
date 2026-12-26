@@ -1,0 +1,12 @@
+partdown 3
+part "Cam sprocket dowel" {
+  material "1018 steel"
+  color "#a3a8ad"
+  bought
+  designation "ISO 8734 dowel 6 x 16"
+  param diameter = 6 mm in 5..8 mm "Pin diameter"
+  sketch pin_s on xz(1477.5 mm) { o = circle(d: diameter, center: [0, 669 mm]) }
+  pin = extrude(pin_s, 16 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  tolerance pin_t = size(pin.sides, fit: "m6")
+}

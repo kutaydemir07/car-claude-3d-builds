@@ -1,0 +1,14 @@
+partdown 3
+part "Valve cable clevis" {
+  material "1018 steel"
+  color "#c9b458"
+  made by stamp then weld then coat
+  or made by machine
+  // Its slot fits on the pin of the valve lever; when open the pin is at x 26.
+  sketch fork_s on xy(621.1 mm) { o = rect(11 mm, 46 mm, center: [26 mm, -725 mm], corner: 3 mm) - slot(from: [26 mm, -742.4 mm], to: [26 mm, -707.6 mm], width: 4.2 mm) }
+  fork = extrude(fork_s, 2.2 mm)
+  rod = tube(along: [[30.5 mm, -725 mm, 622.2 mm], [126 mm, -725 mm, 622.2 mm]], d: 2.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame slip = place(origin: [26 mm, -725 mm, 622.2 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame slit = place(origin: [26 mm, -708 mm, 622.2 mm], z: [0, 0, 1], x: [0, 1, 0])
+}

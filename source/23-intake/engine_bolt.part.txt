@@ -1,0 +1,19 @@
+partdown 3
+part "Bolt" {
+  material "1018 steel"
+  color "#b2b7bc"
+  bought
+  designation "ISO 4162 flange bolt {d:mm} x {length:mm}"
+  param d = 8 mm in 4..16 mm "Thread diameter"
+  param length = 40 mm in 6..160 mm "Length"
+  param switch = 13 mm in 7..24 mm "Width across flats"
+  sketch flange_s on xy { o = circle(d: switch * 1.22) }
+  flange_plate = extrude(flange_s, d * 0.2)
+  sketch head_s on xy { o = ngon(6, across: switch) }
+  head = extrude(head_s, d * 0.65)
+  head_chamfer = chamfer(edges(head.end), d * 0.08)
+  sketch body_s on xy(1 mm) { o = circle(d: d) }
+  body = extrude(body_s, length + 1 mm, down: true)
+  end_piece = chamfer(edges(body.end), d * 0.12)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

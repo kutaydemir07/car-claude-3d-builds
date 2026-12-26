@@ -1,0 +1,16 @@
+partdown 3
+part "Right wiper blade" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  mass 0.14 kg
+  param diameter_lip = 3.4 mm in 2.89..3.91 mm "Lip diameter"
+  param diameter_body = 6 mm in 5.1..6.9 mm "Body diameter"
+  param diameter_connection = 8 mm in 6.8..9.2 mm "Fitting diameter"
+  lip = tube(along: spline([[-170.137 mm, -760.54 mm, 884.994 mm], [-202.663 mm, -755.53 mm, 884.837 mm], [-235.189 mm, -749.657 mm, 884.647 mm], [-267.715 mm, -742.928 mm, 884.421 mm], [-300.241 mm, -735.347 mm, 884.157 mm], [-332.767 mm, -726.924 mm, 883.852 mm], [-365.292 mm, -717.666 mm, 883.501 mm], [-397.818 mm, -707.583 mm, 883.101 mm], [-430.343 mm, -696.685 mm, 882.648 mm], [-462.868 mm, -684.914 mm, 882.179 mm], [-495.393 mm, -672.075 mm, 881.807 mm], [-527.918 mm, -658.074 mm, 881.594 mm], [-560.442 mm, -643.032 mm, 881.48 mm]]), d: diameter_lip)
+  body = tube(along: spline([[-170.404 mm, -762.338 mm, 888.217 mm], [-202.981 mm, -757.327 mm, 888.055 mm], [-235.558 mm, -751.453 mm, 887.861 mm], [-268.134 mm, -744.722 mm, 887.63 mm], [-300.71 mm, -737.141 mm, 887.359 mm], [-333.286 mm, -728.717 mm, 887.047 mm], [-365.862 mm, -719.458 mm, 886.688 mm], [-398.437 mm, -709.373 mm, 886.279 mm], [-431.011 mm, -698.473 mm, 885.818 mm], [-463.585 mm, -686.701 mm, 885.338 mm], [-496.159 mm, -673.862 mm, 884.955 mm], [-528.731 mm, -659.86 mm, 884.73 mm], [-561.303 mm, -644.819 mm, 884.604 mm]]), d: diameter_body)
+  connection = tube(along: spline([[-402.518 mm, -709.883 mm, 889.152 mm], [-366.446 mm, -721.297 mm, 889.961 mm], [-330.25 mm, -731.311 mm, 890.019 mm]]), d: diameter_connection)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [-100 mm, -785.456 mm, 873.7 mm], z: [-0.039009, -0.591717, 0.805201], x: [0.998829, 0.000000, 0.048389])
+}

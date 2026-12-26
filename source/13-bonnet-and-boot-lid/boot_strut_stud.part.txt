@@ -1,0 +1,22 @@
+partdown 3
+part "Boot strut foot on the body with hanger plate" {
+  material "1018 steel"
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine
+  param length_hanger = 3 mm in 2.55..3.45 mm "Hanger length"
+  param length_base = 2.8 mm in 2.38..3.22 mm "Base length"
+  param diameter_stud = 7 mm in 5.95..8.05 mm "Stud diameter"
+  sketch hanger_s on yz(470 mm) { o = round(polygon([[1684 mm, 743 mm], [1764 mm, 743 mm], [1768 mm, 1100 mm], [1744 mm, 1100 mm], [1722 mm, 900 mm], [1684 mm, 800 mm]]), 5 mm) }
+  hanger = extrude(hanger_s, length_hanger)
+  sketch base_s on xy(742.2 mm) { o = rect(45 mm, 24 mm, center: [492.5 mm, 1696 mm], corner: 4 mm) }
+  base = extrude(base_s, length_base)
+  let upper_y = [[[438.044 mm, 1694.171 mm, 1055.068 mm], [457.667 mm, 1694.168 mm, 1053.408 mm], [476.603 mm, 1694.149 mm, 1051.279 mm], [494.54 mm, 1694.136 mm, 1048.12 mm], [511.241 mm, 1694.204 mm, 1043.219 mm]], [[438.045 mm, 1710.876 mm, 1051.163 mm], [457.643 mm, 1710.873 mm, 1049.498 mm], [476.542 mm, 1710.856 mm, 1047.342 mm], [494.433 mm, 1710.848 mm, 1044.128 mm], [511.09 mm, 1710.929 mm, 1039.14 mm]], [[438.045 mm, 1727.585 mm, 1047.285 mm], [457.62 mm, 1727.583 mm, 1045.615 mm], [476.482 mm, 1727.567 mm, 1043.432 mm], [494.33 mm, 1727.565 mm, 1040.165 mm], [510.949 mm, 1727.659 mm, 1035.094 mm]], [[438.046 mm, 1744.298 mm, 1043.438 mm], [457.597 mm, 1744.296 mm, 1041.763 mm], [476.423 mm, 1744.282 mm, 1039.554 mm], [494.231 mm, 1744.287 mm, 1036.235 mm], [510.818 mm, 1744.394 mm, 1031.085 mm]], [[438.047 mm, 1761.013 mm, 1039.624 mm], [457.574 mm, 1761.012 mm, 1037.944 mm], [476.367 mm, 1761.001 mm, 1035.709 mm], [494.138 mm, 1761.013 mm, 1032.341 mm], [510.699 mm, 1761.134 mm, 1027.116 mm]], [[438.047 mm, 1777.732 mm, 1035.845 mm], [457.551 mm, 1777.731 mm, 1034.16 mm], [476.313 mm, 1777.723 mm, 1031.9 mm], [494.051 mm, 1777.743 mm, 1028.486 mm], [510.594 mm, 1777.879 mm, 1023.191 mm]], [[438.048 mm, 1794.453 mm, 1032.103 mm], [457.53 mm, 1794.454 mm, 1030.413 mm], [476.263 mm, 1794.449 mm, 1028.13 mm], [493.972 mm, 1794.477 mm, 1024.672 mm], [510.503 mm, 1794.628 mm, 1019.314 mm]]]
+  // Its upper end is welded to the boot gutter.
+  upper = cut(surface: upper_y, toward: [0, 0, 1])
+  stud = tube(along: [[471 mm, 1740 mm, 764 mm], [455 mm, 1740 mm, 764 mm]], d: diameter_stud)
+  sketch top_s on xy(764 mm) { o = path([449 mm, 1740 mm], arc([461 mm, 1740 mm], through: [455 mm, 1746 mm])) }
+  top = revolve(top_s, axis: x, at: 1740 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame gas_strut = place(origin: [455 mm, 1740 mm, 764 mm], z: [0, 0.63697, 0.77089], x: [1, 0, 0])
+}

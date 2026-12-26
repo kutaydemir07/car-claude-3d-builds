@@ -1,0 +1,22 @@
+partdown 3
+part "Rear undertray" {
+  material "ABS"
+  color "#2a2c2f"
+  made by injection_mold
+  or made by print, material "ABS"
+  mass 2 kg
+  param sheet_thickness = 3 mm in 1.8..4.8 mm "Material thickness"
+  // One surface of continuous curvature, taken from the same master surface as the panels next to it.
+  skin_face = skin([
+    [[-600 mm, 1700 mm, 150 mm], [-450 mm, 1700 mm, 150 mm], [-300 mm, 1700 mm, 150 mm], [-150 mm, 1700 mm, 150 mm], [0, 1700 mm, 150 mm], [150 mm, 1700 mm, 150 mm], [300 mm, 1700 mm, 150 mm], [450 mm, 1700 mm, 150 mm], [600 mm, 1700 mm, 150 mm]],
+    [[-600 mm, 1755 mm, 153.2858 mm], [-450 mm, 1755 mm, 153.2858 mm], [-300 mm, 1755 mm, 153.2858 mm], [-150 mm, 1755 mm, 153.2858 mm], [0, 1755 mm, 153.2858 mm], [150 mm, 1755 mm, 153.2858 mm], [300 mm, 1755 mm, 153.2858 mm], [450 mm, 1755 mm, 153.2858 mm], [600 mm, 1755 mm, 153.2858 mm]],
+    [[-600 mm, 1810 mm, 156.9266 mm], [-450 mm, 1810 mm, 156.9266 mm], [-300 mm, 1810 mm, 156.9266 mm], [-150 mm, 1810 mm, 156.9266 mm], [0, 1810 mm, 156.9266 mm], [150 mm, 1810 mm, 156.9266 mm], [300 mm, 1810 mm, 156.9266 mm], [450 mm, 1810 mm, 156.9266 mm], [600 mm, 1810 mm, 156.9266 mm]],
+    [[-600 mm, 1865 mm, 161.276 mm], [-450 mm, 1865 mm, 161.276 mm], [-300 mm, 1865 mm, 161.276 mm], [-150 mm, 1865 mm, 161.276 mm], [0, 1865 mm, 161.276 mm], [150 mm, 1865 mm, 161.276 mm], [300 mm, 1865 mm, 161.276 mm], [450 mm, 1865 mm, 161.276 mm], [600 mm, 1865 mm, 161.276 mm]],
+    [[-600 mm, 1920 mm, 166.5707 mm], [-450 mm, 1920 mm, 166.5707 mm], [-300 mm, 1920 mm, 166.5707 mm], [-150 mm, 1920 mm, 166.5707 mm], [0, 1920 mm, 166.5707 mm], [150 mm, 1920 mm, 166.5707 mm], [300 mm, 1920 mm, 166.5707 mm], [450 mm, 1920 mm, 166.5707 mm], [600 mm, 1920 mm, 166.5707 mm]],
+    [[-600 mm, 1975 mm, 172.8333 mm], [-450 mm, 1975 mm, 172.8333 mm], [-300 mm, 1975 mm, 172.8333 mm], [-150 mm, 1975 mm, 172.8333 mm], [0, 1975 mm, 172.8333 mm], [150 mm, 1975 mm, 172.8333 mm], [300 mm, 1975 mm, 172.8333 mm], [450 mm, 1975 mm, 172.8333 mm], [600 mm, 1975 mm, 172.8333 mm]],
+    [[-600 mm, 2030 mm, 180.0544 mm], [-450 mm, 2030 mm, 180.0544 mm], [-300 mm, 2030 mm, 180.0544 mm], [-150 mm, 2030 mm, 180.0544 mm], [0, 2030 mm, 180.0544 mm], [150 mm, 2030 mm, 180.0544 mm], [300 mm, 2030 mm, 180.0544 mm], [450 mm, 2030 mm, 180.0544 mm], [600 mm, 2030 mm, 180.0544 mm]],
+    [[-600 mm, 2085 mm, 188.0443 mm], [-450 mm, 2085 mm, 188.0443 mm], [-300 mm, 2085 mm, 188.0443 mm], [-150 mm, 2085 mm, 188.0443 mm], [0, 2085 mm, 188.0443 mm], [150 mm, 2085 mm, 188.0443 mm], [300 mm, 2085 mm, 188.0443 mm], [450 mm, 2085 mm, 188.0443 mm], [600 mm, 2085 mm, 188.0443 mm]],
+    [[-600 mm, 2140 mm, 196.4537 mm], [-450 mm, 2140 mm, 196.4537 mm], [-300 mm, 2140 mm, 196.4537 mm], [-150 mm, 2140 mm, 196.4537 mm], [0, 2140 mm, 196.4537 mm], [150 mm, 2140 mm, 196.4537 mm], [300 mm, 2140 mm, 196.4537 mm], [450 mm, 2140 mm, 196.4537 mm], [600 mm, 2140 mm, 196.4537 mm]]
+  ], thick: sheet_thickness, side: inside)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

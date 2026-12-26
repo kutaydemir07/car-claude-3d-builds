@@ -1,0 +1,31 @@
+partdown 3
+part "Sliding propshaft yoke" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  use cover = part("drive_uj_cup.part")
+  param fork_width = 30 mm in 28..34 mm "Yoke width"
+  // Sleeve that slides on the front shaft's spline, and the joint yoke.
+  sketch sleeve_s on xy { o = polygon([[0, 662 mm], [20.5 mm, 662 mm], [20.5 mm, 696 mm], [0, 696 mm]], corner: [0, 1.5 mm, 0.5 mm, 0]) }
+  sleeve = revolve(sleeve_s, axis: y)
+  sketch fork_s on yz(-31 mm) { o = slot(from: [724 mm, 0], to: [706 mm, 0], width: fork_width) + rect(24 mm, 44 mm, center: [702 mm, 0], corner: 3 mm) }
+  fork = extrude(fork_s, 62 mm)
+  sketch fork_middle_s on xy(24 mm) { o = rect(42 mm, 41 mm, center: [0, 720.5 mm]) }
+  fork_middle = cut(fork_middle_s, depth: 48 mm)
+  sketch fork_hole_s on yz(33 mm) { o = circle(d: cover.outer_d + 0.1 mm, center: [724 mm, 0]) }
+  fork_hole = cut(fork_hole_s, depth: 66 mm)
+  sketch spline_seat_s on xz(-661 mm) { o = circle(r: 12.7 mm) + spin(rect(3 mm, 3.2 mm, center: [12.8 mm, 0]), count: 16) }
+  spline_seat = cut(spline_seat_s, depth: 40 mm)
+  sketch outer_s on xz(-600 mm) { o = circle(r: 32.3 mm) }
+  outer_part = cut(outer_s, outside: true)
+  // Grooves of the circlips that hold the bearing caps.
+  sketch groove_a on yz(29.7 mm) { o = circle(r: 13 mm, center: [724 mm, 0]) }
+  groove_1 = cut(groove_a, depth: 1.2 mm)
+  sketch groove_b on yz(-28.5 mm) { o = circle(r: 13 mm, center: [724 mm, 0]) }
+  groove_2 = cut(groove_b, depth: 1.2 mm)
+  frame axis_b = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 352.159 mm, -342.796 mm], z: [0, -0.020664, 0.999786], x: [0, 0.999786, 0.020664])
+  // Fit and position tolerances.
+  tolerance cover_hole = size(fork_hole.walls, fit: "H7")
+}

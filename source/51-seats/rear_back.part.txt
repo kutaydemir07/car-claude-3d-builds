@@ -1,0 +1,29 @@
+partdown 3
+part "Rear backrest" {
+  material "Leather over foam" (density: 90 kg/m3)
+  color "#a8794f"
+  made by mold then sew
+  or made by cut then sew then glue
+  // s along the backrest, t forward; the angle is 20 degrees.
+  let p = formula(x, s, t, is: [x, 1250 mm + 0.34202 * s - 0.93969 * t, 455 mm + 0.93969 * s + 0.34202 * t])
+  let k = formula(x, d, h, is: [
+    p(x, 20 mm + d, -14 mm + d / 2), p(x, 120 mm, -20 mm + d), p(x, 260 mm, -24 mm + d), p(x, 380 mm, -22 mm + d), p(x, 450 mm - d / 2, -12 mm + d / 2),
+    p(x, 468 mm - d, 8 mm), p(x, 456 mm - d, 32 mm - d / 2), p(x, 400 mm, 48 mm + h * 0.5 - d), p(x, 320 mm, 56 mm + h - d), p(x, 240 mm, 60 mm + h - d),
+    p(x, 160 mm, 62 mm + h - d), p(x, 100 mm, 60 mm + h * 0.6 - d), p(x, 56 mm, 50 mm - d), p(x, 26 mm + d / 2, 28 mm - d / 2), p(x, 12 mm + d, 6 mm), p(x, 20 mm + d, -14 mm + d / 2)
+  ])
+  back_part = sew([[
+    k(-430 mm, 22 mm, 8 mm), k(-426 mm, 12 mm, 11 mm), k(-414 mm, 4 mm, 14 mm), k(-385 mm, 0 mm, 16 mm), k(-345 mm, 0 mm, 5 mm),
+    k(-328 mm, 0 mm, 0 mm), k(-328 mm, 0 mm, 0 mm), k(-215 mm, 0 mm, 0 mm), k(-102 mm, 0 mm, 0 mm), k(-102 mm, 0 mm, 0 mm), k(-80 mm, 0 mm, 7 mm), k(-40 mm, 0 mm, 14 mm),
+    k(0 mm, 0 mm, 16 mm),
+    k(40 mm, 0 mm, 14 mm), k(80 mm, 0 mm, 7 mm), k(102 mm, 0 mm, 0 mm), k(102 mm, 0 mm, 0 mm), k(215 mm, 0 mm, 0 mm), k(328 mm, 0 mm, 0 mm), k(328 mm, 0 mm, 0 mm),
+    k(345 mm, 0 mm, 5 mm), k(385 mm, 0 mm, 16 mm), k(414 mm, 4 mm, 14 mm), k(426 mm, 12 mm, 11 mm), k(430 mm, 22 mm, 8 mm)
+  ]])
+  let q = formula(s, t, is: [1250 mm + 0.34202 * s - 0.93969 * t, 455 mm + 0.93969 * s + 0.34202 * t])
+  let seam = formula(is: repeat(circle(d: 7 mm), at: [q(100 mm, 62 mm), q(160 mm, 64 mm), q(240 mm, 62 mm), q(320 mm, 58 mm)]))
+  sketch left_s on yz(215 mm) { o = seam() }
+  // Cross seams at the places where the back rests.
+  left_seam = cut(left_s, depth: 208 mm, both: true)
+  sketch right_s on yz(-215 mm) { o = seam() }
+  right_seam = cut(right_s, depth: 208 mm, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

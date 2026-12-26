@@ -1,0 +1,14 @@
+partdown 3
+part "Temperature control cable sheath" {
+  material "PVC on steel spiral" (density: 2600 kg/m3)
+  color "#1c1c1e"
+  bought
+  designation "Control cable sheath, 5 mm"
+  // Sheath on its fixed path.
+  sheath = tube(along: [[123.2 mm, -725 mm, 622 mm], [190 mm, -725 mm, 622 mm], [190 mm, -600 mm, 640 mm], [190 mm, -455 mm, 655 mm], [70 mm, -455 mm, 655 mm], [70 mm, -360 mm, 655 mm], [70 mm, -360 mm, 684 mm]], d: 5 mm, bend: 22 mm)
+  head = tube(along: [[123.2 mm, -725 mm, 622 mm], [131 mm, -725 mm, 622 mm]], d: 8 mm)
+  end_piece = tube(along: [[70 mm, -360 mm, 676 mm], [70 mm, -360 mm, 684 mm]], d: 8 mm)
+  // Space for the wire.
+  inner_part = cut(along: [[123.2 mm, -725 mm, 622 mm], [190 mm, -725 mm, 622 mm], [190 mm, -600 mm, 640 mm], [190 mm, -455 mm, 655 mm], [70 mm, -455 mm, 655 mm], [70 mm, -360 mm, 655 mm], [70 mm, -360 mm, 684 mm]], d: 2.6 mm, bend: 22 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

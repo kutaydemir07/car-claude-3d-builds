@@ -1,0 +1,17 @@
+partdown 3
+part "Panel behind rear seat" {
+  material "1018 steel"
+  color "#8b9096"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 6 kg
+  param sheet_thickness = 3 mm in 1.8..4.8 mm "Material thickness"
+  param hole_1 = 16 mm in 14.4..18.4 mm "Hole diameter"
+  sketch web_s on xz(-1444.2 mm) { o = polygon([[-478 mm, 447 mm], [478 mm, 447 mm], [478 mm, 740 mm], [664 mm, 740 mm], [596 mm, 862 mm], [-596 mm, 862 mm], [-664 mm, 740 mm], [-478 mm, 740 mm]], corner: [2 mm, 2 mm, 12 mm, 2 mm, 30 mm, 30 mm, 2 mm, 12 mm]) }
+  web = extrude(web_s, sheet_thickness)
+  sketch lightening_s on xz(-1430 mm) { o = rect(340 mm, 300 mm, center: [-230 mm, 650 mm], corner: 40 mm) + rect(340 mm, 300 mm, center: [230 mm, 650 mm], corner: 40 mm) + circle(d: hole_1, center: [640 mm, 750 mm]) }
+  lightening = cut(lightening_s, depth: 20 mm)
+  sketch frame_piece_s on xz(-1444.2 mm) { o = (rect(340 mm, 300 mm, center: [-230 mm, 650 mm], corner: 40 mm) - offset(rect(340 mm, 300 mm, center: [-230 mm, 650 mm], corner: 40 mm), -22 mm)) + (rect(340 mm, 300 mm, center: [230 mm, 650 mm], corner: 40 mm) - offset(rect(340 mm, 300 mm, center: [230 mm, 650 mm], corner: 40 mm), -22 mm)) }
+  frame_piece = extrude(frame_piece_s, sheet_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Window regulator cable" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  mass 0.08 kg
+  param diameter_front_cable = 1.8 mm in 1.53..2.07 mm "Front cable diameter"
+  front_cable = tube(along: [[717.5 mm, -114.2 mm, 452 mm], [717.5 mm, -114.2 mm, 868 mm]], d: diameter_front_cable)
+  rear_cable = tube(along: [[717.5 mm, 465.8 mm, 452 mm], [717.5 mm, 465.8 mm, 868 mm]], d: diameter_front_cable)
+  cross_1 = tube(along: [[717.5 mm, -115.6 mm, 877.8 mm], [740 mm, 126 mm, 584 mm]], d: diameter_front_cable)
+  cross_2 = tube(along: [[717.5 mm, -121 mm, 438.6 mm], [740 mm, 130 mm, 535 mm]], d: 1.8 mm)
+  cross_3 = tube(along: [[717.5 mm, 464.3 mm, 857.8 mm], [740 mm, 164 mm, 563 mm]], d: 1.8 mm)
+  cross_4 = tube(along: [[717.5 mm, 452 mm, 437.4 mm], [718 mm, 402 mm, 431 mm], [728 mm, 210 mm, 500 mm], [740 mm, 136 mm, 534.5 mm]], d: 1.8 mm, bend: 30 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

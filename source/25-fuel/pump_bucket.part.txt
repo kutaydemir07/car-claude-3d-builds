@@ -1,0 +1,27 @@
+partdown 3
+part "Pump reservoir" {
+  material "PA12"
+  color "#e3e1d8"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param d = 84 mm in 76..90 mm "Reservoir diameter"
+  sketch bucket_s on xy(266 mm) { o = circle(d: d, center: [326 mm, 1860 mm]) }
+  bucket = extrude(bucket_s, 74 mm)
+  edge_part = fillet(edges(bucket.start, bucket.sides), 3 mm)
+  sketch inner_s on xy(341 mm) { o = circle(d: d - 4 mm, center: [326 mm, 1860 mm]) }
+  inner_part = cut(inner_s, depth: 73 mm)
+  // Lugs in which the rods slide and the bridge that centres the pump.
+  sketch lug_s on xy(300 mm) { o = repeat(circle(d: 11 mm), at: [[326 mm, 1823 mm], [326 mm, 1897 mm]]) & circle(d: d, center: [326 mm, 1860 mm]) }
+  lug = extrude(lug_s, 40 mm)
+  sketch bridge_s on xy(318 mm) { o = (circle(d: 45 mm, center: [326 mm, 1860 mm]) + rect(82 mm, 8 mm, center: [326 mm, 1860 mm]) - circle(d: 38.4 mm, center: [326 mm, 1860 mm])) & circle(d: d - 1 mm, center: [326 mm, 1860 mm]) }
+  bridge = extrude(bridge_s, 8 mm)
+  sketch lug_hole_s on xy(341 mm) { o = repeat(circle(d: 5.2 mm), at: [[326 mm, 1823 mm], [326 mm, 1897 mm]]) }
+  lug_hole = cut(lug_hole_s, depth: 42 mm)
+  // One-way valve hole through which the fuel enters.
+  sketch valve_hole_s on xy(269 mm) { o = circle(d: 12 mm, center: [352 mm, 1860 mm]) }
+  valve_hole = cut(valve_hole_s, depth: 4 mm)
+  // Bearing of the float box.
+  sketch bearing_s on yz(365 mm) { o = rect(16 mm, 26 mm, center: [1860 mm, 330 mm], corner: 2 mm) }
+  bearing = extrude(bearing_s, 4.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

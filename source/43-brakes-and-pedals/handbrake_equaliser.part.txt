@@ -1,0 +1,19 @@
+partdown 3
+part "Handbrake equaliser" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  param depth = 8 mm in 6.4..10 mm "Depth"
+  param hole_diameter = 7.8 mm in 6.24..9.75 mm "Hole diameter"
+  sketch balance_s on xy(8 mm) { o = round(polygon([[-34 mm, 63 mm], [34 mm, 63 mm], [34 mm, 72 mm], [12 mm, 78 mm], [-12 mm, 78 mm], [-34 mm, 72 mm]]), 3 mm) }
+  balance = extrude(balance_s, depth)
+  sketch adjust_nut_s on xz(-83 mm) { o = move(ngon(6, across: 10 mm), by: [0, 12 mm]) }
+  adjust_nut = extrude(adjust_nut_s, 5.1 mm)
+  hole_cut = cut(along: [[0, 40 mm, 12 mm], [0, 95 mm, 12 mm]], d: hole_diameter)
+  wire_left = cut(along: [[26 mm, 50 mm, 12 mm], [26 mm, 90 mm, 12 mm]], d: 3 mm)
+  wire_right = cut(along: [[-26 mm, 50 mm, 12 mm], [-26 mm, 90 mm, 12 mm]], d: 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame slip = place(origin: [0, 68 mm, 12 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

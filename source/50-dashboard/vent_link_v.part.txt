@@ -1,0 +1,11 @@
+partdown 3
+part "Vertical vane link rod" {
+  material "POM" (density: 1410 kg/m3)
+  color "#e7e4da"
+  made by injection_mold
+  or made by laser, material "PA12"
+  use body = part("vent_body.part")
+  sketch rod_s on xy(-0.6 mm) { o = slot(from: [-2 * body.vertical_middle, 0], to: [2 * body.vertical_middle, 0], width: 3 mm) - repeat(circle(d: 1.6 mm), at: row(from: [-2 * body.vertical_middle, 0], to: [2 * body.vertical_middle, 0], count: 5)) }
+  rod = extrude(rod_s, 1.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Caliper piston seal" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  param outer_diameter = 59.4 mm in 47.52..74.25 mm "Outer diameter"
+  sketch seal_s on xy(316 mm) { o = polygon([[671.1 mm, 1429.01 mm], [671.1 mm, 1402 mm + outer_diameter / 2], [674.9 mm, 1402 mm + outer_diameter / 2], [674.9 mm, 1429.01 mm]], corner: [0.2 mm, 0.2 mm, 0.2 mm, 0.2 mm]) }
+  seal = revolve(seal_s, axis: x, at: 1402 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

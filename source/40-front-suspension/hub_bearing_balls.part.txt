@@ -1,0 +1,16 @@
+partdown 3
+part "Wheel bearing balls and cage" {
+  material "1018 steel"
+  color "#d4d7da"
+  bought
+  designation "Ball and cage set, 15 balls 8 mm"
+  param outer_diameter = 59.6 mm in 47.68..74.5 mm "Outer diameter"
+  sketch cage_s on xz(0) { o = polygon([[26.2 mm, -1.4 mm], [outer_diameter / 2, -1.4 mm], [outer_diameter / 2, 1.4 mm], [26.2 mm, 1.4 mm]], corner: [0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm]) }
+  cage = revolve(cage_s, axis: y, at: 0)
+  sketch b_s on xz { o = circle(r: 4 mm, center: [28 mm, 0]) & rect(4 mm, 8 mm, center: [30 mm, 0]) }
+  ball_b = revolve(b_s, axis: y, at: 28 mm)
+  balls = spin(ball_b, count: 15, about: z)
+  color cage "#2a2c2f"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

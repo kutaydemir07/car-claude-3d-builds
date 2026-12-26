@@ -1,0 +1,17 @@
+partdown 3
+part "Pedal rubber" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  param part_thickness = 6 mm in 4.8..7.5 mm "Thickness"
+  sketch l_s on xy(5 mm) { o = rect(66 mm, 56 mm, corner: 10 mm) }
+  rubber = extrude(l_s, part_thickness)
+  sketch y_s on xy(0.5 mm) { o = rect(66 mm, 56 mm, corner: 10 mm) - rect(62.4 mm, 52.4 mm, corner: 9 mm) }
+  lip = extrude(y_s, 5 mm)
+  sketch k_s on xy(11 mm) { o = repeat(rect(52 mm, 3 mm, center: [0, -18 mm], corner: 1 mm), at: row(from: [0, 0], to: [0, 36 mm], count: 6)) }
+  // Anti-slip lines.
+  stripe = cut(k_s, depth: 2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

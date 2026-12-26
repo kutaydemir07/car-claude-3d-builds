@@ -1,0 +1,16 @@
+partdown 3
+part "Door check strap" {
+  material "1018 steel"
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine
+  param length_arm = 18 mm in 15.3..20.7 mm "Arm length"
+  param length_end = 14 mm in 11.9..16.1 mm "End length"
+  sketch arm_s on xy(554 mm) { o = slot(from: [758 mm, -537 mm], to: [758 mm, -430 mm], width: 6 mm) + circle(d: 12 mm, center: [758 mm, -537 mm]) - circle(d: 6.4 mm, center: [758 mm, -537 mm]) }
+  arm = extrude(arm_s, length_arm)
+  sketch end_s on xy(556 mm) { o = circle(d: 11 mm, center: [758 mm, -428 mm]) }
+  // Stop at the door's opening limit.
+  end_piece = extrude(end_s, length_end)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame pivot = place(origin: [758 mm, -537 mm, 563 mm], z: [0, 0, 1], x: [0, 1, 0])
+}

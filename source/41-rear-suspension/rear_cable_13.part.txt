@@ -1,0 +1,12 @@
+partdown 3
+part "Handbrake cable section 13" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#24262a"
+  bought
+  designation "Handbrake cable, sheathed"
+  param outer_diameter = 7 mm in 5.6..8.75 mm "Outer diameter"
+  param wall_thickness = 1.8 mm in 1.44..2.25 mm "Material thickness"
+  hose = tube(along: spline([[626.387 mm, 1176.84 mm, 413.784 mm], [626.446 mm, 1180.344 mm, 413.698 mm], [626.481 mm, 1183.846 mm, 413.529 mm], [626.497 mm, 1187.341 mm, 413.267 mm], [626.498 mm, 1190.828 mm, 412.904 mm], [626.454 mm, 1194.301 mm, 412.431 mm], [626.356 mm, 1197.759 mm, 411.86 mm]]), d: outer_diameter, wall: wall_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame pivot = place(origin: [520 mm, 870 mm, 300 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

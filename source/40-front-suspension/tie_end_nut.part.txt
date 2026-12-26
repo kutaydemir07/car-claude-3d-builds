@@ -1,0 +1,15 @@
+partdown 3
+part "Tie rod end nut M10" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "Self-locking nut AF19"
+  param part_thickness = 1.95 mm in 1.56..2.44 mm "Thickness"
+  param round_diameter = 23 mm in 18.4..28.75 mm "Diameter"
+  sketch washer_s on xy(252.05 mm) { o = circle(d: round_diameter, center: [672 mm, -1415 mm]) }
+  washer = extrude(washer_s, part_thickness)
+  sketch nut_s on xy(253.9 mm) { o = move(ngon(6, across: 19 mm), by: [672 mm, -1415 mm]) }
+  nut = extrude(nut_s, 9.1 mm)
+  outer_part = cut(along: [[672 mm, -1415 mm, 225 mm], [672 mm, -1415 mm, 285 mm]], d: 10.1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

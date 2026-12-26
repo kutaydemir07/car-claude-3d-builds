@@ -1,0 +1,15 @@
+partdown 3
+part "Locating dowel" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#9b9ea3"
+  bought
+  designation "ISO 8734 {d:mm} x {length:mm}"
+  param d = 8 mm in 2..16 mm "Diameter"
+  param length = 18 mm in 8..40 mm "Length"
+  sketch pin_s on xy(-length / 2) { o = circle(d: 0.99 * d) }
+  pin = extrude(pin_s, length)
+  end_piece = chamfer(edges(pin.end) + edges(pin.start), 0.1 * d)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Fit and position tolerances.
+  tolerance pin_diameter = size(pin.sides, fit: "m6")
+}

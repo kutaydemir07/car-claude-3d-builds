@@ -1,0 +1,14 @@
+partdown 3
+part "Cable loom cover" {
+  material "ABS"
+  color "#a8794f"
+  made by injection_mold
+  or made by print, material "ABS"
+  sketch profile on xy(257.5 mm) { o = rect(18 mm, 21 mm, center: [620.5 mm, 742.5 mm], corner: 4 mm) - rect(14 mm, 24 mm, center: [620.5 mm, 746 mm], corner: 2.5 mm) }
+  // Channel that covers the place where the rear loom rises.
+  channel = extrude(profile, 499 mm)
+  sketch inlet_s on xy(276 mm) { o = rect(14 mm, 20 mm, center: [620.5 mm, 735 mm]) }
+  // Opening where the loom comes in from the floor.
+  inlet = cut(inlet_s, depth: 20 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

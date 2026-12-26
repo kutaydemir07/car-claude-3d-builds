@@ -1,0 +1,17 @@
+partdown 3
+part "Cable end bracket" {
+  material "1018 steel"
+  color "#2f3337"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  param part_thickness = 3 mm in 2.4..3.75 mm "Thickness"
+  param hole_diameter = 11.4 mm in 9.12..14.25 mm "Hole diameter"
+  sketch base_s on xy(420.9 mm) { o = round(rect(26 mm, 46 mm, center: [453 mm, 985 mm]), 4 mm) }
+  base = extrude(base_s, part_thickness)
+  sketch lug_s on yz(452 mm) { o = polygon([[970 mm, 423 mm], [970 mm, 394 mm], [1000 mm, 394 mm], [1000 mm, 423 mm]], corner: [0, 6 mm, 6 mm, 0]) }
+  lug = extrude(lug_s, 3 mm)
+  k = fillet(edges(lug, base, concave), 1.5 mm)
+  sketch hole_s on yz(460 mm) { o = circle(d: hole_diameter, center: [985 mm, 404 mm]) }
+  hole_cut = cut(hole_s, depth: 15 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

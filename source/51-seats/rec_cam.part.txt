@@ -1,0 +1,22 @@
+partdown 3
+part "Recliner cam and shaft" {
+  material "4140 steel" (density: 7850 kg/m3)
+  color "#8f959b"
+  made by turn then machine then heat_treat
+  or made by forge then machine
+  param peak_r = 12.3 mm in 12..12.6 mm "Top radius"
+  param bottom_r = 10.5 mm in 10..11 mm "Root radius"
+  param peak_angle = 1 deg in 0.5..2 deg "Half width at the top"
+  // Cam with three lobes that pushes the pawls out; the shaft is turned by the lever. The lobe is narrow so that it clears the pawl as it moves back.
+  let peak = formula(a, is: [peak_r * cos(a), peak_r * sin(a)])
+  let bottom_face = formula(a, is: [bottom_r * cos(a), bottom_r * sin(a)])
+  sketch cam_s on xy(2.9 mm) { o = round(polygon([peak(-peak_angle), peak(peak_angle), bottom_face(33 deg), bottom_face(60 deg), bottom_face(87 deg), peak(120 deg - peak_angle), peak(120 deg + peak_angle), bottom_face(153 deg), bottom_face(180 deg), bottom_face(207 deg), peak(240 deg - peak_angle), peak(240 deg + peak_angle), bottom_face(273 deg), bottom_face(300 deg), bottom_face(327 deg)]), 0.4 mm) }
+  cam = extrude(cam_s, 5.4 mm)
+  sketch shaft_s on xy(-6 mm) { o = circle(d: 10 mm) }
+  shaft = extrude(shaft_s, 26.8 mm)
+  tolerance shaft_fit = size(shaft.sides, fit: "d9")
+  sketch six_s on xy(20.7 mm) { o = ngon(6, across: 8.5 mm) }
+  // Hexagon end that seats the lever.
+  six = extrude(six_s, 9.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

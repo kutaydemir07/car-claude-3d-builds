@@ -1,0 +1,23 @@
+partdown 3
+part "Steering wheel spoke cover" {
+  material "ABS"
+  color "#2b2e32"
+  made by injection_mold
+  or made by print, material "ABS"
+  param sheet_thickness = 2.4 mm in 2..3 mm "Front face thickness"
+  sketch k_s on xy(-22 mm) { o = round(polygon([[-60.5 mm, 24 mm], [-157 mm, 13 mm], [-157 mm, -28 mm], [-59.3 mm, -31 mm]]) & circle(r: 153.2 mm), 4 mm) }
+  // Inverted trough that covers two cast spokes.
+  cover = extrude(k_s, 24 mm)
+  edge_part = fillet(edges(cover.end), 2 mm)
+  sketch i_s on xy(2 mm - sheet_thickness) { o = round(polygon([[-63 mm, 21.3 mm], [-157 mm, 10.6 mm], [-157 mm, -25.5 mm], [-61.8 mm, -28.4 mm]]) & circle(r: 150.8 mm), 2 mm) }
+  inner_part = cut(i_s, depth: 22 mm)
+  // Openings to the rim and to the hub.
+  sketch mouth_outer_s on yz(-148.5 mm) { o = rect(33 mm, 16 mm, center: [-7 mm, -7.5 mm], corner: 4 mm) }
+  mouth_outer = cut(mouth_outer_s, depth: 5.5 mm)
+  sketch mouth_inner_s on yz(-58 mm) { o = rect(38 mm, 21 mm, center: [-8 mm, -13 mm], corner: 5 mm) }
+  mouth_inner = cut(mouth_inner_s, depth: 8 mm)
+  sketch button_place_s on xy(3 mm) { o = rect(40 mm, 20 mm, center: [-106 mm, -7 mm], corner: 6 mm) }
+  button_place = cut(button_place_s, depth: 4 mm)
+  frame button = place(origin: [-106 mm, -7 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

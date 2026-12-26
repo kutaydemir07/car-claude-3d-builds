@@ -1,0 +1,19 @@
+partdown 3
+part "Brake hose banjo fitting" {
+  material "360 brass"
+  color "#b8923f"
+  made by forge then machine then coat
+  param depth = 10 mm in 8..12.5 mm "Depth"
+  param round_diameter = 18 mm in 14.4..22.5 mm "Diameter"
+  sketch eye_s on yz(622.5 mm) { o = circle(d: round_diameter, center: [-1198 mm, 316 mm]) }
+  eye = extrude(eye_s, depth)
+  neck = tube(along: [[626 mm, -1194.4 mm, 320.8 mm], [626 mm, -1183.6 mm, 335.2 mm]], d: 7 mm)
+  press_fit = tube(along: [[626 mm, -1186 mm, 332 mm], [626 mm, -1175.2 mm, 346.4 mm]], d: 14.4 mm)
+  bolt_hole = cut(along: [[620 mm, -1198 mm, 316 mm], [635 mm, -1198 mm, 316 mm]], d: 10.2 mm)
+  passage = cut(along: [[626 mm, -1196.8 mm, 317.6 mm], [626 mm, -1174 mm, 348 mm]], d: 3.4 mm)
+  hose_seat = cut(along: [[626 mm, -1182.4 mm, 336.8 mm], [626 mm, -1174 mm, 348 mm]], d: 11.6 mm)
+  sketch channel_s on xy(316 mm) { o = rect(4 mm, 6.4 mm, center: [627.5 mm, -1194.8 mm]) }
+  // Fluid channel inside the eye.
+  channel = cut(channel_s, axis: x, at: -1198 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

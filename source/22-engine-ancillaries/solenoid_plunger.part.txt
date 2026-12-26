@@ -1,0 +1,16 @@
+partdown 3
+part "Solenoid plunger" {
+  material "1018 steel"
+  color "#a3a8ad"
+  made by machine
+  or made by turn, material "304 stainless"
+  param outer_diameter = 18.2 mm in 16..20.4 mm "Outer diameter"
+  // The plunger, its rod to the fork and the tip that presses on the contact. Its axis is its own Z axis, z = y + 1500.
+  sketch piston_s on xz { o = polygon([[0, 434.5 mm], [7.7 mm, 434.5 mm], [7.7 mm, 420.5 mm], [outer_diameter / 2, 420.5 mm], [outer_diameter / 2, 446 mm], [5 mm, 447 mm], [5 mm, 467.8 mm], [0, 467.8 mm]]) }
+  piston = revolve(piston_s, axis: y)
+  frame spring = place(origin: [0, 0, 431.97 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch jaw_s on yz { o = rect(12 mm, 13 mm, center: [0, 464.5 mm]) }
+  jaw = cut(jaw_s, both: true, depth: 5.6 mm)
+  pin_hole = cut(along: [[-7 mm, 0, 465 mm], [7 mm, 0, 465 mm]], d: 4.06 mm)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

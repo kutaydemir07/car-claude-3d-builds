@@ -1,0 +1,14 @@
+partdown 3
+part "Speaker grille" {
+  material "ABS"
+  color "#2a2c2f"
+  made by injection_mold
+  or made by print, material "ABS"
+  param length_cage = 3 mm in 2.55..3.45 mm "Cage length"
+  param length_frame_piece = 19 mm in 16.15..21.85 mm "Frame length"
+  sketch cage_s on yz(676 mm) { o = circle(d: 145 mm, center: [-380 mm, 440 mm]) - repeat(circle(d: 5 mm), at: spread(circle(d: 128 mm, center: [-380 mm, 440 mm]), step: 8 mm, margin: 3 mm, center: [-380 mm, 440 mm], stagger: true)) }
+  cage = extrude(cage_s, length_cage)
+  sketch frame_piece_s on yz(676 mm) { o = circle(d: 145 mm, center: [-380 mm, 440 mm]) - circle(d: 139 mm, center: [-380 mm, 440 mm]) }
+  frame_piece = extrude(frame_piece_s, length_frame_piece)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

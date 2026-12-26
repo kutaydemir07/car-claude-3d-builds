@@ -1,0 +1,16 @@
+partdown 3
+part "Armature shaft" {
+  material "1018 steel"
+  color "#a3a8ad"
+  made by turn
+  or made by machine, material "304 stainless"
+  param outer_diameter = 12 mm in 10.6..13.4 mm "Outer diameter"
+  sketch shaft_s on xz { o = polygon([[0, 306 mm], [4.5 mm, 306 mm], [5 mm, 306.5 mm], [5 mm, 313.5 mm], [outer_diameter / 2, 314 mm], [outer_diameter / 2, 434.3 mm], [5 mm, 434.5 mm], [5 mm, 444.5 mm], [outer_diameter / 2, 444.7 mm], [outer_diameter / 2, 496 mm], [5.4 mm, 496.6 mm], [0, 496.6 mm]]) }
+  shaft = revolve(shaft_s, axis: y)
+  // Section with ten keys on which the clutch slides.
+  sketch key_s on xy(447 mm) { o = circle(r: 6 mm) + spin(rect(2.4 mm, 1.7 mm, center: [6.2 mm, 0]), count: 10) }
+  keys = extrude(key_s, 25.5 mm)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  tolerance bearing_t = size(shaft.near([5 mm, 0, 310 mm]), fit: "h6")
+  tolerance stack_t = size(shaft.near([6 mm, 0, 370 mm]), fit: "k6")
+}

@@ -1,0 +1,40 @@
+partdown 3
+part "Dashboard" {
+  material "ABS"
+  color "#33363a"
+  made by injection_mold then thermoform
+  or made by print, material "ABS"
+  // Soft skin of even wall thickness, one piece from door to door.
+  param rib_thickness = 1.8 mm in 1.2..2.5 mm "Rib thickness"
+  param wall_body = 3 mm in 2..4 mm "Shell wall thickness"
+  use clear_gap_b = part("dash_form.part", share: wall_body)
+  surface_face = import("dash_form.part")
+  clear_gap = cut(import: clear_gap_b)
+  sketch rib_s on yz(250 mm) { o = polygon([[-540 mm, 846.4 mm], [-450 mm, 845.4 mm], [-380 mm, 840.4 mm], [-338 mm, 829 mm], [-338 mm, 818 mm], [-380 mm, 829 mm], [-450 mm, 834 mm], [-540 mm, 835 mm]]) }
+  // Ribs that carry the top surface from below; thinner than two thirds of the wall.
+  rib = extrude(rib_s, rib_thickness)
+  ribs = repeat(rib, at: [[250 mm, 0, 0], [-250 mm, 0, 0], [-330 mm, 0, 0], [-450 mm, 0, 0], [460 mm, 0, 0]])
+  sketch openings on xz(426 mm) {
+  middle_b = rect(228 mm, 216 mm, center: [0, 674 mm])
+  column = rect(128 mm, 156 mm, center: [350 mm, 743 mm], corner: 20 mm)
+  glovebox = rect(404 mm, 122 mm, center: [-340 mm, 701 mm], corner: 6 mm)
+  left_b = rect(99 mm, 39 mm, center: [598 mm, 785 mm], corner: 5 mm)
+  right = rect(99 mm, 39 mm, center: [-598 mm, 785 mm], corner: 5 mm)
+  strip = rect(416.6 mm, 5.6 mm, center: [-330 mm, 770.5 mm], corner: 1 mm) + rect(120.6 mm, 5.6 mm, center: [480 mm, 770.5 mm], corner: 1 mm)
+  }
+  // Openings for centre panel, column, glovebox, vents and trim strip.
+  open_shape = cut(openings, depth: 146 mm)
+  sketch defroster_s on xy(860 mm) { o = repeat(slot(from: [-127 mm, 0], to: [127 mm, 0], width: 12 mm), at: [[-433 mm, -559 mm], [433 mm, -559 mm]]) }
+  // Defroster slots for the windscreen.
+  defroster = cut(defroster_s, depth: 40 mm)
+  sketch screen_s on xy(860 mm) { o = rect(54 mm, 18 mm, center: [0, -390 mm], corner: 4 mm) + rect(54 mm, 18 mm, center: [370 mm, -390 mm], corner: 4 mm) }
+  // Slots for the feet of the two screens.
+  screen = cut(screen_s, depth: 40 mm)
+  sketch bundle_s on yz(670 mm) { o = rect(36 mm, 40 mm, center: [-580 mm, 815 mm], corner: 4 mm) }
+  // Passages for the cable looms at the side ends.
+  bundle = cut(bundle_s, depth: 1340 mm)
+  sketch corner_s on xy(860 mm) { o = rect(72 mm, 20 mm, center: [638 mm, -609 mm]) + rect(72 mm, 20 mm, center: [-638 mm, -609 mm]) }
+  // The front corners make room for the corner panel of the windscreen.
+  corner_part = cut(corner_s, depth: 60 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,28 @@
+partdown 3
+part "Column lower shroud" {
+  material "ABS"
+  color "#232528"
+  made by injection_mold
+  or made by print, material "ABS"
+  param width = 88 mm in 84..92 mm "Front width"
+  param rear_width = 124 mm in 118..130 mm "Rear width"
+  sketch a_s on xy(-262 mm) { o = rect(width, 92 mm, corner: 14 mm) }
+  sketch b_s on xy(-160 mm) { o = rect(108 mm, 100 mm, corner: 28 mm) }
+  sketch c_s on xy(-70 mm) { o = rect(rear_width, 104 mm, corner: 30 mm) }
+  shell_body = loft([a_s, b_s, c_s])
+  // Hollow, lower half.
+  sketch ia_s on xy(-262.5 mm) { o = rect(width - 6 mm, 86 mm, corner: 11 mm) }
+  sketch ib_s on xy(-160 mm) { o = rect(102 mm, 94 mm, corner: 25 mm) }
+  sketch inner_s on xy(-73 mm) { o = rect(rear_width - 6 mm, 98 mm, corner: 27 mm) }
+  inner_part = cut(loft: [ia_s, ib_s, inner_s])
+  sketch d_s on xy(-60 mm) { o = circle(d: 52 mm) }
+  shaft_hole = cut(d_s, depth: 30 mm)
+  half_piece = cut(above: xz(-0.4 mm))
+  sketch s_s on yz { o = rect(26 mm, 34 mm, center: [0, -112 mm], corner: 6 mm) }
+  arm_seat = cut(s_s)
+  // Opening for the adjusting lever.
+  sketch arm_route_s on xy(-206 mm) { o = rect(14 mm, 40 mm, center: [26.4 mm, 52 mm], corner: 2 mm) }
+  arm_route = cut(arm_route_s, depth: 70 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

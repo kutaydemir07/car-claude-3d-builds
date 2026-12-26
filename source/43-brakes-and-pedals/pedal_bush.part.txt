@@ -1,0 +1,19 @@
+partdown 3
+part "Pedal bush" {
+  material "ABS"
+  color "#d9d6cb"
+  made by injection_mold
+  or made by print, material "ABS"
+  param inner_diameter = 14.1 mm in 11.3..17.6 mm "Inner diameter"
+  param outer_diameter = 18 mm in 14.4..22.5 mm "Outer diameter"
+  param collar_diameter = 25 mm in 20..31.3 mm "Collar diameter"
+  param length = 39 mm in 10..60 mm "Length"
+  sketch bush_s on yz { o = circle(d: outer_diameter) - circle(d: inner_diameter) }
+  bush = extrude(bush_s, length)
+  sketch collar_s on yz(-1.5 mm) { o = circle(d: collar_diameter) - circle(d: inner_diameter) }
+  collar = extrude(collar_s, 1.5 mm)
+  tolerance inner_part = size(bush.sides.near([10 mm, 0, 7.05 mm]), fit: "H9")
+  tolerance outer_part = size(bush.sides.near([10 mm, 0, 9 mm]), fit: "s7")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

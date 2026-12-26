@@ -1,0 +1,26 @@
+partdown 3
+part "Gear tower cover" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bc"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  use cradle = part("lever_seat.part")
+  param mouth_d = 28.6 mm in 26..30 mm "Lever opening"
+  param base_thickness = 5 mm in 4..7 mm "Base thickness"
+  // Domed cover that holds the cradle from above.
+  sketch base_s on xy(436 mm) { o = round(rect(68 mm, 77 mm, center: [0, -418.5 mm], corner: 10 mm) + repeat(circle(r: 7.5 mm), at: [[35.5 mm, -446 mm], [-35.5 mm, -446 mm], [35.5 mm, -391 mm], [-35.5 mm, -391 mm]]), 3 mm) }
+  base = extrude(base_s, base_thickness)
+  sketch dome_s on xz(380 mm) { o = circle(r: 22 mm, center: [0, 436 mm]) }
+  dome = extrude(dome_s, 52 mm)
+  lower = cut(below: xy(436 mm))
+  sketch chamber_s on xz(423.6 mm) { o = circle(d: cradle.body_d + 1.2 mm, center: [0, 436 mm]) }
+  chamber = cut(chamber_s, depth: 33 mm)
+  sketch bearing_s on xz(431 mm) { o = circle(d: cradle.journal_d + 0.2 mm, center: [0, 436 mm]) }
+  bearing = cut(bearing_s, depth: 53 mm)
+  sketch passage_s on xy(460 mm) { o = circle(d: mouth_d, center: [0, -406 mm]) }
+  // Opening in which the lever can lean.
+  passage = cut(passage_s, depth: 30 mm)
+  hole_cut = hole(base.top.near([35.5 mm, -446 mm, 441 mm]), at: [[35.5 mm, -446 mm, 441 mm], [-35.5 mm, -446 mm, 441 mm], [35.5 mm, -391 mm, 441 mm], [-35.5 mm, -391 mm, 441 mm]], d: 6.5 mm)
+  frame bolt = axis(hole_cut, at: base.top.near([35.5 mm, -446 mm, 441 mm]))
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

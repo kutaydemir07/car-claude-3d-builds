@@ -1,0 +1,17 @@
+partdown 3
+part "Synchro sleeve" {
+  material "20MnCr5 steel" (density: 7850 kg/m3)
+  color "#a3a6aa"
+  made by forge then machine then heat_treat
+  or made by machine, material "20MnCr5 steel" (density: 7850 kg/m3)
+  use hub = part("synchro_hub.part")
+  param outer_d = 92 mm in 88..96 mm "Sleeve outer diameter"
+  param width = 20 mm in 18..22 mm "Sleeve width"
+  sketch sleeve_s on xy(-width / 2) { o = circle(d: outer_d) - circle(d: hub.spline_d + 0.8 mm) - spin(rect(5 mm, 3.5 mm, center: [32.8 mm, 0]), count: 24) }
+  // Sleeve that slides on the hub.
+  sleeve = extrude(sleeve_s, width)
+  sketch groove_s on xz { o = rect(10 mm, 8 mm, center: [outer_d / 2, 0]) }
+  // Groove for the shift fork.
+  groove = cut(groove_s, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

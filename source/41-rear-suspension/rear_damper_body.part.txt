@@ -1,0 +1,23 @@
+partdown 3
+part "Rear damper body" {
+  material "1018 steel"
+  color "#2f3337"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 1.7 kg
+  param body_diameter = 46 mm in 36.8..57.5 mm "Body diameter"
+  param cylinder_diameter = 40 mm in 32..50 mm "Cylinder diameter"
+  param eye_diameter = 42 mm in 33.6..52.5 mm "Eye diameter"
+  param bush_seat_diameter = 30 mm in 24..37.5 mm "Bush bore diameter"
+  sketch eye_ring_s on yz(-16.6 mm) { o = circle(d: eye_diameter, center: [0, 0]) }
+  eye_ring = extrude(eye_ring_s, 33.2 mm)
+  sketch tube_s on xz(0) { o = polygon([[0, 15.4 mm], [13.6 mm, 15.4 mm], [13.6 mm, 25 mm], [body_diameter / 2, 33 mm], [body_diameter / 2, 168 mm], [cylinder_diameter / 2, 171 mm], [7.6 mm, 171 mm], [7.6 mm, 164 mm], [cylinder_diameter / 2, 164 mm], [cylinder_diameter / 2, 36 mm], [16 mm, 33 mm], [0, 33 mm]], corner: [0, 0, 3 mm, 4 mm, 2 mm, 2 mm, 0.5 mm, 0.5 mm, 0.5 mm, 2 mm, 2 mm, 0]) }
+  tube_body = revolve(tube_s, axis: y, at: 0)
+  k_eye = fillet(edges(eye_ring, tube_body, concave), 1.4 mm)
+  bush_seat = cut(along: [[-30 mm, 0, 0], [30 mm, 0, 0]], d: bush_seat_diameter)
+  tolerance cylinder = size(tube_body.sides.near([20 mm, 0, 100 mm]), fit: "H8")
+  tolerance bush_fit = size(bush_seat.walls.near([0, 0, 15 mm]), fit: "H7")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame eye_center = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame eye = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

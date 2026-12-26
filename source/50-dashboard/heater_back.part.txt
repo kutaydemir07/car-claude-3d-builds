@@ -1,0 +1,15 @@
+partdown 3
+part "Climate panel rear cover" {
+  material "ABS"
+  color "#2f3337"
+  made by injection_mold
+  or made by print, material "ABS"
+  use panel = part("heater_panel.part")
+  let places = [[-panel.button_middle, 0], [0, 0]]
+  sketch cover_s on xy(-39.8 mm) { o = rect(185.6 mm - 2 * panel.wall_body, 37.6 mm - 2 * panel.wall_body, corner: 1.8 mm) - repeat(circle(d: 6.4 mm), at: places) }
+  // Carries the rear bearings of the control shafts.
+  cover = extrude(cover_s, 2 mm)
+  sketch hub_s on xy(-37.9 mm) { o = repeat(circle(d: 12 mm) - circle(d: 6.4 mm), at: places) }
+  hub = extrude(hub_s, 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

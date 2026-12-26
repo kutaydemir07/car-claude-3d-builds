@@ -1,0 +1,19 @@
+partdown 3
+part "Differential mount" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#26282a"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param rubber_h = 9 mm in 6.5..9 mm "Rubber height"
+  param panel_thickness = 2.6 mm in 2..3 mm "Sheet plate thickness"
+  sketch block_s on xy(363 mm) { o = rect(52 mm, 76 mm, center: [182 mm, 1300 mm], corner: 10 mm) }
+  // Rubber pad with a steel plate on top.
+  block = extrude(block_s, rubber_h)
+  sketch panel_s on xy(369.4 mm) { o = rect(56 mm, 80 mm, center: [182 mm, 1300 mm], corner: 10 mm) }
+  panel = extrude(panel_s, panel_thickness)
+  color panel.top "#7d8187"
+  color panel.sides "#7d8187"
+  color panel.bottom "#7d8187"
+  hole_cut = hole(panel.top, at: [[182 mm, 1274 mm, 372 mm], [182 mm, 1326 mm, 372 mm]], d: 10.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

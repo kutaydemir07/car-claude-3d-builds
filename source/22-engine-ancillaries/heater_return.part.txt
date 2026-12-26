@@ -1,0 +1,12 @@
+partdown 3
+part "Heater return pipe" {
+  material "1018 steel"
+  color "#b7bbc0"
+  made by stamp
+  or made by laser, material "304 stainless"
+  param sheet_thickness = 1.5 mm in 1.32..1.68 mm "Material thickness"
+  param outer_diameter = 18 mm in 15.8..20.2 mm "Diameter"
+  // Carries the water returning from the heater behind and along the right side of the block to the water pump inlet.
+  tube_body = tube(along: [[90 mm, -950 mm, 560 mm], [90 mm, -990 mm, 560 mm], [-101 mm, -990 mm, 552 mm], [-101 mm, -1470 mm, 552 mm], [-111 mm, -1486 mm, 552 mm], [-111 mm, -1486 mm, 495 mm]], d: outer_diameter, wall: sheet_thickness, bend: 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

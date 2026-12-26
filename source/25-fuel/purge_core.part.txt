@@ -1,0 +1,13 @@
+partdown 3
+part "Vapour valve core" {
+  material "Pure iron" (density: 7870 kg/m3)
+  color "#a5a8ac"
+  made by turn then heat_treat
+  or made by forge then machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param diameter = 11.8 mm in 10..11.9 mm "Core diameter"
+  sketch c_s on xy(742 mm) { o = circle(d: diameter, center: [240 mm, -968 mm]) }
+  core = extrude(c_s, 11.2 mm)
+  sketch spring_place_s on xy(747 mm) { o = circle(r: 2.6 mm, center: [240 mm, -968 mm]) }
+  spring_place = cut(spring_place_s, depth: 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

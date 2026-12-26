@@ -1,0 +1,23 @@
+partdown 3
+part "Rear brake dust shield" {
+  material "1018 steel"
+  color "#2f3337"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 0.45 kg
+  param part_thickness = 1.5 mm in 1.2..1.88 mm "Thickness"
+  param hole_diameter = 6.6 mm in 5.28..8.25 mm "Hole diameter"
+  sketch sheet_s on yz(690 mm) {
+    full_shape = circle(r: 137 mm, center: [1300 mm, 316 mm]) - circle(r: 52 mm, center: [1300 mm, 316 mm])
+    o = round(full_shape - rect(120 mm, 194 mm, center: [1430 mm, 316 mm]), 6 mm)
+  }
+  sheet = extrude(sheet_s, part_thickness)
+  sketch sensor_passage_s on yz(700 mm) { o = move(turn(rect(12 mm, 24 mm, center: [0, 56 mm], corner: 4 mm), 45 deg), by: [1300 mm, 316 mm]) }
+  sensor_passage = cut(sensor_passage_s, depth: 15 mm)
+  sketch screw_holes_s on yz(695 mm) { o = circle(d: hole_diameter, center: [1354 mm, 355 mm]) + circle(d: hole_diameter, center: [1354 mm, 277 mm]) }
+  screw_holes = cut(screw_holes_s, depth: 10 mm)
+  sketch edge_s on yz(690 mm) { o = (circle(r: 137 mm, center: [1300 mm, 316 mm]) - circle(r: 135.5 mm, center: [1300 mm, 316 mm])) - rect(130 mm, 206 mm, center: [1435 mm, 316 mm]) }
+  // Folded edge.
+  edge_part = extrude(edge_s, 7 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

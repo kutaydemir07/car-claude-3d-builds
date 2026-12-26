@@ -1,0 +1,11 @@
+partdown 3
+part "Cable clip" {
+  material "PA12"
+  color "#e7e4da"
+  made by injection_mold
+  or made by print, material "PA12"
+  // Clip that fits on the box and holds the sheath; Z along the sheath, -Y faces the surface.
+  sketch clip_s on xy(-4 mm) { o = circle(d: 8.4 mm) + rect(7 mm, 5.6 mm, center: [0, -5.1 mm]) - circle(d: 5.1 mm) - rect(3.6 mm, 5 mm, center: [0, 3.4 mm]) }
+  clip = extrude(clip_s, 8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

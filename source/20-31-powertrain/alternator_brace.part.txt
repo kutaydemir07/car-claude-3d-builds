@@ -1,0 +1,16 @@
+partdown 3
+part "Alternator tensioner arm" {
+  material "1018 steel"
+  color "#b7bbc0"
+  made by stamp
+  or made by laser, material "304 stainless"
+  param part_thickness = 5 mm in 4.4..5.6 mm "Thickness"
+  // The slot adjusts the belt tension.
+  sketch arm_s on xz(1505 mm) { o = round(slot(from: [81 mm, 520 mm], to: [126 mm, 532 mm], width: 22 mm) + circle(d: 24 mm, center: [135 mm, 534 mm]), 2 mm) }
+  arm = extrude(arm_s, part_thickness)
+  sketch long_hole_s on xz(1511 mm) { o = slot(from: [117 mm, 529.6 mm], to: [136 mm, 534.8 mm], width: 8.4 mm) }
+  long_hole = cut(long_hole_s, depth: 7 mm)
+  sketch hole_s on xz(1511 mm) { o = circle(d: 8.4 mm, center: [81 mm, 520 mm]) }
+  hole_cut = cut(hole_s, depth: 7 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Roof lamp lens" {
+  material "Clear polycarbonate" (density: 1200 kg/m3)
+  color "#eceae4"
+  made by injection_mold
+  or made by print, material "PETG"
+  sketch glass_s on xy(-2.4 mm) { o = rect(62 mm, 49.6 mm, center: [10.6 mm, 0], corner: 4.8 mm) }
+  glass = extrude(glass_s, 2 mm)
+  sketch prism_s on xz(-24.4 mm) { o = repeat(polygon([[-2 mm, -0.5 mm], [2 mm, -0.5 mm], [0, 1 mm]]), at: row(from: [-14 mm, 0], to: [36 mm, 0], count: 13)) }
+  // Grooves that spread the light.
+  prism = extrude(prism_s, 48.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

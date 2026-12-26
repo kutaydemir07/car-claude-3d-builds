@@ -1,0 +1,15 @@
+partdown 3
+part "Projector heat sink" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast
+  mass 0.045 kg
+  param part_thickness = 4.35 mm in 3.48..5.44 mm "Thickness"
+  param round_diameter = 36 mm in 28.8..45 mm "Diameter"
+  sketch base_s on xy(-32 mm) { o = circle(d: round_diameter, center: [0, 0]) }
+  base = extrude(base_s, part_thickness)
+  sketch blades_s on xy(-44 mm) { o = circle(d: 35 mm, center: [0, 0]) & (rect(1.8 mm, 60 mm, center: [-14 mm, 0]) + rect(1.8 mm, 60 mm, center: [-9.3 mm, 0]) + rect(1.8 mm, 60 mm, center: [-4.6 mm, 0]) + rect(1.8 mm, 60 mm, center: [0, 0]) + rect(1.8 mm, 60 mm, center: [4.6 mm, 0]) + rect(1.8 mm, 60 mm, center: [9.3 mm, 0]) + rect(1.8 mm, 60 mm, center: [14 mm, 0])) }
+  blades = extrude(blades_s, 12.1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

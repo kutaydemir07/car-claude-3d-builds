@@ -1,0 +1,12 @@
+partdown 3
+part "Grab handle pin" {
+  material "1018 steel"
+  color "#8f959b"
+  made by saw then coat
+  or made by turn, material "304 stainless"
+  use arm = part("grab_handle.part")
+  sketch pin_s on yz(-13 mm) { o = circle(d: arm.pin_d - 0.02 mm, center: [0, 10 mm]) }
+  pin = extrude(pin_s, 26 mm)
+  tolerance pin_fit = size(pin.sides, fit: "h8")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

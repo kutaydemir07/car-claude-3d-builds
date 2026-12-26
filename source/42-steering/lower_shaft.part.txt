@@ -1,0 +1,23 @@
+partdown 3
+part "Column lower shaft" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#a5a8ac"
+  made by forge then machine then heat_treat
+  or made by machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param shaft_d = 16 mm in 14..18 mm "Joint end"
+  param bearing_d = 17 mm in 15..20 mm "Bearing seat"
+  param spline_n: count = 12 in 10..16 "Number of splines"
+  sketch shaft_s on xz { o = polygon([[0, -600 mm], [shaft_d / 2 - 0.5 mm, -600 mm], [shaft_d / 2 - 0.5 mm, -577 mm], [8.4 mm, -575 mm], [8.4 mm, -516 mm], [bearing_d / 2, -515 mm], [bearing_d / 2, -503.9 mm], [10.4 mm, -503.9 mm], [10.4 mm, -497 mm], [6.2 mm, -490 mm], [6.2 mm, -217 mm], [5.2 mm, -216 mm], [0, -216 mm]]) }
+  shaft = revolve(shaft_s, axis: y)
+  sketch f_s on xy(-488 mm) { o = spin(rect(2.4 mm, 2.2 mm, center: [6.4 mm, 0]), count: spline_n) }
+  // Splines that slide for the reach adjustment.
+  spline_teeth = extrude(f_s, 269 mm)
+  sketch t_s on xy(-600 mm) { o = turn(spin(rect(0.9 mm, 1 mm, center: [shaft_d / 2 - 0.55 mm, 0]), count: 20), 2.9384 deg) }
+  knurl = extrude(t_s, 22 mm)
+  sketch k_s on xz { o = rect(3 mm, 9.2 mm, center: [8.7 mm, -588 mm]) }
+  channel = cut(k_s, axis: y)
+  frame pivot_b = place(origin: [0, 0, -619 mm], z: [0, 0, -1], x: [0.9986852, 0.0512623, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Fit and position tolerances.
+  tolerance bearing_seat = size(shaft.near([bearing_d / 2, 0, -509 mm]), fit: "k6")
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Side gear washer" {
+  material "360 brass"
+  color "#c9a35a"
+  made by forge then machine
+  or made by machine, material "360 brass"
+  param part_thickness = 0.9 mm in 0.6..0.95 mm "Washer thickness"
+  sketch washer_s on yz(29.95 mm) { o = circle(r: 21 mm) - circle(r: 13 mm) }
+  washer = extrude(washer_s, part_thickness)
+  frame axis_b = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, -1300 mm, -316 mm], z: [0, 0, 1], x: [0, 1, 0])
+}

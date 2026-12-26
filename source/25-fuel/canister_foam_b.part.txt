@@ -1,0 +1,12 @@
+partdown 3
+part "Rear foam" {
+  material "Polyurethane foam" (density: 40 kg/m3)
+  color "#6e6a5e"
+  made by cut
+  or made by mold, material "Polyester fleece" (density: 300 kg/m3)
+  param part_thickness = 15.4 mm in 10..15.4 mm "Foam thickness"
+  use box = part("canister.part")
+  sketch filler_s on xz(-1848.4 mm) { o = circle(d: box.d - 2 * box.sheet_thickness - 0.4 mm, center: [10 mm, 380 mm]) }
+  filler = extrude(filler_s, part_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

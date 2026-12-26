@@ -1,0 +1,25 @@
+partdown 3
+part "Shark fin aerial" {
+  material "PA12"
+  color "#8e1420"
+  made by injection_mold then coat
+  or made by print(process: "SLS"), material "PA12"
+  mass 0.09 kg
+  sketch k0_s on xy(1275.977 mm) { o = spline([[0, 738 mm], [13.888 mm, 771.3 mm], [22.4 mm, 819.4 mm], [15.68 mm, 863.8 mm], [0, 886 mm], [-15.68 mm, 863.8 mm], [-22.4 mm, 819.4 mm], [-13.888 mm, 771.3 mm]]) }
+  sketch k1_s on xy(1293.977 mm) { o = spline([[0, 745.59 mm], [12.869 mm, 776.805 mm], [20.757 mm, 821.893 mm], [14.53 mm, 863.513 mm], [0, 884.323 mm], [-14.53 mm, 863.513 mm], [-20.757 mm, 821.893 mm], [-12.869 mm, 776.805 mm]]) }
+  sketch k2_s on xy(1309.977 mm) { o = spline([[0, 775.948 mm], [8.793 mm, 798.823 mm], [14.183 mm, 831.866 mm], [9.928 mm, 862.367 mm], [0, 877.617 mm], [-9.928 mm, 862.367 mm], [-14.183 mm, 831.866 mm], [-8.793 mm, 798.823 mm]]) }
+  sketch k3_s on xy(1323.977 mm) { o = spline([[0, 802.511 mm], [5.227 mm, 818.09 mm], [8.43 mm, 840.592 mm], [5.901 mm, 861.364 mm], [0, 871.75 mm], [-5.901 mm, 861.364 mm], [-8.43 mm, 840.592 mm], [-5.227 mm, 818.09 mm]]) }
+  sketch k4_s on xy(1335.977 mm) { o = spline([[0, 825.28 mm], [2.17 mm, 834.604 mm], [3.5 mm, 848.072 mm], [2.45 mm, 860.504 mm], [0, 866.72 mm], [-2.45 mm, 860.504 mm], [-3.5 mm, 848.072 mm], [-2.17 mm, 834.604 mm]]) }
+  fin = loft([k0_s, k1_s, k2_s, k3_s, k4_s])
+  peak = fillet(edges(fin.end, fin.sides), 0.2 mm)
+  let base_trim_cut_n = [[[-60 mm, 690 mm, 1308.404 mm], [-30 mm, 690 mm, 1308.647 mm], [0, 690 mm, 1308.728 mm], [30 mm, 690 mm, 1308.647 mm], [60 mm, 690 mm, 1308.404 mm]], [[-60 mm, 720 mm, 1304.598 mm], [-30 mm, 720 mm, 1304.841 mm], [0, 720 mm, 1304.922 mm], [30 mm, 720 mm, 1304.841 mm], [60 mm, 720 mm, 1304.598 mm]], [[-60 mm, 750 mm, 1300.514 mm], [-30 mm, 750 mm, 1300.757 mm], [0, 750 mm, 1300.838 mm], [30 mm, 750 mm, 1300.757 mm], [60 mm, 750 mm, 1300.514 mm]], [[-60 mm, 780 mm, 1296.166 mm], [-30 mm, 780 mm, 1296.409 mm], [0, 780 mm, 1296.49 mm], [30 mm, 780 mm, 1296.409 mm], [60 mm, 780 mm, 1296.166 mm]], [[-60 mm, 810 mm, 1291.568 mm], [-30 mm, 810 mm, 1291.811 mm], [0, 810 mm, 1291.892 mm], [30 mm, 810 mm, 1291.811 mm], [60 mm, 810 mm, 1291.568 mm]], [[-60 mm, 840 mm, 1286.735 mm], [-30 mm, 840 mm, 1286.978 mm], [0, 840 mm, 1287.059 mm], [30 mm, 840 mm, 1286.978 mm], [60 mm, 840 mm, 1286.735 mm]], [[-60 mm, 870 mm, 1281.681 mm], [-30 mm, 870 mm, 1281.924 mm], [0, 870 mm, 1282.005 mm], [30 mm, 870 mm, 1281.924 mm], [60 mm, 870 mm, 1281.681 mm]], [[-60 mm, 900 mm, 1276.422 mm], [-30 mm, 900 mm, 1276.665 mm], [0, 900 mm, 1276.746 mm], [30 mm, 900 mm, 1276.665 mm], [60 mm, 900 mm, 1276.422 mm]], [[-60 mm, 930 mm, 1270.972 mm], [-30 mm, 930 mm, 1271.215 mm], [0, 930 mm, 1271.296 mm], [30 mm, 930 mm, 1271.215 mm], [60 mm, 930 mm, 1270.972 mm]]]
+  base_trim_cut = cut(surface: base_trim_cut_n, toward: [0, 0, -1])
+  sketch i0_s on xy(1269.977 mm) { o = spline([[0, 743.3 mm], [12.4 mm, 774.8 mm], [20 mm, 820.3 mm], [14 mm, 862.3 mm], [0, 883.3 mm], [-14 mm, 862.3 mm], [-20 mm, 820.3 mm], [-12.4 mm, 774.8 mm]]) }
+  sketch i1_s on xy(1293.977 mm) { o = spline([[0, 750.89 mm], [11.381 mm, 780.305 mm], [18.357 mm, 822.793 mm], [12.85 mm, 862.013 mm], [0, 881.623 mm], [-12.85 mm, 862.013 mm], [-18.357 mm, 822.793 mm], [-11.381 mm, 780.305 mm]]) }
+  sketch i2_s on xy(1307.977 mm) { o = spline([[0, 777.453 mm], [7.815 mm, 799.571 mm], [12.604 mm, 831.519 mm], [8.823 mm, 861.01 mm], [0, 875.756 mm], [-8.823 mm, 861.01 mm], [-12.604 mm, 831.519 mm], [-7.815 mm, 799.571 mm]]) }
+  sketch i3_s on xy(1321.977 mm) { o = spline([[0, 804.017 mm], [4.248 mm, 818.838 mm], [6.852 mm, 840.246 mm], [4.797 mm, 860.007 mm], [0, 869.888 mm], [-4.797 mm, 860.007 mm], [-6.852 mm, 840.246 mm], [-4.248 mm, 818.838 mm]]) }
+  sketch i4_s on xy(1331.977 mm) { o = spline([[0, 822.99 mm], [1.701 mm, 832.599 mm], [2.743 mm, 846.479 mm], [1.92 mm, 859.291 mm], [0, 865.697 mm], [-1.92 mm, 859.291 mm], [-2.743 mm, 846.479 mm], [-1.701 mm, 832.599 mm]]) }
+  // Hollow: the wall is about 2.5 mm.
+  clear_gap = cut(loft: [i0_s, i1_s, i2_s, i3_s, i4_s])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

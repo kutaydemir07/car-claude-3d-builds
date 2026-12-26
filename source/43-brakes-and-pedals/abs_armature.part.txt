@@ -1,0 +1,31 @@
+partdown 3
+part "ABS motor rotor" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "Armature with commutator and eccentric"
+  mass 0.4 kg
+  param shaft_diameter = 8 mm in 6.4..10 mm "Shaft diameter"
+  param commutator_diameter = 20 mm in 16..25 mm "Commutator diameter"
+  sketch shaft_s on xy(547 mm) { o = polygon([[304 mm, -928 mm], [304 mm, -928 mm + shaft_diameter / 2], [375 mm, -928 mm + shaft_diameter / 2], [375 mm, -928 mm]], corner: [0, 0.3 mm, 0.3 mm, 0]) }
+  shaft = revolve(shaft_s, axis: x, at: -928 mm)
+  sketch s_s on yz(315 mm) { o = move(circle(r: 19.8 mm) - spin(slot(from: [11 mm, 0], to: [17 mm, 0], width: 3.6 mm) + rect(4 mm, 1.6 mm, center: [19 mm, 0]), count: 12), by: [-928 mm, 547 mm]) }
+  sheet_stack = extrude(s_s, 32 mm)
+  sketch b_s on yz(309.5 mm) { o = move(spin(slot(from: [11 mm, 0], to: [16.6 mm, 0], width: 3.2 mm), count: 12), by: [-928 mm, 547 mm]) }
+  windings = extrude(b_s, 42 mm)
+  sketch winding_head_front_s on xy(547 mm) { o = polygon([[310 mm, -924.1 mm], [310 mm, -910.4 mm], [314.9 mm, -910.4 mm], [314.9 mm, -924.1 mm]], corner: [1 mm, 1 mm, 1 mm, 1 mm]) }
+  winding_head_front = revolve(winding_head_front_s, axis: x, at: -928 mm)
+  sketch winding_head_rear_s on xy(547 mm) { o = polygon([[347.1 mm, -924.1 mm], [347.1 mm, -910.4 mm], [352 mm, -910.4 mm], [352 mm, -924.1 mm]], corner: [1 mm, 1 mm, 1 mm, 1 mm]) }
+  winding_head_rear = revolve(winding_head_rear_s, axis: x, at: -928 mm)
+  sketch commutator_s on xy(547 mm) { o = polygon([[354 mm, -924.1 mm], [354 mm, -928 mm + commutator_diameter / 2], [364 mm, -928 mm + commutator_diameter / 2], [364 mm, -924.1 mm]], corner: [0.4 mm, 0.4 mm, 0.4 mm, 0.4 mm]) }
+  commutator = revolve(commutator_s, axis: x, at: -928 mm)
+  sketch k_s on yz(365 mm) { o = move(spin(rect(3 mm, 0.6 mm, center: [10 mm, 0]), count: 12), by: [-928 mm, 547 mm]) }
+  segments = cut(k_s, depth: 12 mm)
+  camshaft = tube(along: [[374 mm, -928 mm, 548.6 mm], [382.6 mm, -928 mm, 548.6 mm]], d: 14 mm)
+  color windings "#b5632d"
+  color winding_head_front "#b5632d"
+  color winding_head_rear "#b5632d"
+  color commutator "#c98a4a"
+  tolerance bearing = size(shaft.sides.near([305 mm, -928 mm, 551 mm]), fit: "h6")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

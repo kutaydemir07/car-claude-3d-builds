@@ -1,0 +1,21 @@
+partdown 3
+part "Roof lamp LED board" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#eceae4"
+  made by "PCB etching" then solder
+  or made by "PCB etching"
+  sketch board_s on xy(9 mm) { o = rect(83.6 mm, 49.6 mm, corner: 4.8 mm) }
+  board = extrude(board_s, 1.6 mm)
+  sketch led_s on xy(9 mm) { o = repeat(rect(3.5 mm, 2.8 mm), at: grid(center: [12 mm, 0], count: [5, 3], step: [10 mm, 12 mm])) }
+  // White LEDs.
+  leds = extrude(led_s, 1.2 mm, down: true)
+  color leds "#f2d98a"
+  sketch button_s on xy(9 mm) { o = rect(7 mm, 7 mm, center: [-32 mm, 0]) }
+  // Switch pressed by the button.
+  switch = extrude(button_s, 4 mm, down: true)
+  color switch "#1c1c1e"
+  sketch socket_s on xy(10.6 mm) { o = rect(14 mm, 6 mm, center: [28 mm, 14 mm], corner: 0.6 mm) }
+  socket = extrude(socket_s, 9 mm)
+  color socket "#1c1c1e"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

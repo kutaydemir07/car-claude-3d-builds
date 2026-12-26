@@ -1,0 +1,14 @@
+partdown 3
+part "Boot latch mounting plate" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 0.25 kg
+  param sheet_thickness = 2.6 mm in 1.56..4.16 mm "Material thickness"
+  sketch panel_s on yz(-17.2 mm) { o = round(rect(97 mm, 62 mm, center: [2146.5 mm, 807 mm]), 5 mm) - rect(15 mm, 42 mm, center: [2140 mm, 829 mm]) }
+  panel = extrude(panel_s, sheet_thickness)
+  sketch flange_s on xz(-2195 mm) { o = rect(43 mm, 62 mm, center: [-36.5 mm, 807 mm], corner: 4 mm) }
+  flange_plate = extrude(flange_s, sheet_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Handbrake pawl" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by stamp then heat_treat
+  param pin_hole = 6.1 mm in 4.9..7.6 mm "Pin hole diameter"
+  sketch pawl_s on yz(9.2 mm) { o = round(circle(d: 13 mm, center: [-22 mm, 46 mm]) + slot(from: [-22 mm, 46 mm], to: [-8 mm, 43.4 mm], width: 10 mm, end_width: 6 mm) + slot(from: [-22 mm, 46 mm], to: [-25 mm, 57 mm], width: 9 mm, end_width: 7 mm), 1.5 mm) + polygon([[-9 mm, 46 mm], [-3.4 mm, 42.2 mm], [-4.6 mm, 38.7 mm], [-10 mm, 39.6 mm]]) }
+  pawl_b = extrude(pawl_s, 5 mm)
+  hole_cut = cut(along: [[5 mm, -22 mm, 46 mm], [20 mm, -22 mm, 46 mm]], d: pin_hole)
+  sketch rod_hole_s on yz(20 mm) { o = slot(from: [-25.05 mm, 57.1 mm], to: [-24.86 mm, 56.5 mm], width: 3.3 mm) }
+  rod_hole = cut(rod_hole_s, depth: 15 mm)
+  tolerance pin_fit = size(hole_cut.walls.near([11 mm, -22 mm, 49.05 mm]), fit: "H9")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame axis_b = place(origin: [0, -22 mm, 46 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

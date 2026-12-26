@@ -1,0 +1,14 @@
+partdown 3
+part "Solenoid cap" {
+  material "PA66-GF30" (density: 1370 kg/m3)
+  color "#3b2a22"
+  made by injection_mold
+  or made by print, material "PA12"
+  param outer_diameter = 42 mm in 37..47 mm "Outer diameter"
+  // Bakelite cap, two main contacts and a trigger terminal.
+  sketch cover_s on yz(146 mm) { o = polygon([[-1163 mm, 434 mm], [-1163 mm, 451 mm], [-1159 mm, 434 mm + outer_diameter / 2], [-1141.1 mm, 434 mm + outer_diameter / 2], [-1141.1 mm, 451.5 mm], [-1158.5 mm, 451.5 mm], [-1158.5 mm, 434 mm]], corner: [0.5 mm, 3 mm, 2 mm, 0.5 mm, 0.5 mm, 1 mm, 0.5 mm]) }
+  cover = revolve(cover_s, axis: x, at: 434 mm)
+  sketch end_holes_s on xz(1164 mm) { o = circle(d: 8 mm, center: [137 mm, 438 mm]) + circle(d: 8 mm, center: [155 mm, 438 mm]) + circle(d: 4 mm, center: [146 mm, 423 mm]) }
+  end_holes = cut(end_holes_s, depth: 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

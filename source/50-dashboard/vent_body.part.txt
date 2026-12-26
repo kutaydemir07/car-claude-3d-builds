@@ -1,0 +1,36 @@
+partdown 3
+part "Vent housing" {
+  material "ABS"
+  color "#1c1c1e"
+  made by injection_mold
+  or made by print, material "ABS"
+  param shaft_d = 2 mm in 1.6..3 mm "Vane shaft diameter"
+  param horizontal_middle = 5.4 mm in 5..5.6 mm "Horizontal vane spacing"
+  param vertical_middle = 15 mm in 12..20 mm "Vertical vane spacing"
+  // The Z axis faces the cabin.
+  sketch frame_piece_s on xy { o = rect(103 mm, 43 mm, corner: 6 mm) - rect(90 mm, 30 mm, corner: 3 mm) }
+  frame_piece = extrude(frame_piece_s, 5 mm)
+  front_edge = chamfer(edges(frame_piece.end), 1 mm)
+  sketch body_s on xy { o = rect(96 mm, 36 mm, corner: 4 mm) - rect(90 mm, 30 mm, corner: 3 mm) }
+  // Body of the air duct.
+  body = extrude(body_s, 36 mm, down: true)
+  sketch horizontal_shaft_s on yz { o = repeat(circle(d: shaft_d + 0.2 mm), at: row(from: [-2 * horizontal_middle, -6 mm], to: [2 * horizontal_middle, -6 mm], count: 5)) }
+  // Shaft holes of the horizontal vanes.
+  horizontal_shaft = cut(horizontal_shaft_s)
+  sketch vertical_shaft_s on xz { o = repeat(circle(d: shaft_d + 0.2 mm), at: row(from: [-2 * vertical_middle, -22 mm], to: [2 * vertical_middle, -22 mm], count: 5)) }
+  // Shaft holes of the vertical vanes.
+  vertical_shaft = cut(vertical_shaft_s)
+  tolerance bearing_1 = size(horizontal_shaft.walls, fit: "D11")
+  tolerance bearing_2 = size(vertical_shaft.walls, fit: "D11")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame horizontal_1 = place(origin: [0, -2 * horizontal_middle, -6 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame horizontal_2 = place(origin: [0, -1 * horizontal_middle, -6 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame horizontal_3 = place(origin: [0, 0 * horizontal_middle, -6 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame horizontal_4 = place(origin: [0, 1 * horizontal_middle, -6 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame horizontal_5 = place(origin: [0, 2 * horizontal_middle, -6 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame vertical_1 = place(origin: [-2 * vertical_middle, 0, -22 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame vertical_2 = place(origin: [-1 * vertical_middle, 0, -22 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame vertical_3 = place(origin: [0 * vertical_middle, 0, -22 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame vertical_4 = place(origin: [1 * vertical_middle, 0, -22 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame vertical_5 = place(origin: [2 * vertical_middle, 0, -22 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

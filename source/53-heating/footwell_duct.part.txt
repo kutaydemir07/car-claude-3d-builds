@@ -1,0 +1,19 @@
+partdown 3
+part "Footwell duct" {
+  material "Polypropylene" (density: 1040 kg/m3)
+  color "#2a2c2f"
+  made by "blow molding" then cut
+  or made by print, material "ABS"
+  // Elbow from the side of the box down to the feet.
+  sketch profile on yz(128 mm) { o = rect(43 mm, 39 mm, center: [-560 mm, 552 mm], corner: 5.5 mm) }
+  elbow = sweep(profile, along: [[128 mm, -560 mm, 552 mm], [175 mm, -560 mm, 552 mm], [175 mm, -560 mm, 455 mm]], bend: 22 mm)
+  sketch hub_s on xz(537 mm) { o = circle(d: 11 mm, center: [146 mm, 552 mm]) }
+  // Front bearing of the flap shaft.
+  hub = extrude(hub_s, 4 mm)
+  sketch inner_profile on yz(127 mm) { o = rect(39 mm, 35 mm, center: [-560 mm, 552 mm], corner: 3.5 mm) }
+  inner_part = cut(inner_profile, along: [[127 mm, -560 mm, 552 mm], [175 mm, -560 mm, 552 mm], [175 mm, -560 mm, 454 mm]], bend: 22 mm)
+  shaft = cut(along: [[146 mm, -590 mm, 552 mm], [146 mm, -530 mm, 552 mm]], d: 5.2 mm)
+  tolerance shaft_bearing = size(shaft.walls, fit: "D10")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame flap = place(origin: [146 mm, -560 mm, 552 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

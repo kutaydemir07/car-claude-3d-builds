@@ -1,0 +1,36 @@
+partdown 3
+part "Glovebox" {
+  material "ABS"
+  color "#26282b"
+  made by injection_mold
+  or made by print, material "ABS"
+  param hinge_y = -347 mm in -350..-344 mm "Hinge axis, lengthwise"
+  param hinge_z = 665 mm in 662..668 mm "Hinge axis, height"
+  param shaft_d = 4 mm in 3..5 mm "Hinge shaft diameter"
+  param wall_body = 2.5 mm in 2..3.5 mm "Shell wall thickness"
+  sketch mouth_s on xz(344 mm) { o = rect(386 mm, 76 mm, center: [-340 mm, 715 mm], corner: 10 mm) }
+  sketch bottom_s on xz(520 mm) { o = rect(360 mm, 60 mm, center: [-340 mm, 717 mm], corner: 10 mm) }
+  // Box closed on five sides; it narrows to the bottom so that it leaves the mould.
+  eye = loft([mouth_s, bottom_s])
+  sketch inner_mouth_s on xz(343 mm) { o = rect(386 mm - 2 * wall_body, 76 mm - 2 * wall_body, center: [-340 mm, 715 mm], corner: 7.5 mm) }
+  sketch inner_bottom_s on xz(520 mm - wall_body) { o = rect(360 mm - 2 * wall_body, 60 mm - 2 * wall_body, center: [-340 mm, 717 mm], corner: 7.5 mm) }
+  inner_part = cut(loft: [inner_mouth_s, inner_bottom_s])
+  let bearing = formula(is: circle(d: 9 mm, center: [hinge_y, hinge_z]) + polygon([[hinge_y - 4.5 mm, hinge_z], [hinge_y + 4.5 mm, hinge_z], [hinge_y + 2 mm, 679 mm], [hinge_y - 10 mm, 679 mm]]))
+  sketch hinge_s on yz(-520 mm) { o = bearing() }
+  // Hinge bearings of the flap.
+  hinge_1 = extrude(hinge_s, 40 mm)
+  sketch hinge2_s on yz(-200 mm) { o = bearing() }
+  hinge_2 = extrude(hinge2_s, 40 mm)
+  sketch hinge_shaft_s on yz { o = circle(d: shaft_d, center: [hinge_y, hinge_z]) }
+  hinge_shaft = cut(hinge_shaft_s)
+  sketch wire_s on xy(760 mm) { o = repeat(circle(d: 2.6 mm), at: [[-352 mm, -347 mm], [-328 mm, -347 mm]]) }
+  // Holes for the striker.
+  wire = cut(wire_s, depth: 12 mm)
+  // The damper's pin in the box.
+  pin = tube(along: [[-160 mm, -470 mm, 690 mm], [-139 mm, -470 mm, 690 mm]], d: 4 mm)
+  tolerance shaft_bearing = size(hinge_shaft.walls, fit: "H9")
+  tolerance pin_fit = size(pin.sides, fit: "h11")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame hinge = place(origin: [-340 mm, hinge_y, hinge_z], z: [-1, 0, 0], x: [0, 0, 1])
+  frame damper = place(origin: [-141 mm, -470 mm, 690 mm], z: [-1, 0, 0], x: [0, 0, 1])
+}

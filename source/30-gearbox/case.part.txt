@@ -1,0 +1,84 @@
+partdown 3
+part "Gearbox case" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bc"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param sheet_thickness = 6 mm in 4.5..8 mm "Wall thickness"
+  param flange_width = 20 mm in 16..24 mm "Front flange width"
+  param outlet_bearing_d = 72 mm in 62..80 mm "Output bearing bore"
+  param middle_bearing_d = 52 mm in 47..62 mm "Layshaft rear bearing bore"
+  use data = part("layshaft.part")
+  let shell_body = formula(e, is: offset(slot(from: [0, 350 mm], to: [0, (350 mm - data.halfshaft_between)], width: 140 mm, end_width: 132 mm) + rect(84 mm, 44 mm, center: [0, 414 mm], corner: 10 mm), e))
+  // Cast case round the gears.
+  sketch body_s on xz(544 mm) { o = shell_body(0 mm) }
+  body = extrude(body_s, 305.5 mm)
+  // Flanges that take the clutch housing and the rear cover.
+  sketch front_flange_s on xz(839 mm) { o = shell_body(flange_width) }
+  front_flange = extrude(front_flange_s, 10.5 mm)
+  sketch rear_flange_s on xz(544 mm) { o = shell_body(19 mm) }
+  rear_flange = extrude(rear_flange_s, 13 mm)
+  // Ribs that stiffen the case.
+  sketch rib_0_s on xz(809.5 mm) { o = shell_body(5 mm) }
+  rib_0 = extrude(rib_0_s, 5 mm)
+  sketch rib_1_s on xz(765.5 mm) { o = shell_body(5 mm) }
+  rib_1 = extrude(rib_1_s, 5 mm)
+  sketch rib_2_s on xz(721.5 mm) { o = shell_body(5 mm) }
+  rib_2 = extrude(rib_2_s, 5 mm)
+  sketch rib_3_s on xz(677.5 mm) { o = shell_body(5 mm) }
+  rib_3 = extrude(rib_3_s, 5 mm)
+  sketch rib_4_s on xz(633.5 mm) { o = shell_body(5 mm) }
+  rib_4 = extrude(rib_4_s, 5 mm)
+  sketch rib_5_s on xz(589.5 mm) { o = shell_body(5 mm) }
+  rib_5 = extrude(rib_5_s, 5 mm)
+  // Bosses of the oil drain and filler plugs.
+  sketch plug_lower_s on xy(203 mm) { o = circle(r: 15 mm, center: [0, -702 mm]) }
+  plug_lower = extrude(plug_lower_s, 20 mm)
+  sketch plug_side_s on yz(76 mm) { o = circle(r: 15 mm, center: [-702 mm, 300 mm]) }
+  plug_side = extrude(plug_side_s, 20 mm, down: true)
+  // Boss of the reverse light switch.
+  sketch switch_s on yz(-78 mm) { o = circle(r: 14 mm, center: [-614 mm, 350 mm]) }
+  switch = extrude(switch_s, 16 mm)
+  corner_part = fillet(edges(body.sides, front_flange.back + rear_flange.front, concave), 2.4 mm)
+  // Space in which the gears turn.
+  sketch gap_s on xz(851 mm) { o = shell_body(-sheet_thickness) }
+  clear_gap = cut(gap_s, depth: 291 mm)
+  // Boss that carries the shaft of the reverse gear.
+  sketch pin_hub_s on xz(610 mm) { o = slot(from: [data.idler_dx, (350 mm + data.idler_dz)], to: [67 mm, (350 mm + data.idler_dz)], width: 30 mm) }
+  pin_hub = extrude(pin_hub_s, 22 mm)
+  sketch pin_seat_s on xz(633 mm) { o = circle(d: 16 mm, center: [data.idler_dx, (350 mm + data.idler_dz)]) }
+  pin_seat = cut(pin_seat_s, depth: 24 mm)
+  // Rear bearing bores of the output shaft and the layshaft.
+  sketch outlet_seat_s on xz(561 mm) { o = circle(d: outlet_bearing_d, center: [0, 350 mm]) }
+  outlet_seat = cut(outlet_seat_s, depth: 18 mm)
+  sketch middle_seat_s on xz(561 mm) { o = circle(d: middle_bearing_d, center: [0, (350 mm - data.halfshaft_between)]) }
+  middle_seat = cut(middle_seat_s, depth: 18 mm)
+  sketch rod_seat_s on xz(561 mm) { o = repeat(circle(d: 12.1 mm), at: [[-19 mm, 415 mm], [0, 415 mm], [19 mm, 415 mm]]) }
+  rod_seat = cut(rod_seat_s, depth: 18 mm)
+  // Wells for the balls that hold the shift rails in place.
+  sketch well_s on xy(457 mm) { o = repeat(circle(d: 6.7 mm), at: [[-19 mm, -550.5 mm], [0, -550.5 mm], [19 mm, -550.5 mm]]) }
+  well = cut(well_s, depth: 37 mm)
+  sketch well_outer_s on xy(457 mm) { o = repeat(circle(d: 8 mm), at: [[-19 mm, -550.5 mm], [0, -550.5 mm], [19 mm, -550.5 mm]]) }
+  well_outer = cut(well_outer_s, depth: 12 mm)
+  front_hole = hole(front_flange.back, at: [[81 mm, -839 mm, 352 mm], [-81 mm, -839 mm, 352 mm], [77 mm, -839 mm, 274 mm], [-77 mm, -839 mm, 274 mm], [47.4 mm, -839 mm, 214.3 mm], [-47.4 mm, -839 mm, 214.3 mm], [54 mm, -839 mm, 420 mm], [-54 mm, -839 mm, 420 mm]], d: 8.5 mm)
+  rear_hole = hole(rear_flange.back, at: [[81 mm, -544 mm, 352 mm], [-81 mm, -544 mm, 352 mm], [77 mm, -544 mm, 274 mm], [-77 mm, -544 mm, 274 mm], [47.4 mm, -544 mm, 214.3 mm], [-47.4 mm, -544 mm, 214.3 mm], [54 mm, -544 mm, 420 mm], [-54 mm, -544 mm, 420 mm]], thread: "M8", depth: 11 mm)
+  lower_hole = hole(plug_lower.bottom, at: [[0, -702 mm, 203 mm]], thread: "M18x1.5", depth: 22 mm)
+  side_hole = hole(plug_side.right.near([76 mm, -702 mm, 300 mm]), at: [[76 mm, -702 mm, 300 mm]], thread: "M18x1.5", depth: 22 mm)
+  frame front_bolt = axis(front_hole, at: front_flange.back)
+  switch_hole = hole(switch.left, at: [[-78 mm, -614 mm, 350 mm]], d: 14 mm, depth: 18 mm)
+  frame switch_place = axis(switch_hole, at: switch.left)
+  frame drain = axis(lower_hole, at: plug_lower.bottom)
+  frame filling = axis(side_hole, at: plug_side.right.near([76 mm, -702 mm, 300 mm]))
+  frame outlet_bearing = place(origin: [0, -561 mm, 350 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame middle_bearing = place(origin: [0, -560 mm, (350 mm - data.halfshaft_between)], z: [0, 1, 0], x: [1, 0, 0])
+  frame return = place(origin: [data.idler_dx, 0, (350 mm + data.idler_dz)], z: [0, 1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // Fit and position tolerances.
+  datum A = face(front_flange.start)
+  tolerance outlet_bearing_seat = size(outlet_seat.walls, fit: "K7")
+  tolerance middle_bearing_seat = size(middle_seat.walls, fit: "K7")
+  tolerance rod_bearings = size(rod_seat.walls, fit: "F8")
+  tolerance idler_shaft_seat = size(pin_seat.walls, fit: "P7")
+  tolerance outlet_axis = position(outlet_seat.walls, within: 0.03 mm, from: [A])
+  tolerance middle_axis = position(middle_seat.walls, within: 0.03 mm, from: [A])
+}

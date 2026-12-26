@@ -1,0 +1,14 @@
+partdown 3
+part "Rear damper tower" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 1.8 kg
+  param hole_1 = 9 mm in 8.1..10.35 mm "Hole diameter"
+  sketch tower_s on xz(-1210 mm) { o = polygon([[630 mm, 655 mm], [632.6 mm, 655 mm], [632.6 mm, 738.8 mm], [630 mm, 738.8 mm], [630 mm, 725 mm], [602 mm, 725 mm], [602 mm, 722 mm], [630 mm, 722 mm]]) }
+  tower = revolve(tower_s, axis: y, at: 570 mm)
+  sketch hole_s on xy(730 mm) { o = circle(d: hole_1, center: [602.909 mm, 1229 mm]) + circle(d: hole_1, center: [537.091 mm, 1229 mm]) + circle(d: hole_1, center: [570 mm, 1172 mm]) }
+  hole_cut = cut(hole_s, depth: 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+assembly "Belt buckle" {
+  use sheet = part("buckle_frame.part")
+  use body = part("buckle_shell.part")
+  use pawl_b = part("buckle_latch.part")
+  use button = part("buckle_button.part")
+  use button_spring_1 = part("buckle_spring.part", length: 22 mm)
+  use button_spring_2 = part("buckle_spring.part", length: 22 mm)
+  use pusher = part("buckle_ejector.part")
+  use pusher_spring = part("buckle_spring.part", length: 11 mm)
+  joint hold_body = fixed(sheet.seat, body.seat, same_way: true)
+  joint pawl_turns = revolute(sheet.pawl_b, pawl_b.seat, same_way: true, limit: 0..10 deg)
+  joint button_pressed = prismatic(sheet.seat, button.seat, same_way: true, limit: -4..0 mm)
+  joint hold_y1 = fixed(button.spring_1, button_spring_1.seat, same_way: true)
+  joint hold_y2 = fixed(button.spring_2, button_spring_2.seat, same_way: true)
+  joint hold_pusher = fixed(sheet.seat, pusher.seat, same_way: true)
+  joint hold_iy = fixed(pusher.spring, pusher_spring.seat, same_way: true)
+  // The button's springs stand at their free length here; their shortening when pressed cannot be shown.
+  check no_collisions(sweep: [pawl_turns])
+}

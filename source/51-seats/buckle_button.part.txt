@@ -1,0 +1,14 @@
+partdown 3
+part "Buckle button" {
+  material "ABS"
+  color "#c4322b"
+  made by injection_mold
+  or made by print, material "PETG"
+  // Slides down when pressed and opens the pawl.
+  sketch button_s on xy(24.5 mm) { o = rect(5.2 mm, 28 mm, center: [3.6 mm, 0], corner: 1.2 mm) }
+  button = extrude(button_s, 17 mm)
+  edge_part = fillet(edges(button.end, button.sides), 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame spring_1 = place(origin: [2 mm, 11 mm, 24.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame spring_2 = place(origin: [2 mm, -11 mm, 24.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

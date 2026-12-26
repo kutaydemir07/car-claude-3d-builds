@@ -1,0 +1,24 @@
+partdown 3
+part "A-pillar lower body" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 4.4 kg
+  param length_pillar = 556 mm in 472.6..639.4 mm "Pillar length"
+  param length_hinge_reinforcement = 6.8 mm in 5.78..7.82 mm "Hinge reinforcement length"
+  param hole_1 = 8.8 mm in 7.92..10.12 mm "Hole diameter"
+  param hole_2 = 27 mm in 24.3..31.05 mm "Hole diameter 2"
+  param hole_3 = 6.6 mm in 5.94..7.59 mm "Hole diameter 3"
+  sketch pillar_s on xy(286.2 mm) { o = polygon([[700 mm, -611.8 mm], [785.8 mm, -611.8 mm], [785.8 mm, -546 mm], [700 mm, -546 mm]], corner: 8 mm) - offset(polygon([[700 mm, -611.8 mm], [785.8 mm, -611.8 mm], [785.8 mm, -546 mm], [700 mm, -546 mm]], corner: 8 mm), -2.5 mm) }
+  pillar = extrude(pillar_s, length_pillar)
+  sketch hinge_reinforcement_s on yz(779 mm) { o = rect(19 mm, 84 mm, center: [-558.5 mm, 440 mm], corner: 3 mm) + rect(19 mm, 84 mm, center: [-558.5 mm, 690 mm], corner: 3 mm) }
+  hinge_reinforcement = extrude(hinge_reinforcement_s, length_hinge_reinforcement)
+  sketch dashboard_beam_s on yz(706 mm) { o = circle(d: hole_1, center: [-561 mm, 679 mm]) + circle(d: hole_1, center: [-561 mm, 601 mm]) }
+  dashboard_beam = cut(dashboard_beam_s, depth: 11 mm)
+  sketch cable_bellows_s on xz(552 mm) { o = circle(d: hole_2, center: [736 mm, 522 mm]) }
+  cable_bellows = cut(cable_bellows_s, depth: 12 mm)
+  sketch control_bracket_s on yz(706 mm) { o = circle(d: hole_3, center: [-590 mm, 345 mm]) + circle(d: hole_3, center: [-590 mm, 425 mm]) + circle(d: hole_3, center: [-566 mm, 385 mm]) }
+  control_bracket = cut(control_bracket_s, depth: 11 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

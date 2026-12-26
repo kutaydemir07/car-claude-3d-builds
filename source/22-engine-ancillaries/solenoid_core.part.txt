@@ -1,0 +1,11 @@
+partdown 3
+part "Solenoid fixed core" {
+  material "1018 steel"
+  color "#a3a8ad"
+  made by machine
+  or made by turn, material "304 stainless"
+  param outer_diameter = 39.6 mm in 34.8..44.4 mm "Outer diameter"
+  sketch hub_s on yz(146 mm) { o = polygon([[-1140.8 mm, 436.7 mm], [-1140.8 mm, 434 mm + outer_diameter / 2], [-1134 mm, 434 mm + outer_diameter / 2], [-1134 mm, 443.3 mm], [-1096 mm, 443.3 mm], [-1096 mm, 436.7 mm]]) }
+  hub = revolve(hub_s, axis: x, at: 434 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

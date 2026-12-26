@@ -1,0 +1,19 @@
+partdown 3
+part "Battery tray" {
+  material "ABS"
+  color "#2a2c2f"
+  made by injection_mold
+  or made by print, material "ABS"
+  mass 0.5 kg
+  param part_thickness = 3.9 mm in 3.12..4.88 mm "Thickness"
+  param hole_diameter = 6.4 mm in 5.12..8 mm "Hole diameter"
+  sketch base_s on xy(462.1 mm) { o = rect(191 mm, 258 mm, center: [-537.5 mm, 1921 mm], corner: 8 mm) }
+  base = extrude(base_s, part_thickness)
+  sketch edge_s on xy(462.1 mm) { o = rect(191 mm, 258 mm, center: [-537.5 mm, 1921 mm], corner: 8 mm) - rect(179 mm, 246 mm, center: [-537.5 mm, 1921 mm], corner: 5 mm) }
+  edge_part = extrude(edge_s, 19.9 mm)
+  sketch lugs_s on xy(462.1 mm) { o = rect(25 mm, 32 mm, center: [-642.5 mm, 1921 mm], corner: 5 mm) + rect(25 mm, 32 mm, center: [-432.5 mm, 1921 mm], corner: 5 mm) }
+  lugs = extrude(lugs_s, 7.9 mm)
+  sketch hole_s on xy(475 mm) { o = circle(d: hole_diameter, center: [-644 mm, 1921 mm]) + circle(d: hole_diameter, center: [-431 mm, 1921 mm]) }
+  hole_cut = cut(hole_s, depth: 15 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

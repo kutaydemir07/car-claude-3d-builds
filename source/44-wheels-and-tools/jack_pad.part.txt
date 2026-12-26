@@ -1,0 +1,14 @@
+partdown 3
+part "Jack head rubber" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#26282a"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param part_thickness = 9 mm in 6..12 mm "Rubber thickness"
+  sketch l_s on xy(19.05 mm) { o = rect(60 mm, 42 mm, corner: 4 mm) }
+  rubber = extrude(l_s, part_thickness)
+  // Slot that takes the seam of the sill.
+  sketch y_s on xz(30 mm) { o = polygon([[-3 mm, 23 mm], [3 mm, 23 mm], [6 mm, 20 mm + part_thickness], [-6 mm, 20 mm + part_thickness]]) }
+  slit = cut(y_s)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

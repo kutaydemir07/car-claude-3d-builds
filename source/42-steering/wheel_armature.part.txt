@@ -1,0 +1,37 @@
+partdown 3
+part "Steering wheel armature" {
+  material "AM60 magnesium" (density: 1790 kg/m3)
+  color "#a7abb0"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param hoop_r = 168 mm in 160..176 mm "Rim ring radius"
+  param wire_d = 11 mm in 9..12 mm "Rim ring thickness"
+  sketch g_s on xy(-57 mm) { o = circle(r: 21 mm) }
+  hub = extrude(g_s, 15 mm)
+  sketch t_s on xy(-42.5 mm) { o = circle(r: 47 mm) }
+  plate = extrude(t_s, 4.5 mm)
+  sketch c_s on xz { o = circle(d: wire_d, center: [hoop_r, 0]) }
+  hoop = revolve(c_s, axis: y)
+  // Double spokes in three directions.
+  arm_00 = tube(along: [[44 mm, -17 mm, -40 mm], [74 mm, -17 mm, -13 mm], [164 mm, -13.6 mm, -4 mm]], d: 9.6 mm, bend: 26 mm)
+  arm_01 = tube(along: [[44 mm, 1 mm, -40 mm], [74 mm, 1 mm, -13 mm], [164 mm, 0.8 mm, -4 mm]], d: 9.6 mm, bend: 26 mm)
+  arm_10 = tube(along: [[-44 mm, -17 mm, -40 mm], [-74 mm, -17 mm, -13 mm], [-164 mm, -13.6 mm, -4 mm]], d: 9.6 mm, bend: 26 mm)
+  arm_11 = tube(along: [[-44 mm, 1 mm, -40 mm], [-74 mm, 1 mm, -13 mm], [-164 mm, 0.8 mm, -4 mm]], d: 9.6 mm, bend: 26 mm)
+  arm_20 = tube(along: [[-9 mm, -44 mm, -40 mm], [-9 mm, -74 mm, -13 mm], [-6.3 mm, -166 mm, -4 mm]], d: 9.6 mm, bend: 26 mm)
+  arm_21 = tube(along: [[9 mm, -44 mm, -40 mm], [9 mm, -74 mm, -13 mm], [6.3 mm, -166 mm, -4 mm]], d: 9.6 mm, bend: 26 mm)
+  // Cast blocks that join the spokes to the plate.
+  sketch block_s on xy(-45 mm) { o = repeat(rect(10.5 mm, 31 mm, corner: 2.5 mm), at: [[44.8 mm, -8 mm], [-44.8 mm, -8 mm]]) + rect(32 mm, 10.5 mm, center: [0, -44.8 mm], corner: 2.5 mm) }
+  block = extrude(block_s, 10 mm)
+  sketch m_s on xy(-37 mm) { o = circle(r: 7.95 mm) + spin(rect(1.05 mm, 1.1 mm, center: [8 mm, 0]), count: 24) }
+  shaft = cut(m_s, depth: 21 mm)
+  sketch n_s on xy(-37 mm) { o = circle(r: 15.6 mm) }
+  nut_place = cut(n_s, depth: 5 mm)
+  // Tabs of the clock spring and bolts of the airbag.
+  sketch claw_place_s on xy(-53.5 mm) { o = rect(5.4 mm, 6 mm, center: [16.6 mm, 0]) + rect(5.4 mm, 6 mm, center: [-16.6 mm, 0]) }
+  claw_place = cut(claw_place_s, depth: 4.5 mm)
+  sketch bolt_place_s on xy(-37 mm) { o = spin(circle(d: 7 mm, center: [0, 38 mm]), count: 3) }
+  bolt_place = cut(bolt_place_s, depth: 7 mm)
+  frame bolt = spin(place(origin: [0, 38 mm, -42.5 mm], z: [0, 0, -1], x: [1, 0, 0]), count: 3, about: z)
+  frame spring = spin(place(origin: [0, 38 mm, -38 mm], z: [0, 0, 1], x: [1, 0, 0]), count: 3, about: z)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

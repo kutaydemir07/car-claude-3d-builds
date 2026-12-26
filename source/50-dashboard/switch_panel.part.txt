@@ -1,0 +1,17 @@
+partdown 3
+part "Switch panel" {
+  material "ABS"
+  color "#33363a"
+  made by injection_mold
+  or made by print, material "ABS"
+  sketch panel_s on xy(540 mm) { o = rect(140 mm, 106 mm, center: [0, -208 mm], corner: 9 mm) - repeat(rect(37 mm, 23 mm, corner: 2 mm), at: [[-34 mm, -246 mm], [8 mm, -246 mm], [-34 mm, -218 mm], [8 mm, -218 mm]]) - circle(d: 22 mm, center: [52 mm, -232 mm]) - rect(43 mm, 19 mm, center: [0, -176 mm], corner: 2 mm) }
+  // Panel on top of the console.
+  panel = extrude(panel_s, 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame button_1 = place(origin: [-34 mm, -246 mm, 543 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame button_2 = place(origin: [8 mm, -246 mm, 543 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame button_3 = place(origin: [-34 mm, -218 mm, 543 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame button_4 = place(origin: [8 mm, -218 mm, 543 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame power_socket = place(origin: [52 mm, -232 mm, 543 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame usb = place(origin: [0, -176 mm, 543 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

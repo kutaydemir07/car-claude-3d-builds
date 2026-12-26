@@ -1,0 +1,17 @@
+partdown 3
+part "Servo valve body" {
+  material "ABS"
+  color "#d9d2b8"
+  made by injection_mold
+  or made by print, material "ABS"
+  mass 0.12 kg
+  param body_diameter = 30 mm in 24..37.5 mm "Valve body diameter"
+  param piston_seat = 18.8 mm in 15..23.5 mm "Valve plunger bore diameter"
+  sketch body_s on xy(735 mm) { o = polygon([[330 mm + piston_seat / 2, -645 mm], [330 mm + body_diameter / 2, -645 mm], [330 mm + body_diameter / 2, -704 mm], [351 mm, -704 mm], [351 mm, -714 mm], [339.6 mm, -714 mm], [339.6 mm, -709 mm], [335 mm, -709 mm], [335 mm, -684 mm], [330 mm + piston_seat / 2, -684 mm]], corner: [0.5 mm, 0.5 mm, 0.3 mm, 1.5 mm, 1.5 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm, 0.3 mm]) }
+  body = revolve(body_s, axis: y, at: 330 mm)
+  sketch air_channels_s on yz(338 mm) { o = rect(27 mm, 2.2 mm, center: [-696.5 mm, 726.9 mm]) + rect(27 mm, 2.2 mm, center: [-696.5 mm, 743.1 mm]) }
+  air_channels = cut(air_channels_s, depth: 16 mm)
+  tolerance piston_bearing = size(body.sides.near([330 mm, -665 mm, 744.4 mm]), fit: "H8")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame axis_b = place(origin: [330 mm, -650 mm, 735 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Reservoir rod" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#c2c5c9"
+  made by turn then heat_treat
+  or made by forge then machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  param y0 = 1823 mm in 1800..1920 mm "Position"
+  sketch shaft_s on xy(302 mm) { o = circle(d: 5 mm, center: [326 mm, y0]) }
+  shaft = extrude(shaft_s, 133.5 mm)
+  sketch circlip_s on xy(426.8 mm) { o = circle(d: 8 mm, center: [326 mm, y0]) }
+  circlip = extrude(circlip_s, 1.8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // Fit and position tolerances.
+  tolerance rod_diameter = size(shaft.sides, fit: "f9")
+}

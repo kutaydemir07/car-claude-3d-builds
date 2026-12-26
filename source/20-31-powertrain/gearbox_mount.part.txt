@@ -1,0 +1,28 @@
+partdown 3
+part "Gearbox mount" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#26282a"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param block_width = 46 mm in 40..52 mm "Rubber width"
+  param plate = 6 mm in 4..7 mm "Plate thickness"
+  sketch block_s on xy(238 mm) { o = rect(block_width, 50 mm, center: [0, -445 mm], corner: 8 mm) }
+  // Rubber block that takes the vibration.
+  block = extrude(block_s, 44 mm)
+  sketch upper_s on xy(282 mm) { o = rect(96 mm, 60 mm, center: [0, -445 mm], corner: 8 mm) }
+  // Sheet plates fastened to gearbox and crossmember.
+  upper = extrude(upper_s, plate)
+  sketch lower_s on xy(232 mm) { o = rect(120 mm, 56 mm, center: [0, -445 mm], corner: 8 mm) }
+  lower = extrude(lower_s, plate)
+  hole_cut = hole(upper.bottom, at: [[34 mm, -445 mm, 282 mm], [-34 mm, -445 mm, 282 mm]], d: 10.5 mm)
+  lower_hole = hole(lower.top, at: [[50 mm, -445 mm, 238 mm], [-50 mm, -445 mm, 238 mm]], d: 10.5 mm)
+  color upper.top "#7d8187"
+  color upper.sides "#7d8187"
+  color upper.bottom "#7d8187"
+  color lower.top "#7d8187"
+  color lower.sides "#7d8187"
+  color lower.bottom "#7d8187"
+  frame upper_bolt = axis(hole_cut, at: upper.bottom)
+  frame lower_bolt = axis(lower_hole, at: lower.top)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

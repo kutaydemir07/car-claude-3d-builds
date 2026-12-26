@@ -1,0 +1,12 @@
+partdown 3
+part "Battery separator folded" {
+  material "ABS"
+  color "#dfe3e6"
+  bought
+  designation "Folded separator strip"
+  mass 0.05 kg
+  param depth = 119.8 mm in 95.84..149.75 mm "Depth"
+  sketch separator_s on xy(474.2 mm) { o = rect(160.4 mm, 0.6 mm, center: [-537.5 mm, 1807.35 mm]) + rect(0.7 mm, 3.125 mm, center: [-457.65 mm, 1808.613 mm]) + rect(160.4 mm, 0.6 mm, center: [-537.5 mm, 1809.875 mm]) + rect(0.7 mm, 3.125 mm, center: [-617.35 mm, 1811.137 mm]) + rect(160.4 mm, 0.6 mm, center: [-537.5 mm, 1812.4 mm]) + rect(0.7 mm, 3.125 mm, center: [-457.65 mm, 1813.663 mm]) + rect(160.4 mm, 0.6 mm, center: [-537.5 mm, 1814.925 mm]) + rect(0.7 mm, 3.125 mm, center: [-617.35 mm, 1816.188 mm]) + rect(160.4 mm, 0.6 mm, center: [-537.5 mm, 1817.45 mm]) + rect(0.7 mm, 3.125 mm, center: [-457.65 mm, 1818.712 mm]) + rect(160.4 mm, 0.6 mm, center: [-537.5 mm, 1819.975 mm]) + rect(0.7 mm, 3.125 mm, center: [-617.35 mm, 1821.238 mm]) + rect(160.4 mm, 0.6 mm, center: [-537.5 mm, 1822.5 mm]) + rect(0.7 mm, 3.125 mm, center: [-457.65 mm, 1823.762 mm]) + rect(160.4 mm, 0.6 mm, center: [-537.5 mm, 1825.025 mm]) + rect(0.7 mm, 3.125 mm, center: [-617.35 mm, 1826.288 mm]) + rect(160.4 mm, 0.6 mm, center: [-537.5 mm, 1827.55 mm]) + rect(0.7 mm, 3.125 mm, center: [-457.65 mm, 1828.813 mm]) + rect(160.4 mm, 0.6 mm, center: [-537.5 mm, 1830.075 mm]) + rect(0.7 mm, 3.125 mm, center: [-617.35 mm, 1831.337 mm]) + rect(160.4 mm, 0.6 mm, center: [-537.5 mm, 1832.6 mm]) + rect(0.7 mm, 3.125 mm, center: [-457.65 mm, 1833.863 mm]) + rect(160.4 mm, 0.6 mm, center: [-537.5 mm, 1835.125 mm]) }
+  separator = extrude(separator_s, depth)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

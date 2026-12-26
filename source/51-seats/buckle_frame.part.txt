@@ -1,0 +1,23 @@
+partdown 3
+part "Buckle steel body" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by stamp then bend then heat_treat
+  or made by laser then bend
+  sketch u_s on xy(-34 mm) { o = rect(2 mm, 32 mm, center: [-3 mm, 0]) + rect(8 mm, 1.6 mm, center: [0, 15.2 mm]) + rect(8 mm, 1.6 mm, center: [0, -15.2 mm]) }
+  // U sheet on which the tongue slides.
+  u = extrude(u_s, 56 mm)
+  sketch window_s on yz(-1 mm) { o = rect(16 mm, 12 mm, center: [0, 1 mm], corner: 1.5 mm) + circle(d: 6.2 mm, center: [0, -27 mm]) }
+  window = cut(window_s, depth: 4 mm)
+  sketch shelf_s on xy(0.9 mm) { o = repeat(rect(4 mm, 6 mm), at: [[2 mm, 11.9 mm], [2 mm, -11.9 mm]]) }
+  // Shelves that support the button springs.
+  shelves = extrude(shelf_s, 1.6 mm)
+  sketch lower_shelf_s on xy(-34 mm) { o = rect(6 mm, 8 mm, center: [-1 mm, 7 mm]) }
+  // Support of the ejector spring.
+  lower_shelf = extrude(lower_shelf_s, 1 mm)
+  sketch shaft_s on xz(20 mm) { o = circle(d: 3.1 mm, center: [2 mm, -9 mm]) }
+  shaft = cut(shaft_s, depth: 40 mm)
+  tolerance shaft_bearing = size(shaft.walls, fit: "D10")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pawl_b = place(origin: [2 mm, 0, -9 mm], z: [0, 1, 0], x: [0, 0, 1])
+}

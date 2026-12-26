@@ -1,0 +1,15 @@
+partdown 3
+part "Battery clamp bar" {
+  material "1018 steel"
+  color "#2f3337"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 0.3 kg
+  param depth = 20 mm in 16..25 mm "Depth"
+  param hole_diameter = 6.6 mm in 5.28..8.25 mm "Hole diameter"
+  sketch bridge_s on xz(-1931 mm) { o = round(rect(231 mm, 4 mm, center: [-537.5 mm, 647 mm]), 1.5 mm) }
+  bridge = extrude(bridge_s, depth)
+  sketch hole_s on xy(655 mm) { o = circle(d: hole_diameter, center: [-644 mm, 1921 mm]) + circle(d: hole_diameter, center: [-431 mm, 1921 mm]) }
+  hole_cut = cut(hole_s, depth: 15 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

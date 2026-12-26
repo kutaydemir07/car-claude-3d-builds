@@ -1,0 +1,15 @@
+partdown 3
+part "Expansion tank cap" {
+  material "PA12"
+  color "#1d3f73"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param diameter = 48 mm in 46.5..52 mm "Cap diameter"
+  param length = 12.6 mm in 10..16 mm "Cover length"
+  sketch cover_s on xy(603.4 mm) { o = circle(d: diameter, center: [-382 mm, -1820 mm]) - repeat(circle(d: 5 mm), at: [[-357 mm, -1820 mm], [-360.349 mm, -1807.5 mm], [-369.5 mm, -1798.349 mm], [-382 mm, -1795 mm], [-394.5 mm, -1798.349 mm], [-403.651 mm, -1807.5 mm], [-407 mm, -1820 mm], [-403.651 mm, -1832.5 mm], [-394.5 mm, -1841.651 mm], [-382 mm, -1845 mm], [-369.5 mm, -1841.651 mm], [-360.349 mm, -1832.5 mm]]) }
+  cover = extrude(cover_s, length)
+  edge_part = chamfer(edges(cover.end), 1 mm)
+  sketch skirt_s on xy(593 mm) { o = circle(d: 46 mm, center: [-382 mm, -1820 mm]) - circle(d: 40.6 mm, center: [-382 mm, -1820 mm]) }
+  skirt = extrude(skirt_s, 11 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

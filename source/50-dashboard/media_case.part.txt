@@ -1,0 +1,17 @@
+partdown 3
+part "Multimedia unit housing" {
+  material "6061-T6"
+  color "#8f959b"
+  made by cast then machine
+  or made by laser then bend
+  param wall_body = 2 mm in 1.5..3 mm "Shell wall thickness"
+  sketch body_s on xy(663 mm) { o = rect(172 mm, 88 mm, center: [0, -414 mm], corner: 3 mm) }
+  body = extrude(body_s, 38 mm)
+  inner_part = shell(open: body.top, wall: wall_body)
+  sketch lug_s on xy(690 mm) { o = rect(20 mm, 14 mm, center: [94.2 mm, -379 mm], corner: 2 mm) + rect(20 mm, 14 mm, center: [-94.2 mm, -379 mm], corner: 2 mm) }
+  // Lugs that hold on to the hangers.
+  lugs = extrude(lug_s, 3 mm)
+  sketch socket_s on xz(462 mm) { o = repeat(rect(31 mm, 19 mm, corner: 1 mm), at: [[-50 mm, 675.3 mm], [0, 675.3 mm], [50 mm, 675.3 mm]]) }
+  sockets = cut(socket_s, depth: 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Lower belt anchor" {
+  material "1018 steel"
+  color "#8f959b"
+  made by laser then bend then coat
+  or made by stamp then coat
+  sketch profile on xz(-754 mm) { o = stroke([[640 mm, 312 mm], [640 mm, 251.5 mm], [692 mm, 251.5 mm]], width: 3 mm) }
+  // L plate bolted to the floor.
+  l_sheet = extrude(profile, 53 mm)
+  bend_outer = fillet(edges(near: [638.5 mm, 728 mm, 250 mm]), 5 mm)
+  bend_inner = fillet(edges(near: [641.5 mm, 728 mm, 253 mm]), 2 mm)
+  sketch slit_s on yz(645 mm) { o = rect(47.6 mm, 12 mm, center: [728 mm, 282 mm], corner: 3 mm) }
+  // Slot for the belt.
+  slit = cut(slit_s, depth: 10 mm)
+  sketch hole_s on xy(258 mm) { o = circle(d: 10.5 mm, center: [670 mm, 728 mm]) }
+  hole_cut = cut(hole_s, depth: 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame bolt = place(origin: [670 mm, 728 mm, 253 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Bolt M8" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "M8 flange bolt, {length:mm} mm"
+  param length = 14 mm in 8..80 mm "Length"
+  sketch head_s on xy { o = ngon(6, across: 13 mm) }
+  head = extrude(head_s, 5.3 mm)
+  sketch flange_s on xy { o = circle(d: 17 mm) }
+  flange_plate = extrude(flange_s, 1.2 mm)
+  sketch body_s on xy { o = circle(d: 7.9 mm) }
+  body = extrude(body_s, length, down: true)
+  end_piece = chamfer(edges(body.end), 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

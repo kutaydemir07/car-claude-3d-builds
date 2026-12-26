@@ -1,0 +1,19 @@
+partdown 3
+part "Battery cell cap" {
+  material "ABS"
+  color "#c9a227"
+  made by injection_mold
+  or made by print, material "ABS"
+  param plug_diameter = 23 mm in 18.4..28.8 mm "Plug diameter"
+  param neck_diameter = 17.6 mm in 14.1..22 mm "Neck diameter"
+  sketch head_s on xy(641.05 mm) { o = circle(d: plug_diameter, center: [0, 0]) }
+  head = extrude(head_s, 3.45 mm)
+  sketch neck_s on xy(628 mm) { o = circle(d: neck_diameter, center: [0, 0]) - circle(d: 13 mm, center: [0, 0]) }
+  neck = extrude(neck_s, 13.1 mm)
+  sketch slit_s on xy(646 mm) { o = rect(14 mm, 2.8 mm, center: [0, 0]) }
+  slit = cut(slit_s, depth: 3 mm)
+  sketch breather_hole_s on xy(634 mm) { o = rect(20 mm, 3 mm, center: [0, 0]) }
+  breather_hole = cut(breather_hole_s, depth: 9 mm)
+  tolerance neck_fit = size(neck.sides.near([8.8 mm, 0, 635 mm]), fit: "c11")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

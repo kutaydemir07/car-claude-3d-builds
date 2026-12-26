@@ -1,0 +1,11 @@
+partdown 3
+part "Projector lens" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#f4f8fb"
+  made by injection_mold
+  mass 0.009 kg
+  sketch m_s on xz { o = path([0, 0], arc([14.2 mm, -7.4 mm], through: [8.3 mm, -2.35 mm]), line([15.6 mm, -7.4 mm]), line([15.6 mm, -9.6 mm]), line([0, -9.6 mm])) }
+  lens = revolve(m_s, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

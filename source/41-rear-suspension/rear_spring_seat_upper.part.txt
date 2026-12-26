@@ -1,0 +1,12 @@
+partdown 3
+part "Rear upper spring seat" {
+  material "1018 steel"
+  color "#2f3337"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  param outer_diameter = 109 mm in 87.2..136.25 mm "Outer diameter"
+  sketch plate_s on xz(0) { o = polygon([[6.1 mm, -18.5 mm], [17 mm, -18.5 mm], [35 mm, -19 mm], [50 mm, -19 mm], [52.5 mm, -26 mm], [outer_diameter / 2, -26 mm], [53 mm, -17 mm], [35 mm, -16.5 mm], [17 mm, -13 mm], [12 mm, -11.2 mm], [6.1 mm, -11.2 mm]], corner: [0.5 mm, 3 mm, 5 mm, 3 mm, 0.8 mm, 0.8 mm, 4 mm, 5 mm, 3 mm, 1 mm, 0.5 mm]) }
+  plate = revolve(plate_s, axis: y, at: 0)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

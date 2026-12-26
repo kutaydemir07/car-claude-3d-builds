@@ -1,0 +1,13 @@
+partdown 3
+part "Handbrake grip" {
+  material "Leather over foam" (density: 90 kg/m3)
+  color "#2a2320"
+  made by sew then "foam molding"
+  param diameter = 31 mm in 24.8..38.75 mm "Diameter"
+  stem = tube(along: [[0, -122 mm, 65.1 mm], [0, -240 mm, 75.7 mm]], d: diameter)
+  r_front = fillet(edges(stem.end, stem.sides), 5 mm)
+  r_rear = fillet(edges(stem.start, stem.sides), 4 mm)
+  hole_cut = cut(along: [[0, -110 mm, 64 mm], [0, -250 mm, 76.55 mm]], d: 20.3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

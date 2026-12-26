@@ -1,0 +1,14 @@
+partdown 3
+part "Armature lamination stack" {
+  material "Electrical steel" (density: 7650 kg/m3)
+  color "#6b7077"
+  made by stamp then weld
+  or made by laser
+  param length = 73 mm in 64.2..81.8 mm "Length"
+  param outer_diameter = 52.6 mm in 46.3..58.9 mm "Outer diameter"
+  sketch s on xy(335 mm) { o = circle(d: outer_diameter) - spin(rect(8.4 mm, 3.2 mm, center: [21.6 mm, 0]), count: 16) - circle(d: 12 mm) }
+  // Laminated stack with 16 slots.
+  stack = extrude(s, length)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  tolerance hole_t = size(stack.near([6 mm, 0, 371 mm]), fit: "H7")
+}

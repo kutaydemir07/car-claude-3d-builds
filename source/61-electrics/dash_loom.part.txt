@@ -1,0 +1,14 @@
+partdown 3
+part "Dashboard loom" {
+  material "Copper cable" (density: 3500 kg/m3)
+  color "#1f2023"
+  bought
+  designation "Dashboard loom"
+  param bundle_diameter = 13 mm in 10.4..16.3 mm "Bundle diameter"
+  param arm_diameter = 11 mm in 8.8..13.8 mm "Control unit branch diameter"
+  param inlet_diameter = 14 mm in 11.2..17.5 mm "Inlet diameter"
+  inlet = tube(along: [[-300 mm, -690 mm, 720 mm], [-300 mm, -600 mm, 720 mm], [-300 mm, -601 mm, 822 mm], [-300 mm, -601 mm, 824 mm]], d: inlet_diameter, bend: 11 mm)
+  bundle = tube(along: [[-660 mm, -580 mm, 822 mm], [-430 mm, -580 mm, 822 mm], [-400 mm, -601 mm, 822 mm], [400 mm, -601 mm, 822 mm], [430 mm, -580 mm, 822 mm], [560 mm, -580 mm, 822 mm]], d: bundle_diameter, bend: 14 mm)
+  control_lever = tube(along: [[-655 mm, -580 mm, 822 mm], [-677 mm, -580 mm, 822 mm], [-677 mm, -540 mm, 700 mm], [-677 mm, -528 mm, 570 mm], [-671 mm, -539 mm, 520 mm], [-671 mm, -539 mm, 480.9 mm]], d: arm_diameter, bend: 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

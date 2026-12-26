@@ -1,0 +1,22 @@
+partdown 3
+part "Seat rail upper" {
+  material "7075-T6"
+  color "#a9afb5"
+  made by "extrusion" then saw then drill
+  or made by machine
+  param centre = 220 mm in 200..560 mm "Rail axis"
+  param lock_direction: count = 1 in -1..1 "Side of the lock"
+  sketch profile on xz(-540 mm) {
+    o = move(round(rect(34 mm, 7.4 mm, center: [0, 271.7 mm]) + rect(12 mm, 26 mm, center: [0, 282 mm]) + rect(40 mm, 6 mm, center: [0, 294 mm]), 0.8 mm), by: [centre, 0])
+  }
+  // T profile that slides on balls inside the lower rail.
+  rail = extrude(profile, 410 mm)
+  teeth = hole(rail.top, at: [[centre, 190 mm], [centre, 490 mm]], thread: "M8", depth: 18 mm)
+  pin_holes = hole(rail.top, at: [[centre + lock_direction * 16 mm, 247 mm], [centre + lock_direction * 16 mm, 273 mm]], d: 4 mm)
+  tolerance pin_fit = size(pin_holes[0].wall, fit: "P7")
+  ends = chamfer(edges(rail.start) + edges(rail.end), 0.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame pin_1_b = place(origin: [centre + lock_direction * 16 mm, 247 mm, 297 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_2_b = place(origin: [centre + lock_direction * 16 mm, 273 mm, 297 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame lock = place(origin: [centre, 260 mm, 286.2 mm], z: [0, 0, 1], x: [lock_direction, 0, 0])
+}

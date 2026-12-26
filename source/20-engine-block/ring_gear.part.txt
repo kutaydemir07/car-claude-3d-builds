@@ -1,0 +1,14 @@
+partdown 3
+part "Flywheel ring gear" {
+  material "1018 steel"
+  color "#7f858b"
+  made by machine
+  or made by turn, material "304 stainless"
+  param inner_diameter = 234 mm in 230..236 mm "Inner diameter"
+  // Involute starter ring, pressed onto the flywheel. Drawn on its own axis (Z).
+  sketch outer_s on xy { o = gear(101, module: 2.4791 mm, pressure_angle: 25 deg, backlash: 0.15 mm) - circle(d: inner_diameter) }
+  outer_part = extrude(outer_s, 8.9 mm)
+  // Chamfer that lets the starter pinion engage easily.
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  tolerance inner_t = size(outer_part.near([117 mm, 0, 4 mm]), fit: "H7")
+}

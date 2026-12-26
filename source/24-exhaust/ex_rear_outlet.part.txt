@@ -1,0 +1,13 @@
+partdown 3
+part "Rear silencer outlet pipe" {
+  material "304 stainless"
+  color "#b9bbbd"
+  made by saw then bend then weld
+  or made by form then weld, material "1018 steel"
+  param spot = -452 mm in -500..-300 mm "Position"
+  tube_body = tube(along: [[spot, 1800 mm, 270 mm], [spot, 2111 mm, 270 mm]], d: 50 mm, wall: 2 mm)
+  sketch sleeve_s on xz(-2132 mm) { o = circle(r: 27.6 mm, center: [spot, 270 mm]) - circle(r: 24 mm, center: [spot, 270 mm]) }
+  sleeve = extrude(sleeve_s, 44 mm)
+  seat_b = cut(along: [[spot, 2110 mm, 270 mm], [spot, 2133 mm, 270 mm]], d: 50.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Pipe spacer clip" {
+  material "PA12"
+  color "#2f3337"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  use tube_body = part("fuel_line_feed.part")
+  param width = 14 mm in 10..18 mm "Clip width"
+  sketch body_s on xz(-width / 2) { o = round(rect(92 mm, 14 mm, center: [299 mm, 192 mm]), 3 mm) - circle(d: tube_body.tube_d + 0.1 mm, center: [262 mm, 192 mm]) - circle(d: tube_body.tube_d + 0.1 mm, center: [300 mm, 192 mm]) - circle(d: tube_body.tube_d + 0.1 mm, center: [336 mm, 192 mm]) }
+  // Keeps the three pipes apart.
+  body = extrude(body_s, width)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

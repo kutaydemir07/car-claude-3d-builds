@@ -1,0 +1,17 @@
+partdown 3
+part "Bonnet strut foot on the body" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by machine
+  or made by forge then machine
+  param length_flange = 2.4 mm in 2.04..2.76 mm "Flange length"
+  param diameter_stud = 7 mm in 5.95..8.05 mm "Stud diameter"
+  sketch flange_s on yz(600.8 mm) { o = round(rect(36 mm, 22 mm, center: [-806 mm, 829 mm]), 5 mm) }
+  flange_plate = extrude(flange_s, length_flange)
+  stud = tube(along: [[602 mm, -806 mm, 828 mm], [590 mm, -806 mm, 828 mm]], d: diameter_stud)
+  r_f = fillet(edges(flange_plate, stud, concave), 1 mm)
+  sketch top_s on xy(828 mm) { o = path([584 mm, -806 mm], arc([596 mm, -806 mm], through: [590 mm, -800 mm])) }
+  top = revolve(top_s, axis: x, at: -806 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame gas_strut = place(origin: [590 mm, -806 mm, 828 mm], z: [0, -0.99999, 0.00385], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Ball joint circlip" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "Internal circlip"
+  param part_thickness = 1.4 mm in 1.12..1.75 mm "Thickness"
+  param diameter = 32 mm in 20..40 mm "Seat diameter"
+  sketch h_s on xy { o = (circle(d: diameter) - circle(d: diameter - 5 mm)) - rect(5 mm, 8 mm, center: [0, diameter / 2 - 1 mm]) }
+  ring_body = extrude(h_s, part_thickness, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Rack bush" {
+  material "POM" (density: 1410 kg/m3)
+  color "#e4e1d6"
+  made by injection_mold
+  or made by turn, material "PA66" (density: 1140 kg/m3)
+  param inner_part = 26.1 mm in 25.6..27 mm "Inner diameter"
+  param outer_part = 31.9 mm in 31..32 mm "Outer diameter"
+  sketch bush_s on yz(-249.5 mm) { o = circle(d: outer_part, center: [-1415 mm, 215 mm]) - circle(d: inner_part, center: [-1415 mm, 215 mm]) - rect(2 mm, 8 mm, center: [-1415 mm, 230 mm]) }
+  // Slotted slide bush.
+  bush = extrude(bush_s, 23.3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,23 @@
+partdown 3
+part "Alternator lower bracket" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bd"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param part_thickness = 9 mm in 7.92..10.1 mm "Thickness"
+  param height = 84 mm in 73.9..94.1 mm "Height"
+  param width = 25 mm in 22..28 mm "Width"
+  // Cast bracket fastened to the side of the block with two bolts.
+  sketch base_s on yz(92 mm) { o = rect(width, height, center: [-1464.5 mm, 388 mm], corner: 5 mm) }
+  base = extrude(base_s, part_thickness)
+  sketch arm_s on xz(1464 mm) { o = round(polygon([[96 mm, 372 mm], [101 mm, 372 mm], [118 mm, 424 mm], [108 mm, 446 mm], [96 mm, 428 mm]]) + circle(d: 27 mm, center: [108 mm, 433 mm]), 2.5 mm) }
+  arm = extrude(arm_s, 13.5 mm)
+  sketch screws_s on yz(102 mm) { o = circle(d: 8.4 mm, center: [-1465 mm, 360 mm]) + circle(d: 8.4 mm, center: [-1465 mm, 412 mm]) }
+  screws = cut(screws_s, depth: 11 mm)
+  sketch screw_faces_s on yz(125 mm) { o = circle(d: 17 mm, center: [-1465 mm, 412 mm]) }
+  screw_faces = cut(screw_faces_s, depth: 24 mm)
+  frame pivot_k = place(origin: [0, -1477.5 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  pivot_b = hole(pivot_k, at: [[108 mm, 433 mm]], thread: "M10", depth: 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  tolerance face_t = flatness(base.start, within: 0.1 mm)
+}

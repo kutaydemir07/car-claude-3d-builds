@@ -1,0 +1,27 @@
+partdown 3
+part "Release fork" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  use pusher = part("slave_rod.part")
+  param part_thickness = 7 mm in 6..9 mm "Fork thickness"
+  param hole_d = 45 mm in 44..48 mm "Bearing hole"
+  sketch arm_s on xz(904 mm) { o = round(slot(from: [-62 mm, 0], to: [150 mm, 0], width: 24 mm, end_width: 20 mm) + circle(r: 36 mm), 14 mm) - circle(d: hole_d) }
+  // Arm from the pivot to the slave cylinder.
+  arm = extrude(arm_s, part_thickness)
+  // Shoes that press on both sides of the bearing.
+  sketch shoe_s on xz(910 mm) { o = rect(8 mm, 8 mm, center: [0, 27 mm], corner: 1.5 mm) + rect(8 mm, 8 mm, center: [0, -27 mm], corner: 1.5 mm) }
+  shoe = extrude(shoe_s, 2.2 mm)
+  sketch seat_s on xy { o = path([-62 mm, -907.2 mm], arc([-62 mm, -888.8 mm], through: [-52.8 mm, -898 mm])) }
+  // Socket for the pivot ball.
+  seat_b = cut(seat_s, axis: y, at: -62 mm)
+  sketch socket_s on xy { o = path([150 mm, -901.2 mm - pusher.diameter / 2], arc([150 mm, -900.8 mm + pusher.diameter / 2], through: [150.2 mm + pusher.diameter / 2, -901 mm])) }
+  // Socket for the slave cylinder's push rod.
+  socket = cut(socket_s, axis: y, at: 150 mm)
+  edge_part = fillet(edges(arm.end, arm.sides, convex), 0.4 mm)
+  frame o = place(origin: [0, 0, -350 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame pivot = place(origin: [-62 mm, -898 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pusher_place = place(origin: [150 mm, -901 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame fork_pin = place(origin: [150 mm, -901 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

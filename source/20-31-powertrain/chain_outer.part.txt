@@ -1,0 +1,16 @@
+partdown 3
+part "Chain outer link" {
+  material "1018 steel"
+  color "#5d6268"
+  bought
+  designation "Roller chain, 9.525 mm pitch, outer link"
+  param pitch = 9.525 mm in 9.5..9.6 mm "Chain pitch"
+  // Two side plates and two riveted pins.
+  sketch sheet_s on xy(4.16 mm) { o = round(circle(r: 4.1 mm) + circle(r: 4.1 mm, center: [pitch, 0]) + rect(pitch, 5.4 mm, center: [pitch / 2, 0]), 1.4 mm) }
+  sheet_upper = extrude(sheet_s, 1.2 mm)
+  sketch sheet_lower_s on xy(-5.36 mm) { o = round(circle(r: 4.1 mm) + circle(r: 4.1 mm, center: [pitch, 0]) + rect(pitch, 5.4 mm, center: [pitch / 2, 0]), 1.4 mm) }
+  sheet_lower = extrude(sheet_lower_s, 1.2 mm)
+  sketch pin_s on xy(-6 mm) { o = circle(d: 3.28 mm) + circle(d: 3.28 mm, center: [pitch, 0]) }
+  pins = extrude(pin_s, 12 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

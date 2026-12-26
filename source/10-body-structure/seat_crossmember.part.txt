@@ -1,0 +1,12 @@
+partdown 3
+part "Front seat crossmember" {
+  material "1018 steel"
+  color "#8b9096"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 1.5 kg
+  param length_crossmember = 199.7 mm in 169.74..229.65 mm "Crossmember length"
+  sketch crossmember_s on yz(240.3 mm) { o = polygon([[160 mm, 206 mm], [236 mm, 206 mm], [236 mm, 247.3 mm], [160 mm, 247.3 mm]], corner: 6 mm) - offset(polygon([[160 mm, 206 mm], [236 mm, 206 mm], [236 mm, 247.3 mm], [160 mm, 247.3 mm]], corner: 6 mm), -2.5 mm) }
+  crossmember = extrude(crossmember_s, length_crossmember)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

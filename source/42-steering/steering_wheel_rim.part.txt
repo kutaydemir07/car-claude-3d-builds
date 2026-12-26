@@ -1,0 +1,21 @@
+partdown 3
+part "Steering wheel" {
+  material "Leather over PU foam" (density: 650 kg/m3)
+  color "#1f2124"
+  made by mold then "leather wrapping"
+  or made by mold, material "Polyurethane" (density: 1200 kg/m3)
+  param hoop_r = 168 mm in 160..176 mm "Rim ring radius"
+  param width = 28 mm in 26..32 mm "Grip width"
+  param load_place = 32 mm in 28..36 mm "Grip height"
+  sketch steering_wheel_s on xz { o = ellipse(width, load_place, center: [hoop_r, 0]) - circle(d: 11.1 mm, center: [hoop_r, 0]) }
+  // Foam and leather round the armature.
+  steering_wheel = revolve(steering_wheel_s, axis: y)
+  route_la = cut(along: [[-146 mm, -14.212 mm, -5.8 mm], [-165 mm, -13.6 mm, -3.9 mm]], d: 10 mm)
+  route_lb = cut(along: [[-146 mm, 0.836 mm, -5.8 mm], [-165 mm, 0.8 mm, -3.9 mm]], d: 10 mm)
+  route_ra = cut(along: [[146 mm, -14.212 mm, -5.8 mm], [165 mm, -13.6 mm, -3.9 mm]], d: 10 mm)
+  route_rb = cut(along: [[146 mm, 0.836 mm, -5.8 mm], [165 mm, 0.8 mm, -3.9 mm]], d: 10 mm)
+  route_m0 = cut(along: [[-6.732 mm, -146 mm, -6 mm], [-6.3 mm, -167 mm, -3.9 mm]], d: 10 mm)
+  route_m1 = cut(along: [[6.732 mm, -146 mm, -6 mm], [6.3 mm, -167 mm, -3.9 mm]], d: 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

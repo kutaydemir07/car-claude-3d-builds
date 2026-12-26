@@ -1,0 +1,14 @@
+partdown 3
+part "Direction cable clevis" {
+  material "1018 steel"
+  color "#c9b458"
+  made by stamp then weld then coat
+  or made by machine
+  // Its slot fits on the pin of the flap lever; the wire reaches up into the sheath.
+  sketch fork_s on xz(529.4 mm) { o = rect(34 mm, 11 mm, center: [157 mm, 552 mm], corner: 3 mm) - slot(from: [147 mm, 552 mm], to: [168 mm, 552 mm], width: 4.2 mm) }
+  fork = extrude(fork_s, 2.2 mm)
+  rod = tube(along: [[159 mm, -530.5 mm, 556 mm], [159 mm, -530.5 mm, 629 mm]], d: 2.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame slip = place(origin: [159 mm, -530.5 mm, 552 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame slit = place(origin: [168 mm, -530.5 mm, 552 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

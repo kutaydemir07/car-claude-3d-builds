@@ -1,0 +1,34 @@
+partdown 3
+part "Radiator support" {
+  material "1018 steel"
+  color "#5a6067"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 6 kg
+  param sheet_thickness = 2.6 mm in 1.56..4.16 mm "Material thickness"
+  param length_edge_flange = 10.2 mm in 8.67..11.73 mm "Edge flange length"
+  param length_lower_beam = 860 mm in 731..989 mm "Lower beam length"
+  param length_upper_beam = 860 mm in 731..989 mm "Upper beam length"
+  param hole_1 = 6.6 mm in 5.94..7.59 mm "Hole diameter"
+  sketch sheet_s on xz(1957.4 mm) { o = polygon([[-600 mm, 212 mm], [600 mm, 212 mm], [600 mm, 560 mm], [440 mm, 586 mm], [440 mm, 700 mm], [-440 mm, 700 mm], [-440 mm, 586 mm], [-600 mm, 560 mm]], corner: [14 mm, 14 mm, 14 mm, 20 mm, 6 mm, 6 mm, 20 mm, 14 mm]) - rect(792 mm, 350 mm, center: [0, 437 mm], corner: 20 mm) - rect(14 mm, 56 mm, center: [84 mm, 668 mm]) - circle(d: 6.6 mm, center: [465 mm, 566 mm]) - circle(d: 6.6 mm, center: [-465 mm, 566 mm]) - circle(d: 6.6 mm, center: [570 mm, 548 mm]) - circle(d: 6.6 mm, center: [-570 mm, 548 mm]) - circle(d: 6.6 mm, center: [427 mm, 668 mm]) - circle(d: 6.6 mm, center: [-427 mm, 668 mm]) - circle(d: 6.6 mm, center: [470 mm, 540 mm]) - circle(d: 6.6 mm, center: [-470 mm, 540 mm]) }
+  sheet = extrude(sheet_s, sheet_thickness)
+  sketch edge_flange_s on xz(1959.8 mm) { o = rect(1200 mm, 2.4 mm, center: [0, 213.2 mm]) + rect(2.4 mm, 322 mm, center: [-598.8 mm, 387 mm]) + rect(2.4 mm, 322 mm, center: [598.8 mm, 387 mm]) }
+  edge_flange = extrude(edge_flange_s, length_edge_flange)
+  sketch bead_s on xz(1959.8 mm) { o = rect(170 mm, 22 mm, center: [495 mm, 251 mm], corner: 9 mm) + rect(170 mm, 22 mm, center: [-495 mm, 251 mm], corner: 9 mm) + rect(22 mm, 220 mm, center: [523 mm, 410 mm], corner: 9 mm) + rect(22 mm, 220 mm, center: [-523 mm, 410 mm], corner: 9 mm) }
+  bead = extrude(bead_s, 6.2 mm)
+  sketch bead_inside_s on xz(1963.4 mm) { o = offset(rect(170 mm, 22 mm, center: [495 mm, 251 mm], corner: 9 mm) + rect(170 mm, 22 mm, center: [-495 mm, 251 mm], corner: 9 mm) + rect(22 mm, 220 mm, center: [523 mm, 410 mm], corner: 9 mm) + rect(22 mm, 220 mm, center: [-523 mm, 410 mm], corner: 9 mm), -2.6 mm) }
+  bead_inside = cut(bead_inside_s, depth: 6.5 mm)
+  sketch spot_weld_s on xz(1959.9 mm) { o = circle(d: 6 mm, center: [-380 mm, 226 mm]) + circle(d: 6 mm, center: [-285 mm, 226 mm]) + circle(d: 6 mm, center: [-190 mm, 226 mm]) + circle(d: 6 mm, center: [-95 mm, 226 mm]) + circle(d: 6 mm, center: [0, 226 mm]) + circle(d: 6 mm, center: [95 mm, 226 mm]) + circle(d: 6 mm, center: [190 mm, 226 mm]) + circle(d: 6 mm, center: [285 mm, 226 mm]) + circle(d: 6 mm, center: [380 mm, 226 mm]) }
+  spot_weld = extrude(spot_weld_s, 0.5 mm)
+  sketch lower_beam_s on yz(-430 mm) { o = polygon([[-1957.4 mm, 212 mm], [-1872 mm, 212 mm], [-1872 mm, 239 mm], [-1957.4 mm, 239 mm]], corner: 5 mm) - offset(polygon([[-1957.4 mm, 212 mm], [-1872 mm, 212 mm], [-1872 mm, 239 mm], [-1957.4 mm, 239 mm]], corner: 5 mm), -2.5 mm) }
+  lower_beam = extrude(lower_beam_s, length_lower_beam)
+  sketch upper_beam_s on yz(-430 mm) { o = polygon([[-1957.4 mm, 628 mm], [-1938 mm, 628 mm], [-1938 mm, 652 mm], [-1957.4 mm, 652 mm]], corner: 4 mm) - offset(polygon([[-1957.4 mm, 628 mm], [-1938 mm, 628 mm], [-1938 mm, 652 mm], [-1957.4 mm, 652 mm]], corner: 4 mm), -2.2 mm) }
+  upper_beam = extrude(upper_beam_s, length_upper_beam)
+  sketch radiator_holes_s on xy(660 mm) { o = circle(d: hole_1, center: [306 mm, -1946 mm]) + circle(d: hole_1, center: [-306 mm, -1946 mm]) }
+  radiator_holes = cut(radiator_holes_s, depth: 40 mm)
+  sketch upper_flange_s on yz(-436 mm) { o = round(polygon([[-1957.4 mm, 684 mm], [-1954.8 mm, 684 mm], [-1954.8 mm, 697.4 mm], [-1940 mm, 697.4 mm], [-1940 mm, 700 mm], [-1957.4 mm, 700 mm]]), 1 mm) }
+  upper_flange = extrude(upper_flange_s, 872 mm)
+  sketch lock_place_s on xy(706 mm) { o = rect(124 mm, 19.3 mm, center: [0, -1947.65 mm]) }
+  lock_place = cut(lock_place_s, depth: 26 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

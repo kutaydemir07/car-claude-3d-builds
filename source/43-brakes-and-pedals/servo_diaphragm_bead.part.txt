@@ -1,0 +1,11 @@
+partdown 3
+part "Servo diaphragm outer bead" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  made by mold
+  or made by print, material "TPU"
+  param outer_diameter = 199.8 mm in 159.84..249.75 mm "Outer diameter"
+  sketch lip_s on xy(735 mm) { o = polygon([[424.6 mm, -726.05 mm], [330 mm + outer_diameter / 2, -726.05 mm], [330 mm + outer_diameter / 2, -731.3 mm], [425.2 mm, -731.3 mm], [424.45 mm, -729.4 mm], [424.45 mm, -727.4 mm]], corner: [0.5 mm, 1 mm, 1 mm, 0.5 mm, 0, 0]) }
+  lip = revolve(lip_s, axis: y, at: 330 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

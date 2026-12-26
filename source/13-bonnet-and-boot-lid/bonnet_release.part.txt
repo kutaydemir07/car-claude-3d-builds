@@ -1,0 +1,17 @@
+partdown 3
+part "Bonnet release lever" {
+  material "ABS"
+  color "#1d1f22"
+  made by injection_mold
+  or made by print, material "ABS"
+  mass 0.15 kg
+  param length_arm = 16 mm in 13.6..18.4 mm "Arm length"
+  param length_base = 27 mm in 22.95..31.05 mm "Base length"
+  sketch arm_s on yz(656 mm) { o = round(rect(30 mm, 50 mm, center: [-575 mm, 421 mm]) + rect(46 mm, 12 mm, center: [-543 mm, 402 mm]), 4 mm) }
+  arm = extrude(arm_s, length_arm)
+  sketch base_s on yz(670 mm) { o = rect(54 mm, 40 mm, center: [-579 mm, 440 mm], corner: 5 mm) }
+  base = extrude(base_s, length_base)
+  sketch bundle_channel_s on yz(699 mm) { o = rect(29 mm, 60 mm, center: [-585.5 mm, 440 mm]) }
+  bundle_channel = cut(bundle_channel_s, depth: 22 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

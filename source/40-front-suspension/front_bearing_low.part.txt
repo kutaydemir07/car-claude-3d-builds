@@ -1,0 +1,15 @@
+partdown 3
+part "Top mount bearing lower ring" {
+  material "1018 steel"
+  color "#d4d7da"
+  bought
+  designation "Strut thrust bearing, lower race"
+  param outer_diameter = 78 mm in 62.4..97.5 mm "Outer diameter"
+  param inner_diameter = 57.6 mm in 46.1..72 mm "Inner diameter"
+  sketch ring_s on xz(0) { o = polygon([[inner_diameter / 2, -28.95 mm], [outer_diameter / 2, -28.95 mm], [outer_diameter / 2, -25.2 mm], [inner_diameter / 2, -25.2 mm]], corner: [0.5 mm, 0.5 mm, 0.5 mm, 0.5 mm]) }
+  ring_body = revolve(ring_s, axis: y, at: 0)
+  sketch y_s on xz { o = circle(r: 2.7 mm, center: [33.9 mm, -23.9 mm]) }
+  route = cut(y_s, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

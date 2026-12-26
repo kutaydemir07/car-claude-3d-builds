@@ -1,0 +1,15 @@
+partdown 3
+part "Horn front cover" {
+  material "1018 steel"
+  color "#3a3d41"
+  made by stamp then weld then coat
+  or made by laser then bend then weld
+  mass 0.09 kg
+  param horn_diameter = 82 mm in 65.6..102.5 mm "Horn diameter"
+  sketch cover_s on xy(511 mm) { o = polygon([[470 mm + horn_diameter / 2, -1996.1 mm], [508 mm, -2000 mm], [495 mm, -2004 mm], [490 mm, -2010 mm], [470 mm, -2010 mm], [470 mm, -2008.4 mm], [489 mm, -2008.4 mm], [493.6 mm, -2003 mm], [506 mm, -1998.6 mm], [506.4 mm, -1996.1 mm]], corner: [0.3 mm, 3 mm, 4 mm, 4 mm, 0, 0, 3 mm, 3 mm, 3 mm, 0.3 mm]) }
+  cover = revolve(cover_s, axis: y, at: 470 mm)
+  sketch y_s on xz(2012 mm) { o = move(spin(slot(from: [8 mm, 0], to: [16 mm, 0], width: 3 mm), count: 12), by: [470 mm, 511 mm]) }
+  // Sound slots.
+  slit = cut(y_s, depth: 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,36 @@
+partdown 3
+part "Fuel pump cover" {
+  material "PA12"
+  color "#3c4146"
+  made by injection_mold
+  or made by print(process: "SLS"), material "PA12"
+  param d = 122 mm in 116..130 mm "Cap diameter"
+  sketch cover_s on xy(434 mm) { o = circle(d: d, center: [326 mm, 1860 mm]) }
+  cover = extrude(cover_s, 4 mm)
+  sketch hub_s on xy(437 mm) { o = circle(d: 78 mm, center: [326 mm, 1860 mm]) }
+  hub = extrude(hub_s, 15 mm)
+  hub_edge = fillet(edges(hub.end), 3 mm)
+  sketch lower_hub_s on xy(429 mm) { o = circle(d: 88 mm, center: [326 mm, 1860 mm]) }
+  lower_hub = extrude(lower_hub_s, 6 mm)
+  // Feed and return spouts with the channels through them.
+  sketch end_s on xz(-1840 mm) { o = circle(d: 8 mm, center: [314 mm, 447 mm]) + circle(d: 8 mm, center: [338 mm, 447 mm]) }
+  end_piece = extrude(end_s, 54 mm)
+  sketch inner_end_s on xy(420 mm) { o = circle(d: 9 mm, center: [320 mm, 1856 mm]) + circle(d: 9 mm, center: [346 mm, 1838 mm]) }
+  inner_end = extrude(inner_end_s, 12 mm)
+  feed = cut(along: [[314 mm, 1785 mm, 447 mm], [314 mm, 1842 mm, 447 mm], [320 mm, 1856 mm, 447 mm], [320 mm, 1856 mm, 419 mm]], d: 5.5 mm, bend: 3.5 mm)
+  rotation = cut(along: [[338 mm, 1785 mm, 447 mm], [338 mm, 1829 mm, 447 mm], [346 mm, 1838 mm, 447 mm], [346 mm, 1838 mm, 419 mm]], d: 5.5 mm, bend: 3.5 mm)
+  // Electrical socket.
+  sketch socket_s on xy(451 mm) { o = rect(26 mm, 14 mm, center: [326 mm, 1880 mm], corner: 2 mm) }
+  socket = extrude(socket_s, 7 mm)
+  sketch socket_inner_s on xy(459 mm) { o = rect(22 mm, 10 mm, center: [326 mm, 1880 mm], corner: 1 mm) }
+  socket_inner = cut(socket_inner_s, depth: 7 mm)
+  // Seal groove.
+  sketch groove_s on xz(-1860 mm) { o = rect(3 mm, 2.2 mm, center: [373.4 mm, 435.1 mm]) }
+  groove = cut(groove_s, axis: y, at: 326 mm)
+  hole_cut = hole(cover.top, at: [[373.198 mm, 1887.25 mm, 438 mm], [326 mm, 1914.5 mm, 438 mm], [278.802 mm, 1887.25 mm, 438 mm], [278.802 mm, 1832.75 mm, 438 mm], [326 mm, 1805.5 mm, 438 mm], [373.198 mm, 1832.75 mm, 438 mm]], d: 5.4 mm)
+  // Seats of the rods that carry the reservoir.
+  sketch rod_seat_s on xy(436 mm) { o = repeat(circle(d: 5.05 mm), at: [[326 mm, 1823 mm], [326 mm, 1897 mm]]) }
+  rod_seat = cut(rod_seat_s, depth: 8 mm)
+  frame float_b = place(origin: [368.6 mm, 1860 mm, 352 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

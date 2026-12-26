@@ -1,0 +1,11 @@
+partdown 3
+part "Intermediate shaft dust boot" {
+  material "EPDM rubber" (density: 1150 kg/m3)
+  color "#1d1f21"
+  made by mold
+  or made by cast, material "Polyurethane" (density: 1200 kg/m3)
+  param outer_d = 26 mm in 25..28 mm "Outer diameter"
+  sketch l_s on xz { o = polygon([[8.75 mm, -314 mm], [10.4 mm, -314 mm], [outer_d / 2, -322 mm], [outer_d / 2, -344 mm], [11.05 mm, -344 mm], [11.05 mm, -329.6 mm], [8.75 mm, -329.6 mm]], corner: [0.3 mm, 1 mm, 3 mm, 1 mm, 0.3 mm, 0.3 mm, 0.5 mm]) }
+  rubber = revolve(l_s, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

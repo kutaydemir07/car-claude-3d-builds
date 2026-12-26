@@ -1,0 +1,32 @@
+partdown 3
+part "Tunnel heat shield" {
+  material "304 stainless"
+  color "#aeb2b6"
+  made by stamp
+  mass 2.2 kg
+  param length_mount0 = 26.442 mm in 22.48..30.41 mm "Mount 1 length"
+  param length_mount1 = 26.081 mm in 22.17..29.99 mm "Mount 2 length"
+  param length_mount2 = 25.629 mm in 21.78..29.47 mm "Mount 3 length"
+  param hole_1 = 8.4 mm in 7.56..9.66 mm "Hole diameter"
+  sketch a_s on xz(660 mm) { o = polygon([[-128 mm, 210 mm], [-119 mm, 477 mm], [119 mm, 477 mm], [128 mm, 210 mm]], corner: [0.5 mm, 42 mm, 42 mm, 0.5 mm]) }
+  sketch b_s on xz(-757 mm) { o = polygon([[-101.5 mm, 210 mm], [-92.5 mm, 419 mm], [92.5 mm, 419 mm], [101.5 mm, 210 mm]], corner: [0.5 mm, 38 mm, 38 mm, 0.5 mm]) }
+  shield = loft([a_s, b_s])
+  sketch ia_s on xz(661 mm) { o = polygon([[-126.5 mm, 209 mm], [-117.5 mm, 475.5 mm], [117.5 mm, 475.5 mm], [126.5 mm, 209 mm]], corner: [0.5 mm, 40.5 mm, 40.5 mm, 0.5 mm]) }
+  sketch ib_s on xz(-758 mm) { o = polygon([[-100 mm, 209 mm], [-91 mm, 417.5 mm], [91 mm, 417.5 mm], [100 mm, 209 mm]], corner: [0.5 mm, 36.5 mm, 36.5 mm, 0.5 mm]) }
+  inner_part = cut(loft: [ia_s, ib_s])
+  sketch gear_opening_s on xy(520 mm) { o = rect(66 mm, 130 mm, center: [0, -388 mm], corner: 14 mm) }
+  gear_opening = cut(gear_opening_s, depth: 120 mm)
+  sketch mount0_s on xy(465.27 mm) { o = circle(d: 16 mm, center: [50 mm, -520 mm]) + circle(d: 16 mm, center: [-50 mm, -520 mm]) }
+  mount0 = extrude(mount0_s, length_mount0)
+  sketch mount1_s on xy(452.171 mm) { o = circle(d: 16 mm, center: [50 mm, -200 mm]) + circle(d: 16 mm, center: [-50 mm, -200 mm]) }
+  mount1 = extrude(mount1_s, length_mount1)
+  sketch mount2_s on xy(435.799 mm) { o = circle(d: 16 mm, center: [50 mm, 200 mm]) + circle(d: 16 mm, center: [-50 mm, 200 mm]) }
+  mount2 = extrude(mount2_s, length_mount2)
+  sketch mount3_s on xy(419.426 mm) { o = circle(d: 16 mm, center: [50 mm, 600 mm]) + circle(d: 16 mm, center: [-50 mm, 600 mm]) }
+  mount3 = extrude(mount3_s, 25.177 mm)
+  sketch shaft_bearing_mount_s on xy(434.2 mm) { o = circle(d: 20 mm, center: [60 mm, 300 mm]) + circle(d: 20 mm, center: [-60 mm, 300 mm]) }
+  shaft_bearing_mount = extrude(shaft_bearing_mount_s, 22.8 mm)
+  sketch passages_s on xy(520 mm) { o = circle(d: hole_1, center: [60 mm, 300 mm]) + circle(d: hole_1, center: [-60 mm, 300 mm]) + slot(from: [20 mm, 715 mm], to: [20 mm, 739 mm], width: 16 mm) + slot(from: [-20 mm, 715 mm], to: [-20 mm, 739 mm], width: 16 mm) }
+  passages = cut(passages_s, depth: 140 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

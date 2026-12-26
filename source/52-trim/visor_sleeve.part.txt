@@ -1,0 +1,13 @@
+partdown 3
+part "Sun visor friction sleeve" {
+  material "POM" (density: 1410 kg/m3)
+  color "#e7e4da"
+  made by injection_mold
+  or made by turn
+  use panel = part("visor.part")
+  // Grips the shaft with its slit, so the visor stays at the angle where you leave it.
+  sketch sleeve_s on xy(61 mm) { o = circle(d: panel.sleeve_d) - circle(d: 8.02 mm) - rect(8 mm, 1.2 mm, center: [5 mm, 0]) }
+  sleeve = extrude(sleeve_s, 60 mm)
+  tolerance outer_press_fit = size(sleeve.near([-6 mm, 0, 90 mm]), fit: "p9")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

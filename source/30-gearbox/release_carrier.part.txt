@@ -1,0 +1,15 @@
+partdown 3
+part "Release bearing carrier" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#9b9ea3"
+  made by turn then heat_treat
+  or made by forge then machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  use guide_piece = part("guide_sleeve.part")
+  param flange_d = 60 mm in 54..66 mm "Flange diameter"
+  sketch body_s on xy { o = polygon([[guide_piece.tube_d / 2 + 0.15 mm, -934 mm], [21.95 mm, -934 mm], [21.95 mm, -920 mm], [flange_d / 2, -920 mm], [flange_d / 2, -912.4 mm], [guide_piece.tube_d / 2 + 0.15 mm, -912.4 mm]], corner: [0.5 mm, 0.5 mm, 0, 1 mm, 1 mm, 0.5 mm]) }
+  body = revolve(body_s, axis: y)
+  frame axis_b = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  // Fit and position tolerances.
+  tolerance bearing_seat = size(body.near([21.95 mm, -927 mm, 0]), fit: "k6")
+  tolerance guide_hole = size(body.near([guide_piece.tube_d / 2 + 0.15 mm, -923 mm, 0]), fit: "H8")
+}

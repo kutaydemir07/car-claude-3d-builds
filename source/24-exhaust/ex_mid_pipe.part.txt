@@ -1,0 +1,17 @@
+partdown 3
+part "Middle exhaust pipe" {
+  material "304 stainless"
+  color "#b9bbbd"
+  made by saw then bend then weld
+  or made by form then weld, material "1018 steel"
+  param sleeve_length = 48 mm in 40..60 mm "Sleeve length"
+  use front_tube = part("ex_downpipe.part")
+  tube_body = tube(along: [[-250 mm, 278 mm, 172 mm], [-250 mm, 1452 mm, 172 mm]], d: front_tube.tube_d)
+  sketch sleeve_s on xz(-1492 mm) { o = circle(d: front_tube.tube_d + 2 * front_tube.sheet_thickness + 0.4 mm, center: [-250 mm, 172 mm]) }
+  sleeve = extrude(sleeve_s, sleeve_length)
+  inner_part = cut(along: [[-250 mm, 277 mm, 172 mm], [-250 mm, 1493 mm, 172 mm]], d: front_tube.tube_d - 2 * front_tube.sheet_thickness)
+  sleeve_inner = cut(along: [[-250 mm, 1456 mm, 172 mm], [-250 mm, 1493 mm, 172 mm]], d: front_tube.tube_d + 0.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  // Fit and position tolerances.
+  tolerance sleeve_diameter = size(sleeve_inner.walls, fit: "H11")
+}

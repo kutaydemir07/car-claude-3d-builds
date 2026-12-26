@@ -1,0 +1,16 @@
+partdown 3
+part "Front number plate screw" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "M6 × 10 plate screw"
+  param part_thickness = 2.4 mm in 1.92..3 mm "Thickness"
+  param round_diameter = 11 mm in 8.8..13.75 mm "Diameter"
+  param side_part: count = 1 in -1..1 "Side"
+  frame screw_place = place(origin: [0, -2179.791 mm, 500.149 mm], z: [0, -0.9923, 0.1239], x: [1, 0, 0])
+  sketch b_s on screw_place { o = circle(d: round_diameter, center: [200 mm * side_part, 42 mm]) }
+  head = extrude(b_s, part_thickness)
+  sketch g_s on screw_place { o = circle(d: 6 mm, center: [200 mm * side_part, 42 mm]) }
+  body = extrude(g_s, 9.8 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Ignition key" {
+  material "PA12"
+  color "#2a2c2f"
+  made by injection_mold
+  or made by machine, material "360 brass"
+  param head_d = 26 mm in 22..34 mm "Head diameter"
+  sketch b_s on yz(-1 mm) { o = rect(8.6 mm, 23 mm, center: [0, -55 mm], corner: 0.6 mm) - repeat(circle(r: 1.1 mm), at: [[4.8 mm, -46 mm], [4.6 mm, -50 mm], [4.9 mm, -54 mm], [4.5 mm, -58 mm]]) }
+  mouth = extrude(b_s, 2 mm)
+  sketch g_s on yz(-3.5 mm) { o = circle(d: head_d, center: [0, -79 mm]) + rect(12 mm, 8 mm, center: [0, -68.1 mm], corner: 1 mm) - circle(d: 6 mm, center: [0, -86 mm]) }
+  head = extrude(g_s, 7 mm)
+  edge_part = fillet(edges(head.start + head.end, head.sides), 1.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

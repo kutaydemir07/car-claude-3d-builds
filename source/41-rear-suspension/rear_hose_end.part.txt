@@ -1,0 +1,20 @@
+partdown 3
+part "Brake hose end" {
+  material "360 brass"
+  color "#b8923f"
+  made by turn
+  param part_thickness = 2.35 mm in 1.88..2.94 mm "Thickness"
+  param round_diameter = 14.4 mm in 11.52..18 mm "Diameter"
+  sketch headrest_s on xz(-1029.95 mm) { o = move(ngon(6, across: 17 mm), by: [524 mm, 300 mm]) }
+  headrest = extrude(headrest_s, part_thickness)
+  sketch neck_s on xz(-1047 mm) { o = circle(d: 11.8 mm, center: [524 mm, 300 mm]) }
+  neck = extrude(neck_s, 17.2 mm)
+  sketch press_fit_s on xz(-1028 mm) { o = circle(d: round_diameter, center: [524 mm, 300 mm]) }
+  press_fit = extrude(press_fit_s, 10 mm)
+  sketch counter_s on xz(-1044 mm) { o = move(ngon(6, across: 17 mm), by: [524 mm, 300 mm]) }
+  counter = extrude(counter_s, 3.95 mm)
+  passage = cut(along: [[524 mm, 1015 mm, 300 mm], [524 mm, 1050 mm, 300 mm]], d: 3.4 mm)
+  hose_seat = cut(along: [[524 mm, 1015 mm, 300 mm], [524 mm, 1027.5 mm, 300 mm]], d: 11.6 mm)
+  union_seat = cut(along: [[524 mm, 1038.5 mm, 300 mm], [524 mm, 1050 mm, 300 mm]], d: 9.95 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

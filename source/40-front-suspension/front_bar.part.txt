@@ -1,0 +1,18 @@
+partdown 3
+part "Front anti-roll bar half" {
+  material "1018 steel"
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine
+  param iron_diameter = 22 mm in 17.6..27.5 mm "Bar diameter"
+  param connection_diameter = 10.3 mm in 8.2..12.9 mm "Connection hole diameter"
+  iron = tube(along: [[0.5 mm, -1586 mm, 210 mm], [396 mm, -1586 mm, 210 mm], [418 mm, -1470 mm, 248 mm], [424 mm, -1364 mm, 268 mm]], d: iron_diameter, bend: 46 mm)
+  r_end = fillet(edges(iron.end), 4 mm)
+  sketch flat_end_s on yz(417 mm) { o = slot(from: [-1346 mm, 272 mm], to: [-1382 mm, 264 mm], width: 28 mm, end_width: 24 mm) }
+  flat_end = extrude(flat_end_s, 14 mm)
+  connection_hole = cut(along: [[400 mm, -1346 mm, 272 mm], [440 mm, -1346 mm, 272 mm]], d: connection_diameter)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame axis_b = place(origin: [250 mm, -1586 mm, 210 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame end_piece = place(origin: [440 mm, -1346 mm, 272 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame pivot_b = place(origin: [446 mm, -1346 mm, 272 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

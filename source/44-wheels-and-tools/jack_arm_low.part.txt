@@ -1,0 +1,22 @@
+partdown 3
+part "Jack lower arm" {
+  material "1018 steel"
+  color "#2d3034"
+  made by stamp then coat
+  or made by laser then bend then weld, material "1018 steel"
+  param length = 130 mm in 110..150 mm "Arm length"
+  param sheet = 4 mm in 3..4.5 mm "Sheet thickness"
+  param outer_part: count = 12 in 12..12 "Teeth on a full circle"
+  // Toothed end that meshes with the other arm, and the body that goes to the side pin.
+  let shape = formula(e, is: gear(outer_part, module: 2 mm, pressure_angle: 25 deg, backlash: 0.3 mm, turn: 180 deg) + polygon([[0, -9 mm], [length, -9 mm], [length, 9 mm], [0, 9 mm]]) + circle(r: 10.5 mm, center: [length, 0]) - circle(d: 8.1 mm) - circle(d: 10.2 mm, center: [length, 0]))
+  sketch a_s on xy(15 mm) { o = shape(0) }
+  side_1 = extrude(a_s, sheet)
+  sketch b_s on xy(-19 mm) { o = shape(0) }
+  side_2 = extrude(b_s, sheet)
+  sketch p_s on xy(-17 mm) { o = rect(62 mm, 4 mm, center: [66 mm, -7 mm]) }
+  web = extrude(p_s, 34 mm)
+  frame end_piece = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame end_reversed = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame side_part = place(origin: [length, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame side_reversed = place(origin: [length, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

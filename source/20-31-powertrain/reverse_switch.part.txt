@@ -1,0 +1,14 @@
+partdown 3
+part "Reverse light switch" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#5f6469"
+  bought
+  designation "M14 x 1.5"
+  param across_flats = 22 mm in 19..24 mm "Width across flats"
+  sketch profile on xz { o = polygon([[0, -21 mm], [3 mm, -20 mm], [3 mm, -14 mm], [6.9 mm, -13 mm], [6.9 mm, 0], [10.5 mm, 0], [10.5 mm, 2 mm], [9 mm, 2 mm], [9 mm, 18 mm], [6 mm, 19 mm], [6 mm, 26 mm], [0, 26 mm]], corner: [0, 2 mm, 0.3 mm, 0.5 mm, 0, 0.4 mm, 0.4 mm, 0.4 mm, 1 mm, 0.5 mm, 1 mm, 0]) }
+  // End pin, thread and plug socket.
+  body = revolve(profile, axis: y)
+  sketch six_s on xy(2 mm) { o = ngon(6, across: across_flats) }
+  six = extrude(six_s, 7 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

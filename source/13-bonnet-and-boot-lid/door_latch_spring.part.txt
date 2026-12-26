@@ -1,0 +1,11 @@
+partdown 3
+part "Claw return spring" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "Torsion spring 1.2 x 15"
+  param diameter_spring = 1.2 mm in 1.02..1.38 mm "Spring diameter"
+  spring = tube(along: helix(d: 15 mm, pitch: 1.4 mm, turns: 2.2), d: diameter_spring)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

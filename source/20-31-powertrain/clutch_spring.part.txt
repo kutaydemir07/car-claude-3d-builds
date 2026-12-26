@@ -1,0 +1,11 @@
+partdown 3
+part "Clutch torsion spring" {
+  material "51CrV4 spring steel" (density: 7850 kg/m3)
+  color "#8d9298"
+  bought
+  designation "12 x 2.5 x 26 mm"
+  param diameter = 9.6 mm in 8..11 mm "Spring diameter"
+  param wire_d = 2.5 mm in 2..2.8 mm "Wire diameter"
+  spring = tube(along: helix(d: diameter, pitch: 4.4 mm, turns: 5.4), d: wire_d)
+  frame seat = place(origin: [0, 0, 11.88 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

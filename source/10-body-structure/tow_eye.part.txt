@@ -1,0 +1,13 @@
+partdown 3
+part "Towing eye" {
+  material "1018 steel"
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine
+  param diameter_ring = 13 mm in 11.05..14.95 mm "Ring diameter"
+  param diameter_shaft = 18 mm in 15.3..20.7 mm "Shaft diameter"
+  ring_body = tube(along: spline([[-300 mm, -2100 mm, 440 mm], [-282 mm, -2100 mm, 458 mm], [-300 mm, -2100 mm, 476 mm], [-318 mm, -2100 mm, 458 mm], [-300 mm, -2100 mm, 440 mm]]), d: diameter_ring)
+  shaft = tube(along: [[-300 mm, -2094 mm, 440 mm], [-300 mm, -2057.5 mm, 440 mm]], d: diameter_shaft)
+  r_shaft = fillet(edges(shaft, ring_body, concave), 2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Bellows spring clamp" {
+  material "51CrV4 spring steel" (density: 7850 kg/m3)
+  color "#5d6268"
+  bought
+  designation "19 x 5 mm"
+  param inner_d = 19.3 mm in 18..22 mm "Inner diameter"
+  sketch h_s on yz(359 mm) { o = circle(d: inner_d + 2 mm, center: [-1415 mm, 215 mm]) - circle(d: inner_d, center: [-1415 mm, 215 mm]) + rect(3 mm, 4 mm, center: [-1411 mm, 226.3 mm]) + rect(3 mm, 4 mm, center: [-1419 mm, 226.3 mm]) }
+  ring_body = extrude(h_s, 5 mm)
+  frame inner = place(origin: [335 mm, -1415 mm, 215 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Rear silencer heat shield" {
+  material "1050 aluminium" (density: 2710 kg/m3)
+  color "#c7cacd"
+  made by stamp
+  or made by laser then bend, material "304 stainless"
+  param sheet = 1.2 mm in 0.8..1.5 mm "Sheet thickness"
+  param width = 420 mm in 400..430 mm "Shield width"
+  sketch profile_s on yz(-556 mm) { o = round(stroke([[1716 mm, 458.9 mm], [1740 mm, 458.9 mm], [1740 mm, 432 mm], [2134 mm, 432 mm], [2134 mm, 458.9 mm], [2158 mm, 458.9 mm]], width: sheet), 0.55 mm) }
+  // Sheet between the boot floor and the silencer.
+  profile = extrude(profile_s, width)
+  sketch channel_s on yz(-520 mm) { o = rect(300 mm, 2.4 mm, center: [1937 mm, 432.8 mm], corner: 0.9 mm) }
+  channel = extrude(channel_s, 14 mm)
+  channels = repeat(channel, count: 5, by: [84 mm, 0, 0])
+  sketch hole_s on xy(462 mm) { o = repeat(circle(d: 6.6 mm), at: [[-500 mm, 1727 mm], [-190 mm, 1727 mm], [-500 mm, 2147 mm], [-190 mm, 2147 mm]]) }
+  hole_cut = cut(hole_s, depth: 6 mm)
+  frame bolt_a = place(origin: [-500 mm, 1727 mm, 458.3 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bolt_b = place(origin: [-190 mm, 1727 mm, 458.3 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bolt_c = place(origin: [-500 mm, 2147 mm, 458.3 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame bolt_d = place(origin: [-190 mm, 2147 mm, 458.3 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

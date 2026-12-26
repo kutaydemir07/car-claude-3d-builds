@@ -1,0 +1,11 @@
+partdown 3
+part "Shaft nut" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "M16x1.5 nut"
+  param d = 16 mm in 10..20 mm "Hole"
+  sketch s on xy { o = ngon(6, across: 24 mm) - circle(d: d) }
+  nut = extrude(s, 7 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

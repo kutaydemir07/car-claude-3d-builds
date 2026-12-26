@@ -1,0 +1,19 @@
+partdown 3
+part "Expansion tank lower half" {
+  material "PP" (density: 910 kg/m3)
+  color "#d9dcd6"
+  made by injection_mold then weld
+  or made by print(process: "SLS"), material "PA12"
+  param sheet_thickness = 2.5 mm in 1.8..3.5 mm "Material thickness"
+  sketch body_s on xy(462 mm) { o = rect(90 mm, 150 mm, center: [-382 mm, -1788 mm], corner: 20 mm) }
+  body = extrude(body_s, 64 mm)
+  edge_part = fillet(edges(body.start, body.sides), 12 mm)
+  inner_part = shell(open: body.end, wall: sheet_thickness)
+  // Weld bead of the halves.
+  sketch seam_s on xy(524 mm) { o = rect(94 mm, 154 mm, center: [-382 mm, -1788 mm], corner: 22 mm) - rect(86 mm, 146 mm, center: [-382 mm, -1788 mm], corner: 18 mm) }
+  seam = extrude(seam_s, 2 mm)
+  sketch nipple_s on xy(440 mm) { o = circle(d: 12 mm, center: [-382 mm, -1786 mm]) }
+  nipple = extrude(nipple_s, 24 mm)
+  nipple_inner = cut(along: [[-382 mm, -1786 mm, 439 mm], [-382 mm, -1786 mm, 468 mm]], d: 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

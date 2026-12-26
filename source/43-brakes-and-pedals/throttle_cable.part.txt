@@ -1,0 +1,23 @@
+partdown 3
+part "Throttle cable" {
+  material "Rubber" (density: 1150 kg/m3)
+  color "#1c1c1e"
+  bought
+  designation "Throttle cable with adjuster"
+  param depth = 6.6 mm in 5.28..8.25 mm "Depth"
+  param diameter = 7.6 mm in 6.08..9.5 mm "Diameter"
+  sheath = tube(along: spline([[218 mm, -607 mm, 689 mm], [218 mm, -665 mm, 689 mm], [224 mm, -760 mm, 676 mm], [246 mm, -860 mm, 672 mm], [266 mm, -925 mm, 684 mm], [298 mm, -985 mm, 699 mm], [315 mm, -1045 mm, 708.5 mm], [315 mm, -1120 mm, 708.5 mm], [315 mm, -1250 mm, 708.5 mm], [315 mm, -1404 mm, 708.5 mm]]), d: 6 mm)
+  adjust_screw = tube(along: [[315 mm, -1390 mm, 708.5 mm], [315 mm, -1419 mm, 708.5 mm]], d: diameter)
+  sketch adjust_nut_s on xz(1414.4 mm) { o = move(ngon(6, across: 11 mm), by: [315 mm, 708.5 mm]) }
+  adjust_nut = extrude(adjust_nut_s, depth)
+  sketch adjust_nut_rear_s on xz(1405 mm) { o = move(ngon(6, across: 11 mm), by: [315 mm, 708.5 mm]) }
+  adjust_nut_rear = extrude(adjust_nut_rear_s, 4.6 mm)
+  wire = tube(along: [[315 mm, -1400 mm, 708.5 mm], [315 mm, -1480 mm, 708.5 mm]], d: 1.8 mm)
+  sleeve = tube(along: [[218 mm, -605 mm, 689 mm], [218 mm, -617 mm, 689 mm]], d: 11 mm)
+  wire_route = cut(along: [[218 mm, -595 mm, 689 mm], [218 mm, -658 mm, 689 mm]], d: 2.8 mm)
+  color wire "#b9bdc2"
+  color adjust_screw "#b9bdc2"
+  color adjust_nut "#b9bdc2"
+  color adjust_nut_rear "#b9bdc2"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

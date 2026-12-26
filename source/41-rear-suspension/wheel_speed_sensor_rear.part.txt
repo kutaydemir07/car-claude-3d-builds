@@ -1,0 +1,15 @@
+partdown 3
+part "Rear wheel speed sensor" {
+  material "ABS"
+  color "#2a2c2f"
+  bought
+  designation "Active wheel speed sensor, angled"
+  mass 0.05 kg
+  param end_diameter = 7.8 mm in 6.2..9.8 mm "Sensor tip diameter"
+  param body_diameter = 9 mm in 7.2..11.3 mm "Body diameter"
+  end_piece = tube(along: [[715 mm, 1274.686 mm, 341.314 mm], [715 mm, 1264.645 mm, 351.355 mm]], d: end_diameter)
+  body = tube(along: [[715 mm, 1265.211 mm, 350.789 mm], [715 mm, 1257.574 mm, 358.426 mm], [675 mm, 1257.574 mm, 358.426 mm], [675 mm, 1240.604 mm, 375.396 mm]], d: body_diameter, bend: 7 mm)
+  color end_piece "#b9bdc2"
+  tolerance end_piece = size(end_piece.sides, fit: "f8")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

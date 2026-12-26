@@ -1,0 +1,17 @@
+partdown 3
+part "Stud" {
+  material "1018 steel"
+  color "#b2b7bc"
+  bought
+  designation "DIN 938 stud {d:mm}"
+  param d = 8 mm in 4..12 mm "Thread diameter"
+  param inner_part = 29 mm in 8..60 mm "Length below the face"
+  param outer_part = 10 mm in 6..40 mm "Length above the face"
+  sketch body_s on xy { o = circle(d: d) }
+  upper = extrude(body_s, outer_part)
+  sketch lower_s on xy(0.5 mm) { o = circle(d: d) }
+  lower = extrude(lower_s, inner_part + 0.5 mm, down: true)
+  chamfer_edge_upper = chamfer(edges(upper.end), d * 0.12)
+  chamfer_edge_lower = chamfer(edges(lower.end), d * 0.12)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

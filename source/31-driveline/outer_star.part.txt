@@ -1,0 +1,19 @@
+partdown 3
+part "Outer joint star" {
+  material "20MnCr5 steel" (density: 7850 kg/m3)
+  color "#a3a6aa"
+  made by forge then machine then heat_treat
+  or made by machine, material "20MnCr5 steel" (density: 7850 kg/m3)
+  param diameter = 44 mm in 42..44.2 mm "Star diameter"
+  param width = 20 mm in 17..22 mm "Star width"
+  use bowl = part("outer_joint.part")
+  sketch profile_s on xy { o = circle(d: diameter, center: [628 mm, 0]) & rect(width, 23 mm, center: [628 mm, 11.5 mm]) }
+  // Spherical star splined to the shaft.
+  star = revolve(profile_s, axis: x)
+  groove = cut(along: spline([[616.365 mm, 21.698 mm, 0], [620.494 mm, 23.971 mm, 0], [624.964 mm, 25.467 mm, 0], [629.63 mm, 26.137 mm, 0], [634.341 mm, 25.958 mm, 0], [638.943 mm, 24.938 mm, 0], [643.287 mm, 23.109 mm, 0]]), d: bowl.ball_d + 0.5 mm)
+  groove_set = spin(groove, count: 6, about: x)
+  sketch hole_s on yz(639 mm) { o = circle(r: 11 mm) + spin(rect(2.4 mm, 2.4 mm, center: [11 mm, 0]), count: 18) }
+  hole_cut = cut(hole_s, depth: 22 mm)
+  frame inner = place(origin: [160 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, -1300 mm, -316 mm], z: [0, 0, 1], x: [0, 1, 0])
+}

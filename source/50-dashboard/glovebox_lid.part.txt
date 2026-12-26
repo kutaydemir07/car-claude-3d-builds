@@ -1,0 +1,41 @@
+partdown 3
+part "Glovebox lid" {
+  material "ABS"
+  color "#a8794f"
+  made by injection_mold then sew
+  or made by print, material "ABS"
+  use eye = part("glovebox.part")
+  // Cut from the surface of the dashboard, flush with it when closed.
+  param wall_body = 3 mm in 2..4 mm "Shell wall thickness"
+  use clear_gap_b = part("dash_form.part", share: wall_body)
+  surface_face = import("dash_form.part")
+  clear_gap = cut(import: clear_gap_b)
+  sketch limit_stop on xz(426 mm) { o = rect(398 mm, 119 mm, center: [-340 mm, 699.5 mm], corner: 4 mm) }
+  cover = cut(limit_stop, outside: true)
+  sketch arm_place_s on xz(340 mm) { o = rect(58 mm, 25 mm, center: [-340 mm, 743.5 mm], corner: 4 mm) }
+  // Recess for the release lever.
+  arm_place = cut(arm_place_s, depth: 60 mm)
+  let y = eye.hinge_y
+  let z = eye.hinge_z
+  let lug = formula(is: circle(d: 9 mm, center: [y, z]) + polygon([[y, z - 4.5 mm], [y + 4.8 mm, z - 4.5 mm], [y + 10.8 mm, z + 6 mm], [y, z + 4.5 mm]]) - circle(d: eye.shaft_d + 0.1 mm, center: [y, z]))
+  sketch lug1_s on yz(-479 mm) { o = lug() }
+  // Hinge lugs behind the lid.
+  lug_1 = extrude(lug1_s, 12 mm)
+  sketch lug2_s on yz(-213 mm) { o = lug() }
+  lug_2 = extrude(lug2_s, 12 mm)
+  sketch side_s on yz(-146 mm) { o = polygon([[-327 mm, 690 mm], [-316.6 mm, 714 mm], [-342 mm, 708 mm], [-351 mm, 702 mm], [-342 mm, 696 mm]], corner: [0.3 mm, 0.3 mm, 3 mm, 4 mm, 3 mm]) }
+  // Side lug that takes the damper.
+  side_part = extrude(side_s, 2.8 mm)
+  side_pin = tube(along: [[-145 mm, -346 mm, 702 mm], [-139 mm, -346 mm, 702 mm]], d: 3 mm)
+  let arm_bearing = formula(is: circle(d: 7 mm, center: [-313.5 mm, 737.5 mm]) + rect(5 mm, 6 mm, center: [-312.5 mm, 733 mm]) - circle(d: 3.1 mm, center: [-313.5 mm, 737.5 mm]))
+  sketch bearing_s on yz(-372.2 mm) { o = arm_bearing() }
+  // Bearings of the release lever.
+  bearing_1 = extrude(bearing_s, 3 mm)
+  sketch bearing2_s on yz(-310.8 mm) { o = arm_bearing() }
+  bearing_2 = extrude(bearing2_s, 3 mm)
+  tolerance pin_fit = size(side_pin.sides, fit: "h11")
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame hinge = place(origin: [-340 mm, y, z], z: [-1, 0, 0], x: [0, 0, 1])
+  frame damper = place(origin: [-141 mm, -346 mm, 702 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame arm = place(origin: [-340 mm, -313.5 mm, 737.5 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

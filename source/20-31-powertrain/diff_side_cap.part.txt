@@ -1,0 +1,33 @@
+partdown 3
+part "Differential side cover" {
+  material "A356 aluminium" (density: 2680 kg/m3)
+  color "#b4b8bc"
+  made by cast then machine
+  or made by machine, material "6061-T6"
+  param bearing_d = 68 mm in 60..76 mm "Side bearing bore"
+  param seal_d = 52 mm in 47..56 mm "Seal bore"
+  param centre_d = 76 mm in 70..84 mm "Locating diameter in the case"
+  sketch flange_s on yz(74 mm) { o = round(circle(r: 46 mm) + repeat(circle(r: 9 mm), at: [[37 mm, 37 mm], [-37 mm, 37 mm], [-37 mm, -37 mm], [37 mm, -37 mm]]), 4 mm) }
+  flange_plate = extrude(flange_s, 8 mm)
+  // Ring that carries the side bearing and enters the case.
+  sketch ring_s on yz(59 mm) { o = circle(d: centre_d - 0.06 mm) }
+  ring_body = extrude(ring_s, 16 mm)
+  sketch body_s on xy { o = polygon([[80 mm, 0], [80 mm, 34 mm], [84 mm, 32 mm], [95 mm, 32 mm], [95 mm, 0]], corner: [0, 1 mm, 2 mm, 1.5 mm, 0]) }
+  body = revolve(body_s, axis: x)
+  sketch bearing_s on yz(73.2 mm) { o = circle(d: bearing_d) }
+  bearing = cut(bearing_s, depth: 15.2 mm)
+  sketch passage_s on yz(96 mm) { o = circle(r: 21 mm) }
+  passage = cut(passage_s, depth: 26 mm)
+  sketch seal_s on yz(96 mm) { o = circle(d: seal_d) }
+  seal = cut(seal_s, depth: 10 mm)
+  hole_cut = hole(flange_plate.right.near([82 mm, 37 mm, 37 mm]), at: [[82 mm, 37 mm, 37 mm], [82 mm, -37 mm, 37 mm], [82 mm, -37 mm, -37 mm], [82 mm, 37 mm, -37 mm]], d: 8.5 mm)
+  frame bolt = axis(hole_cut, at: flange_plate.right.near([82 mm, 37 mm, 37 mm]))
+  frame bearing_place = place(origin: [73 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame seal_place = place(origin: [87 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame axis_b = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame o = place(origin: [0, -1300 mm, -316 mm], z: [0, 0, 1], x: [0, 1, 0])
+  // Fit and position tolerances.
+  tolerance bearing_seat = size(bearing.walls, fit: "K7")
+  tolerance seal_seat = size(seal.walls, fit: "H8")
+  tolerance centring = size(ring_body.near([66 mm, centre_d / 2 - 0.03 mm, 0]), fit: "g6")
+}

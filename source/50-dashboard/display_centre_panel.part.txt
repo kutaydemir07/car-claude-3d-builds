@@ -1,0 +1,14 @@
+partdown 3
+part "Centre screen LCD panel" {
+  material "Glass and film" (density: 2300 kg/m3)
+  color "#2f3337"
+  made by "LCD assembly"
+  or made by "OLED assembly"
+  use body = part("display_centre_case.part")
+  let w = body.width
+  let h = body.load_place
+  sketch panel_s on xy(-5 mm) { o = rect(w - 8 mm, h - 8 mm, corner: 4 mm) }
+  // Backlit panel between the board and the glass.
+  panel = extrude(panel_s, 3.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

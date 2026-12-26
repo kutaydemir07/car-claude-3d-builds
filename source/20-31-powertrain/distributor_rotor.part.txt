@@ -1,0 +1,20 @@
+partdown 3
+part "Distributor rotor" {
+  material "PA66-GF30" (density: 1370 kg/m3)
+  color "#8c4a2c"
+  made by injection_mold
+  or made by print, material "PA12"
+  param shaft_diameter = 12 mm in 10..14 mm "Shaft diameter"
+  // Shaft and rotor that fit the slot at the rear end of the camshaft.
+  sketch claw_s on xz(994 mm) { o = rect(2.8 mm, 11.2 mm, center: [0, 656 mm]) }
+  claw = extrude(claw_s, 5.3 mm)
+  sketch shaft_s on xz(944 mm) { o = circle(d: shaft_diameter, center: [0, 656 mm]) }
+  shaft = extrude(shaft_s, 51.5 mm)
+  sketch roller_s on xz(930 mm) { o = round(circle(d: 24 mm, center: [0, 656 mm]) + slot(from: [0, 656 mm], to: [0, 677 mm], width: 14 mm, end_width: 9 mm), 2 mm) }
+  roller = extrude(roller_s, 16 mm)
+  sketch contact_s on xz(928 mm) { o = slot(from: [0, 656 mm], to: [0, 680.5 mm], width: 5 mm) }
+  contact = extrude(contact_s, 3 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame axis = place(origin: [0, -1500 mm, 656 mm], z: [0, 1, 0], x: [1, 0, 0])
+  tolerance shaft_t = size(shaft.sides, fit: "f7")
+}

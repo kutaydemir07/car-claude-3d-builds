@@ -1,0 +1,15 @@
+partdown 3
+part "Pressure plate" {
+  material "Grey cast iron" (density: 7200 kg/m3)
+  color "#6f7377"
+  made by cast then machine
+  or made by machine, material "1018 steel"
+  param outer_d = 207.2 mm in 200..209 mm "Pressure face outer diameter"
+  param inner_d = 148 mm in 140..152 mm "Pressure face inner diameter"
+  sketch ring_s on xy { o = polygon([[inner_d / 2, -968 mm], [outer_d / 2, -968 mm], [outer_d / 2, -957 mm], [95 mm, -955 mm], [94 mm, -951.4 mm], [90 mm, -951.4 mm], [89 mm, -955 mm], [inner_d / 2, -957 mm]], corner: [1 mm, 1 mm, 2 mm, 2 mm, 1 mm, 1 mm, 2 mm, 2 mm]) }
+  ring_body = revolve(ring_s, axis: y)
+  // Three lugs fastened to the cover.
+  sketch lug_s on xz(953 mm) { o = spin(rect(24 mm, 16 mm, center: [108 mm, 0], corner: 3 mm), count: 3) }
+  lug = extrude(lug_s, 8 mm)
+  frame axis_b = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Joint bearing cap" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#c2c5c9"
+  bought
+  designation "15 x 7.2 mm"
+  param outer_d = 14.96 mm in 13..16 mm "Cap diameter"
+  sketch k_s on xz { o = polygon([[6 mm, 11 mm], [outer_d / 2, 11 mm], [outer_d / 2, 18.2 mm], [0, 18.2 mm], [0, 16.8 mm], [6 mm, 16.8 mm]], corner: [0.2 mm, 0.4 mm, 0.8 mm, 0, 0, 0.3 mm]) }
+  cover = revolve(k_s, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

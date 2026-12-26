@@ -1,0 +1,15 @@
+partdown 3
+part "Mesh hanger wire" {
+  // Hinge place and backrest angle come from the backrest frame.
+  use frame_tube = part("seat_back_frame.part")
+  material "1018 steel"
+  color "#8f959b"
+  made by bend then heat_treat
+  or made by bend, material "304 stainless"
+  param s = 170 mm in 150..420 mm "Place along the backrest"
+  param direction: count = 1 in -1..1 "Side"
+  let r = formula(dx, t, is: [385 mm + direction * dx, frame_tube.pivot_y + sin(frame_tube.slope) * s - cos(frame_tube.slope) * t, frame_tube.pivot_z + cos(frame_tube.slope) * s + sin(frame_tube.slope) * t])
+  // Wire that leaves the hole in the mesh and hooks round the side tube.
+  wire = tube(along: [r(130 mm, -12 mm), r(130 mm, -3.6 mm), r(166 mm - 0.048 * s, -3.6 mm), r(171 mm - 0.048 * s, 5.2 mm), r(186 mm - 0.048 * s, 5.2 mm), r(193.5 mm - 0.048 * s, -6 mm)], d: 3 mm, bend: 2.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

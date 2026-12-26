@@ -1,0 +1,16 @@
+partdown 3
+part "Axle nut M20" {
+  material "1018 steel"
+  color "#b9bdc2"
+  bought
+  designation "M20 × 1.5 axle nut with washer"
+  param switch = 30 mm in 24..37.5 mm "Width across flats"
+  param washer_diameter = 37 mm in 29.6..46.3 mm "Washer diameter"
+  sketch nut_s on yz(741 mm) { o = move(ngon(6, across: switch), by: [1300 mm, 316 mm]) }
+  nut = extrude(nut_s, 11.5 mm)
+  sketch washer_s on yz(738.1 mm) { o = circle(d: washer_diameter, center: [1300 mm, 316 mm]) }
+  washer = extrude(washer_s, 3.1 mm)
+  outer_part = cut(along: [[730 mm, 1300 mm, 316 mm], [760 mm, 1300 mm, 316 mm]], d: 20.2 mm)
+  chamfer_edge = chamfer(edges(nut.end), 1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

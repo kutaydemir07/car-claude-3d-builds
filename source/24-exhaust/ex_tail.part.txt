@@ -1,0 +1,17 @@
+partdown 3
+part "Exhaust tailpipe" {
+  material "304 stainless"
+  color "#d3d6d9"
+  made by saw then bend then weld
+  or made by form then weld, material "1018 steel"
+  param spot = -452 mm in -500..-300 mm "Position"
+  tube_body = tube(along: [[spot, 2110.2 mm, 270 mm], [spot, 2156 mm, 270 mm], [spot, 2214 mm, 208 mm], [spot, 2270 mm, 208 mm]], d: 50 mm, bend: 50 mm)
+  // Polished tip, rolled outwards.
+  sketch end_s on xz(-2232 mm) { o = circle(d: 58 mm, center: [spot, 208 mm]) }
+  end_piece = extrude(end_s, 60 mm, down: true)
+  end_edge = fillet(edges(end_piece.end), 2 mm)
+  inner_part = cut(along: [[spot, 2109 mm, 270 mm], [spot, 2156 mm, 270 mm], [spot, 2214 mm, 208 mm], [spot, 2294 mm, 208 mm]], d: 46 mm, bend: 50 mm)
+  sketch mouth_s on xz(-2240 mm) { o = circle(d: 54 mm, center: [spot, 208 mm]) }
+  mouth = cut(mouth_s, depth: 70 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

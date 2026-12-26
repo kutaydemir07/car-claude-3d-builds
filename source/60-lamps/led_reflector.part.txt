@@ -1,0 +1,15 @@
+partdown 3
+part "LED reflector and shutter" {
+  material "ABS"
+  color "#dfe4e8"
+  made by injection_mold then "vacuum metallizing"
+  mass 0.008 kg
+  param part_thickness = 1.4 mm in 1.12..1.75 mm "Thickness"
+  param round_diameter = 28.6 mm in 22.88..35.75 mm "Diameter"
+  sketch r_s on xz { o = path([4.4 mm, -25 mm], arc([13.6 mm, -13.6 mm], through: [10.9 mm, -20.8 mm]), line([14.8 mm, -13.6 mm]), arc([5.6 mm, -26.1 mm], through: [12 mm, -21.5 mm]), line([4.4 mm, -26.1 mm])) }
+  bowl = revolve(r_s, axis: y)
+  sketch web_s on xy(-15.2 mm) { o = circle(d: round_diameter, center: [0, 0]) & rect(40 mm, 18.5 mm, center: [0, -10.75 mm]) }
+  web = extrude(web_s, part_thickness)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

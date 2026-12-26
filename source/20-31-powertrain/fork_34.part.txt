@@ -1,0 +1,24 @@
+partdown 3
+part "Third and fourth gear fork" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#8f9296"
+  made by forge then machine then heat_treat
+  or made by machine, material "42CrMo4 steel" (density: 7850 kg/m3)
+  use rod = part("rail_34.part")
+  param part_thickness = 7.4 mm in 6..8 mm "Fork thickness"
+  param inner_d = 83.2 mm in 82..85 mm "Fork inner diameter"
+  sketch fork_s on xz(-part_thickness / 2) { o = round(circle(r: 53 mm) - circle(d: inner_d) - rect(140 mm, 80 mm, center: [0, -46 mm]) + (rect(19 mm, 24 mm, center: [0, 56 mm]) - circle(d: inner_d)), 1.5 mm) }
+  // Half-moon fork that sits in the groove of the sleeve.
+  fork = extrude(fork_s, part_thickness)
+  sketch hub_s on xz(-9 mm) { o = circle(r: 10 mm, center: [0, 65 mm]) }
+  hub = extrude(hub_s, 18 mm)
+  hub_bottom = fillet(edges(hub, fork, concave), 1.5 mm)
+  sketch hole_s on xz(11 mm) { o = circle(d: rod.diameter + 0.1 mm, center: [0, 65 mm]) }
+  hole_cut = cut(hole_s, depth: 22 mm)
+  sketch pin_s on xy(80 mm) { o = circle(d: 3.05 mm, center: [0, 6 mm]) }
+  pin_hole = cut(pin_s, depth: 28 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame pin = place(origin: [0, 6 mm, 65 mm], z: [0, 0, 1], x: [1, 0, 0])
+  // Fit and position tolerances.
+  tolerance rod_hole = size(hole_cut.walls, fit: "H7")
+}

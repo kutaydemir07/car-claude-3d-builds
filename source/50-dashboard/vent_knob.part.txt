@@ -1,0 +1,15 @@
+partdown 3
+part "Vent knob" {
+  material "ABS"
+  color "#b9bdc2"
+  made by injection_mold then coat
+  or made by print, material "ABS"
+  // Fits on the middle horizontal vane; as it slides sideways its fork turns the vertical vanes.
+  sketch knob_s on xy(-4.5 mm) { o = rect(5 mm, 9 mm, center: [0, 4.2 mm], corner: 1.2 mm) - rect(2 mm, 20 mm, center: [0, -3.3 mm]) - circle(d: 3.2 mm) }
+  knob = extrude(knob_s, 9 mm)
+  sketch fork_s on xy(-3.1 mm) { o = rect(1.6 mm, 15.8 mm, center: [1.9 mm, -5.4 mm]) - circle(d: 3.2 mm) }
+  fork_1 = extrude(fork_s, 1.2 mm)
+  sketch fork2_s on xy(1.9 mm) { o = rect(1.6 mm, 15.8 mm, center: [1.9 mm, -5.4 mm]) - circle(d: 3.2 mm) }
+  fork_2 = extrude(fork2_s, 1.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

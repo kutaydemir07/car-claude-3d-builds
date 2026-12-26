@@ -1,0 +1,30 @@
+partdown 3
+part "ABS circuit board" {
+  material "ABS"
+  color "#2a2c2f"
+  bought
+  designation "Control board with relays"
+  mass 0.06 kg
+  param part_thickness = 1.6 mm in 1.28..2 mm "Thickness"
+  param round_diameter = 7.6 mm in 6.08..9.5 mm "Diameter"
+  sketch board_s on yz(416.2 mm) { o = rect(114.5 mm, 83 mm, center: [-938.75 mm, 547 mm], corner: 2 mm) }
+  board = extrude(board_s, part_thickness)
+  sketch chips_s on yz(417.7 mm) { o = rect(24 mm, 24 mm, center: [-960 mm, 548 mm], corner: 0.6 mm) + rect(14 mm, 10 mm, center: [-929 mm, 525 mm], corner: 0.4 mm) + rect(14 mm, 10 mm, center: [-929 mm, 545 mm], corner: 0.4 mm) }
+  chips = extrude(chips_s, 2.3 mm)
+  sketch relays_s on yz(417.7 mm) { o = rect(17 mm, 18 mm, center: [-897.5 mm, 521 mm], corner: 0.8 mm) + rect(17 mm, 18 mm, center: [-897.5 mm, 549 mm], corner: 0.8 mm) }
+  relays = extrude(relays_s, 3.9 mm)
+  sketch capacitors_s on yz(408.5 mm) { o = circle(d: round_diameter, center: [-893 mm, 580 mm]) + circle(d: round_diameter, center: [-893 mm, 548 mm]) + circle(d: round_diameter, center: [-988 mm, 512 mm]) }
+  capacitors = extrude(capacitors_s, 7.9 mm)
+  sketch pins_s on xz(996 mm) { o = repeat(rect(0.9 mm, 0.9 mm), at: grid(center: [413.5 mm, 548 mm], count: [3, 12], step: [3.2 mm, 3.6 mm])) }
+  pins = extrude(pins_s, 24 mm)
+  sketch pin_carrier_s on xz(998 mm) { o = rect(11 mm, 43.2 mm, center: [413.5 mm, 548 mm]) }
+  pin_carrier = extrude(pin_carrier_s, 4.6 mm)
+  sketch carrier_foot_s on yz(414 mm) { o = rect(4 mm, 16 mm, center: [-997 mm, 548 mm]) }
+  carrier_foot = extrude(carrier_foot_s, 3 mm)
+  color board "#1f5a3a"
+  color chips "#1b1c1e"
+  color relays "#2b5d8a"
+  color capacitors "#6b7075"
+  color pins "#c9a15a"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

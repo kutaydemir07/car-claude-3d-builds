@@ -1,0 +1,17 @@
+partdown 3
+part "Catalyst honeycomb" {
+  material "Cordierite" (density: 1700 kg/m3)
+  color "#cfc6b4"
+  made by form then "firing"
+  or made by form then braze, material "304 stainless"
+  use body = part("ex_cat.part")
+  param cell = 5 mm in 4..8 mm "Cell pitch"
+  param y0 = -570 mm in -700..0 mm "Front face"
+  sketch core_s on xz(-y0) {
+    outer_part = rect(body.width - 2 * body.sheet_thickness - 9.8 mm, body.load_place - 2 * body.sheet_thickness - 9.8 mm, center: [-250 mm, 160 mm], corner: 26 mm)
+    o = outer_part - repeat(rect(cell - 0.8 mm, cell - 0.8 mm), at: spread(outer_part, step: cell, margin: 3.1 mm))
+  }
+  // Channels open from end to end for the gas.
+  core = extrude(core_s, 88 mm, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

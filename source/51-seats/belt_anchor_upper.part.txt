@@ -1,0 +1,28 @@
+partdown 3
+part "Upper belt anchor" {
+  material "1018 steel"
+  color "#b9bdc2"
+  made by forge then coat
+  or made by stamp then coat
+  // Ring parallel to the slope of the B-pillar; the belt turns over its lower arm.
+  param bush_length = 9.5 mm in 6..16 mm "Distance to the pillar"
+  param plate_place = 2.2 mm in 1.5..4 mm "Place of the weld plate"
+  param ring_length = 45 mm in 38..55 mm "Ring length"
+  let slope = 15.695 deg
+  // A point s inwards and u upwards on the axis of the block in the pillar.
+  let p = formula(y, s, u, is: [641.5 mm - cos(slope) * s - sin(slope) * u, y, 1116.8 mm - sin(slope) * s + cos(slope) * u])
+  let s0 = bush_length + 9.5 mm
+  ring_body = tube(along: [p(728 mm, s0, -ring_length), p(760 mm, s0, -ring_length), p(744 mm, s0, -3.8 mm), p(712 mm, s0, -3.8 mm), p(696 mm, s0, -ring_length), p(728 mm, s0, -ring_length)], d: 9 mm, bend: 7 mm)
+  frame hub_y = place(origin: p(728 mm, s0, 0 mm), z: [cos(slope), 0, sin(slope)], x: [0, 1, 0])
+  sketch hub_s on hub_y { o = circle(d: 27 mm) }
+  // Hub bolted to the pillar.
+  hub = extrude(hub_s, 14.5 mm, from: -5 mm)
+  hub_edge = chamfer(edges(hub.end, hub.sides), 1 mm)
+  sketch hole_s on hub_y { o = circle(d: 10.5 mm) }
+  hole_cut = cut(hole_s)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  tolerance hole_fit = size(hole_cut.walls, fit: "H12")
+  frame bolt = place(origin: p(728 mm, s0 + 5 mm, 0 mm), z: [-cos(slope), 0, -sin(slope)], x: [0, 1, 0])
+  frame middle = place(origin: p(728 mm, bush_length, 0 mm), z: [cos(slope), 0, sin(slope)], x: [0, 1, 0])
+  frame plate = place(origin: p(728 mm, -plate_place, 0 mm), z: [cos(slope), 0, sin(slope)], x: [0, 1, 0])
+}

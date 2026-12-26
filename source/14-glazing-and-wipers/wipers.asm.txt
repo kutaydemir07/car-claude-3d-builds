@@ -1,0 +1,32 @@
+partdown 3
+assembly "15 Wipers and screen wash" {
+  use washer_bottle = part("washer_bottle.part")
+  use motor_left = part("wiper_motor.part")
+  use motor_right = part("wiper_motor.part")
+  use shaft_left = part("wiper_shaft.part")
+  use shaft_right = part("wiper_shaft.part")
+  use wiper_left_blade = part("wiper_left_blade.part")
+  use wiper_left_arm = part("wiper_left_arm.part")
+  use wiper_right_blade = part("wiper_right_blade.part")
+  use wiper_right_arm = part("wiper_right_arm.part")
+  use washer_pump = part("washer_pump.part")
+  use wiper_feet = part("wiper_feet.part")
+  use washer_jet_l = part("washer_jet.part")
+  use washer_jet_r = part("washer_jet.part", mirror: yz)
+
+  // The two motors run together: the right arm follows the left arm.
+  joint hold_motor_left = fixed(washer_bottle.o, motor_left.seat, same_way: true, offset_a: place(origin: [-695.227 mm, -480 mm, 870.871 mm], z: [-0.528058, -0.129374, 0.839296], x: [0.000000, -0.988327, -0.152347]))
+  joint wiper_left = revolute(motor_left.seat, shaft_left.seat, same_way: true, limit: -80..0 deg)
+  joint hold_arm_left = fixed(shaft_left.seat, wiper_left_arm.seat, same_way: true)
+  joint hold_blade_left = fixed(shaft_left.seat, wiper_left_blade.seat, same_way: true)
+  joint hold_motor_right = fixed(washer_bottle.o, motor_right.seat, same_way: true, offset_a: place(origin: [-785.456 mm, 100 mm, 873.7 mm], z: [-0.591717, 0.039009, 0.805201], x: [0.000000, -0.998829, 0.048389]))
+  joint wiper_right = revolute(motor_right.seat, shaft_right.seat, same_way: true, follows: wiper_left)
+  joint hold_arm_right = fixed(shaft_right.seat, wiper_right_arm.seat, same_way: true)
+  joint hold_blade_right = fixed(shaft_right.seat, wiper_right_blade.seat, same_way: true)
+  joint hold_washer_pump = fixed(washer_bottle.o, washer_pump.o, same_way: true)
+  joint hold_wiper_feet = fixed(washer_bottle.o, wiper_feet.o, same_way: true)
+  joint hold_washer_jet_l = fixed(washer_bottle.o, washer_jet_l.o, same_way: true)
+  joint hold_washer_jet_r = fixed(washer_bottle.o, washer_jet_r.o, same_way: true)
+
+  check no_collisions(sweep: [])
+}

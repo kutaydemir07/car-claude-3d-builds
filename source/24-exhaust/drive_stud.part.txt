@@ -1,0 +1,13 @@
+partdown 3
+part "Stud" {
+  material "42CrMo4 steel" (density: 7850 kg/m3)
+  color "#b9bdc2"
+  bought
+  designation "DIN 939 M{d:mm} x {length:mm}"
+  param d = 8 mm in 5..12 mm "Diameter"
+  param length = 45 mm in 15..120 mm "Length"
+  sketch body_s on xy { o = circle(d: 0.985 * d) }
+  body = extrude(body_s, length)
+  end_piece = chamfer(edges(body.end) + edges(body.start), 0.12 * d)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
