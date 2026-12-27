@@ -50,14 +50,14 @@ It is an original design and not a copy of an existing car.
 
 | Folder | What it holds |
 |---|---|
-| `step/` | One STEP file (AP242) per group, the large body as a ZIP. All groups share the same origin, so they fit together when you open several at once. |
+| `step/00-complete-car.7z` | **The whole car in one STEP file** (AP242), compressed. Windows 11 opens 7z files directly, otherwise use 7-Zip or a similar tool. |
+| `step/` | One STEP file per group, the large body as a ZIP. All groups share the same origin, so they fit together when you open several at once. |
 | `source/` | The editable sources, one folder per group. |
 | `images/` | Still pictures, 3840 x 2160. |
-| Releases | The whole car in one STEP file, zipped. It is too large for the repository itself. |
 
 ### Opening the STEP files
 
-Any CAD program that reads STEP opens them, for example FreeCAD, Fusion, SolidWorks, Inventor, CATIA or Onshape. Start with a small one, such as `step/44-jack-and-tools.step`. The whole car has almost 400 MB unpacked and can take many minutes to load.
+Any CAD program that reads STEP opens them, for example FreeCAD, Fusion, SolidWorks, Inventor, CATIA or Onshape. Start with a small one, such as `step/44-jack-and-tools.step`. The whole car (`step/00-complete-car.7z`) has almost 400 MB unpacked and can take many minutes to load.
 
 The STEP files hold shapes, positions, part names and colours. They don't hold joints or parameters. Some parts consist of several loose pieces, so your program may count a few more solids than the table above.
 

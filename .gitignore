@@ -1,5 +1,5 @@
 # Too large for a commit (GitHub refuses files over 100 MB).
-# release/modern-sports-coupe-step.zip belongs in a GitHub Release, the two .step files are only its unpacked versions.
+# The whole car is in step/00-complete-car.7z. This folder holds the same model unpacked and as a ZIP.
 release/
 
 .DS_Store
